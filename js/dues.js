@@ -94,6 +94,9 @@
     function take(j) { if (!j || !j.list) return; owner = !!j.owner; list = j.list; draw(); }
     root.addEventListener('sava-roster', function (e) { take(e.detail); });
 
+    // 11-29 대표님: 모임 공지는 회비가 [참석][불참] 위 — 사진·인사말·일시·장소·회비·참석/불참·명단 보기 순서
+    var rosEl = card.meet && root.querySelector('.sk-roster');
+    if (rosEl) { rosEl.insertAdjacentElement('beforebegin', box); draw(); return; }
     var anchor = root.querySelector('.sk-roster') || root.querySelector('.sk-actions');
     if (anchor) anchor.insertAdjacentElement('afterend', box); else (root.querySelector('.sk-wrap') || root).appendChild(box);
     draw();

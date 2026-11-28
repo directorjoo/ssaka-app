@@ -78,14 +78,14 @@
     var tools = el('div', 'sk-ro-tools');
     var addFor = el('button', 'sk-ro-copy', '✍️ 대신 적기 (카톡 안 하는 분·전화로 받은 답)'); addFor.type = 'button'; tools.appendChild(addFor);
     var smsAll = el('button', 'sk-ro-copy', '📱 문자로 공지 보내기 (카톡 안 하는 분께)'); smsAll.type = 'button'; tools.appendChild(smsAll);
-    box.appendChild(tools);
+    // 11-29 대표님: 모임 카드에서 '대신 적기'·'문자로 공지 보내기' 칸은 없앰 (단추는 만들되 붙이지 않음)
     // 11-27 대표님: '카톡방에 붙여넣을 명단 복사'는 필요 없음 — 명단은 카드 안에서 이어짐 (단추는 만들되 붙이지 않음)
     var copy = el('button', 'sk-ro-copy', '📋 카톡방에 붙여넣을 명단 복사 (전화번호 빼고)'); copy.type = 'button';
     var fine = el('p', 'sk-fine', ''); box.appendChild(fine);
     // 11-27 13:04 대표님 확정 순서: 회비 바로 아래 [🙋 참석할게요][🙅 못 가요] → [📋 참석자 명단 보기 · 참석 N명 · 불참 N ›](누르면 열림)
     //   그 위에 있던 제목줄·숫자줄은 없앰(숫자는 명단 보기 단추 안에), 모임 연 분 도구(공개 방식·대신 적기·문자 공지)는 맨 아래
     head.style.display = 'none';
-    [btns, myLine, openL, stat, bar, byStop, mode, tools, fine].forEach(function (n) { box.appendChild(n); });
+    [btns, myLine, openL, stat, bar, byStop, mode, fine].forEach(function (n) { box.appendChild(n); });
     MODES.forEach(function (m) {
       var b = el('button', '', m[1]); b.type = 'button'; b.dataset.p = m[0];
       b.addEventListener('click', function () {

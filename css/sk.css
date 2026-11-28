@@ -71,6 +71,10 @@
 .sk[data-style="poster"] .sk-sms { border: 3px solid var(--edge); border-radius: 0; background: var(--paper); color: var(--ink); }
 .sk[data-style="glass"] .sk-sms, .sk[data-style="sticker"] .sk-sms { border-radius: 999px; }
 .sk[data-style="magazine"] .sk-sms { border-radius: 4px; }
+/* 11-29 대표님: 모임 카드 — 카톡으로 보내기 옆에 문자(3분의 1) */
+.sk-sendrow { display: flex; gap: 8px; margin-top: 22px; }
+.sk-sendrow .sk-share { flex: 2 1 0; margin-top: 0; }
+.sk-sendrow .sk-sms { flex: 1 1 0; margin-top: 0; min-height: 58px; padding: 0 6px; white-space: nowrap; }
 
 /* 카드 도착 — 탭해서 열기 (소리) */
 .sk-intro {

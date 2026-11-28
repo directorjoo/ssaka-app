@@ -567,7 +567,11 @@
     sms.appendChild(icon('sms'));
     sms.appendChild(el('span', '', '문자로 보내기'));
     if (live && ctx.onSms) on(sms, ctx.onSms); else sms.tabIndex = -1;
-    wrap.appendChild(sms);
+    if (card.meet || card.roster) {
+      // 11-29 대표님: 모임 카드는 [카톡으로 보내기(2/3)][문자(1/3)] 한 줄
+      var sendRow = el('div', 'sk-sendrow'); wrap.insertBefore(sendRow, share); sendRow.appendChild(share);
+      sms.lastChild.textContent = '문자'; sendRow.appendChild(sms);
+    } else wrap.appendChild(sms);
     // 밴드 · 링크 복사 (카톡이 아니어도 보낼 수 있게)
     var more = el('div', 'sk-more');
     var band = el('button', 'sk-band', '밴드로 보내기'); band.type = 'button';

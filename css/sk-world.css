@@ -566,6 +566,8 @@
 .sk[data-style="tree"] .sk-titles { isolation: isolate; min-height: 150px; }
 .sk[data-style="tree"] .sk-titles::before { content: ""; position: absolute; z-index: -1; right: -190px; top: -230px; width: 580px; height: 580px; pointer-events: none;
   background: url(../img/today-tree-autumn.png) center / contain no-repeat; opacity: .2; filter: saturate(.7) brightness(1.1) blur(.4px); transform-origin: 50% 100%; animation: skTreeSway 6s ease-in-out infinite; }
+/* 11-29 대표님: 모임 사진이 있으면 사진·제목과 인사말 사이를 띄우지 않음 (나무 자리 150px은 사진이 없을 때만) */
+.sk[data-style="tree"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) ~ .sk-titles { min-height: 0; }
 .sk[data-style="tree"] .sk-photo.sk-nophoto { aspect-ratio: 16 / 7; }
 .sk[data-style="tree"] .sk-photo.sk-nophoto .sk-mono { display: none; }
 .sk-thumb[data-style="tree"] .sk-titles::before { animation: none; }

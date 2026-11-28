@@ -8,7 +8,7 @@
   function sq(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function hhmm(h, m) { h = +h; m = +(m || 0); return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m; }
 
-  function parse(raw) {
+  function parse(raw, inner) {
     var text = String(raw || '').replace(/\r/g, '');
     // 11-26: 카톡 '참석자 이어가기'·'참석 현황' 같은 머리말도 명단 시작으로
     var cut = text.search(/참석\s*자?\s*명\s*단|참가\s*자?\s*명\s*단|신청\s*자?\s*명\s*단|(?:참석|참가|신청)\s*자?\s*(?:이어\s*가기|이어\s*쓰기|현황|확인|체크)|이어\s*가기/);
@@ -70,6 +70,15 @@
       var cp = +(r[5] || 0); if (!cp && r[4] === '부부') cp = 1;
       out.pre.push({ n: r[1], g: r[2] || r[3] || '', p: cp, s: r[6] || '', fam: r[4] && r[4] !== '부부' ? 1 : 0 });
     });
+    // 11-29 대표님(맨 위 '공지 글 통째로 붙여넣기'로 넣으면 명단이 빠짐): 8번 명단 칸과 같은 읽기(preCheck)로 한 번 더 —
+    //   "1 홍길동"(점 없음) · "홍길동님" · "김 철 수" · "[송년회 이어쓰기]" 머리말 · 머리말 없는 번호 명단 · 한 줄 여러 명. 더 많이 읽힌 쪽을 씀
+    if (!inner) {
+      var all = String(raw || '').replace(/\r/g, '');
+      var hm = all.match(/(?:^|\n)[^\n]{0,30}(?:참석|참가|신청|명\s*단|이어\s*가기|이어\s*쓰기|현황)[^\n]{0,30}(?=\n|$)/);
+      var nNum = (all.match(/(?:^|\n)\s*(?:\d{1,3}\s*[.)]?\s*[가-힣A-Za-z]|[①-⑳])/g) || []).length;
+      var from = hm ? all.slice(all.indexOf(hm[0])) : nNum >= 2 ? all : '';
+      if (from) { var alt = preCheck(from).list; if (alt.length) out.pre = alt; } // '불참' 아래는 빼는 읽기라 이쪽을 우선
+    }
     // ---- 초대장·행사 안내 형식 (행사명 / 일시 / 장소 / 주최 …) ----
     var KV = {}, kre = /^(행사명|모임명|제목|일시|날짜|일정|시간|장소|위치|주소|주최|주관|참가비|회비|문의|연락처|드레스\s*코드|준비물|프로그램|참여\s*감독|참석|대상|파트너|후원)\s*[:：]?\s*(.+)$/;
     lines.forEach(function (l) { var mm = l.match(kre); if (mm && !KV[mm[1].replace(/\s/g, '')]) KV[mm[1].replace(/\s/g, '')] = sq(mm[2]); });
@@ -115,6 +124,8 @@
       l = l.replace(/[①-⑳]/g, function (c) { return ' ' + (CIRC.indexOf(c) + 1) + '. '; })
         .replace(/[​﻿]/g, '').trim();
       if (!l) return;
+      // "참석자: 홍길동, 김철수" — 줄 앞 '참석자:' 같은 이름표는 떼고 이름만
+      l = l.replace(/^[^:：\d]{0,12}(?:참석|참가|명단|신청)[^:：]{0,6}[:：]\s*(?=\S)/, '');
       // 한 줄에 번호가 여럿이면 번호마다 나눔: "1.홍길동 2.김철수 3.이영희"
       l.split(/\s+(?=\d{1,3}\s*[.)]\s*\S)/).forEach(function (x) { x = x.trim(); if (x) out.push(x); });
     });
@@ -145,7 +156,7 @@
     });
     var list = [], seen = {};
     rows.forEach(function (r) {
-      var p = parse('참석자명단\n1.' + r).pre[0];
+      var p = parse('참석자명단\n1.' + r, true).pre[0];
       if (!p) {
         // 영어 이름 등: 글자로 시작하는 짧은 이름이면 그대로
         var m = /^([A-Za-z][A-Za-z .'-]{0,19}|[가-힣][가-힣A-Za-z]{0,7})(?:\s*\+\s*(\d))?/.exec(r);

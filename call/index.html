@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#B3132B">
+  <title>친구들 동시통화 · 싸바</title>
+  <meta property="og:title" content="📞 친구들 동시통화 — 싸바">
+  <meta property="og:description" content="눌러서 통화방에 들어오세요. 앱 설치 없이 여럿이 같이 통화해요.">
+  <meta property="og:image" content="https://sava.kr/img/eodiya-reply.png?v=4">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: #FFF6EE; color: #2a1a10; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; word-break: keep-all; }
+    .w { max-width: 520px; margin: 0 auto; padding: calc(20px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom)); }
+    .top { display: flex; gap: 6px; margin-bottom: 14px; }
+    .top a { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid rgba(110,68,21,.18); border-radius: 999px; background: #fff; color: #3a2a1a; font-size: 15px; font-weight: 800; text-decoration: none; }
+    .hero { padding: 26px 18px 22px; border-radius: 26px; background: linear-gradient(150deg, #C8243C, #B3132B 55%, #8E0F22); color: #fff; text-align: center; box-shadow: 0 12px 26px -16px rgba(90,8,24,.9); }
+    .hero .ic { font-size: 64px; line-height: 1; }
+    .hero h1 { margin: 10px 0 6px; font-size: 28px; font-weight: 900; }
+    .hero p { margin: 0; font-size: 17px; line-height: 1.55; color: #FFE6E2; }
+    label { display: block; margin: 20px 4px 6px; font-size: 17px; font-weight: 900; }
+    input { width: 100%; min-height: 54px; padding: 0 16px; border: 2px solid #E9C9CE; border-radius: 16px; background: #fff; font: inherit; font-size: 19px; }
+    .big { display: block; width: 100%; margin-top: 14px; min-height: 64px; border: 0; border-radius: 18px; font: inherit; font-size: 21px; font-weight: 900; cursor: pointer; text-align: center; text-decoration: none; line-height: 64px; }
+    .kk { background: #FEE500; color: #191919; box-shadow: 0 3px 0 #C9B400; }
+    .go { background: #1E8E3E; color: #fff; box-shadow: 0 3px 0 #136B2C; }
+    .sub { background: #fff; color: #8E0A1C; border: 2px solid #E9C9CE; font-size: 17px; min-height: 52px; line-height: 48px; }
+    .note { margin-top: 18px; padding: 14px 16px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 1.5px #F0DCC6; font-size: 15.5px; line-height: 1.65; color: #5a4030; }
+    .note b { color: #2a1a10; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+<div class="w">
+  <div class="top"><a href="/eodiya/#play">‹ 놀자로</a><a href="/eodiya/">🏠 홈</a></div>
+
+  <!-- 통화방 만들기 -->
+  <section id="make">
+    <div class="hero"><div class="ic">📞</div><h1>친구들 동시통화</h1><p>통화방을 만들어 카톡으로 부르면<br>받은 친구들이 눌러서 바로 같이 통화해요.<br>앱 설치 없이, 무료예요.</p></div>
+    <label for="me">내 이름</label>
+    <input id="me" maxlength="12" placeholder="홍길동" autocomplete="name">
+    <button type="button" class="big kk" id="invite">💬 통화방 만들고 카톡으로 부르기</button>
+  </section>
+
+  <!-- 받은 사람 / 만든 뒤 -->
+  <section id="room" hidden>
+    <div class="hero"><div class="ic">📞</div><h1 id="rTitle">통화방이 열렸어요</h1><p id="rSub">눌러서 들어오면 같이 통화해요</p></div>
+    <label for="nick">통화방에 보일 내 이름</label>
+    <input id="nick" maxlength="12" placeholder="홍길동">
+    <button type="button" class="big go" id="join">📞 통화방 들어가기</button>
+    <button type="button" class="big kk" id="more">💬 친구 더 부르기</button>
+    <button type="button" class="big sub" id="alt">안 열리면 → 다른 통화방으로</button>
+  </section>
+
+  <div class="note">
+    <b>처음 한 번</b> "마이크 허용"을 눌러 주세요. 얼굴은 꺼진 채로 시작해요(📷 단추로 켜기).<br>
+    <b>카톡 안에서</b> 열면 크롬·사파리로 넘어가서 통화방이 열려요.<br>
+    다 같이 같은 통화방 링크를 누르면 몇 명이든 함께 통화해요.
+  </div>
+</div>
+<script src="../js/share.js"></script>
+<script>
+  // 11-28 대표님: 놀자! '친구들 동시통화' — 통화방 링크를 카톡으로 보내고, 받은 사람은 눌러서 바로 여럿이 통화
+  // 통화 자체는 무료 공개 통화 서비스(Jitsi)를 씀. 첫 곳이 안 되면 '다른 통화방'(meet.jit.si — 처음 연 사람은 구글 등 로그인이 필요할 수 있음)
+  (function () {
+    var HOSTS = ['meet.ffmuc.net', 'meet.jit.si'];
+    var $ = function (id) { return document.getElementById(id); };
+    var q = new URLSearchParams(location.search), room = (q.get('r') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 24), from = (q.get('f') || '').slice(0, 12);
+    var isKakao = /kakaotalk/i.test(navigator.userAgent);
+    var K = 'sava-call-me';
+    function get() { try { return localStorage.getItem(K) || ''; } catch (e) { return ''; } }
+    function set(v) { try { localStorage.setItem(K, v); } catch (e) {} }
+    function toast(m) { alert(m); }
+    function newRoom() { var a = 'abcdefghjkmnpqrstuvwxyz23456789', s = ''; for (var i = 0; i < 10; i++) s += a[Math.floor(Math.random() * a.length)]; return s; }
+    function link(r, f) { return location.origin + '/call/?r=' + r + (f ? '&f=' + encodeURIComponent(f) : ''); }
+    function meet(host, r, name) {
+      var h = '#config.prejoinConfig.enabled=false&config.prejoinPageEnabled=false&config.startWithVideoMuted=true&config.defaultLanguage=%22ko%22' +
+        (name ? '&userInfo.displayName=' + encodeURIComponent(JSON.stringify(name)) : '');
+      return 'https://' + host + '/SavaCall' + r + h;
+    }
+    function invite(r, f) {
+      var url = link(r, f);
+      if (window.SsakaShare) window.SsakaShare({ title: (f ? f + ': ' : '') + '📞 같이 통화하자!', description: '눌러서 통화방에 들어와요 · 앱 설치 없이 여럿이 같이', url: url, buttonTitle: '📞 통화방 들어가기', noButtons: true });
+      else if (navigator.share) navigator.share({ title: '같이 통화하자!', url: url }).catch(function () {});
+      else prompt('이 링크를 카톡에 붙여넣으세요', url);
+    }
+    function go(host) {
+      var n = $('nick').value.trim(); if (n) set(n);
+      var url = meet(host, room, n);
+      // 카톡 안 브라우저는 마이크가 막힐 수 있어 크롬·사파리로
+      if (isKakao) { location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(link(room, from)); return; }
+      location.href = url;
+    }
+    function showRoom(mine) {
+      $('make').hidden = true; $('room').hidden = false;
+      $('nick').value = get();
+      $('rTitle').textContent = mine ? '통화방을 만들었어요' : (from ? from + '님이 통화방을 열었어요' : '통화방이 열렸어요');
+      $('rSub').textContent = mine ? '친구들이 들어오기 전에 먼저 들어가 기다려요' : '눌러서 들어오면 같이 통화해요';
+      document.title = (from ? from + ' · ' : '') + '친구들 동시통화 · 싸바';
+    }
+    $('me').value = get();
+    $('invite').addEventListener('click', function () {
+      var f = $('me').value.trim(); if (!f) { toast('내 이름을 적어 주세요'); $('me').focus(); return; }
+      set(f); room = newRoom(); from = f;
+      try { history.replaceState(null, '', link(room, f)); } catch (e) {}
+      showRoom(true); invite(room, f);
+    });
+    $('join').addEventListener('click', function () { go(HOSTS[0]); });
+    $('alt').addEventListener('click', function () { go(HOSTS[1]); });
+    $('more').addEventListener('click', function () { invite(room, from); });
+    if (room) showRoom(false);
+  })();
+</script>
+<script src="/js/home.js?v=18" defer data-home="/eodiya/"></script>
+</body>
+</html>

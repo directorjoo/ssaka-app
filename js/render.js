@@ -489,6 +489,7 @@
     var rvNav = card.shopq ? el('nav', 'sk-actions sk-rvnav') : null;
     (card.buttons || ['call', 'map', 'save', 'copy']).forEach(function (b) {
       if (card.shopq && b === 'call') return; // 11-29 영업장: 전화는 전화 줄의 [📞 걸기]
+      if ((card.meet || card.roster) && (b === 'call' || b === 'save')) return; // 11-29 대표님: 모임 공지엔 '바로 통화'·'연락처 저장' 단추 없음
       if (card.shopq && b === 'reserve' && card.reserve) {
         var rv0 = card.reserve, w0 = rv0.word || '메뉴';
         rvNav.appendChild(action('reserve', rv0.label || '예약하기', (rv0.solo || rv0.people === false) ? (rv0.menu && rv0.menu.length ? w0 + '·날짜·시간' : '날짜·시간') : (rv0.menu && rv0.menu.length ? w0 + '·인원·시간' : '인원·시간'), null, live && ctx.onReserve, live));

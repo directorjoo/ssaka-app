@@ -872,3 +872,11 @@
 .sk-fsbar button { min-width: 48px; min-height: 40px; border-radius: 12px; border: 2px solid #B3132B; background: #fff; color: #B3132B; font: 900 22px/1 system-ui, sans-serif; cursor: pointer; }
 .sk-pe .sk-info-r[data-own] { cursor: text; }
 .sk-pe .sk-info-v[contenteditable="true"] { outline: 2px solid #B3132B; outline-offset: 3px; border-radius: 4px; background: #fff; }
+/* 11-29 대표님 확정 — 영업장 카톡 카드: 영업시간·전화·주소 상자, 메뉴·가격, 예약 단추 */
+.sk-shopinfo .sk-info-cp.sk-call { text-decoration: none; display: inline-flex; align-items: center; }
+.sk-menu { margin: 14px 0 6px; padding: 10px 16px; border-radius: 18px; background: color-mix(in srgb, var(--paper) 96%, var(--accent)); color: var(--ink); border: 1.5px solid color-mix(in srgb, var(--accent) 18%, transparent); font-family: var(--f-body); text-align: left; }
+.sk-menu-r { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; font-size: 16.5px; line-height: 1.4; }
+.sk-menu-r + .sk-menu-r { border-top: 1px dashed var(--line-ink, rgba(0,0,0,.14)); }
+.sk-menu-n { flex: 1; min-width: 0; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+.sk-menu-p { flex: none; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.sk-rvnav { margin-top: 12px; }

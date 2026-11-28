@@ -172,7 +172,7 @@
   }
 
   // 뺄 수 있는 칸 (수정하기에서 ✕) — 참석 명단·회비·사진첩은 만들기 칸의 켜기/끄기로
-  var HIDE = { greet: '.sk-greet', info: '.sk-info', gal: '.sk-gal', sched: '.sk-sched', more: '.sk-more-info', links: '.sk-links, .sk-nbook', cap: '.sk-cap', video: '.sk-video', copy: '.sk-copybox', acts: '.sk-actions', sms: '.sk-sms, .sk-more', make: '.sk-make' };
+  var HIDE = { greet: '.sk-greet', info: '.sk-info', menu: '.sk-menu', gal: '.sk-gal', sched: '.sk-sched', more: '.sk-more-info', links: '.sk-links, .sk-nbook', cap: '.sk-cap', video: '.sk-video', copy: '.sk-copybox', acts: '.sk-actions', sms: '.sk-sms, .sk-more', make: '.sk-make' };
 
   function build(card, design, ctx) {
     var live = !!ctx;
@@ -276,7 +276,7 @@
     if (longW >= 9) h1.classList.add(longW >= 12 ? 'sk-t-xl' : 'sk-t-l');
     titles.appendChild(h1);
     // 11-27 모임 공지: 일시는 아래 일시·장소 상자에만 (제목 아래에 또 나오면 중복)
-    if (card.subtitle && !card.meet) {
+    if (card.subtitle && !card.meet && !card.shopq) {
       // '12:00–18:00' 같은 시간은 중간에서 줄이 끊기지 않게 한 덩어리로
       var sub = el('p', 'sk-sub'), rest = String(card.subtitle), tm, re = /\d{1,2}[:：]\d{2}(?:\s*[~\-–—]\s*\d{1,2}[:：]\d{2})?/g, at = 0;
       while ((tm = re.exec(rest))) { sub.appendChild(document.createTextNode(rest.slice(at, tm.index))); sub.appendChild(el('span', 'sk-nw', tm[0])); at = tm.index + tm[0].length; }
@@ -394,6 +394,39 @@
       // 11-27 영업장 카드도 가게 이름 바로 아래 인사말·가게 소개 (인사말 칸)
       var gOnly = (Array.isArray(card.greet) ? card.greet : []).map(function (x) { return String(x || '').trim(); }).filter(Boolean).slice(0, 12);
       if (gOnly.length) { var gb = mkList(gOnly, false); gb.classList.add('sk-greet', 'sk-greet-solo'); Array.prototype.forEach.call(gb.children, function (li) { li.className = 'sk-p'; }); main.appendChild(gb); }
+      // 11-29 대표님 확정 — 영업장 카톡 카드(card.shopq): 사진 → 가게 이름 → 인사말 → 영업시간·쉬는 날 → 전화 → 주소 → 메뉴·가격 → 오늘의 소식 → 예약 → 네이버 플레이스
+      if (card.shopq) {
+        var sRows = [];
+        if (String(card.subtitle || '').trim()) sRows.push({ k: '영업시간', i: '⏰', v: String(card.subtitle).trim() });
+        if (c.phone) sRows.push({ k: '전화', i: '📞', v: String(c.phone) });
+        if (card.place && card.place.name) sRows.push({ k: '주소', i: '📍', v: card.place.name, sub: card.place.addr && card.place.addr !== card.place.name ? card.place.addr : '' });
+        if (sRows.length) {
+          var sInfo = el('section', 'sk-info sk-shopinfo'); sInfo.setAttribute('aria-label', '영업시간 · 전화 · 주소');
+          sRows.forEach(function (r) {
+            var row = el('div', 'sk-info-r'); row.dataset.k = r.k; row.dataset.own = '1';
+            row.appendChild(el('span', 'sk-info-i', r.i));
+            var tx = el('div', 'sk-info-t');
+            tx.appendChild(el('b', '', r.k === '영업시간' ? '영업시간 · 쉬는 날' : r.k));
+            tx.appendChild(el('span', 'sk-info-v', r.v));
+            if (r.sub) tx.appendChild(el('small', '', r.sub));
+            row.appendChild(tx);
+            if (r.k === '전화' && live) { var tcb = el('a', 'sk-info-cp sk-call', '📞 걸기'); tcb.href = ctx.tel(c.phone); row.appendChild(tcb); }
+            sInfo.appendChild(row);
+          });
+          main.appendChild(sInfo);
+        }
+        var mns = (Array.isArray(card.menus) ? card.menus : []).filter(function (m) { return m && String(m.n || '').trim(); }).slice(0, 20);
+        if (mns.length) {
+          var mb = el('section', 'sk-menu'); mb.setAttribute('aria-label', '메뉴 · 가격');
+          mns.forEach(function (m) {
+            var mr = el('div', 'sk-menu-r');
+            mr.appendChild(el('span', 'sk-menu-n', String(m.n)));
+            if (+m.p > 0) mr.appendChild(el('span', 'sk-menu-p', (+m.p).toLocaleString() + '원'));
+            mb.appendChild(mr);
+          });
+          main.appendChild(mb);
+        }
+      }
       if (bodyAll.length) main.appendChild(mkList(bodyAll, docAll));
     }
     // 모임 일정표 (11-23): card.sched = [{d:'1일차'} | {t:'08:50', w:'제주공항 집결'}]
@@ -434,11 +467,13 @@
       fsGo(Array.prototype.slice.call(main.querySelectorAll('.sk-list:not(.sk-greet) > li')), FK[String(card.fs[2] | 0)]);
       // 11-27 칸마다 글씨 크기: [3] 인사말 · 일시 줄은 [1](부제목과 같은 칸) · [5] 장소 · [6] 회비 · [7] 계좌 · [8] 준비물 · [9] 특별당부
       fsGo(Array.prototype.slice.call(main.querySelectorAll('.sk-greet > li')), FK[String(card.fs[3] | 0)]);
-      var FI = { '일시': 1, '날짜': 1, '시간': 1, '장소': 5, '회비': 6, '계좌': 7, '준비물': 8, '특별당부': 9 };
+      var FI = card.shopq ? { '영업시간': 1, '전화': 4, '주소': 5 } : { '일시': 1, '날짜': 1, '시간': 1, '장소': 5, '회비': 6, '계좌': 7, '준비물': 8, '특별당부': 9 };
       Array.prototype.forEach.call(main.querySelectorAll('.sk-info-r'), function (r) {
         var ix = FI[r.dataset.k]; if (ix == null) return;
         fsGo(Array.prototype.slice.call(r.querySelectorAll('.sk-info-t > b, .sk-info-v, .sk-info-t > small')), FK[String(card.fs[ix] | 0)]);
       });
+      // 11-29 영업장: [6] 메뉴·가격
+      if (card.shopq) fsGo(Array.prototype.slice.call(main.querySelectorAll('.sk-menu-r > span')), FK[String(card.fs[6] | 0)]);
     }
 
     if (card.video && /^https:\/\//i.test(String(card.video))) { // 영상 주소는 https만 (javascript: 같은 위험한 주소 막기)
@@ -451,7 +486,14 @@
 
     var acts = el('nav', 'sk-actions');
     acts.setAttribute('aria-label', '바로가기');
+    var rvNav = card.shopq ? el('nav', 'sk-actions sk-rvnav') : null;
     (card.buttons || ['call', 'map', 'save', 'copy']).forEach(function (b) {
+      if (card.shopq && b === 'call') return; // 11-29 영업장: 전화는 전화 줄의 [📞 걸기]
+      if (card.shopq && b === 'reserve' && card.reserve) {
+        var rv0 = card.reserve, w0 = rv0.word || '메뉴';
+        rvNav.appendChild(action('reserve', rv0.label || '예약하기', (rv0.solo || rv0.people === false) ? (rv0.menu && rv0.menu.length ? w0 + '·날짜·시간' : '날짜·시간') : (rv0.menu && rv0.menu.length ? w0 + '·인원·시간' : '인원·시간'), null, live && ctx.onReserve, live));
+        return;
+      }
       if (b === 'call' && c.phone) acts.appendChild(action('call', '바로 통화', c.callLabel || null, live && ctx.tel(c.phone), null, live));
       if (b === 'reserve' && card.reserve) {
         var rv = card.reserve, word = rv.word || '메뉴';
@@ -479,9 +521,12 @@
       var infoBox = inv && main.querySelector('.sk-info');
       // 11-27 모임 공지: 길찾기·통화 단추는 장소 줄 바로 아래 — 회비 다음엔 곧바로 참석·불참이 오게
       var plRow = card.meet && infoBox && infoBox.querySelector('.sk-info-r[data-k="장소"]');
+      var shRow = card.shopq && main.querySelector('.sk-shopinfo');
       if (plRow) plRow.insertAdjacentElement('afterend', acts);
+      else if (shRow) shRow.appendChild(acts); // 11-29 영업장: 길찾기·연락처 저장은 주소 줄 바로 아래
       else if (infoBox) infoBox.appendChild(acts); else wrap.appendChild(acts);
     }
+    if (rvNav && rvNav.children.length) { rvNav.lastChild.classList.add('sk-wide'); wrap.appendChild(rvNav); }
     // 복사 칸: 단추 동그라미 대신 내용이 다 보이는 큰 칸 (계좌번호·이름을 눈으로 보고 누르면 복사)
     if ((card.buttons || []).indexOf('copy') >= 0 && card.copy && card.copy.value) {
       var cbx = el(live ? 'button' : 'div', 'sk-copybox');
@@ -493,7 +538,8 @@
       wrap.appendChild(cbx);
     }
     // 가게의 다른 곳: 당근 · 네이버 · 카톡 채널 · 인스타 (넣은 것만)
-    var LK = [['dg', '🥕 당근'], ['nv', '🟢 네이버'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']], lks = card.links || {};
+    var LK = card.shopq ? [['nv', '🟢 네이버 플레이스'], ['dg', '🥕 당근'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']] : [['dg', '🥕 당근'], ['nv', '🟢 네이버'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']], lks = card.links || {};
+    var cbxEl = card.shopq && wrap.querySelector(':scope > .sk-copybox'); if (cbxEl) cbxEl.remove(); // 11-29 영업장: 복사 칸은 링크 아래로
     var lrow = el('div', 'sk-links');
     LK.forEach(function (x) {
       var u = lks[x[0]]; if (!u || !/^https:\/\//.test(u)) return;
@@ -508,6 +554,7 @@
       if (live) { nb.href = lks.nb; nb.target = '_blank'; nb.rel = 'noopener nofollow'; }
       wrap.insertBefore(nb, lrow.parentNode ? lrow : null);
     }
+    if (cbxEl) wrap.appendChild(cbxEl);
 
     var share = el('button', 'sk-share');
     share.type = 'button';

@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=2">
-  <link rel="stylesheet" href="../css/sk.css?v=112">
+  <link rel="stylesheet" href="../css/sk.css?v=113">
   <link rel="stylesheet" href="../css/sk-world.css?v=12">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
   <link rel="stylesheet" href="../css/steps.css?v=6">
@@ -621,6 +621,9 @@
   body.shop-q .sq[data-g="m"] { --sqb: #FBE3E7; --sqc: #EDBDC6; --sqn: #B3132B; }
   body.shop-q label.sq.req::after { content: "필수"; flex: none; align-self: center; padding: 3px 8px; border-radius: 999px; background: #fff; border: 1.5px solid #E03131; color: #E03131; font-size: 13px; font-weight: 800; }
   body.shop-q #form input, body.shop-q #form textarea { font-size: 18px; }
+  /* 11-29 대표님 확정 — 영업장 카톡 카드 질문지 10개 순서 (body.shop-kq) */
+  body.shop-kq #form > .sec-h:not([data-sec="basic"]), body.shop-kq #fsFs, body.shop-kq #resvBox label[for="menu"], body.shop-kq #resvBox [data-l="menuHint"] { display: none !important; }
+  body.shop-kq #sqMenuFs, body.shop-kq #sqLinksFs { padding: 4px 2px 10px; background: transparent; border: 0; }
   body.shop-q #findBiz { min-height: 52px; font-size: 16.5px; font-weight: 800; border-color: #03A94D; color: #027A38; background: #F1FBF4; }
   .mp-box { margin-top: 10px; padding: 12px; border-radius: 16px; background: #FFF8EC; border: 1.5px dashed #E8C887; }
   .mp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1423,7 +1426,7 @@
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=7"></script>
-<script src="../js/render.js?v=98"></script>
+<script src="../js/render.js?v=99"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
@@ -2114,7 +2117,7 @@
       addr: ['📍 ' + store + ' 주소', '[🔍 주소 찾기]를 누르면 쉽게 넣어요. 손님이 카드에서 길찾기를 눌러요.', 'i'],
       naver: ['🟢 네이버 플레이스 주소 (있으면)', '리뷰·길찾기·예약을 손님이 네이버에서 바로 봐요', 'i'],
       photo: ['📷 ' + store + ' · 대표 메뉴 사진', sns ? '이 사진이 ' + (ds ? ds.b : 'SNS') + '용 그림의 바탕이 돼요' : '맨 위 큰 사진 1장 + 아래 [사진 추가]로 10장까지', 'p'],
-      body: sns ? ['💬 그 밖에 알릴 말 (선택)', '예: 주차 가능 · 단체석 있어요 · 포장 돼요', 'm'] : ['🍽️ 메뉴 · 오늘의 소식', '한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'],
+      body: sns ? ['💬 그 밖에 알릴 말 (선택)', '예: 주차 가능 · 단체석 있어요 · 포장 돼요', 'm'] : dest === 'kakao' ? ['📢 오늘의 소식 · 이벤트 (선택)', '예: 오늘 굴 들어왔어요 · 평일 점심 10% 할인 · 안 적으면 카드에 안 나와요', 'm'] : ['🍽️ 메뉴 · 오늘의 소식', '한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'],
       resv: sns ? ['🍽️ 메뉴와 가격', '"메뉴 이름 가격" 한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'] : ['📅 예약은 어떻게 받을까요? (선택)', '싸바 직접 예약과 네이버 예약 중 편한 걸로 — 둘 다 써도 돼요', 'm']
     };
     return T[k];
@@ -2143,6 +2146,7 @@
     });
     nameDiv.classList.toggle('sq-off', on);
     var fb = document.querySelector('[data-part="find"]');
+    if (!on || dest !== 'kakao') { try { sqOrder(false); } catch (e) {} }
     if (!on) {
       if (sqFindHome && fb) { sqFindHome.parentNode.insertBefore(fb, sqFindHome); sqFindHome.remove(); sqFindHome = null; }
       if ($('mpBox')) $('mpBox').hidden = true;
@@ -2169,10 +2173,58 @@
     if (sns && !rf._sqHome) { rf._sqHome = document.createComment('sqresv'); rf.parentNode.insertBefore(rf._sqHome, rf); bf.parentNode.insertBefore(rf, bf); }
     else if (!sns && rf._sqHome) { rf._sqHome.parentNode.insertBefore(rf, rf._sqHome); rf._sqHome.remove(); rf._sqHome = null; }
     // 메뉴판 사진 도구: 카톡 카드는 메뉴·소식 칸 아래, 사진(SNS)용은 메뉴와 가격 칸 아래
-    var mp = $('mpBox'), tgt = sns ? $('menu') : $('body');
+    if (dest === 'kakao') sqOrder(true);
+    var mp = $('mpBox'), tgt = (sns || dest === 'kakao') ? $('menu') : $('body');
     if (mp && tgt && mp.previousElementSibling !== tgt) tgt.parentNode.insertBefore(mp, tgt.nextSibling);
     if (mp) mp.hidden = false;
     sqName();
+  }
+  // ---------- 11-29 대표님 확정 — 영업장 카톡 카드 질문 10개 ----------
+  //   1 가게 이름 · 2 인사말·소개 · 3 영업시간·쉬는 날 · 4 전화 · 5 주소 · 6 대표 메뉴·가격 · 7 오늘의 소식·이벤트 · 8 예약 받기 · 9 네이버 플레이스 · 10 대표 사진
+  //   나머지(동영상 · 당근·카톡채널·인스타 링크 · 복사 단추 · 움직임 · 시즌 · 소리)는 맨 아래 '➕ 더 넣기'. 칸마다 글씨 크기 (fsz: 0 이름 · 3 인사말 · 1 영업시간 · 4 전화 · 5 주소 · 6 메뉴 · 2 소식)
+  //   다른 올릴 곳·다른 카드로 바꾸면 모두 제자리 (자리표 주석)
+  var SQO_HOME = [], SQO_ADDED = [];
+  function sqMove(n, ref, before) {
+    if (!n || !ref) return;
+    if (!n._sqoHome) { n._sqoHome = document.createComment('sqo'); n.parentNode.insertBefore(n._sqoHome, n); SQO_HOME.push(n); }
+    if (before) ref.parentNode.insertBefore(n, ref); else ref.parentNode.insertBefore(n, ref.nextSibling);
+  }
+  function sqOrder(on) {
+    var mb = $('shopMoreBtn');
+    if (!on) {
+      if (!document.body.classList.contains('shop-kq')) return;
+      document.body.classList.remove('shop-kq');
+      SQO_HOME.splice(0).reverse().forEach(function (n) { if (n._sqoHome && n._sqoHome.parentNode) { n._sqoHome.parentNode.insertBefore(n, n._sqoHome); n._sqoHome.remove(); } n._sqoHome = null; });
+      var mp0 = $('mpBox'); if (mp0 && mp0.closest('#sqMenuFs')) $('body').parentNode.insertBefore(mp0, $('body').nextSibling); // 메뉴판 도구는 지우지 않고 제자리로
+      SQO_ADDED.splice(0).forEach(function (n) { n.remove(); });
+      var sm0 = mb && mb.querySelector('small'); if (sm0 && sm0.dataset.t0) { sm0.textContent = sm0.dataset.t0; delete sm0.dataset.t0; }
+      return;
+    }
+    if (document.body.classList.contains('shop-kq')) { fsRowsPaint(); return; }
+    document.body.classList.add('shop-kq');
+    var placeF = document.querySelector('fieldset[data-part="place"]'), bodyF = $('body').closest('fieldset'), rf = $('resvFs');
+    var linksF = document.querySelector('fieldset[data-part="links"]'), photoF = document.querySelector('fieldset[data-part="photo"]');
+    var vH = document.querySelector('#form > .sec-h[data-sec="video"]'), vF = $('clip').closest('fieldset');
+    // 6 대표 메뉴·가격 (예약 상자 안에 있던 메뉴 칸을 꺼내 옴 — 싸바 직접 예약도 이 칸을 그대로 씀)
+    var mf = document.createElement('fieldset'); mf.id = 'sqMenuFs'; mf.setAttribute('data-tab', 'content');
+    mf.innerHTML = '<label class="sq" data-g="m" for="menu"><span>🍽️ 대표 메뉴 · 가격<small>"메뉴 이름 가격" 한 줄에 하나씩. 예: 짱뚱어탕 15000 · 아래 메뉴판 사진으로 자동 채우기도 돼요.</small></span></label>';
+    placeF.parentNode.insertBefore(mf, placeF.nextSibling); SQO_ADDED.push(mf);
+    sqMove($('menu'), mf.lastChild);
+    sqMove(bodyF, mf);          // 7 오늘의 소식
+    sqMove(rf, bodyF);          // 8 예약 받기
+    sqMove(linksF, rf);         // 9 네이버 플레이스
+    sqMove(photoF, linksF);     // 10 대표 사진
+    sqMove(mb, photoF);         // ➕ 더 넣기
+    sqMove(vH, mb); sqMove(vF, vH); // 동영상은 더 넣기 안
+    var lf = document.createElement('fieldset'); lf.id = 'sqLinksFs'; lf.setAttribute('data-tab', 'content'); lf.setAttribute('data-lite', '');
+    lf.innerHTML = '<div class="hint" style="margin:0 0 6px">우리 가게 다른 곳 (선택) — 넣은 것만 카드에 단추로 나와요</div>';
+    vF.parentNode.insertBefore(lf, vF.nextSibling); SQO_ADDED.push(lf);
+    ['lk-dg', 'lk-kc', 'lk-ig'].forEach(function (k) { sqMove(document.querySelector('[data-part="' + k + '"]'), lf.lastChild); });
+    var sm = mb.querySelector('small'); if (sm && !sm.dataset.t0) { sm.dataset.t0 = sm.textContent; sm.textContent = '동영상 · 당근·카톡채널·인스타 링크 · 복사 단추 · 움직임 · 시즌 · 소리'; }
+    // 칸마다 글씨 크기
+    var fx = function (ix, after) { if (!after) return; var r = fsRow(ix); after.parentNode.insertBefore(r, after.nextSibling); SQO_ADDED.push(r); };
+    fx(0, $('title')); fx(3, $('greet')); fx(1, $('subtitle')); fx(4, $('phone').parentNode); fx(5, placeF.querySelector('.addr')); fx(6, $('menu')); fx(2, $('body'));
+    fsRowsPaint();
   }
   // 가게 이름은 한 번만: 제목(가게 이름)을 연락처 이름에도 같이 (' — 오늘의 메뉴' 같은 뒷말은 뺌)
   function sqName() {
@@ -2182,9 +2234,9 @@
   }
   $('title').addEventListener('input', sqName);
   // 메뉴판 사진 → AI가 메뉴·가격 읽기 (/api/menuread) · 복사한 글 붙여넣기
-  function mpTarget() { return destSns() ? $('menu') : $('body'); }
+  function mpTarget() { return destSns() || document.body.classList.contains('shop-kq') ? $('menu') : $('body'); }
   function mpPut(lines) {
-    var t = mpTarget(), sns = !!destSns();
+    var t = mpTarget(), sns = !!destSns() || t.id === 'menu';
     if (!lines.length) return 0;
     var txt = lines.map(function (m) {
       var n = String(m.n || m).trim(), p = m.p ? String(m.p).replace(/[^\d]/g, '') : '';
@@ -2227,7 +2279,7 @@
   });
   // 싸바 직접 예약을 켜면 메뉴·가격을 또 묻지 않게 — 메뉴·소식 칸에 가격 있는 줄을 그대로 옮겨 둠
   $('resvOn').addEventListener('change', function () {
-    if (!this.checked || $('menu').value.trim() || destSns()) return;
+    if (!this.checked || $('menu').value.trim() || destSns() || document.body.classList.contains('shop-kq')) return;
     var ls = ($('body').value || '').split('\n').map(function (l) { var m = l.trim().match(/^(.*?)[\s.·…:\-]*([\d]{1,3}(?:,\d{3})+|\d{4,7})\s*원?$/); return m && m[1].trim() ? m[1].trim() + ' ' + m[2].replace(/,/g, '') : ''; }).filter(Boolean);
     if (ls.length) { $('menu').value = ls.join('\n'); toast('메뉴·소식 칸의 메뉴 ' + ls.length + '개를 예약 메뉴로 넣었어요'); }
   });
@@ -2482,6 +2534,12 @@
     if (v('motion')) card.motion = v('motion');
     if (v('clip') && MEDIA_NO_VIDEO.indexOf(industry) < 0) card.clip = v('clip');
     if (g('copyValue')) card.copy = { label: g('copyLabel') || '복사', value: g('copyValue') };
+    // 11-29 영업장 카톡 카드: 받는 카드 순서용 표시 + 대표 메뉴·가격 (6번 칸)
+    if (type === 'shop' && dest === 'kakao') {
+      card.shopq = 1;
+      var mns = SsakaReserve.parseMenu(v('menu') || (isEmpty ? exFill.menu || '' : ''));
+      if (mns.length) card.menus = mns;
+    }
     if (type === 'shop' && $('resvOn').checked) {
       var ires = (D.industry(industry) || {}).res || {};
       card.reserve = {
@@ -2872,13 +2930,14 @@
       keepPv = true; update(); return;
     }
     if (key === 'info') {
-      var IF = { '일시': 'subtitle', '날짜': 'subtitle', '시간': 'subtitle', '장소': 'place', '회비': 'mFee', '계좌': 'mAcct', '준비물': 'mBring', '특별당부': 'mNote' }, fid = IF[part];
+      var IF = type === 'shop' ? { '영업시간': 'subtitle', '전화': 'phone', '주소': 'place' } : { '일시': 'subtitle', '날짜': 'subtitle', '시간': 'subtitle', '장소': 'place', '회비': 'mFee', '계좌': 'mAcct', '준비물': 'mBring', '특별당부': 'mNote' }, fid = IF[part];
       if (!fid || !$(fid)) return;
       if ($(fid).value.replace(/\s+/g, ' ').trim() === text) return;
       $(fid).value = text.slice(0, +$(fid).maxLength > 0 ? +$(fid).maxLength : 120);
       keepPv = !!text; // 지운 줄은 미리보기를 다시 그려 그 줄을 없앰
       update(); toast(text ? '✏️ 고쳤어요' : '🗑 그 줄을 뺐어요'); return;
     }
+    if (key === 'menu') { if ($('menu').value.trim() === String(text || '').trim()) return; $('menu').value = String(text || '').slice(0, 800); keepPv = false; update(); toast('✏️ 메뉴를 고쳤어요'); return; }
     if (key === 'greet') {
       $('greet').value = text; var tg = meetTidyGreet(true); keepPv = false; update(); toast(tg ? '✏️ 고쳤어요 · 일시·장소·회비 줄은 제 칸으로 옮겼어요' : '✏️ 고쳤어요'); return; // 인사말은 줄을 걸러 아래 일시·장소로 옮기기도 하니 카드를 새로 그림
     }
@@ -4118,6 +4177,7 @@
       set('menu', (c.reserve.menu || []).map(function (m) { return m.n + (m.p ? ' ' + m.p : ''); }).join('\n'));
       set('account', c.reserve.account); set('resvMin', String(c.reserve.min || 4)); set('resvRate', String(c.reserve.rate || 0.2));
     } else { $('resvOn').checked = false; $('resvBox').hidden = true; }
+    if (Array.isArray(c.menus) && c.menus.length) set('menu', c.menus.map(function (m) { return m.n + (m.p ? ' ' + m.p : ''); }).join('\n')); // 11-29 영업장 대표 메뉴·가격
     schedSet(Array.isArray(c.sched) ? c.sched : []);
     $('albumOn').checked = !!c.album;
     var cd = c.dues || {}; $('duesOn').checked = !!c.dues; $('duesBox').hidden = !c.dues;

@@ -198,7 +198,7 @@
     try {
       var PEx = window.self !== window.top && window.parent.SavaPreviewEdit;
       if (PEx) {
-        var XS = [['.sk-album', 'album', '사진첩'], ['.sk-dues', 'dues', '회비'], ['.sk-roster', 'roster', '참석 명단'], ['.sk-greet', 'greet', '인사말'], ['.sk-info', 'info', '일시·장소'], ['.sk-gal', 'gal', '사진들'], ['.sk-sched', 'sched', '일정'], ['.sk-more-info', 'more', '자세한 안내'], ['.sk-links', 'links', '바로가기 링크'], ['.sk-cap', 'cap', '사진 설명'], ['.sk-video', 'video', '영상'], ['.sk-copybox', 'copy', '복사 칸']];
+        var XS = [['.sk-album', 'album', '사진첩'], ['.sk-dues', 'dues', '회비'], ['.sk-roster', 'roster', '참석 명단'], ['.sk-greet', 'greet', '인사말'], ['.sk-info', 'info', card.shopq ? '영업시간·전화·주소' : '일시·장소'], ['.sk-menu', 'menu', '메뉴·가격'], ['.sk-gal', 'gal', '사진들'], ['.sk-sched', 'sched', '일정'], ['.sk-more-info', 'more', '자세한 안내'], ['.sk-links', 'links', '바로가기 링크'], ['.sk-cap', 'cap', '사진 설명'], ['.sk-video', 'video', '영상'], ['.sk-copybox', 'copy', '복사 칸']];
         var addX = function () {
           XS.forEach(function (x) {
             Array.prototype.forEach.call(root.querySelectorAll(x[0]), function (n) {
@@ -242,7 +242,7 @@
       setTimeout(function () { (root.querySelector('.sk-make') || root).insertAdjacentElement('afterend', rp); }, 0);
     }
     root.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('.sk-act, .sk-mapbtn, .sk-share, .sk-sms, .sk-band, .sk-link, .sk-lk, .sk-sos-call');
+      var t = e.target.closest && e.target.closest('.sk-act, .sk-mapbtn, .sk-share, .sk-sms, .sk-band, .sk-link, .sk-lk, .sk-sos-call, .sk-call');
       if (!t) return;
       var c = t.className || '', ev = '';
       if (/sk-mapbtn/.test(c)) ev = /네이버/.test(t.textContent) ? 'navermap' : /구글/.test(t.textContent) ? 'googlemap' : 'kakaomap';
@@ -267,7 +267,7 @@
         try { if (window.parent.SavaEditOn && window.parent.SavaEditOn()) root.classList.add('sk-pe-on'); } catch (e) {}
         // 11-27 대표님: 수정하기는 미리보기에서 바로 — 고르는 줄 위에 글씨 −/＋ 가 뜸 (그 줄만 커지고 작아짐)
         //   글씨 자리: 0 제목 · 1 일시(부제목) · 2 그 밖에 알릴 말 · 3 인사말 · 5 장소 · 6 회비 · 7 계좌 · 8 준비물 · 9 특별당부
-        var FIX = { '일시': 1, '날짜': 1, '시간': 1, '장소': 5, '회비': 6, '계좌': 7, '준비물': 8, '특별당부': 9 };
+        var FIX = card.shopq ? { '영업시간': 1, '전화': 4, '주소': 5 } : { '일시': 1, '날짜': 1, '시간': 1, '장소': 5, '회비': 6, '계좌': 7, '준비물': 8, '특별당부': 9 };
         var fsBar = function (anchor, ix, nodes) {
           if (ix == null) return null;
           var bar = h('div', { class: 'sk-fsbar' });
@@ -291,6 +291,27 @@
           if (!ph || e.target.closest('.sk-hidex')) return;
           e.preventDefault(); e.stopPropagation(); PE('pe', -1, 'photo', '');
         }, true);
+        // 11-29 영업장: 메뉴·가격은 메뉴 칸만 그 자리에서 고침 ('메뉴 이름 가격' 한 줄에 하나)
+        root.addEventListener('click', function (e) {
+          var mb0 = card.shopq && e.target.closest('.sk-menu');
+          if (!mb0 || e.target.closest('.sk-hidex')) return;
+          e.preventDefault(); e.stopPropagation();
+          var mta = document.createElement('textarea'); mta.className = 'sk-edta';
+          mta.value = (pristine.menus || []).map(function (m) { return m.n + (m.p ? ' ' + m.p : ''); }).join('\n');
+          var msz = Array.prototype.slice.call(mb0.querySelectorAll('.sk-menu-r > span'));
+          mb0.replaceWith(mta);
+          var mfit = function () { mta.style.height = 'auto'; mta.style.height = (mta.scrollHeight + 4) + 'px'; };
+          mta.addEventListener('input', mfit); mfit(); mta.focus({ preventScroll: true });
+          var mfb = fsBar(mta, 6, [mta].concat(msz));
+          var mdone = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' });
+          mta.insertAdjacentElement('afterend', mdone);
+          mdone.addEventListener('mousedown', function (x) { x.preventDefault(); mta.blur(); });
+          mta.addEventListener('blur', function () {
+            mdone.remove(); if (mfb) mfb.remove();
+            mta.replaceWith(mb0);
+            PE('menu', -1, 'all', mta.value);
+          }, { once: true });
+        }, true);
         root.addEventListener('click', function (e) {
           var t = e.target.closest('.sk-kick, .sk-title, .sk-sub, .sk-list li > span:last-child, .sk-list li, .sk-info-r');
           if (!t || t.isContentEditable) return;
@@ -312,7 +333,7 @@
             return;
           }
           // 모임 공지 인사말: 인사말 칸만 고침
-          var gl0 = card.meet && t.closest('.sk-greet');
+          var gl0 = (card.meet || card.shopq) && t.closest('.sk-greet');
           if (gl0) {
             e.preventDefault(); e.stopPropagation();
             var gta = document.createElement('textarea'); gta.className = 'sk-edta';

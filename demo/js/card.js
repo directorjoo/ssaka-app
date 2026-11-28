@@ -161,7 +161,7 @@
         shortHere().then(function (u) {
           if (window.SsakaShare) window.SsakaShare({
             title: card.title, description: card.subtitle || '',
-            imageUrl: /^https:/.test(card.image || '') ? card.image : undefined, url: u
+            imageUrl: /^https:/.test(card.og || '') ? card.og : /^https:/.test(card.image || '') ? card.image : undefined, url: u // 11-29: 맞춘 모양 그대로(og)
           });
         });
       },

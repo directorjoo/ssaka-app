@@ -556,6 +556,13 @@
       wrap.insertBefore(nb, lrow.parentNode ? lrow : null);
     }
     if (cbxEl) wrap.appendChild(cbxEl);
+    // 11-29 05:07 대표님: 영업장 카드는 영업시간·전화·주소·길찾기 칸이 맨 아래, 그 바로 밑에 예약하기 단추
+    if (card.shopq) {
+      var shInfo = main.querySelector('.sk-shopinfo');
+      if (shInfo) wrap.appendChild(shInfo);
+      if (rvNav && rvNav.parentNode) wrap.appendChild(rvNav);
+      var nbEl = wrap.querySelector(':scope > .sk-nbook'); if (nbEl) wrap.appendChild(nbEl);
+    }
 
     var share = el('button', 'sk-share');
     share.type = 'button';

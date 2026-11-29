@@ -457,7 +457,7 @@
           }, { once: true });
         }, true);
         root.addEventListener('click', function (e) {
-          if (e.target.closest('.sk-info-cp')) return; // 11-29: 줄 안의 [📍 길찾기]·[📋 복사]는 고치기 대신 그 단추대로 (네이버지도 열기)
+          if (e.target.closest('.sk-info-cp, .sk-info-maplink, .sk-info-adr')) return; // 11-30: 주소 줄은 장소 찾기로 들어간 것이라 그 자리 고치기 없음 // 11-29: 줄 안의 [📍 길찾기]·[📋 복사]는 고치기 대신 그 단추대로 (네이버지도 열기)
           var t = e.target.closest('.sk-kick, .sk-title, .sk-sub, .sk-list li > span:last-child, .sk-list li, .sk-info-r');
           if (!t || t.isContentEditable) return;
           // 모임 공지: 일시·장소·회비·계좌·준비물·특별당부 줄은 그 칸 하나만 그 자리에서 고침 (내용 칸 전체가 열리지 않게)

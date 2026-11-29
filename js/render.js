@@ -381,15 +381,25 @@
         // 11-29 대표님: 장소 줄 — 큰 길찾기 단추 대신 오른쪽에 작은 [📍 길찾기], 그 자리엔 장소 이름 아래 주소 (모든 카드)
         var plMap = r.k === '장소' && card.place && card.place.name && (card.buttons || []).indexOf('map') >= 0;
         var plAddr = plMap && !r.sub && card.place.addr && String(card.place.addr).replace(/\s+/g, '') !== String(r.v).replace(/\s+/g, '') ? String(card.place.addr) : '';
-        if (r.sub || plAddr) tx.appendChild(el('small', plAddr ? 'sk-info-addr' : '', r.sub || plAddr));
-        row.appendChild(tx);
+        // 11-30 00:07 대표님: 오른쪽 길찾기 단추(장소 이름을 좁혀 '압구/정순/천만'처럼 끊김)는 없앰 → 장소 이름 아래 작은 줄에 [주소 · 📍 길찾기]
+        // 11-30 00:11 대표님: 줄은 일시 / 장소 / 주소 / 회비 — 작은 [📍 길찾기]는 장소 상호 바로 옆(상호는 짧으니까), 주소는 그 아래 따로 한 줄
+        var adRow = null;
         if (plMap) {
           placeMapIn = true;
-          var mu = live ? ctx.mapUrls(card.place) : null, mb = el(mu && mu.naver ? 'a' : 'button', 'sk-info-cp sk-info-map', '📍 길찾기');
+          row.classList.add('sk-info-pl');
+          var mu = live ? ctx.mapUrls(card.place) : null, mb = el(mu && mu.naver ? 'a' : 'button', 'sk-info-maplink', '📍 길찾기');
           if (mb.tagName === 'A') mb.href = mu.naver; else mb.type = 'button';
           if (!live) { mb.tabIndex = -1; mb.setAttribute('aria-hidden', 'true'); } else on(mb, mu && mu.onNaver);
-          row.appendChild(mb);
-        }
+          var pvv = tx.querySelector('.sk-info-v'), pline = el('span', 'sk-info-pline'); tx.insertBefore(pline, pvv); pline.appendChild(pvv); pline.appendChild(mb); // 상호와 길찾기를 한 줄에
+          var adt = r.sub || plAddr;
+          if (adt) {
+            adRow = el('div', 'sk-info-r sk-info-adr'); adRow.dataset.k = '주소';
+            adRow.appendChild(el('span', 'sk-info-i', '🏠'));
+            var atx = el('div', 'sk-info-t'); atx.appendChild(el('b', '', '주소')); atx.appendChild(el('span', 'sk-info-v', adt)); adRow.appendChild(atx);
+          }
+        } else if (r.sub || plAddr) tx.appendChild(el('small', plAddr ? 'sk-info-addr' : '', r.sub || plAddr));
+        row.appendChild(tx);
+        if (adRow) { info.appendChild(row); info.appendChild(adRow); return; }
         // 11-27 모임 공지: 회비 계좌는 회비 바로 아래, 누르면 복사
         if (r.k === '계좌' && live) {
           var cpb = el('button', 'sk-info-cp', '📋 복사'); cpb.type = 'button'; row.appendChild(cpb);

@@ -302,3 +302,20 @@
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-roster { padding: 10px; margin: 10px 0 4px; border-radius: 16px; }
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns { margin-top: 0; }
 .sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns > button { min-height: 46px; border-radius: 12px; }
+/* 11-30 00:07 장소 아래 작은 줄(주소 · 길찾기): 와인 장미는 이름 줄 아래로 내려 씀 */
+.sk[data-style="tgala"] .sk-info-t { flex-wrap: wrap; }
+.sk[data-style="tgala"] .sk-info-t > b { width: 43px; }
+.sk[data-style="tgala"] .sk-info-t > small.sk-info-al { flex-basis: 100%; padding-left: 57px; color: #F2D7A6; margin-top: 2px; }
+/* 11-30 00:09 대표님: 일시·장소·회비는 따로따로 상자 말고 한 묶음 안에 한 줄씩 [항목 | 내용] (모임 템플릿 6가지 모두) */
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info { display: block; padding: 2px 16px; margin: 16px 0 6px; text-align: left; }
+.sk[data-style="tarch"] .sk-info { background: rgba(255, 255, 255, .82); border-radius: 18px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sk[data-style="tinvite"] .sk-info { background: rgba(255, 255, 255, .45); border: 1px solid rgba(184, 138, 94, .45); border-radius: 16px; }
+.sk[data-style="tticket"] .sk-info { padding: 10px 0 2px; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r { display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: 8px; padding: 9px 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; grid-column: auto; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r + .sk-info-r { border-top: 1px solid rgba(0, 0, 0, .08); }
+.sk[data-style="tgold"] .sk-info-r + .sk-info-r { border-top: 1px dashed #E8D7AE; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-i { display: none; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t { display: flex; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 12px; flex: 1; min-width: 0; text-align: left; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t > b { flex: none; width: 44px; font-size: 13px; letter-spacing: .15em; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-v { flex: 1; min-width: 0; text-align: left; font-size: 16.5px; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t > small { flex-basis: 100%; padding-left: 56px; margin-top: 2px; }

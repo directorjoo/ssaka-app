@@ -214,6 +214,9 @@
       root.appendChild(fall);
     }
 
+    // 11-30 대표님 ㅇㅋ: 템플릿 8~10 — 송년(ye)·신년(ny)·그 밖(any)에 따라 장식 글(Year-End/New Year)·가운데 그림(말·양)이 바뀜
+    var tpl810 = /^meet-tpl-(8|9|10)$/.test(card.design || '');
+    if (tpl810) { var sTx = String(card.title || '') + ' ' + String(card.subtitle || ''); root.setAttribute('data-season', /신년|새해|설날|정월|(^|[^0-9])1\s*월/.test(sTx) ? 'ny' : /송년|연말|망년|12\s*월/.test(sTx) ? 'ye' : 'any'); }
     var wrap = el('div', 'sk-wrap'), placeMapIn = false; // 장소 줄에 작은 길찾기가 들어가면 큰 길찾기 단추는 안 만듦
     var main = el('div', 'sk-main');
     var hero = el('header', 'sk-hero');
@@ -324,6 +327,24 @@
       main.appendChild(sos);
     }
 
+    function dateLock(t) {
+      t = String(t || '');
+      var m = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(t) || /(?:^|[^0-9])(\d{1,2})[.\/](\d{1,2})(?![0-9])/.exec(t);
+      if (!m) return null;
+      var mo = +m[1], dd = +m[2]; if (mo < 1 || mo > 12 || dd < 1 || dd > 31) return null;
+      var MON = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+      var tm = '', h, mi = 0, k = /(\d{1,2})\s*[:：]\s*(\d{2})/.exec(t), a = /(오전|오후|저녁|밤|낮|새벽|아침)/.exec(t);
+      if (k) { h = +k[1]; mi = +k[2]; } else if ((k = /(\d{1,2})\s*시(?:\s*(\d{1,2})\s*분|\s*(반))?/.exec(t))) { h = +k[1]; mi = k[2] ? +k[2] : k[3] ? 30 : 0; }
+      if (h != null && h <= 24 && mi < 60) {
+        var pm = h >= 12 ? true : a ? /오후|저녁|밤|낮/.test(a[1]) : h <= 8;
+        var h12 = h % 12 === 0 ? 12 : h % 12;
+        tm = h12 + ':' + (mi < 10 ? '0' : '') + mi + (pm ? ' PM' : ' AM');
+      }
+      var box = el('div', 'sk-dlock'); box.setAttribute('aria-hidden', 'true');
+      box.appendChild(el('span', 'sk-dl-s', MON[mo - 1])); box.appendChild(el('span', 'sk-dl-n', String(dd)));
+      if (tm) box.appendChild(el('span', 'sk-dl-s', tm));
+      return box;
+    }
     function mkList(lines, docAll) {
       var ul = el('ul', 'sk-list');
       // 인사말처럼 문장으로 끝나는 줄(…니다. …요.)은 글머리표 없이 문단으로
@@ -408,6 +429,8 @@
         }
         info.appendChild(row);
       });
+      // 11-30 대표님 ㅇㅋ: 봉투 초대장(템플릿 10) — 일시에서 날짜를 읽어 'DECEMBER | 19 | 6:00 PM' 장식 (못 읽으면 안 나옴)
+      if (card.design === 'meet-tpl-10') { var dl = dateLock(card.subtitle); if (dl) bodyBox.appendChild(dl); }
       bodyBox.appendChild(info);
       bodyBox.appendChild(el('div', 'sk-ro-slot'));
       if (P.rest.length) { var rl = mkList(P.rest, true); rl.classList.add('sk-more-info'); bodyBox.appendChild(rl); }

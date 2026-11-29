@@ -16,7 +16,11 @@
     jua:    { stack: '"Jua", "Apple SD Gothic Neo", sans-serif', family: 'Jua' },
     sanskr: { stack: '"Noto Sans KR", "Noto Sans CJK KR", "Apple SD Gothic Neo", sans-serif', family: 'Noto+Sans+KR:wght@300;500;700;900' },
     serifkr:{ stack: '"Noto Serif KR", "Noto Serif CJK KR", "AppleMyungjo", serif', family: 'Noto+Serif+KR:wght@400;600;700;900' },
-    lora:   { stack: '"Lora", "Noto Serif KR", "Noto Serif CJK KR", serif', family: 'Lora:ital,wght@0,500;1,500;1,600' }
+    lora:   { stack: '"Lora", "Noto Serif KR", "Noto Serif CJK KR", serif', family: 'Lora:ital,wght@0,500;1,500;1,600' },
+    // 11-30 대표님 ㅇㅋ: 캔바 벤치마킹 템플릿 8~10 — 한글 글꼴 + 장식 필기체(Great Vibes)를 한 번에 불러옴 (모두 무료 글꼴)
+    myvibes:  { stack: '"Nanum Myeongjo", "AppleMyungjo", serif', family: 'Nanum+Myeongjo:wght@400;700;800&family=Great+Vibes' },
+    batvibes: { stack: '"Gowun Batang", "AppleMyungjo", serif', family: 'Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700&family=Great+Vibes' },
+    penvibes: { stack: '"Nanum Pen Script", "Apple SD Gothic Neo", cursive', family: 'Nanum+Pen+Script&family=Great+Vibes&family=Cormorant+Garamond:wght@500' }
   };
 
   // 스타일별 제목 글꼴과 색 묶음 (bg 바탕, paper 패널, ink 글자, accent 강조, c1~c3 보조)
@@ -449,7 +453,14 @@
       pal: { bg: '#CA4138', paper: '#ffffff', ink: '#1a1a1a', accent: '#B3132B', on: '#FFFFFF', sub: '#FFE6E2', g: ['#CA4138', '#C03F3C', '#B83A36'] } },
     // 11-30 대표님 ㅇㅋ: 자료 벤치마킹한 왕실 초청장 (사진 없이 월계수 문장 — 사진 넣으면 금 테 사진)
     { n: 7, style: 'troyal', name: '왕실 초청장', sub: '상아·금 두 줄 테', font: 'serifkr', img: '', exGreet: '순천중고 동창회 회장은\n한 해를 마무리하는 자리에\n귀하를 정중히 초대합니다',
-      pal: { bg: '#EFE9DD', paper: '#FBF8F1', ink: '#2A2418', accent: '#2A2418', on: '#F6EEDC', sub: '#6B5A3A', g: ['#EFE9DD', '#E7E0D2'] } }
+      pal: { bg: '#EFE9DD', paper: '#FBF8F1', ink: '#2A2418', accent: '#2A2418', on: '#F6EEDC', sub: '#6B5A3A', g: ['#EFE9DD', '#E7E0D2'] } },
+    // 11-30 대표님 ㅇㅋ: 캔바 템플릿 벤치마킹 3장 (docs/designs/benchmark-canva3) — 그림은 모두 직접 그린 것
+    { n: 8, style: 'tribbon', name: '금빛 리본', sub: '금 글리터·리본', font: 'myvibes', img: '',
+      pal: { bg: '#C8962F', paper: '#F2DA98', ink: '#7A5A22', accent: '#8A6418', on: '#FFF6DC', sub: '#9C7A3C', g: ['#B9862A', '#E9C766', '#C8962F', '#F3D983', '#A97A22'] } },
+    { n: 9, style: 'tline', name: '붉은 선화', sub: '말·장미 덩굴', font: 'batvibes', img: '',
+      pal: { bg: '#FFFCF7', paper: '#FFFCF7', ink: '#2A2420', accent: '#C3262C', on: '#FFFFFF', sub: '#C3262C', g: ['#FFFCF7', '#FFFCF7'] } },
+    { n: 10, style: 'tenvel', name: '봉투 초대장', sub: '밀랍 도장·폴라로이드', font: 'penvibes', img: '/img/ex/party-cheers.jpg',
+      pal: { bg: '#2B2623', paper: '#F8EEE5', ink: '#2A2420', accent: '#C3262C', on: '#FFFFFF', sub: '#3A2E28', g: ['#2B2623', '#241F1C'] } }
   ];
   TPL.forEach(function (t) {
     t.id = 'meet-tpl-' + t.n; t.thumb = '/img/tpl/meet-' + t.n + '.jpg';

@@ -928,7 +928,8 @@
 .sk-info-maplink { display: inline; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; cursor: pointer; opacity: .95; }
 /* 11-30 00:11 장소 줄: 상호 바로 옆 작은 길찾기 · 주소는 따로 한 줄(조금 작게) */
 .sk-info-pl .sk-info-t { flex-wrap: wrap; }
-.sk-info-pl .sk-info-v { flex: 0 1 auto !important; }
-.sk-info-pline { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; flex: 1; min-width: 0; }
-.sk-info-pl .sk-info-maplink { margin: 0; }
+/* 11-30 00:23 대표님: 길찾기는 오른쪽 끝 — 상호가 길면 상호 칸 안에서 줄이 바뀌고 길찾기는 오른쪽에 그대로 */
+.sk-info-pl .sk-info-v { flex: 1 1 auto !important; min-width: 0; }
+.sk-info-pline { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 12px; flex: 1; min-width: 0; }
+.sk-info-pl .sk-info-maplink { flex: none; margin: 0 0 0 auto; }
 .sk-info-adr .sk-info-v { font-size: 14.5px !important; font-weight: 600; opacity: .9; }

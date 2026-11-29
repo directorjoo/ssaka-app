@@ -580,7 +580,7 @@
     var share = el('button', 'sk-share');
     share.type = 'button';
     share.appendChild(icon('talk'));
-    share.appendChild(el('span', '', '카톡으로 보내기'));
+    share.appendChild(el('span', '', '카톡으로 전달하기'));
     if (live) on(share, ctx.onShare); else share.tabIndex = -1;
     wrap.appendChild(share);
     var sms = el('button', 'sk-sms');

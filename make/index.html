@@ -1425,8 +1425,8 @@
 <script src="../js/mkfun.js?v=1"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
-<script src="../js/notice.js?v=9"></script>
-<script src="../js/render.js?v=104"></script>
+<script src="../js/notice.js?v=10"></script>
+<script src="../js/render.js?v=105"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
@@ -2419,6 +2419,11 @@
     update();
   }
 
+  function preText0() {
+    var t = $('pre') ? $('pre').value.trim() : '';
+    if (!t && $('noticeIn') && $('noticeIn').value.trim() && window.SsakaNotice) { try { var nr = SsakaNotice.parse($('noticeIn').value); if (nr.pre && nr.pre.length) t = SsakaNotice.preText(nr.pre); } catch (e) {} }
+    return t;
+  }
   function v(id) { return ($(id) && !$(id).closest('[hidden]')) ? $(id).value.trim() : ''; }
   // ── 모임 일정표: 줄마다 [시간][할 일][×], 날짜 줄은 [1일차][×]
   function schedRow(o) {
@@ -2580,7 +2585,10 @@
       if (card.roster.pub === 0) card.roster.priv = 1;
       var kk = 'sava-roster-key-' + rmap[rt];
       try { if (!localStorage.getItem(kk) && !isEmpty) { var ka = 'abcdefghjkmnpqrstuvwxyz23456789', kb = crypto.getRandomValues(new Uint8Array(20)), ks = ''; for (var ki = 0; ki < 20; ki++) ks += ka[kb[ki] % ka.length]; localStorage.setItem(kk, ks); } } catch (e) {}
-      if (v('pre') && window.SsakaNotice) card.roster.pre = SsakaNotice.preParse(v('pre')).map(function (x) { return { n: x.n, g: x.g || undefined, s: x.s || undefined, p: x.p || undefined, fam: x.fam || undefined }; });
+      // 11-29 대표님(명단 붙였는데 카드엔 0명): 명단 칸이 어디에 있든(가려진 자리·고치기 창) 적힌 글을 그대로 읽고,
+      //   명단 칸이 비었으면 맨 위 '공지 글 붙여넣기' 칸에 붙여만 두고 [채우기]를 안 누른 명단도 읽음
+      var preRaw = preText0();
+      if (preRaw && window.SsakaNotice) card.roster.pre = SsakaNotice.preParse(preRaw).map(function (x) { return { n: x.n, g: x.g || undefined, s: x.s || undefined, p: x.p || undefined, fam: x.fam || undefined }; });
     }
     // 모임 회비 (11-23): card.dues = {amt, memo, acct, pay} — 입금 체크는 참석 명단 줄에 (미납 알림 없음)
     if (type === 'club' && $('duesOn').checked && (FORM.hide || []).indexOf('dues') < 0) {
@@ -2640,7 +2648,7 @@
         var preOk = type === 'club' && !destSns() && preP && !preP.hidden && rosFs && !rosFs.hidden;
         try { preStatus(); } catch (e) {}
         $('pvPreGo').hidden = !preOk; $('donePre').hidden = !preOk; $('topPreGo').hidden = !preOk || industry === 'meet';
-        if (preOk) { var nPre = v('pre') && window.SsakaNotice ? SsakaNotice.preParse(v('pre')).length : 0; $('pvPreN').textContent = nPre ? '✓ ' + nPre + '명 들어갔어요 · 눌러서 고치기' : '카톡 공지로 먼저 받은 분을 이 카드 명단 맨 앞에 넣어요'; var dps = $('donePre').querySelector('small'); if (dps) dps.textContent = $('pvPreN').textContent; $('topPreN').textContent = $('pvPreN').textContent; }
+        if (preOk) { var nPre = preText0() && window.SsakaNotice ? SsakaNotice.preParse(preText0()).length : 0; $('pvPreN').textContent = nPre ? '✓ ' + nPre + '명 들어갔어요 · 눌러서 고치기' : '카톡 공지로 먼저 받은 분을 이 카드 명단 맨 앞에 넣어요'; var dps = $('donePre').querySelector('small'); if (dps) dps.textContent = $('pvPreN').textContent; $('topPreN').textContent = $('pvPreN').textContent; }
       } catch (e) {}
       // 11-26: 미리보기는 지금 연 주소 그대로(같은 출처) — 보내는 링크만 sava.kr
       var url = new URL('../c/', location.href).href + '?d=' + SsakaCodec.encode(r.card);

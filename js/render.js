@@ -600,6 +600,12 @@
     if (live) { on(band, ctx.onBand); on(cp, ctx.onLink); } else { band.tabIndex = -1; cp.tabIndex = -1; }
     more.appendChild(band); more.appendChild(cp);
     wrap.appendChild(more);
+    // 11-29 대표님: 모든 싸바카드 맨 아래엔 늘 '싸바가 뭐지?' 탭 (너무 크지도 작지도 않게) + 한 줄 설명
+    var what = el(live ? 'a' : 'div', 'sk-what');
+    var wt = el('span', 'sk-what-t'); wt.appendChild(el('b', '', '🍒 싸바가 뭐지?')); wt.appendChild(el('small', '', '싸바카드 · 모임 공지와 영업장 홍보\n1분에 만들기!'));
+    what.appendChild(wt); what.appendChild(el('span', 'sk-what-go', '›'));
+    if (live) { what.href = '/?story=1'; what.target = '_top'; } else what.tabIndex = -1;
+    wrap.appendChild(what);
 
     if (!(live && window.SAVA_QUIET)) { // 1차(조용히)에는 받은 카드에서 숨김
       var make = el(live ? 'a' : 'div', 'sk-make', '나도 10초 만에 싸바카드 만들기');

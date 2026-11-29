@@ -762,6 +762,19 @@
       <div class="note" id="placeNote">"어디야?" 문자를 받았으면 이것만 누르고 보내면 돼요.</div>
       <iframe class="map" id="mapPrev" title="내 위치 지도" hidden loading="lazy"></iframe>
       </section>
+      <!-- 11-29 대표님: 어린이·어르신 안심은 카드 만들기 대신 여기서 — 보호자 한 번 저장, 큰 단추로 위치 문자·전화 -->
+      <section class="stp opt" id="safeBox"><h3 class="stp-h"><span class="stp-n">🛡️</span>안심 보내기 <small>아이·어르신 폰에 한 번만 저장</small></h3>
+        <div id="sfSet">
+          <input type="text" id="sfName" maxlength="12" placeholder="보호자 (예: 엄마, 아들)">
+          <input type="tel" id="sfPhone" maxlength="20" placeholder="보호자 전화 (예: 010-1234-5678)" style="margin-top:8px">
+          <button type="button" class="pbtn" id="sfSave" style="margin-top:8px;width:100%">💾 저장하기</button>
+        </div>
+        <div id="sfGo" hidden>
+          <button type="button" class="big red" id="sfSend" style="width:100%;display:block">🛡️ <span id="sfWho1"></span>에게 내 위치 보내기</button>
+          <a class="pbtn" id="sfCall" style="margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">📞 <span id="sfWho2"></span>에게 전화</a>
+          <button type="button" id="sfEdit" style="margin-top:6px;background:none;border:0;color:#666;font-size:15px;text-decoration:underline;cursor:pointer">✏️ 보호자 바꾸기</button>
+        </div>
+      </section>
       <section class="stp opt"><h3 class="stp-h"><span class="stp-n">2</span>약속 장소·시간 <small>선택 · 따로 정할 때만</small></h3>
       <details class="more-opt">
         <summary>▾ 눌러서 장소·시간 정하기</summary>
@@ -1287,6 +1300,36 @@
     var to = String(phone || '').replace(/[^\d+]/g, '');
     return 'sms:' + to + (isIOS ? '&' : '?') + 'body=' + encodeURIComponent(body);
   }
+  // 11-29 대표님: 🛡️ 안심 보내기 — 보호자 이름·전화는 이 폰에만 저장(sava-safe), 누르면 위치 잡아 네이버지도 링크를 문자로
+  (function safeSend() {
+    var K = 'sava-safe', S = null;
+    try { S = JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) {}
+    function show() {
+      var ok = S && S.phone;
+      $('sfSet').hidden = !!ok; $('sfGo').hidden = !ok;
+      if (ok) {
+        $('sfWho1').textContent = S.name || '보호자'; $('sfWho2').textContent = S.name || '보호자';
+        $('sfCall').href = 'tel:' + String(S.phone).replace(/[^\d+]/g, '');
+      } else if (S) { $('sfName').value = S.name || ''; $('sfPhone').value = S.phone || ''; }
+    }
+    $('sfSave').addEventListener('click', function () {
+      var n = $('sfName').value.trim(), ph = $('sfPhone').value.trim();
+      if (String(ph).replace(/\D/g, '').length < 8) { toast('보호자 전화번호를 적어 주세요'); $('sfPhone').focus(); return; }
+      S = { name: n, phone: ph };
+      try { localStorage.setItem(K, JSON.stringify(S)); } catch (e) {}
+      toast('저장했어요. 이제 큰 단추만 누르면 돼요'); show();
+    });
+    $('sfEdit').addEventListener('click', function () { $('sfName').value = S ? S.name || '' : ''; $('sfPhone').value = S ? S.phone || '' : ''; $('sfSet').hidden = false; $('sfGo').hidden = true; });
+    $('sfSend').addEventListener('click', function () {
+      if (!S || !S.phone) return;
+      toast('위치를 확인하는 중…');
+      getPos().then(function (p) {
+        var link = 'https://map.naver.com/p/directions/-/' + p.lng + ',' + p.lat + ',' + encodeURIComponent('지금 여기') + '/-/transit';
+        location.href = sms(S.phone, '🛡️ 나 지금 여기야!\n' + link);
+      }, function (e) { toast((e && e.message) || GPS_HELP, 7000); });
+    });
+    show();
+  })();
   function osm(lat, lng, tall) {
     lat = parseFloat(lat); lng = parseFloat(lng);
     var d = tall ? 0.0035 : 0.004, r = tall ? 1.15 : 0.7; // 큰 지도는 세로로 길게, 골목이 보이게

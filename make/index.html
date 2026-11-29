@@ -1421,7 +1421,7 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=96"></script>
+<script src="../js/designs.js?v=97"></script>
 <script src="../js/mkfun.js?v=1"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
@@ -1530,7 +1530,7 @@
   }
   // 업종 써넣기 상자 (js/indfind.js) — 쓰면 가장 맞는 것 하나를 큰 단추로, 나머지 둘은 '혹시'로
   var IQ_KEY = 'mk-indq';
-  var QUICK = ['greeting', 'news', 'actor', 'freelancer', 'insurance', 'kid', 'senior']; // '그 밖에' — 모임·경조사·영업장은 위 큰 칸 셋으로
+  var QUICK = ['greeting', 'news', 'actor', 'freelancer', 'insurance']; // '그 밖에' — 모임·경조사·영업장은 위 큰 칸 셋으로 (11-29 어린이·어르신 안심은 어디야로 옮김)
   function indBtn(id, cls) {
     var ind = D.industry(id); var b = document.createElement('button');
     b.type = 'button'; b.dataset.ind = id; if (cls) b.className = cls;
@@ -1584,7 +1584,7 @@
       var t = inp.value.trim(); x.hidden = !t; res.innerHTML = '';
       try { localStorage.setItem(IQ_KEY, t); } catch (e) {}
       if (!t) return;
-      var m = window.IndFind ? IndFind.match(t, D) : [];
+      var m = (window.IndFind ? IndFind.match(t, D) : []).filter(function (r) { return !D.NOPICK || D.NOPICK.indexOf(r.id) < 0; }); // 11-29 안심은 어디야로
       if (!m.length) {
         var n = document.createElement('div'); n.className = 'indq-none';
         n.textContent = '‘' + t + '’에 딱 맞는 걸 못 찾았어요. 비슷한 말로 써 보시거나 아래 ‘종류 전체 보기’에서 골라 주세요.';

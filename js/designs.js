@@ -510,14 +510,21 @@
     showAll = localStorage.getItem('sava-all') !== '0';
   } catch (e) {}
   function isOpen(id) { return showAll || OPEN.indexOf(id) >= 0; }
-  var ALL_GROUPS = GROUPS;
-  GROUPS = GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(isOpen) }; }).filter(function (g) { return g.ids.length; });
+  // 11-29 대표님: 어린이·어르신 안심은 카드 만들기 필요 없음 → 어디야 '여기야!' 안심 보내기로. 고르는 곳에서만 빼고, 예전 안심 카드는 그대로 열림
+  var NOPICK = ['kid', 'senior'];
+  var FULL_GROUPS = GROUPS;
+  var ALL_GROUPS = GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(function (id) { return NOPICK.indexOf(id) < 0; }) }; });
+  GROUPS = ALL_GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(isOpen) }; }).filter(function (g) { return g.ids.length; });
   // 순서: 모임 → 경조사 → 소식·안심 → 음식·카페 → 매장 → 학원 → 과외 → 영업 → 프로필 (연말 모임 철이라 모임 먼저)
   var G_ORDER = ['meet', 'life', 'care', 'food', 'shop', 'edu', 'tutor', 'sales', 'pro'];
   GROUPS.sort(function (a, b) { return G_ORDER.indexOf(a.id) - G_ORDER.indexOf(b.id); });
-  function groupOf(id) { return GROUPS.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0] || GROUPS[0]; }
+  function groupOf(id) {
+    var g = GROUPS.filter(function (g) { return g.ids.indexOf(id) >= 0; })[0];
+    if (!g) { var f = FULL_GROUPS.filter(function (x) { return x.ids.indexOf(id) >= 0; })[0]; g = f && GROUPS.filter(function (x) { return x.id === f.id; })[0]; }
+    return g || GROUPS[0];
+  }
   var api = {
-    FONTS: FONTS, STYLES: STYLES, INDUSTRIES: INDUSTRIES, GROUPS: GROUPS, ALL_GROUPS: ALL_GROUPS, groupOf: groupOf, MOODS: MOODS,
+    FONTS: FONTS, STYLES: STYLES, INDUSTRIES: INDUSTRIES, GROUPS: GROUPS, ALL_GROUPS: ALL_GROUPS, NOPICK: NOPICK, groupOf: groupOf, MOODS: MOODS,
     isOpen: isOpen, OPEN: OPEN, showAll: showAll,
     get: function (id) { return BY_ID[id] || null; },
     colorsOf: colorsOf, TWELVE: TWELVE,

@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#eee;font-family:"Noto Sans CJK KR",sans-serif;display:flex;gap:24px;padding:24px;align-items:flex-start}
+.card{width:360px;border-radius:26px;overflow:hidden;position:relative;box-shadow:0 18px 40px -20px rgba(0,0,0,.5)}
+.serif{font-family:"Noto Serif CJK KR",serif}
+.lbl{width:44px;flex:none;font-size:12px;letter-spacing:.2em}
+.row{display:flex;align-items:baseline;gap:12px;padding:9px 0}
+.row+.row{border-top:1px solid var(--ln)}
+.v{flex:1;font-size:16px;font-weight:700}
+.al{font-size:12.5px;text-decoration:underline;text-underline-offset:3px;font-weight:700;white-space:nowrap}
+.btns{display:flex;gap:8px;margin-top:14px}
+.btns div{flex:1;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15.5px}
+
+/* A 금박 별빛 밤 */
+.A{--ln:rgba(232,199,130,.28);background:radial-gradient(ellipse at 50% 0%,#2E4C80 0%,#1B2F57 45%,#0F1C38 100%);color:#fff;padding:30px 26px 24px}
+.A::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.4px 1.4px at 12% 14%,#F3D79B 50%,transparent 51%),radial-gradient(1px 1px at 30% 8%,#fff 50%,transparent 51%),radial-gradient(1.6px 1.6px at 78% 12%,#F3D79B 50%,transparent 51%),radial-gradient(1px 1px at 88% 30%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 60% 22%,#F3D79B 50%,transparent 51%),radial-gradient(1px 1px at 8% 40%,#fff 50%,transparent 51%),radial-gradient(1.3px 1.3px at 94% 52%,#F3D79B 50%,transparent 51%),radial-gradient(1px 1px at 20% 64%,#fff 50%,transparent 51%);pointer-events:none}
+.A .frame{position:absolute;inset:12px;border:1px solid rgba(232,199,130,.5);border-radius:18px;pointer-events:none}
+.A .kick{text-align:center;color:#E8C782;font-size:11.5px;letter-spacing:.42em;font-weight:700}
+.A h1{text-align:center;font-size:38px;line-height:1.2;margin:14px 0 6px;font-weight:900;background:linear-gradient(180deg,#FFF3D6,#E8C782 70%,#C9A15A);-webkit-background-clip:text;color:transparent}
+.A .yr{text-align:center;font-size:13px;color:#C9D3E6;letter-spacing:.1em}
+.A .dv{width:64px;height:1px;background:#E8C782;margin:16px auto}
+.A .gr{text-align:center;font-size:14.5px;line-height:1.75;color:#DCE3F0}
+.A .box{margin-top:18px;padding:2px 16px;border:1px solid rgba(232,199,130,.35);border-radius:16px;background:rgba(255,255,255,.04)}
+.A .lbl{color:#E8C782}.A .al{color:#F3D79B}
+.A .j{background:linear-gradient(180deg,#F3D79B,#C9A15A);color:#2A1C05}.A .l{border:1px solid #E8C782;color:#F7E9C8}
+
+/* B 새해 해돋이 */
+.B{--ln:rgba(120,60,30,.14);background:#FFF8F0;color:#2A1A10}
+.B .sky{height:230px;position:relative;background:linear-gradient(180deg,#F7B08A 0%,#FAC9A0 45%,#FDE3C2 100%);overflow:hidden}
+.B .sun{position:absolute;left:50%;top:92px;width:120px;height:120px;margin-left:-60px;border-radius:50%;background:radial-gradient(circle,#FFF4D8 0%,#FFD27A 55%,#F59A4A 100%);box-shadow:0 0 60px 18px rgba(255,200,120,.55)}
+.B svg{position:absolute;left:0;bottom:0;width:100%}
+.B .yrbig{position:absolute;top:22px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.5em;color:#8A3A22;font-weight:700}
+.B .in{padding:4px 24px 24px}
+.B h1{font-size:36px;line-height:1.18;margin:0 0 4px;font-weight:900;color:#3B1C10;letter-spacing:-.02em}
+.B .sub{font-size:13.5px;color:#B0502E;font-weight:700;letter-spacing:.06em}
+.B .gr{font-size:14.5px;line-height:1.7;color:#5A4032;margin:12px 0 0}
+.B .box{margin-top:16px;padding:2px 14px;border-radius:16px;background:#fff;box-shadow:0 8px 22px -16px rgba(150,70,30,.6)}
+.B .lbl{color:#C4532F;font-weight:800}.B .al{color:#9A3E22}
+.B .j{background:linear-gradient(180deg,#F08A5A,#D8603A);color:#fff}.B .l{border:1.5px solid #F0B597;color:#8A3A22;background:#fff}
+
+/* C 한지·붓 */
+.C{--ln:rgba(60,40,20,.14);background:#F6EFE2;color:#2B2118;padding:30px 26px 24px}
+.C::before{content:"";position:absolute;inset:0;opacity:.35;background-image:radial-gradient(rgba(120,90,50,.18) 1px,transparent 1.2px);background-size:7px 7px;pointer-events:none}
+.C .seal{position:absolute;top:26px;right:24px;width:46px;height:46px;border-radius:6px;background:#B3262A;color:#F6EFE2;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;line-height:1.05;text-align:center;transform:rotate(-4deg);box-shadow:inset 0 0 0 2px #F6EFE2,inset 0 0 0 3px #B3262A}
+.C .kick{font-size:12px;letter-spacing:.35em;color:#8A6A44}
+.C h1{font-size:40px;line-height:1.18;margin:16px 0 10px;font-weight:900;color:#1E150E;letter-spacing:-.02em}
+.C .ink{height:10px;width:150px;background:linear-gradient(90deg,#2B2118 0%,rgba(43,33,24,.85) 60%,transparent 100%);border-radius:10px 40px 30px 10px;opacity:.85}
+.C .gr{font-size:14.5px;line-height:1.85;color:#4A3B2C;margin:16px 0 0}
+.C .box{margin-top:18px;padding:2px 0;border-top:1.5px solid #2B2118;border-bottom:1.5px solid #2B2118}
+.C .lbl{color:#8A6A44;font-weight:700}.C .al{color:#B3262A}
+.C .j{background:#2B2118;color:#F6EFE2}.C .l{border:1.5px solid #2B2118;color:#2B2118}
+.cap{font:700 15px "Noto Sans CJK KR";text-align:center;margin:10px 0 0;color:#333}
+</style></head><body>
+
+<div><div class="card A"><div class="frame"></div>
+ <div class="kick">YEAR-END PARTY</div>
+ <h1 class="serif">순천중고 동창회<br>송년의 밤</h1>
+ <div class="yr">2026 · 함께해서 고마웠습니다</div>
+ <div class="dv"></div>
+ <div class="gr serif">한 해 동안 수고 많으셨습니다.<br>별빛 아래에서 반가운 얼굴로 만나요.</div>
+ <div class="box">
+  <div class="row"><span class="lbl">일시</span><span class="v">12월 20일(토) 저녁 7시</span></div>
+  <div class="row"><span class="lbl">장소</span><span class="v">압구정 순천만</span><span class="al">📍 길찾기</span></div>
+  <div class="row"><span class="lbl">주소</span><span class="v" style="font-size:13.5px;font-weight:500;opacity:.85">서울 강남구 신사동 609-1 지하1층</span></div>
+  <div class="row"><span class="lbl">회비</span><span class="v">5만원</span></div>
+ </div>
+ <div class="btns"><div class="j">🙋 참석할게요</div><div class="l">📋 참석자 명단 ›</div></div>
+</div><p class="cap">A · 금박 별빛 밤 (송년회)</p></div>
+
+<div><div class="card B"><div class="sky"><div class="yrbig">2 0 2 7</div><div class="sun"></div>
+ <svg viewBox="0 0 360 110" preserveAspectRatio="none"><path d="M0 70 L60 38 L110 62 L170 20 L230 58 L290 30 L360 56 L360 110 L0 110Z" fill="#E7976F" opacity=".75"/><path d="M0 88 L70 60 L140 84 L210 52 L280 80 L360 66 L360 110 L0 110Z" fill="#C9694A" opacity=".85"/><path d="M0 100 Q180 80 360 100 L360 110 L0 110Z" fill="#FFF8F0"/></svg></div>
+ <div class="in">
+ <div class="sub">새해 첫 만남</div>
+ <h1>재경순천중·고<br>동문 신년회</h1>
+ <div class="gr">새해 복 많이 받으세요. 올해도 건강하게, 첫 해처럼 반갑게 만납시다.</div>
+ <div class="box">
+  <div class="row"><span class="lbl">일시</span><span class="v">1월 10일(토) 낮 12시</span></div>
+  <div class="row"><span class="lbl">장소</span><span class="v">압구정 순천만</span><span class="al">📍 길찾기</span></div>
+  <div class="row"><span class="lbl">회비</span><span class="v">3만원</span></div>
+ </div>
+ <div class="btns"><div class="j">🙋 참석할게요</div><div class="l">📋 참석자 명단 ›</div></div>
+ </div>
+</div><p class="cap">B · 새해 해돋이 (신년회 · 사진 없어도 그림)</p></div>
+
+<div><div class="card C"><div class="seal">新<br>年</div>
+ <div class="kick">二〇二七 新年會</div>
+ <h1 class="serif">순천중고<br>동창회 신년회</h1>
+ <div class="ink"></div>
+ <div class="gr serif">새해에는 더 자주 얼굴 보며<br>웃는 날이 많기를 바랍니다.</div>
+ <div class="box">
+  <div class="row"><span class="lbl">일시</span><span class="v serif">1월 10일(토) 낮 12시</span></div>
+  <div class="row"><span class="lbl">장소</span><span class="v serif">압구정 순천만</span><span class="al">📍 길찾기</span></div>
+  <div class="row"><span class="lbl">회비</span><span class="v serif">3만원</span></div>
+  <div class="row"><span class="lbl">계좌</span><span class="v" style="font-size:14px">싸바은행 000-0000-0000 (총무)</span><span class="al">📋 복사</span></div>
+ </div>
+ <div class="btns"><div class="j">🙋 참석할게요</div><div class="l">📋 참석자 명단 ›</div></div>
+</div><p class="cap">C · 한지·붓 (신년회 · 전통)</p></div>
+
+</body></html>

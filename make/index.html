@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="../css/brand.css?v=2">
   <link rel="stylesheet" href="../css/sk.css?v=117">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=1">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
   <link rel="stylesheet" href="../css/steps.css?v=6">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -795,6 +796,28 @@
   .pubseg button small { display: block; margin-top: 3px; font-size: 12px; font-weight: 700; color: #7A5A3A; }
   .pubseg button.on { border-color: #B3132B; background: #FFF4F5; color: #B3132B; box-shadow: 0 0 0 3px rgba(179,19,43,.12); }
   html.bigtxt .pubseg { grid-template-columns: 1fr; } html.bigtxt .pubseg button small { display: inline; margin-left: 6px; }
+
+  /* 11-29 대표님: 모임 공지 템플릿 6가지 — 고르면 그 카드가 바로 편집 화면 */
+  #tplPick { margin: 6px 0 14px; }
+  #tplPick h3, #tplPick > p { padding-right: 84px; }
+  #tplPick h3 { margin: 4px 2px 4px; font-size: 21px; font-weight: 900; letter-spacing: -.02em; }
+  #tplPick > p { margin: 0 2px 14px; font-size: 15px; color: #6b5a52; line-height: 1.5; }
+  .tpl-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .tpl-b { display: block; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+  .tpl-b .tpl-im { display: block; aspect-ratio: 390 / 640; border-radius: 18px; overflow: hidden; background: #eee center top / cover no-repeat; box-shadow: 0 10px 24px -14px rgba(60, 20, 10, .5); border: 2px solid transparent; transition: transform .15s; }
+  .tpl-b:active .tpl-im { transform: scale(.97); }
+  .tpl-b[aria-pressed="true"] .tpl-im { border-color: #B3132B; box-shadow: 0 0 0 3px rgba(179, 19, 43, .25), 0 10px 24px -14px rgba(60, 20, 10, .5); }
+  .tpl-b b { display: block; margin: 8px 2px 0; font-size: 16px; font-weight: 800; }
+  .tpl-b b i { font-style: normal; display: inline-block; min-width: 22px; height: 22px; line-height: 22px; margin-right: 6px; border-radius: 50%; background: #B3132B; color: #fff; font-size: 12px; text-align: center; }
+  .tpl-b small { display: block; margin: 2px 2px 0 30px; font-size: 13.5px; color: #8a7a72; }
+  .tpl-old { display: block; width: 100%; margin: 18px 0 4px; padding: 13px; border: 1.5px dashed #E3C2BA; border-radius: 14px; background: #FFFCF8; color: #6b5a52; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .tpl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
+  .tpl-chips button { padding: 10px 14px; border-radius: 999px; border: 1.5px solid #E3C2BA; background: #fff; color: #3a2a24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+  .tpl-chips button.tc-paste { border-color: #B3132B; color: #B3132B; background: #FFF5F6; }
+  .tpl-chips .tc-hint { flex-basis: 100%; margin: 0 2px; font-size: 13.5px; color: #8a7a72; }
+  body.tpl-pick #form > *:not(#tplPick):not(.usesum), body.tpl-pick .preview, body.tpl-pick #bar, body.tpl-pick .pe-bar { display: none !important; }
+  body.tpl-mode #form > *:not(.usesum) { display: none !important; }
+  body.tpl-mode .preview .pv-up, body.tpl-mode #pvPreGo, body.tpl-mode #exFillBox { display: none !important; }
 </style>
 <script src="/js/launch.js?v=3"></script>
 </head>
@@ -840,6 +863,12 @@
       </div>
       <a class="mwrite" id="mWrite" href="../survey/">✍️ 카드 말고 <b>블로그 글</b>이 필요하세요? ›</a>
       <div class="usesum" id="useSum" hidden><span id="useSumT"></span><button type="button" id="useSumB">✏️ 용도 바꾸기</button></div>
+      <section id="tplPick" hidden aria-label="모임 공지 템플릿">
+        <h3>🥂 마음에 드는 카드를 고르세요</h3>
+        <p>고르면 그 카드가 바로 내 카드가 돼요. 사진·모임 이름·일시·장소·회비를 눌러서 바꾸세요.</p>
+        <div class="tpl-g" id="tplG"></div>
+        <button type="button" class="tpl-old" id="tplOld">✍️ 예전처럼 질문지로 차례차례 쓰기</button>
+      </section>
       <div id="d2home">
       <div class="tp" data-tab="design2">
       <div class="step" id="d2step">2. 디자인 고르기 <span id="designInfo"></span></div>
@@ -1251,6 +1280,16 @@
       <div class="pvdest" id="pvDest" hidden></div>
       <div class="pv-up">👆 <b><span id="pvUpName">영업장 정보</span>·사진·동영상 넣는 칸은 이 미리보기 위에 있어요.</b> 화면을 위로 올려 차례로 입력하세요. 다 쓰고 ✅ 완성을 누르면 다른 디자인과 비교해 볼 수 있어요.<button type="button" id="pvUpGo">✏️ 입력하러 가기</button></div>
       <div class="phone"><iframe id="frame" title="카드 미리보기"></iframe></div>
+      <div class="tpl-chips" id="tplChips" hidden>
+        <span class="tc-hint">👆 카드의 사진·글을 누르면 바로 바뀌어요 · 아래는 더 넣을 것</span>
+        <button type="button" class="tc-paste" data-tc="notice">📋 공지 글 붙여넣기</button>
+        <button type="button" data-tc="fee">💰 회비 계좌</button>
+        <button type="button" data-tc="roster">🙋 참석 받기·명단</button>
+        <button type="button" data-tc="bring">🎒 준비물·당부</button>
+        <button type="button" data-tc="contact">📞 모임 연 분</button>
+        <button type="button" data-tc="tpl">🎨 다른 카드 모양</button>
+        <button type="button" data-tc="form">✍️ 질문지로 자세히</button>
+      </div>
       <button type="button" class="pv-pre" id="pvPreGo" hidden>💬 카톡에서 이미 받은 참석자 명단 붙여넣기<small id="pvPreN">카톡 공지로 먼저 받은 분을 이 카드 명단 맨 앞에 넣어요</small></button>
       <div class="snspv" id="snsPv" hidden><img id="snsPvImg" alt="올릴 사진 미리보기"><span class="snsld" id="snsPvLd"></span></div>
       <div class="done">
@@ -1421,12 +1460,12 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=98"></script>
+<script src="../js/designs.js?v=99"></script>
 <script src="../js/mkfun.js?v=1"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
-<script src="../js/render.js?v=107"></script>
+<script src="../js/render.js?v=108"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
@@ -2618,6 +2657,8 @@
       card.sosLabel = g('sosLabel') || '📞 SOS 전화';
       card.locationMessage = g('locMsg');
     }
+    // 11-29 모임 공지 템플릿: 아직 예시 그대로인 칸 (미리보기에서만 흐리게 — 보낼 땐 current()에서 뺌)
+    if (TPLX && industry === 'meet') { var exk = Object.keys(TPLX).filter(function (f) { return $(f) && $(f).value === TPLX[f]; }); if (exk.length) card.exk = exk; }
     return { card: card, isExample: isEmpty };
   }
 
@@ -2698,6 +2739,7 @@
 
   function current() {
     var r = buildCard();
+    delete r.card.exk;
     if (r.isExample) { toast('먼저 내용을 적어주세요'); return null; }
     var miss = missingFields();
     if (miss.length) { $('finish').click(); return null; }
@@ -3042,6 +3084,19 @@
       return;
     }
     var miss = missingFields();
+    if (miss.length && document.body.classList.contains('tpl-mode')) {
+      miss.forEach(function (f) { $(f).classList.add('missing'); });
+      if (miss.indexOf('title') >= 0) { toast('모임 이름을 카드에서 눌러 적어 주세요'); return; }
+      peOpen('contact'); setTimeout(function () { try { $(miss[0]).focus(); } catch (e) {} }, 250);
+      toast('받는 분이 연락할 수 있게 모임 연 분 이름·전화번호를 적어 주세요');
+      return;
+    }
+    if (document.body.classList.contains('tpl-mode')) {
+      var exL = (buildCard().card.exk || []), exN = { title: '모임 이름', greet: '인사말', subtitle: '일시', place: '장소', mFee: '회비', image: '사진' };
+      if (exL.length && !confirm('아직 예시 그대로예요: ' + exL.map(function (f) { return exN[f]; }).join(' · ') + '\n이대로 완성할까요? (취소를 누르면 카드에서 눌러 바꿀 수 있어요)')) return;
+      try { if ($('goEdit').classList.contains('on')) editMode(false); } catch (e) {}
+      setFixing(true); openFinalPv(); return;
+    }
     if (miss.length) {
       miss.forEach(function (f) { $(f).classList.add('missing'); });
       var first = $(miss[0]); reveal(first);
@@ -3087,6 +3142,7 @@
   // 마지막 확인: 고른 용도 모양 그대로 (사진이면 실제 올라갈 사진, 카톡이면 카드)
   function openFinalPv() {
     var r = buildCard(), dd = destSns(), ds = DEST_BY[dest];
+    delete r.card.exk; // 마지막 확인은 받는 사람이 볼 모양 그대로 (예시 흐림 없이)
     document.querySelector('#pvModal .pv-phone').hidden = !!dd;
     $('pvSnsBox').hidden = !dd;
     if (dd) {
@@ -3130,9 +3186,16 @@
     photo: function () { return document.querySelector('#form fieldset[data-part="photo"]'); },
     zoom: function () { return $('image').value ? $('ipWrap') : null; },
     fs: function () { return $('fsFs'); },
-    pre: function () { return document.querySelector('#rosterBox [data-part="pre"]'); }
+    pre: function () { return document.querySelector('#rosterBox [data-part="pre"]'); },
+    // 11-29 모임 공지 템플릿: 카드 아래 칩 → 원래 입력 칸을 시트로 잠깐 빌려 옴
+    notice: function () { return document.querySelector('#form fieldset[data-part="notice"]') || document.querySelector('fieldset[data-part="notice"]'); },
+    fee: function () { return $('meetFs'); },
+    roster: function () { return document.querySelector('fieldset[data-part="roster"]'); },
+    bring: function () { return $('meetFs2'); },
+    contact: function () { return $('name').closest('fieldset'); }
   };
-  var PE_T = { zoom: '🔍 사진 키우기·줄이기 · 끌어서 위치 맞추기', photo: '📷 사진 바꾸기·더 넣기', fs: '🔠 글씨 크기', pre: '🙋 이미 참석한 분 넣기' };
+  var PE_T = { zoom: '🔍 사진 키우기·줄이기 · 끌어서 위치 맞추기', photo: '📷 사진 바꾸기·더 넣기', fs: '🔠 글씨 크기', pre: '🙋 이미 참석한 분 넣기',
+    notice: '📋 카톡 공지 글 붙여넣기', fee: '💰 회비 · 회비 계좌', roster: '🙋 참석·불참 받기 · 카톡 명단', bring: '🎒 준비물 · 📢 특별당부', contact: '📞 모임 연 분 (회장·총무)' };
   var peHome = null, peNode = null;
   function peBarShow(on) {
     if (!on) peClose();
@@ -3770,6 +3833,8 @@
       return;
     }
     var r = SsakaNotice.parse(t), got = [];
+    // 11-29 템플릿 카드: 붙여 넣으면 남은 예시 글(인사말·회비 등)은 비우고 붙인 글로만 채움 (예시 사진은 그대로 — 사진은 따로 바꿈)
+    if (TPLX) { Object.keys(TPLX).forEach(function (f) { if (f !== 'image' && $(f) && $(f).value === TPLX[f]) { $(f).value = ''; delete TPLX[f]; } }); try { localStorage.setItem('sava-tplx', JSON.stringify(TPLX)); } catch (e) {} }
     var put = function (id, val, what) { if (val && $(id)) { $(id).value = val; $(id).classList.remove('missing'); got.push(what); } };
     put('title', r.title, '제목'); if (r.kick) put('kick', r.kick, '초대 문구'); put('subtitle', r.subtitle, '날짜');
     put('body', r.body.join('\n'), '내용'); put('place', r.place, '모이는 곳');
@@ -3779,6 +3844,7 @@
     ['title', 'subtitle', 'body', 'place', 'copyValue', 'stops', 'pre'].forEach(function (f) { if ($(f)) $(f).dispatchEvent(new Event('input', { bubbles: true })); });
     update(); try { refreshProgress(); } catch (e) {}
     if (!got.length) { toast('알아볼 수 있는 내용이 없었어요. 칸에 직접 적어 주세요'); return; }
+    if (document.body.classList.contains('tpl-mode')) { peClose(); keepPv = false; update(); toast('채웠어요: ' + got.join(' · ') + ' — 카드에서 확인하고 고칠 곳을 누르세요'); return; }
     // 남은 필수 칸(보통 총무 이름·전화)을 바로 보여 줌
     var miss = missingFields();
     if (miss.length) {
@@ -4416,6 +4482,7 @@
   //   지난 카드의 글·사진·올릴 곳이 새 카드에 넘어오지 않게. 같은 종류를 쓰다 만 게 있을 때만 [새로 쓰기 / 이어 쓰기]를 물음.
   //   모임 공지·경조사(참석 받는 카드)는 늘 '카톡으로 보내기'로 시작 (사진 카드엔 참석 신청이 못 들어가서)
   function clearForNew() {
+    TPLX = null; try { localStorage.removeItem('sava-tplx'); } catch (e) {}
     FIELDS.forEach(function (f) { if ($(f) && KEEP_ALL.indexOf(f) < 0) { $(f).value = ''; $(f).classList.remove('missing'); } });
     ['noticeIn', 'rCap', 'rDl', 'dAmt', 'dMemo', 'dAcct', 'dPay'].forEach(function (f) { if ($(f)) $(f).value = ''; });
     IP = { z: 100, x: 50, y: 50, f: 0 };
@@ -4436,12 +4503,69 @@
   }
   function startUse(id, fresh) {
     var ind = D.industry(id) || {};
+    tplOff();
     if (ind.type === 'club' && dest !== 'kakao') setDest('kakao');
     if (fresh) pubTouched = false;
     if (industry !== id || type !== ind.type) setIndustry(id, true); else applyIndustry(ind);
     if (fresh) { clearForNew(); applyIndustry(ind); }
+    // 11-29 대표님: 모임 공지는 템플릿 6가지부터 (이어 쓰기는 템플릿 카드였으면 템플릿 편집 화면으로)
+    if (id === 'meet' && D.TPL && !editCard) {
+      if (fresh) { update(); tplShow(); return; }
+      if (/^meet-tpl-/.test(design)) { try { TPLX = JSON.parse(localStorage.getItem('sava-tplx') || 'null'); } catch (e) { TPLX = null; } tplMode(); update(); return; }
+    }
     update(); afterUse();
   }
+  // ---------- 11-29 대표님: 모임 공지 템플릿 6가지 (캔바처럼 고르면 그 카드가 바로 편집 화면) ----------
+  var TPLX = null; // 아직 예시 그대로인지 보려고 넣어 둔 예시 값 { 칸: 값 }
+  function tplOff() { document.body.classList.remove('tpl-pick', 'tpl-mode'); $('tplPick').hidden = true; $('tplChips').hidden = true; }
+  function tplShow() {
+    goStage(3);
+    document.body.classList.remove('tpl-mode'); document.body.classList.add('tpl-pick');
+    $('tplChips').hidden = true; $('tplPick').hidden = false;
+    try { if ($('goEdit').classList.contains('on')) editMode(false); } catch (e) {}
+    var g = $('tplG'); g.textContent = '';
+    D.TPL.forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'tpl-b'; b.setAttribute('aria-pressed', design === t.id ? 'true' : 'false');
+      var im = document.createElement('span'); im.className = 'tpl-im'; im.style.backgroundImage = 'url(' + t.thumb + ')'; b.appendChild(im);
+      var bb = document.createElement('b'), ii = document.createElement('i'); ii.textContent = t.n; bb.appendChild(ii); bb.appendChild(document.createTextNode(t.name)); b.appendChild(bb);
+      var sm = document.createElement('small'); sm.textContent = t.sub; b.appendChild(sm);
+      b.addEventListener('click', function () { tplUse(t.n); });
+      g.appendChild(b);
+    });
+    setTimeout(function () { $('tplPick').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
+  }
+  function tplUse(n) {
+    var t = D.TPL[n - 1]; if (!t) return;
+    var ex = (D.industry('meet') || {}).ex || {};
+    var EXV = { title: ex.title || '모임 이름', greet: ex.greet || '', subtitle: ex.subtitle || '', place: ex.place || '', mFee: ex.mFee || '' };
+    if (!TPLX) {
+      // 처음 고를 때: 예시 글을 칸에 넣어 둠 (흐리게 보이고, 누르면 바로 바꿔 씀)
+      TPLX = {};
+      Object.keys(EXV).forEach(function (f) { if (EXV[f] && !v(f)) { $(f).value = EXV[f]; TPLX[f] = EXV[f]; } });
+    }
+    // 사진은 아직 예시면 그 템플릿 예시 사진으로 바꿈 (내 사진을 넣었으면 그대로)
+    if (!v('image') || (TPLX.image && $('image').value === TPLX.image)) { $('image').value = t.img; TPLX.image = t.img; try { showThumb(t.img); renderGal(); } catch (e) {} }
+    try { localStorage.setItem('sava-tplx', JSON.stringify(TPLX)); } catch (e) {}
+    setDesign(t.id);
+    tplMode();
+    setTimeout(function () { editMode(true); var pv = document.querySelector('.preview'); if (pv) pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
+    toast('✨ ' + t.name + ' 카드예요. 흐린 글은 예시 — 눌러서 내 모임으로 바꾸세요');
+  }
+  function tplMode() {
+    goStage(3);
+    document.body.classList.remove('tpl-pick'); document.body.classList.add('tpl-mode');
+    $('tplPick').hidden = true; $('tplChips').hidden = false;
+  }
+  $('tplOld').addEventListener('click', function () { tplOff(); afterUse(); });
+  document.querySelectorAll('#tplChips [data-tc]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.dataset.tc;
+      if (k === 'tpl') { tplShow(); return; }
+      if (k === 'form') { tplOff(); try { editMode(false); } catch (e) {} afterUse(); toast('질문지에서 차례로 적을 수 있어요. 카드 모양은 고른 그대로예요'); return; }
+      if (k === 'roster' && !$('rosterOn').checked) { $('rosterOn').checked = true; $('rosterBox').hidden = false; $('rosterOn').dispatchEvent(new Event('change', { bubbles: true })); }
+      peOpen(k);
+    });
+  });
   function pickNew(id) {
     if (editCard) { setIndustry(id, true); afterUse(); return; }
     var saved = industry === id ? v('title') : String((byType[id] || {}).title || '').trim();

@@ -314,6 +314,8 @@
       var PE = window.self !== window.top && window.parent.SavaPreviewEdit;
       if (PE) {
         root.classList.add('sk-pe');
+        // 11-29 템플릿: 예시 글을 고치기 시작하면 흐림을 바로 풂
+        root.addEventListener('input', function (e) { var x = e.target && e.target.closest && e.target.closest('.sk-ex'); if (x) x.classList.remove('sk-ex'); }, true);
         // 만들기 화면의 [✏️ 수정하기] 를 누르면 고칠 수 있는 곳을 점선으로 보여 줌 (다시 그려도 유지)
         var el2 = function (t, c) { var x = document.createElement(t); x.className = c; return x; };
         window.SavaPreviewMode = function (on) { root.classList.toggle('sk-pe-on', !!on); };
@@ -377,7 +379,7 @@
             var k = own.dataset.k, sz = Array.prototype.slice.call(own.querySelectorAll('.sk-info-t > b, .sk-info-v, .sk-info-t > small'));
             var fb = fsBar(own, FIX[k], sz);
             vv.contentEditable = 'true'; vv.focus();
-            try { var rg0 = document.createRange(); rg0.selectNodeContents(vv); rg0.collapse(false); var sl0 = getSelection(); sl0.removeAllRanges(); sl0.addRange(rg0); } catch (x) {}
+            try { var rg0 = document.createRange(); rg0.selectNodeContents(vv); if (!own.classList.contains('sk-ex')) rg0.collapse(false); var sl0 = getSelection(); sl0.removeAllRanges(); sl0.addRange(rg0); } catch (x) {}
             vv.addEventListener('keydown', function (k2) { if (k2.key === 'Enter') { k2.preventDefault(); vv.blur(); } });
             vv.addEventListener('blur', function () {
               if (fb) fb.remove();
@@ -395,7 +397,7 @@
             var gsz = Array.prototype.slice.call(gl0.querySelectorAll('li'));
             gl0.replaceWith(gta);
             var gfit = function () { gta.style.height = 'auto'; gta.style.height = (gta.scrollHeight + 4) + 'px'; };
-            gta.addEventListener('input', gfit); gfit(); gta.focus({ preventScroll: true });
+            gta.addEventListener('input', gfit); gfit(); gta.focus({ preventScroll: true }); if (gl0.classList.contains('sk-ex')) gta.select(); // 11-29 템플릿 예시 글은 통째로 골라 둠 → 바로 내 글로 바꿔 씀
             var gfb = fsBar(gta, 3, [gta].concat(gsz));
             var gdone = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' });
             gta.insertAdjacentElement('afterend', gdone);
@@ -444,7 +446,7 @@
           e.preventDefault(); e.stopPropagation();
           var tfb = key === 'title' ? fsBar(t, 0, [t]) : key === 'subtitle' ? fsBar(t, 1, [t]) : null;
           t.contentEditable = 'true'; t.focus();
-          try { var rg = document.createRange(); rg.selectNodeContents(t); rg.collapse(false); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } catch (x) {}
+          try { var rg = document.createRange(); rg.selectNodeContents(t); if (!t.classList.contains('sk-ex')) rg.collapse(false); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } catch (x) {}
           // 11-26: 제목·부제목은 Enter = 줄바꿈 (다 고치면 ✓ 단추나 바깥 누르기), 다른 곳은 Enter = 끝
           var multi = key === 'title' || key === 'subtitle';
           var okB = null;

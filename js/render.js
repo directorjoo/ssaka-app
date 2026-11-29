@@ -637,6 +637,11 @@
       var sel = HIDE[k]; if (!sel) return;
       Array.prototype.forEach.call(root.querySelectorAll(sel), function (n) { n.remove(); });
     });
+    // 11-29 모임 공지 템플릿: 아직 안 바꾼 예시 칸은 흐리게 (만들기 미리보기에서만 card.exk가 있음 — 보내는 카드엔 없음)
+    if (Array.isArray(card.exk) && card.exk.length) {
+      var EXS = { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="일시"]', place: '.sk-info-r[data-k="장소"]', mFee: '.sk-info-r[data-k="회비"]' };
+      card.exk.forEach(function (k) { if (EXS[k]) Array.prototype.forEach.call(root.querySelectorAll(EXS[k]), function (n) { n.classList.add('sk-ex'); }); });
+    }
     return root;
   }
 

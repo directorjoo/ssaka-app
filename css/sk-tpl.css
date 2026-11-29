@@ -1,0 +1,156 @@
+/* =========================================================
+   11-29 대표님: 모임 공지 템플릿 6가지 (캔바처럼 — 모양·색이 다 다른 6장)
+   tgala 와인 장미 · tgold 가을황금체리나무 · tarch 하늘 풀밭 · tinvite 살구 크림 · tticket 바다 남색 · tred 체리나무 레드
+   이 파일의 규칙은 이 6가지 모양에만 걸림 (다른 카드는 그대로)
+   ========================================================= */
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) { background: var(--grad, var(--bg)); }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-bg { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-nophoto .sk-mono { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-photo.sk-nophoto { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-title { word-break: keep-all; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-kick::before,
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-kick::after { content: none; }
+/* 머리말: 직접 쓴 한마디가 없을 때만 템플릿 머리말 */
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-titles:not(:has(.sk-kick))::before { display: block; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r + .sk-info-r { border-top: 0; }
+
+/* ---------- 1 와인 장미 · 갈라 디너 ---------- */
+.sk[data-style="tgala"] .sk-wrap { padding-top: 0; }
+.sk[data-style="tgala"] .sk-hero { margin: 0 -20px; text-align: center; }
+.sk[data-style="tgala"] .sk-photo { border-radius: 0 0 28px 28px; overflow: hidden; }
+.sk[data-style="tgala"] .sk-titles { padding: 26px 28px 0; text-align: center; }
+.sk[data-style="tgala"] .sk-titles::before { content: "SAVE THE DATE"; font: 600 12px/1 var(--f-body); letter-spacing: .45em; color: #F2D7A6; margin: 0 0 14px; }
+.sk[data-style="tgala"] .sk-kick { display: block; margin: 0 0 12px; font: 600 13px/1.2 var(--f-body); letter-spacing: .3em; color: #F2D7A6; }
+.sk[data-style="tgala"] .sk-title { color: #fff; font-family: var(--f-title); font-weight: 700; font-size: clamp(27px, 7.6vw, 34px); line-height: 1.3; letter-spacing: -.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+.sk[data-style="tgala"] .sk-titles::after { content: ""; display: block; width: 120px; height: 7px; margin: 16px auto 0; border-top: 1px solid #D9B77A; border-bottom: 1px solid #D9B77A; }
+.sk[data-style="tgala"] .sk-body { text-align: center; }
+.sk[data-style="tgala"] .sk-greet { margin-top: 16px; }
+.sk[data-style="tgala"] .sk-greet li { font-family: var(--f-title); font-size: 16px; line-height: 1.75; color: #FBE3E1; margin: 0 0 4px; }
+.sk[data-style="tgala"] .sk-info { background: transparent; border: 0; border-radius: 0; padding: 4px 6px; margin: 22px 0 8px; color: #fff; }
+.sk[data-style="tgala"] .sk-info-r { align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(242, 215, 166, .35); }
+.sk[data-style="tgala"] .sk-info-i { display: none; }
+.sk[data-style="tgala"] .sk-info-t { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sk[data-style="tgala"] .sk-info-t > b { flex: none; font-size: 12px; letter-spacing: .35em; color: #F2D7A6; font-weight: 600; }
+.sk[data-style="tgala"] .sk-info-v { text-align: right; font-size: 17px; color: #fff; }
+.sk[data-style="tgala"] .sk-info-t > small { display: none; }
+.sk[data-style="tgala"] .sk-info-cp { background: transparent; border: 1px solid #E7C98F; color: #FFF3DA; }
+
+/* ---------- 2 가을황금체리나무 ---------- */
+.sk[data-style="tgold"] { background: radial-gradient(ellipse at 70% 12%, #FFE58A 0%, #F7CF4E 45%, #EDB52E 100%); overflow: hidden; }
+.sk[data-style="tgold"]::before { content: ""; position: absolute; z-index: 0; right: -90px; top: -30px; width: 440px; height: 440px; pointer-events: none;
+  background: url(../img/today-tree-autumn.png) center / contain no-repeat; transform-origin: 50% 100%; animation: skTplSway 6s ease-in-out infinite; }
+.sk[data-style="tgold"]::after { content: ""; position: absolute; z-index: 0; inset: 0 0 auto 0; height: 440px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(247, 207, 78, .88) 0%, rgba(247, 207, 78, .55) 55%, rgba(247, 207, 78, .08) 100%); }
+.sk[data-style="tgold"] .sk-wrap { padding-top: 70px; }
+.sk[data-style="tgold"] .sk-hero { display: flex; flex-direction: column; }
+.sk[data-style="tgold"] .sk-titles { order: -1; padding: 0 4px; }
+.sk[data-style="tgold"] .sk-titles::before { content: "🥂 모임 공지"; display: inline-block !important; font: 700 13px/1 var(--f-body); color: #4A3104; background: rgba(255, 255, 255, .72); border: 1px solid rgba(110, 70, 10, .2); border-radius: 999px; padding: 7px 13px; margin: 0 0 14px; }
+.sk[data-style="tgold"] .sk-kick { display: inline-block; font: 700 13px/1 var(--f-body); color: #4A3104; background: rgba(255, 255, 255, .72); border: 1px solid rgba(110, 70, 10, .2); border-radius: 999px; padding: 7px 13px; margin: 0 0 14px; }
+.sk[data-style="tgold"] .sk-title { max-width: 74%; color: #1A1A1A; font-weight: 900; font-size: clamp(29px, 8.4vw, 36px); line-height: 1.22; letter-spacing: -.035em; text-shadow: 0 0 4px rgba(255, 236, 170, .95), 0 0 12px rgba(255, 236, 170, .8); }
+.sk[data-style="tgold"] .sk-photo { border-radius: 20px; overflow: hidden; border: 3px solid #fff; box-shadow: 0 10px 24px -12px rgba(120, 70, 0, .55); }
+.sk[data-style="tgold"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-titles { margin-top: 0 !important; }
+.sk[data-style="tgold"] .sk-titles + .sk-photo, .sk[data-style="tgold"] .sk-hero > .sk-photo { margin-top: 22px; }
+.sk[data-style="tgold"] .sk-greet { max-width: 78%; }
+.sk[data-style="tgold"] .sk-hero + .sk-body .sk-greet, .sk[data-style="tgold"] .sk-greet { position: relative; }
+.sk[data-style="tgold"] .sk-greet li { color: #4A3104; font-size: 16px; font-weight: 500; text-shadow: 0 0 6px rgba(255, 236, 170, .9); }
+.sk[data-style="tgold"] .sk-info { background: linear-gradient(180deg, #fff 70%, #F7F1E2); border: 0; border-radius: 22px; padding: 6px 18px; box-shadow: 0 12px 28px -16px rgba(120, 70, 0, .6); }
+.sk[data-style="tgold"] .sk-info-r { align-items: center; padding: 13px 0; }
+.sk[data-style="tgold"] .sk-info-r + .sk-info-r { border-top: 1px dashed #E8D7AE; }
+.sk[data-style="tgold"] .sk-info-i { width: 38px; height: 38px; border-radius: 50%; background: #FFF1C7; display: grid; place-items: center; font-size: 18px; }
+.sk[data-style="tgold"] .sk-info-t > b { color: #9A6408; font-size: 12.5px; }
+.sk[data-style="tgold"] .sk-info-cp { background: linear-gradient(180deg, #C98A12, #9A6408); }
+
+/* ---------- 3 하늘 풀밭 · 산악회·야외 ---------- */
+.sk[data-style="tarch"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="tarch"] .sk-photo { border-radius: 999px 999px 24px 24px / 60% 60% 24px 24px; overflow: hidden; border: 5px solid rgba(255, 255, 255, .88); box-shadow: 0 16px 30px -18px rgba(30, 58, 85, .6); }
+.sk[data-style="tarch"] .sk-titles { padding: 0 4px; }
+.sk[data-style="tarch"] .sk-titles::before { content: "⛰ TOGETHER"; font: 800 13px/1 var(--f-body); letter-spacing: .2em; color: #1E3A55; margin: 0 0 10px; }
+.sk[data-style="tarch"] .sk-kick { display: block; font: 800 13px/1 var(--f-body); letter-spacing: .12em; color: #1E3A55; margin: 0 0 10px; }
+.sk[data-style="tarch"] .sk-title { color: #16283a; font-weight: 900; font-size: clamp(27px, 7.8vw, 34px); line-height: 1.24; letter-spacing: -.03em; }
+.sk[data-style="tarch"] .sk-greet li { color: #1E3A55; font-size: 16px; font-weight: 500; }
+.sk[data-style="tarch"] .sk-info { background: transparent; border: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.sk[data-style="tarch"] .sk-info-r { flex-direction: column; gap: 4px; padding: 13px 12px; border-radius: 18px; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sk[data-style="tarch"] .sk-info-r[data-k="일시"], .sk[data-style="tarch"] .sk-info-r[data-k="계좌"], .sk[data-style="tarch"] .sk-info-r[data-k="특별당부"], .sk[data-style="tarch"] .sk-info-r[data-k="준비물"] { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+.sk[data-style="tarch"] .sk-info-i { width: auto; font-size: 17px; text-align: left; }
+.sk[data-style="tarch"] .sk-info-t > b { color: #3E6B33; font-size: 12.5px; }
+.sk[data-style="tarch"] .sk-info-v { color: #16283a; font-size: 16px; }
+.sk[data-style="tarch"] .sk-info-cp { background: #3E6B33; align-self: flex-start; }
+
+/* ---------- 4 살구 크림 · 초대장 ---------- */
+.sk[data-style="tinvite"] .sk-wrap { position: relative; padding: 46px 34px 40px; text-align: center; }
+.sk[data-style="tinvite"] .sk-wrap::before { content: ""; position: absolute; inset: 14px; border: 1px solid #B88A5E; border-radius: 18px; pointer-events: none; }
+.sk[data-style="tinvite"] .sk-wrap::after { content: ""; position: absolute; inset: 20px; border: 1px solid rgba(184, 138, 94, .45); border-radius: 14px; pointer-events: none; }
+.sk[data-style="tinvite"] .sk-hero { display: flex; flex-direction: column; align-items: center; }
+.sk[data-style="tinvite"] .sk-hero::before { content: "INVITATION"; order: -2; font: 600 12px/1 var(--f-title); letter-spacing: .55em; color: #8A5A2E; }
+.sk[data-style="tinvite"] .sk-hero::after { content: "✦  ✦  ✦"; order: -1; font-size: 13px; color: #B88A5E; letter-spacing: .3em; margin: 12px 0 14px; }
+.sk[data-style="tinvite"] .sk-photo { width: 62%; border-radius: 50%; overflow: hidden; border: 5px solid #fff; box-shadow: 0 0 0 1px #C9A47E, 0 14px 26px -16px rgba(87, 54, 25, .6); }
+.sk[data-style="tinvite"] .sk-titles { padding: 0; }
+.sk[data-style="tinvite"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-titles { margin-top: 22px !important; }
+.sk[data-style="tinvite"] .sk-kick { display: block; font: 600 14px/1.2 var(--f-title); color: #8A5A2E; letter-spacing: .2em; margin: 0 0 10px; }
+.sk[data-style="tinvite"] .sk-title { color: #2a1d12; font-family: var(--f-title); font-weight: 700; font-size: clamp(25px, 7vw, 31px); line-height: 1.38; letter-spacing: -.01em; }
+.sk[data-style="tinvite"] .sk-greet li { font-family: var(--f-title); color: #573619; font-size: 15.5px; line-height: 1.8; margin: 0 0 2px; }
+.sk[data-style="tinvite"] .sk-info { background: transparent; border: 0; padding: 0; margin: 16px 0 8px; text-align: center; color: #3b2614; }
+.sk[data-style="tinvite"] .sk-info-r { justify-content: center; padding: 5px 0; }
+.sk[data-style="tinvite"] .sk-info-i { display: none; }
+.sk[data-style="tinvite"] .sk-info-t { align-items: center; flex: 0 1 auto; }
+.sk[data-style="tinvite"] .sk-info-t > b { font-family: var(--f-title); color: #B88A5E; font-size: 12px; letter-spacing: .3em; font-weight: 600; }
+.sk[data-style="tinvite"] .sk-info-v { font-family: var(--f-title); font-size: 17px; font-weight: 600; color: #3b2614; }
+.sk[data-style="tinvite"] .sk-info-cp { background: #8A5A2E; }
+
+/* ---------- 5 바다 남색 · 모던 티켓 ---------- */
+.sk[data-style="tticket"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="tticket"] .sk-main { background: #fff; border-radius: 22px; overflow: hidden; color: #13243a; box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .55); }
+.sk[data-style="tticket"] .sk-hero { margin: 0; }
+.sk[data-style="tticket"] .sk-photo { border-radius: 0; }
+.sk[data-style="tticket"] .sk-titles { padding: 18px 20px 0; }
+.sk[data-style="tticket"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-titles { margin-top: 0 !important; }
+.sk[data-style="tticket"] .sk-titles::before { content: "ADMIT ONE"; font: 800 12px/1 var(--f-body); letter-spacing: .3em; color: #B3132B; margin: 0 0 10px; }
+.sk[data-style="tticket"] .sk-kick { display: block; font: 800 12px/1 var(--f-body); letter-spacing: .2em; color: #B3132B; margin: 0 0 10px; }
+.sk[data-style="tticket"] .sk-title { color: #13243a; font-weight: 900; font-size: clamp(25px, 7vw, 30px); line-height: 1.26; letter-spacing: -.03em; text-shadow: none; }
+.sk[data-style="tticket"] .sk-body { padding: 0 20px 20px; }
+.sk[data-style="tticket"] .sk-greet li { color: #4b5b70; font-size: 15.5px; }
+.sk[data-style="tticket"] .sk-info { position: relative; background: transparent; border: 0; border-top: 2px dashed #C9D3E0; border-radius: 0; margin: 16px 0 0; padding: 18px 0 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; color: #13243a; }
+.sk[data-style="tticket"] .sk-info::before, .sk[data-style="tticket"] .sk-info::after { content: ""; position: absolute; top: -14px; width: 26px; height: 26px; border-radius: 50%; background: #30557e; }
+.sk[data-style="tticket"] .sk-info::before { left: -34px; }
+.sk[data-style="tticket"] .sk-info::after { right: -34px; }
+.sk[data-style="tticket"] .sk-info-r { padding: 0; }
+.sk[data-style="tticket"] .sk-info-r[data-k="계좌"], .sk[data-style="tticket"] .sk-info-r[data-k="특별당부"], .sk[data-style="tticket"] .sk-info-r[data-k="준비물"] { grid-column: 1 / -1; }
+.sk[data-style="tticket"] .sk-info-i { display: none; }
+.sk[data-style="tticket"] .sk-info-t > b { color: #7a8aa0; font-size: 11.5px; letter-spacing: .25em; }
+.sk[data-style="tticket"] .sk-info-v { font-size: 16.5px; font-weight: 800; }
+.sk[data-style="tticket"] .sk-info-cp { background: #13243a; padding: 6px 10px; font-size: 13px; }
+.sk[data-style="tticket"] .sk-ro-slot:empty + *, .sk[data-style="tticket"] .sk-body::after { content: ""; display: block; height: 30px; margin-top: 18px; opacity: .85;
+  background: repeating-linear-gradient(90deg, #13243a 0 2px, transparent 2px 4px, #13243a 4px 5px, transparent 5px 9px, #13243a 9px 12px, transparent 12px 14px); }
+
+/* ---------- 6 체리나무 · 크리에이터 레드 ---------- */
+.sk[data-style="tred"] { overflow: hidden; }
+.sk[data-style="tred"]::before { content: ""; position: absolute; z-index: 0; right: -100px; top: -20px; width: 430px; height: 430px; pointer-events: none;
+  background: url(../img/today-tree.png) center / contain no-repeat; opacity: .95; transform-origin: 50% 100%; animation: skTplSway 6s ease-in-out infinite; }
+.sk[data-style="tred"]::after { content: ""; position: absolute; z-index: 0; inset: 0 0 auto 0; height: 400px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(202, 65, 56, .9) 0%, rgba(202, 65, 56, .5) 55%, rgba(202, 65, 56, 0) 100%); }
+.sk[data-style="tred"] .sk-wrap { padding-top: 70px; }
+.sk[data-style="tred"] .sk-hero { display: flex; flex-direction: column; }
+.sk[data-style="tred"] .sk-titles { order: -1; padding: 0 4px; }
+.sk[data-style="tred"] .sk-titles::before { content: "🍒 모임 공지"; font: 700 13px/1 var(--f-body); color: #FFE6E2; letter-spacing: .08em; margin: 0 0 12px; }
+.sk[data-style="tred"] .sk-kick { display: block; font: 700 13px/1 var(--f-body); color: #FFE6E2; margin: 0 0 12px; }
+.sk[data-style="tred"] .sk-title { max-width: 74%; color: #fff; font-weight: 900; font-size: clamp(29px, 8.4vw, 36px); line-height: 1.22; letter-spacing: -.035em; text-shadow: 0 2px 12px rgba(0, 0, 0, .3); }
+.sk[data-style="tred"] .sk-photo { border-radius: 18px; overflow: hidden; margin-top: 24px; border: 4px solid #fff; }
+.sk[data-style="tred"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-titles { margin-top: 0 !important; }
+.sk[data-style="tred"] .sk-greet { max-width: 80%; }
+.sk[data-style="tred"] .sk-greet li { color: #FFE6E2; font-size: 16px; font-weight: 500; }
+.sk[data-style="tred"] .sk-info { background: linear-gradient(180deg, #fff 0%, #fff 70%, #F1F1F1 100%); border: 0; border-radius: 22px; padding: 6px 18px; color: #1a1a1a; box-shadow: 0 12px 26px -14px rgba(110, 20, 18, .55); }
+.sk[data-style="tred"] .sk-info-r { padding: 12px 0; }
+.sk[data-style="tred"] .sk-info-r + .sk-info-r { border-top: 1px solid #f0e3e1; }
+.sk[data-style="tred"] .sk-info-t > b { color: #B83A36; }
+.sk[data-style="tred"] .sk-info-cp { background: #B3132B; }
+
+/* 위에 덮는 그림보다 글·상자가 위로 */
+.sk:is([data-style="tgold"], [data-style="tred"]) .sk-wrap { position: relative; z-index: 1; }
+@keyframes skTplSway { 0%, 100% { transform: rotate(-.8deg); } 50% { transform: rotate(.8deg); } }
+@media (prefers-reduced-motion: reduce) { .sk:is([data-style="tgold"], [data-style="tred"])::before { animation: none; } }
+.sk-thumb:is([data-style="tgold"], [data-style="tred"])::before { animation: none; }
+
+/* 만들기 미리보기: 아직 안 바꾼 예시 칸은 흐리게 · 누르면 바꿔 쓰기 */
+.sk .sk-ex { opacity: .5; }
+.sk .sk-photo.sk-ex { opacity: .72; }
+.sk .sk-photo.sk-ex::before { content: "📷 눌러서 내 사진으로"; position: absolute; z-index: 3; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 700 13px/1.2 var(--f-body, sans-serif); white-space: nowrap; }

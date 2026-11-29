@@ -433,6 +433,27 @@
       list.push(BY_ID[firstId || ids[0]]);
     });
   });
+  // 11-29 대표님: 모임 공지 템플릿 6가지 (캔바처럼 고르면 그 카드가 바로 내 카드) — 모양·색이 다 다름. 갤러리(TWELVE)엔 안 섞이고 모임 공지 템플릿 고르기에서만
+  var TPL = [
+    { n: 1, style: 'tgala', name: '와인 장미', sub: '갈라 디너', font: 'serifkr', img: '/img/ex/party-cheers.jpg',
+      pal: { bg: '#832823', paper: '#ffffff', ink: '#2a1412', accent: '#D9B77A', on: '#FFFFFF', sub: '#FBE3E1', g: ['#832823', '#913A37', '#9E4945', '#AF5C59'] } },
+    { n: 2, style: 'tgold', name: '가을황금체리나무', sub: '싸바 황금빛', font: 'sanskr', img: '/img/ex/maehwa-village.jpg',
+      pal: { bg: '#FFE58A', paper: '#ffffff', ink: '#1A1A1A', accent: '#9A6408', on: '#1A1A1A', sub: '#4A3104', g: ['#FFE58A', '#F7CF4E', '#EDB52E'] } },
+    { n: 3, style: 'tarch', name: '하늘 풀밭', sub: '산악회·야외', font: 'sanskr', img: '/img/ex/wetland-path.jpg',
+      pal: { bg: '#C3D7F1', paper: '#ffffff', ink: '#16283a', accent: '#3E6B33', on: '#1A1A1A', sub: '#1E3A55', g: ['#C3D7F1', '#D5DEE9', '#93B976'] } },
+    { n: 4, style: 'tinvite', name: '살구 크림', sub: '초대장', font: 'serifkr', img: '/img/ex/suncheon-garden.jpg',
+      pal: { bg: '#EFE5DA', paper: '#ffffff', ink: '#2a1d12', accent: '#8A5A2E', on: '#2a1d12', sub: '#573619', g: ['#EFE5DA', '#F1DECB', '#E5D3C1'] } },
+    { n: 5, style: 'tticket', name: '바다 남색', sub: '모던 티켓', font: 'sanskr', img: '/img/ex/suncheon-bay.jpg',
+      pal: { bg: '#3B6C88', paper: '#ffffff', ink: '#13243a', accent: '#B3132B', on: '#FFFFFF', sub: '#D1FDFE', g: ['#3B6C88', '#356389', '#2A4373'] } },
+    { n: 6, style: 'tred', name: '체리나무', sub: '크리에이터 레드', font: 'sanskr', img: '/img/ex/party-table.jpg',
+      pal: { bg: '#CA4138', paper: '#ffffff', ink: '#1a1a1a', accent: '#B3132B', on: '#FFFFFF', sub: '#FFE6E2', g: ['#CA4138', '#C03F3C', '#B83A36'] } }
+  ];
+  TPL.forEach(function (t) {
+    t.id = 'meet-tpl-' + t.n; t.thumb = '/img/tpl/meet-' + t.n + '.jpg';
+    STYLES[t.style] = { label: t.name, title: t.font, mood: 'modern', palettes: [t.pal] };
+    BY_ID[t.id] = { id: t.id, industry: 'meet', name: t.name, colorName: t.sub, style: t.style, font: t.font, mood: 'modern', badge: '', pal: t.pal, colors: colorsFor(t.style, t.pal), tpl: t.n };
+  });
+
   // 예전 디자인 번호 → 같은 업종 1번 (지난 링크가 깨지지 않게만)
   function legacy(id) {
     var m = String(id || '').match(/^([a-z]+)-/);
@@ -527,7 +548,7 @@
     FONTS: FONTS, STYLES: STYLES, INDUSTRIES: INDUSTRIES, GROUPS: GROUPS, ALL_GROUPS: ALL_GROUPS, NOPICK: NOPICK, groupOf: groupOf, MOODS: MOODS,
     isOpen: isOpen, OPEN: OPEN, showAll: showAll,
     get: function (id) { return BY_ID[id] || null; },
-    colorsOf: colorsOf, TWELVE: TWELVE,
+    colorsOf: colorsOf, TWELVE: TWELVE, TPL: TPL,
     list: function (industryId) { return BY_INDUSTRY[industryId] || []; },
     industry: function (id) { return INDUSTRIES.filter(function (x) { return x.id === id; })[0] || null; },
     all: function () { return Object.keys(BY_ID).map(function (k) { return BY_ID[k]; }); },

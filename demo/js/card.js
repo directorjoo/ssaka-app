@@ -348,6 +348,44 @@
           anchor.insertAdjacentElement('beforebegin', bar);
           return bar;
         };
+        // 11-29 23:10 대표님(캡처): 칸을 누르면 그 자리 작은 칸 대신 카드 위에 큰 입력창 — 글씨 크게, 왼쪽부터 차례로 써짐
+        //   예시 글이면 빈 칸에 예시를 흐리게 보여 줌 (그냥 쓰면 바로 내 글). 글씨 −/＋ 는 창 안에
+        var bigEdit = function (o) {
+          var ob = document.querySelector('.sk-big'); if (ob) ob.remove();
+          var wrap = el2('div', 'sk-big'), box = el2('div', 'sk-big-box');
+          var hd = el2('div', 'sk-big-h'); hd.appendChild(h('b', { text: '✏️ ' + o.label }));
+          if (o.fs) {
+            var fsw = el2('span', 'sk-big-fs'); fsw.appendChild(h('small', { text: '카드 글씨' }));
+            [['−', -1], ['＋', 1]].forEach(function (x) {
+              var fb2 = h('button', { type: 'button', text: x[0] });
+              fb2.addEventListener('mousedown', function (m) { m.preventDefault(); });
+              fb2.addEventListener('click', function (m) { m.preventDefault(); m.stopPropagation(); o.fs(x[1]); });
+              fsw.appendChild(fb2);
+            });
+            hd.appendChild(fsw);
+          }
+          var ta = document.createElement('textarea'); ta.className = 'sk-big-ta'; ta.rows = o.multi ? 4 : 2;
+          ta.setAttribute('autocomplete', 'off'); ta.setAttribute('dir', 'ltr');
+          if (o.ex) { ta.value = ''; ta.placeholder = '예시) ' + o.value; } else ta.value = o.value;
+          var tip = el2('div', 'sk-big-tip'); tip.textContent = o.ex ? '예시 글이에요. 그대로 쓰시면 내 글로 바뀌어요.' : (o.multi ? '줄을 바꾸려면 엔터 · 다 쓰면 아래 ✓' : '다 쓰면 아래 ✓ (비우면 그 줄을 빼요)');
+          var bts = el2('div', 'sk-big-bts');
+          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 다 고쳤어요' });
+          bts.appendChild(no); bts.appendChild(ok);
+          box.appendChild(hd); box.appendChild(ta); box.appendChild(tip); box.appendChild(bts); wrap.appendChild(box);
+          var fit = function () { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, o.multi ? 140 : 96) + 'px'; };
+          var shut = function () { wrap.remove(); };
+          var finish = function () { var val = ta.value; shut(); if (o.ex && !val.trim()) return; o.done(val); };
+          ta.addEventListener('input', fit);
+          ta.addEventListener('keydown', function (k) { if (k.key === 'Enter' && !o.multi && !k.isComposing) { k.preventDefault(); finish(); } });
+          ok.addEventListener('mousedown', function (m) { m.preventDefault(); });
+          ok.addEventListener('click', function (m) { m.preventDefault(); finish(); });
+          no.addEventListener('click', function (m) { m.preventDefault(); shut(); });
+          wrap.addEventListener('click', function (m) { if (m.target === wrap) shut(); });
+          document.body.appendChild(wrap); fit();
+          try { ta.focus({ preventScroll: true }); } catch (x) { ta.focus(); }
+          try { var L = ta.value.length; ta.setSelectionRange(L, L); } catch (x) {}
+        };
+        var fsNodes = function (nodes, ix) { return ix == null ? null : function (d) { nodes.forEach(function (n) { var px = parseFloat(getComputedStyle(n).fontSize); if (px) n.style.fontSize = Math.max(10, Math.min(64, px * (d > 0 ? 1.12 : 0.89))).toFixed(1) + 'px'; }); PE('fs', ix, String(d), ''); }; };
         // 사진: 누르면 만들기 화면의 사진 바꾸기·키우기 창
         root.addEventListener('click', function (e) {
           var ph = e.target.closest('.sk-photo');
@@ -385,15 +423,12 @@
             e.preventDefault(); e.stopPropagation();
             var vv = own.querySelector('.sk-info-v'); if (!vv || vv.isContentEditable) return;
             var k = own.dataset.k, sz = Array.prototype.slice.call(own.querySelectorAll('.sk-info-t > b, .sk-info-v, .sk-info-t > small'));
-            var fb = fsBar(own, FIX[k], sz);
-            vv.contentEditable = 'true'; vv.focus();
-            try { var rg0 = document.createRange(); rg0.selectNodeContents(vv); if (!own.classList.contains('sk-ex')) rg0.collapse(false); var sl0 = getSelection(); sl0.removeAllRanges(); sl0.addRange(rg0); } catch (x) {}
-            vv.addEventListener('keydown', function (k2) { if (k2.key === 'Enter') { k2.preventDefault(); vv.blur(); } });
-            vv.addEventListener('blur', function () {
-              if (fb) fb.remove();
-              vv.contentEditable = 'false';
-              PE('info', -1, k, vv.textContent.replace(/\s+/g, ' ').trim());
-            }, { once: true });
+            var isEx = own.classList.contains('sk-ex');
+            bigEdit({ label: k, value: vv.textContent.replace(/\s+/g, ' ').trim(), ex: isEx, fs: fsNodes(sz, FIX[k]), done: function (val) {
+              var tx = val.replace(/\s+/g, ' ').trim();
+              if (tx) { vv.textContent = tx; own.classList.remove('sk-ex'); }
+              PE('info', -1, k, tx);
+            } });
             return;
           }
           // 모임 공지 인사말: 인사말 칸만 고침
@@ -452,25 +487,14 @@
             if (t !== li) part = 'val';
           } else key = t.classList.contains('sk-title') ? 'title' : t.classList.contains('sk-kick') ? 'kick' : 'subtitle';
           e.preventDefault(); e.stopPropagation();
-          var tfb = key === 'title' ? fsBar(t, 0, [t]) : key === 'subtitle' ? fsBar(t, 1, [t]) : null;
-          t.contentEditable = 'true'; t.focus();
-          try { var rg = document.createRange(); rg.selectNodeContents(t); if (!t.classList.contains('sk-ex')) rg.collapse(false); var sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg); } catch (x) {}
-          // 11-26: 제목·부제목은 Enter = 줄바꿈 (다 고치면 ✓ 단추나 바깥 누르기), 다른 곳은 Enter = 끝
-          var multi = key === 'title' || key === 'subtitle';
-          var okB = null;
-          if (multi) { okB = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' }); t.insertAdjacentElement('afterend', okB); okB.addEventListener('mousedown', function (x) { x.preventDefault(); t.blur(); }); }
-          t.addEventListener('keydown', function (k) {
-            if (k.key !== 'Enter') return;
-            k.preventDefault();
-            if (multi) { try { document.execCommand('insertLineBreak'); } catch (x) {} } else t.blur();
-          });
-          t.addEventListener('blur', function () {
-            if (okB) okB.remove();
-            if (tfb) tfb.remove();
-            t.contentEditable = 'false';
-            var txt = multi ? (t.innerText || '').replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{2,}/g, '\n').trim() : t.textContent.replace(/\s+/g, ' ').trim();
+          var multi = key === 'title' || key === 'subtitle'; // 제목·부제목은 엔터 = 줄바꿈
+          var LB = key === 'kick' ? '맨 위 한마디' : key === 'title' ? (card.shopq ? '가게 이름' : card.meet ? '모임 이름' : '제목') : (card.meet ? '일시' : '부제목');
+          var cur = multi ? (t.innerText || '').replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{2,}/g, '\n').trim() : t.textContent.replace(/\s+/g, ' ').trim();
+          bigEdit({ label: LB, value: cur, multi: multi, ex: t.classList.contains('sk-ex'), fs: key === 'title' ? fsNodes([t], 0) : key === 'subtitle' ? fsNodes([t], 1) : null, done: function (val) {
+            var txt = multi ? val.replace(/[ \t\u00a0]+/g, ' ').replace(/ *\n */g, '\n').replace(/\n{2,}/g, '\n').trim() : val.replace(/\s+/g, ' ').trim();
+            t.innerText = txt; if (txt) t.classList.remove('sk-ex');
             PE(key, idx, part, txt);
-          }, { once: true });
+          } });
         }, true);
       }
     } catch (e) {}

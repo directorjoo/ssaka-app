@@ -757,6 +757,8 @@
     // 인쇄 (2026-11-20): A4·A3·A5는 모두 같은 비율(1:√2) → 한 장으로 세 크기 모두. 그릴 땐 1080 기준, 저장은 300dpi(2480×3508)로 키워서
     { id: 'a4', w: 1080, h: 1527, label: '인쇄 A4 세로', places: ['전단지·포스터 (A4·A3·A5)', '매장 안내문·게시판'], print: { mm: [210, 297], px: [2480, 3508] } }
   ];
+  // 11-29 대표님: 카톡채널 소식은 세로 3:4 — 카톡채널을 고를 때만 그림 (다른 '모든 크기' 묶음엔 안 넣음)
+  var SNS_EXTRA = [{ id: 'p34', w: 1080, h: 1440, label: '세로 3:4', places: ['카톡 채널 소식'] }];
   var TYPE_HEAD = { shop: '오늘의 안내', profile: 'PROFILE', club: '모임 안내', greet: '마음을 전해요', safe: '안심 카드' };
   function famStack(design) { var F = global.SsakaDesigns && SsakaDesigns.FONTS; return (F && F[design.font] && F[design.font].stack) || FONT; }
 
@@ -901,7 +903,7 @@
       if (D.tree) treeArt(ctx, pw + (W - pw) * 0.65, H * 0.38, (W - pw) * 1.6);
       y = tBlock(ctx, D.head, { x: tx, y: y, w: tw, size: 28 * u, min: 20 * u, fam: FONT, weight: 700, color: sub, lines: 1 }) + 12 * u;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 72 * u, min: 40 * u, fam: fam, weight: 900, color: ink, lines: 2, lh: 1.14, shadow: shadow }) + 12 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: sub, lines: 1 }) + 22 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: sub, lines: 2 }) + 22 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: sub, lines: 1 }) + 22 * u;
       var bh = H - y - (fl.length ? 100 * u : 50 * u);
       if (D.items.length && bh > 90 * u) { glass(tx - 18 * u, y, tw + 36 * u, bh); iList(ctx, D.items, { x: tx + 10 * u, y: y + 18 * u, w: tw - 20 * u, h: bh - 36 * u, fs: 30 * u, min: 22 * u, color: ink, pcolor: ink, sep: line, gap: 1.75 }); }
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - 74 * u, w: tw, size: 30 * u, min: 22 * u, fam: FONT, weight: 700, color: ink, lines: 1 });
@@ -911,12 +913,12 @@
     pic(ctx, D.main, 0, 0, W, phH, D, { fill: dark ? 'rgba(255,255,255,.08)' : 'rgba(0,0,0,.05)', fam: fam });
     fadeOver(0, phH * 0.55, 0, phH); ctx.fillRect(0, phH * 0.55, W, phH * 0.45 + 2);
     var x = 64 * u, w = W - 128 * u, T = { x: x, w: w, size: (g.tall ? 104 : 88) * u, min: 48 * u, fam: fam, weight: 900, color: ink, lines: 2, lh: 1.14, shadow: shadow };
-    var th = tBlock(ctx, D.title, Object.assign({ dry: 1, y: 0 }, T)), hh = 44 * u, shh = D.sub ? 50 * u : 0;
+    var th = tBlock(ctx, D.title, Object.assign({ dry: 1, y: 0 }, T)), hh = 44 * u, shh = (D.sub ? 50 * u : 0) + (D.say ? 80 * u : 0);
     var yy = Math.max(sf.top + 40 * u, phH - th - hh - shh * 0.4 - 10 * u);
     if (D.tree) treeArt(ctx, W * 0.65, yy + hh + th * 0.5, W * 1.6); // 제목 뒤 가운데~오른쪽에 크게
     yy = tBlock(ctx, D.head, { x: x, y: yy, w: w, size: 32 * u, min: 22 * u, fam: FONT, weight: 700, color: sub, lines: 1 }) + 12 * u;
     yy = tBlock(ctx, D.title, Object.assign({ y: yy }, T)) + 14 * u;
-    if (D.sub) yy = tBlock(ctx, D.sub, { x: x, y: yy, w: w, size: 32 * u, min: 22 * u, fam: FONT, weight: 600, color: sub, lines: 1 }) + 28 * u;
+    if (D.say) yy = tBlock(ctx, D.say, { x: x, y: yy, w: w, size: 32 * u, min: 22 * u, fam: FONT, weight: 500, color: sub, lines: 2 }) + 28 * u; if (D.sub) yy = tBlock(ctx, D.sub, { x: x, y: yy, w: w, size: 32 * u, min: 22 * u, fam: FONT, weight: 600, color: sub, lines: 1 }) + 28 * u;
     var end = sf.bot - (fl.length ? 110 * u : 50 * u), bh2 = end - yy;
     if (D.items.length && bh2 > 100 * u) { glass(x - 14 * u, yy, w + 28 * u, bh2); iList(ctx, D.items, { x: x + 18 * u, y: yy + 22 * u, w: w - 36 * u, h: bh2 - 44 * u, fs: (g.tall ? 38 : 34) * u, min: 24 * u, color: ink, pcolor: ink, sep: line, gap: 1.75 }); }
     if (fl.length) {
@@ -944,7 +946,7 @@
       var tx = px + pw + 70 * u, tw = W - tx - 70 * u, y = skyH + 10 * u;
       ctx.fillStyle = P.accentLine; ctx.fillRect(tx + tw / 2 - 24 * u, y, 48 * u, 3 * u); y += 22 * u;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 76 * u, min: 40 * u, fam: fam, color: P.onBg, align: 'center', lines: 2 }) + 10 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 26 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 14 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 26 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 14 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 26 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 14 * u;
       var fl = foot(D);
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: H - y - (fl.length ? 70 * u : 30 * u), fs: 30 * u, min: 22 * u, fam: fam, color: P.onBg, align: 'center', gap: 1.7 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - 60 * u, w: tw, size: 30 * u, min: 22 * u, fam: FONT, color: P.accentLine, align: 'center', lines: 1 });
@@ -953,7 +955,7 @@
     var y2 = skyH + 24 * u;
     ctx.fillStyle = P.accentLine; ctx.fillRect(W / 2 - 26 * u, y2, 52 * u, 3 * u); y2 += 26 * u;
     y2 = tBlock(ctx, D.title, { x: 80 * u, y: y2, w: W - 160 * u, size: (g.tall ? 104 : 92) * u, min: 50 * u, fam: fam, color: P.onBg, align: 'center', lines: 2 }) + 10 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: 90 * u, y: y2, w: W - 180 * u, size: 30 * u, min: 22 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 24 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: 90 * u, y: y2, w: W - 180 * u, size: 30 * u, min: 22 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 24 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: 90 * u, y: y2, w: W - 180 * u, size: 30 * u, min: 22 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 24 * u;
     var fl2 = foot(D), bottom = sf.bot - (fl2.length ? 90 * u : 40 * u);
     var phH = (bottom - y2) * (D.pf ? 0.8 : g.sq ? 0.62 : g.tall ? 0.52 : 0.58), phW = Math.min(W * (D.pf ? 0.8 : 0.62), phH * (D.pf ? 1.05 : 0.82));
     pic(ctx, D.main, (W - phW) / 2, y2, phW, phH, D, { shape: 'arch', stroke: P.accentLine, sw: 3 * u, pad: 10 * u, fill: P.paper, fam: fam });
@@ -966,9 +968,10 @@
     var g = geo(W, H), u = g.u, fam = D.fam, sf = safeY(W, H);
     ctx.fillStyle = P.bg; ctx.fillRect(0, 0, W, H);
     var bx = 56 * u, br = 64 * u, by = sf.top, TT = { x: bx, y: by + 34 * u, w: W - bx * 2 - br * 2.4, size: (g.land ? 64 : 76) * u, min: 40 * u, fam: fam, weight: 900, color: P.onAccent, lines: 2, lh: 1.1 };
-    var bandH = Math.max((g.land ? 150 : 210) * u, tBlock(ctx, D.title, Object.assign({ dry: 1 }, TT)) - by + (D.sub ? 70 : 34) * u);
+    var bandH = Math.max((g.land ? 150 : 210) * u, tBlock(ctx, D.title, Object.assign({ dry: 1 }, TT)) - by + (D.sub ? 70 : 34) * u + (D.say ? 76 * u : 0));
     ctx.fillStyle = P.accent; ctx.fillRect(0, 0, W, by + bandH);
     var ty = tBlock(ctx, D.title, TT);
+    if (D.say) ty = tBlock(ctx, D.say, { x: bx, y: ty + 18 * u, w: W - bx * 2 - br * 2.4, size: 26 * u, min: 20 * u, fam: FONT, weight: 500, color: P.onAccent, lines: 2 }) - 8 * u; // 11-29 한마디
     if (D.sub) tBlock(ctx, D.sub, { x: bx, y: ty + 18 * u, w: W - bx * 2 - br * 2.4, size: 26 * u, min: 20 * u, fam: FONT, weight: 600, color: P.onAccent, lines: 1 });
     if (D.badge) {
       var cx = W - bx - br, cy = by + bandH / 2;
@@ -1008,7 +1011,7 @@
       var tw = W - pw - m * 2, y = m;
       ctx.fillStyle = P.onBg; ctx.fillRect(m, y, 40 * u, 3 * u); y += 36 * u;
       y = tBlock(ctx, D.title, { x: m, y: y, w: tw, size: 64 * u, min: 36 * u, fam: fam, weight: 500, color: P.onBg, lines: 2 }) + 10 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: m, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 400, color: P.subBg, lines: 1 }) + 30 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: m, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 30 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: m, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 400, color: P.subBg, lines: 1 }) + 30 * u;
       y = iList(ctx, D.items, { x: m, y: y, w: tw, h: H - y - (fl.length ? 90 * u : m), fs: 26 * u, min: 20 * u, weight: 400, pw: 500, color: P.onBg, sep: 'rgba(127,127,127,.2)', gap: 2 });
       if (fl.length) tBlock(ctx, fl[0], { x: m, y: H - m - 20 * u, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, lines: 1 });
       return;
@@ -1016,7 +1019,7 @@
     var y2 = sf.top + m;
     ctx.fillStyle = P.onBg; ctx.fillRect(m, y2, 48 * u, 3 * u); y2 += 40 * u;
     y2 = tBlock(ctx, D.title, { x: m, y: y2, w: W - m * 2, size: (g.tall ? 84 : 72) * u, min: 40 * u, fam: fam, weight: 500, color: P.onBg, lines: 2 }) + 12 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 400, color: P.subBg, lines: 1 }) + 36 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 36 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 400, color: P.subBg, lines: 1 }) + 36 * u;
     var bottom = sf.bot - m - (fl.length ? 50 * u : 0), phH = (bottom - y2) * (D.pf ? 0.76 : 0.55);
     pic(ctx, D.main, m, y2, W - m * 2, phH, D, { fill: P.paper, mono: 'rgba(127,127,127,.3)', fam: fam });
     y2 += phH + 40 * u;
@@ -1040,7 +1043,7 @@
       var tx = px + pw + 60 * u, tw = W - tx - m, y = m;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw - 110 * u, size: 70 * u, min: 38 * u, fam: fam, weight: 900, color: P.onBg, lines: 2 }) + 8 * u;
       seal(W - m - 90 * u, m, 90 * u);
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 20 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 20 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 20 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: H - y - (fl.length ? 90 * u : m), fs: 28 * u, min: 20 * u, fam: fam, color: P.onBg, lead: 'rgba(60,50,40,.5)', bullet: function (c, x, yy, fs) { c.fillStyle = P.accent; c.fillRect(x, yy + fs * 0.4, fs * 0.3, fs * 0.3); }, gap: 1.8 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - m - 20 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, color: P.onBg, lines: 1 });
       return;
@@ -1048,7 +1051,7 @@
     var y2 = sf.top + m * 1.2, sz = (g.tall ? 120 : 104) * u;
     seal(W - m - sz - 10 * u, y2 - 10 * u, sz);
     y2 = tBlock(ctx, D.title, { x: m * 1.3, y: y2, w: W - m * 2.6 - sz, size: (g.tall ? 96 : 84) * u, min: 44 * u, fam: fam, weight: 900, color: P.onBg, lines: 2 }) + 8 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m * 1.3, y: y2, w: W - m * 2.6 - sz, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 30 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m * 1.3, y: y2, w: W - m * 2.6 - sz, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 30 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m * 1.3, y: y2, w: W - m * 2.6 - sz, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 30 * u;
     y2 = Math.max(y2, sf.top + m * 1.2 + sz + 30 * u);
     var bottom = sf.bot - m * 1.2 - (fl.length ? 60 * u : 0), phH = (bottom - y2) * (D.pf ? 0.74 : 0.56);
     pic(ctx, D.main, m * 1.3, y2, W - m * 2.6, phH, D, { stroke: P.onBg, sw: 6 * u, pad: 12 * u, fill: P.paper, fam: fam });
@@ -1070,7 +1073,7 @@
       var pw = ch - pad * 2; pic(ctx, D.main, cx + pad, cy + pad, Math.min(pw, cw * 0.42), pw, D, { shape: 'round', r: 36 * u, fill: P.c1, fam: fam });
       var tx = cx + pad * 2 + Math.min(pw, cw * 0.42), tw = cx + cw - pad - tx, y = cy + pad + 6 * u;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 60 * u, min: 34 * u, fam: fam, weight: 900, color: P.ink, lines: 2 }) + 6 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.sub, lines: 1 }) + 18 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.sub, lines: 2 }) + 18 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.sub, lines: 1 }) + 18 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: cy + ch - pad - y - (fl.length ? 50 * u : 0), fs: 28 * u, min: 20 * u, color: P.ink, pcolor: P.accent, bullet: pill, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: cy + ch - pad - 34 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 800, color: P.accent, lines: 1 });
       return;
@@ -1079,7 +1082,7 @@
     pic(ctx, D.main, cx + pad, cy + pad, cw - pad * 2, phH, D, { shape: 'round', r: 36 * u, fill: P.c1, fam: fam });
     var y2 = cy + pad + phH + 30 * u;
     y2 = tBlock(ctx, D.title, { x: cx + pad, y: y2, w: cw - pad * 2, size: (g.tall ? 86 : 72) * u, min: 38 * u, fam: fam, weight: 900, color: P.ink, align: 'center', lines: 2 }) + 6 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: cx + pad, y: y2, w: cw - pad * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.sub, align: 'center', lines: 1 }) + 20 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: cx + pad, y: y2, w: cw - pad * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.sub, align: 'center', lines: 2 }) + 20 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: cx + pad, y: y2, w: cw - pad * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.sub, align: 'center', lines: 1 }) + 20 * u;
     iList(ctx, D.items, { x: cx + pad * 1.5, y: y2, w: cw - pad * 3, h: bottom - y2, fs: (g.tall ? 34 : 29) * u, min: 20 * u, color: P.ink, pcolor: P.accent, bullet: pill, gap: 1.75 });
     if (fl.length) { var fw = cw - pad * 4; ctx.fillStyle = P.accent; round(ctx, cx + pad * 2, cy + ch - pad - 56 * u, fw, 56 * u, 28 * u); ctx.fill(); tBlock(ctx, fl.join(' · '), { x: cx + pad * 2 + 20 * u, y: cy + ch - pad - 46 * u, w: fw - 40 * u, size: 28 * u, min: 18 * u, fam: FONT, weight: 800, color: P.onAccent, align: 'center', lines: 1 }); }
   };
@@ -1094,7 +1097,7 @@
       pic(ctx, D.main, px, py, pw, ph, D, { shape: 'oval', stroke: gl, sw: 3 * u, pad: 12 * u, fill: P.paper, mono: gl, fam: fam });
       var tx = px + pw + 80 * u, tw = W - tx - 110 * u, y = 110 * u;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 70 * u, min: 38 * u, fam: fam, weight: 900, color: gl, align: 'center', lines: 2 }) + 8 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 16 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 16 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 16 * u;
       diamond(ctx, tx + tw / 2, y + 8 * u, tw / 2 - 20 * u, gl); y += 34 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: H - y - (fl.length ? 110 * u : 90 * u), fs: 28 * u, min: 20 * u, fam: fam, color: P.onBg, pcolor: gl, lead: gl, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - 100 * u, w: tw, size: 28 * u, min: 18 * u, fam: FONT, weight: 700, color: P.onBg, align: 'center', lines: 1 });
@@ -1105,7 +1108,7 @@
     pic(ctx, D.main, (W - phW) / 2, y2, phW, phH, D, { shape: 'oval', stroke: gl, sw: 3 * u, pad: 14 * u, fill: P.paper, mono: gl, fam: fam });
     y2 += phH + 46 * u;
     y2 = tBlock(ctx, D.title, { x: 120 * u, y: y2, w: W - 240 * u, size: (g.tall ? 92 : 80) * u, min: 42 * u, fam: fam, weight: 900, color: gl, align: 'center', lines: 2 }) + 8 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: 120 * u, y: y2, w: W - 240 * u, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 16 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: 120 * u, y: y2, w: W - 240 * u, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 16 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: 120 * u, y: y2, w: W - 240 * u, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 16 * u;
     diamond(ctx, W / 2, y2 + 10 * u, W / 2 - 170 * u, gl); y2 += 44 * u;
     iList(ctx, D.items, { x: 140 * u, y: y2, w: W - 280 * u, h: bottom - y2, fs: (g.tall ? 36 : 30) * u, min: 20 * u, fam: fam, color: P.onBg, pcolor: gl, lead: gl, gap: 1.75 });
     if (fl.length) tBlock(ctx, fl.join('  ·  '), { x: 120 * u, y: sf.bot - 130 * u, w: W - 240 * u, size: 30 * u, min: 20 * u, fam: FONT, weight: 700, color: P.onBg, align: 'center', lines: 1 });
@@ -1121,7 +1124,7 @@
       var tw = W * 0.5, y = m;
       ctx.fillStyle = P.accent; ctx.fillRect(m, y, 10 * u, 90 * u);
       y = tBlock(ctx, D.title, { x: m + 30 * u, y: y - 4 * u, w: tw - 30 * u, size: 80 * u, min: 40 * u, fam: fam, weight: 900, color: P.onBg, lines: 2, lh: 1.08 }) + 10 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: m + 30 * u, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 22 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: m + 30 * u, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 22 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: m + 30 * u, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 22 * u;
       y = iList(ctx, D.items, { x: m, y: y, w: tw, h: H - y - (fl.length ? 80 * u : m), fs: 28 * u, min: 20 * u, color: P.onBg, pcolor: P.accentLine, bullet: num, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: m, y: H - m - 20 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 800, color: P.accentLine, lines: 1 });
       return;
@@ -1133,7 +1136,7 @@
     var y2 = phH - tBlock(ctx, D.title, Object.assign({ dry: 1 }, TT)) - 10 * u; TT.y = y2;
     ctx.fillStyle = P.accent; ctx.fillRect(m, y2 - 30 * u, 120 * u, 10 * u);
     y2 = tBlock(ctx, D.title, TT) + 10 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 26 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 26 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 26 * u;
     var bottom = sf.bot - m - (fl.length ? 56 * u : 0);
     iList(ctx, D.items, { x: m, y: y2, w: W - m * 2, h: bottom - y2, fs: (g.tall ? 36 : 30) * u, min: 20 * u, color: P.onBg, pcolor: P.accentLine, bullet: num, sep: 'rgba(255,255,255,.1)', gap: 1.75 });
     if (fl.length) tBlock(ctx, fl.join('   '), { x: m, y: sf.bot - m - 34 * u, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 800, color: P.accentLine, lines: 1 });
@@ -1156,7 +1159,7 @@
       var tx = m * 2 + pw, tw = W - tx - m; panel(tx, m, tw, ph);
       var y = m + 40 * u;
       y = tBlock(ctx, D.title, { x: tx + 40 * u, y: y, w: tw - 80 * u, size: 62 * u, min: 34 * u, fam: fam, weight: 800, color: tc, lines: 2 }) + 6 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx + 40 * u, y: y, w: tw - 80 * u, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: sc, lines: 1 }) + 18 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx + 40 * u, y: y, w: tw - 80 * u, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: sc, lines: 2 }) + 18 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx + 40 * u, y: y, w: tw - 80 * u, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: sc, lines: 1 }) + 18 * u;
       y = iList(ctx, D.items, { x: tx + 40 * u, y: y, w: tw - 80 * u, h: m + ph - y - (fl.length ? 70 * u : 30 * u), fs: 28 * u, min: 20 * u, color: tc, pcolor: dark ? P.accentLine : P.accent, bullet: dot, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx + 40 * u, y: m + ph - 60 * u, w: tw - 80 * u, size: 26 * u, min: 18 * u, fam: FONT, weight: 800, color: tc, lines: 1 });
       return;
@@ -1167,7 +1170,7 @@
     var py = top + phH + 36 * u, pH = sf.bot - m - py; panel(m, py, W - m * 2, pH);
     var y2 = py + 40 * u, ix = m + 44 * u, iw = W - m * 2 - 88 * u;
     y2 = tBlock(ctx, D.title, { x: ix, y: y2, w: iw, size: (g.tall ? 84 : 70) * u, min: 38 * u, fam: fam, weight: 800, color: tc, lines: 2 }) + 6 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: ix, y: y2, w: iw, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: sc, lines: 1 }) + 18 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: ix, y: y2, w: iw, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: sc, lines: 2 }) + 18 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: ix, y: y2, w: iw, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: sc, lines: 1 }) + 18 * u;
     iList(ctx, D.items, { x: ix, y: y2, w: iw, h: py + pH - y2 - (fl.length ? 80 * u : 30 * u), fs: (g.tall ? 34 : 29) * u, min: 20 * u, color: tc, pcolor: dark ? P.accentLine : P.accent, bullet: dot, gap: 1.75 });
     if (fl.length) tBlock(ctx, fl.join('  ·  '), { x: ix, y: py + pH - 64 * u, w: iw, size: 28 * u, min: 18 * u, fam: FONT, weight: 800, color: tc, lines: 1 });
   };
@@ -1192,14 +1195,14 @@
       box(m, top, pw, ph); star(m + pw - 20 * u, top + 30 * u, 70 * u, hot);
       var tx = m + pw + 60 * u, tw = W - tx - m, y = top;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 74 * u, min: 38 * u, fam: fam, weight: 400, color: ink, shadow: P.accent, lines: 2, lh: 1.1 }) + 8 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 800, color: P.sub, lines: 1 }) + 16 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.sub, lines: 2 }) + 16 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 800, color: P.sub, lines: 1 }) + 16 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: top + ph - y - (fl.length ? 50 * u : 0), fs: 28 * u, min: 20 * u, color: ink, pcolor: P.accent, bullet: sq, gap: 1.7 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: top + ph - 36 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 900, color: ink, lines: 1 });
       return;
     }
     var y2 = sf.top + cs + 40 * u;
     y2 = tBlock(ctx, D.title, { x: m, y: y2, w: W - m * 2, size: (g.tall ? 120 : 104) * u, min: 50 * u, fam: fam, weight: 400, color: ink, shadow: P.accent, lines: 2, lh: 1.08, align: 'center' }) + 6 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 800, color: P.sub, lines: 1, align: 'center' }) + 26 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 500, color: P.sub, lines: 2, align: 'center' }) + 26 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 800, color: P.sub, lines: 1, align: 'center' }) + 26 * u;
     var bottom = sf.bot - cs - 30 * u - (fl.length ? 60 * u : 0), phH = (bottom - y2) * (D.pf ? 0.74 : g.sq ? 0.55 : 0.52);
     box(m, y2, W - m * 2 - 14 * u, phH); star(W - m - 60 * u, y2 + 20 * u, (g.sq ? 74 : 90) * u, hot);
     y2 += phH + 44 * u;
@@ -1217,7 +1220,7 @@
       var ph = H - m * 2, pw = Math.min(W * 0.42, ph * 1.05); glowBox(m, m, pw, ph);
       var tx = m * 2 + pw, tw = W - tx - m, y = m;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 74 * u, min: 38 * u, fam: fam, weight: 900, color: '#ffffff', glow: P.accent, lines: 2 }) + 8 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 700, color: P.c1, glow: P.c1, lines: 1 }) + 18 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 500, color: P.c1, glow: P.c1, lines: 2 }) + 18 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 700, color: P.c1, glow: P.c1, lines: 1 }) + 18 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: H - m - y - (fl.length ? 50 * u : 0), fs: 28 * u, min: 20 * u, color: '#ffffff', pcolor: P.c2, bullet: bar, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - m - 36 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 800, color: P.c1, glow: P.c1, lines: 1 });
       return;
@@ -1226,7 +1229,7 @@
     var bottom = sf.bot - m - (fl.length ? 60 * u : 0), phH = (bottom - y2) * (D.pf ? 0.62 : g.sq ? 0.46 : 0.45);
     glowBox(m, y2, W - m * 2, phH); y2 += phH + 40 * u;
     y2 = tBlock(ctx, D.title, { x: m, y: y2, w: W - m * 2, size: (g.tall ? 112 : 96) * u, min: 46 * u, fam: fam, weight: 900, color: '#ffffff', glow: P.accent, lines: 2, align: 'center' }) + 4 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 700, color: P.c1, glow: P.c1, lines: 1, align: 'center' }) + 24 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 500, color: P.c1, glow: P.c1, lines: 2, align: 'center' }) + 24 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 700, color: P.c1, glow: P.c1, lines: 1, align: 'center' }) + 24 * u;
     iList(ctx, D.items, { x: m + 20 * u, y: y2, w: W - m * 2 - 40 * u, h: bottom - y2, fs: (g.tall ? 36 : 30) * u, min: 20 * u, color: '#ffffff', pcolor: P.c2, bullet: bar, gap: 1.75 });
     if (fl.length) tBlock(ctx, fl.join('  ·  '), { x: m, y: sf.bot - m - 40 * u, w: W - m * 2, size: 32 * u, min: 20 * u, fam: FONT, weight: 800, color: P.c1, glow: P.c1, lines: 1, align: 'center' });
   };
@@ -1245,7 +1248,7 @@
       pic(ctx, D.main, m, top, pw, ph, D, { stroke: P.accentLine, sw: 2 * u, pad: 10 * u, fill: P.paper, fam: fam });
       var tx = m + pw + 60 * u, tw = W - tx - m, y = top;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 66 * u, min: 36 * u, fam: fam, weight: 600, color: P.onBg, align: 'center', lines: 2 }) + 4 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 22 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 12 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 22 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 12 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 22 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 12 * u;
       y = head(tx, y, tw);
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: sf.bot - m - y - (fl.length ? 40 * u : 0), fs: 26 * u, min: 18 * u, fam: fam, color: P.onBg, pcolor: P.accentLine, lead: P.accentLine, gap: 1.7 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: sf.bot - m - 30 * u, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 700, color: P.onBg, align: 'center', lines: 1 });
@@ -1253,7 +1256,7 @@
     }
     var y2 = top;
     y2 = tBlock(ctx, D.title, { x: m, y: y2, w: W - m * 2, size: (g.tall ? 96 : 82) * u, min: 42 * u, fam: fam, weight: 600, color: P.onBg, align: 'center', lines: 2 }) + 4 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 22 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, align: 'center', lines: 2 }) + 22 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, align: 'center', lines: 1 }) + 22 * u;
     var bottom = sf.bot - m - (fl.length ? 50 * u : 0), phH = (bottom - y2) * (D.pf ? 0.68 : 0.46), phW = Math.min(W - m * 2.4, phH * (D.pf ? 1.5 : 1.25));
     pic(ctx, D.main, (W - phW) / 2, y2, phW, phH, D, { stroke: P.accentLine, sw: 2 * u, pad: 12 * u, fill: P.paper, fam: fam });
     y2 += phH + 34 * u; y2 = head(m, y2, W - m * 2);
@@ -1271,7 +1274,7 @@
       blobs(pw, 0, W - pw, H);
       var tx = pw + m, tw = W - tx - m, y = m;
       y = tBlock(ctx, D.title, { x: tx, y: y, w: tw, size: 66 * u, min: 36 * u, fam: fam, weight: 800, color: P.onBg, lines: 2 }) + 6 * u;
-      if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 20 * u;
+      if (D.say) y = tBlock(ctx, D.say, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 20 * u; if (D.sub) y = tBlock(ctx, D.sub, { x: tx, y: y, w: tw, size: 24 * u, min: 18 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 20 * u;
       y = iList(ctx, D.items, { x: tx, y: y, w: tw, h: H - m - y - (fl.length ? 50 * u : 0), fs: 28 * u, min: 20 * u, color: P.onBg, pcolor: P.accentLine, bullet: leaf, gap: 1.75 });
       if (fl.length) tBlock(ctx, fl[0], { x: tx, y: H - m - 34 * u, w: tw, size: 26 * u, min: 18 * u, fam: FONT, weight: 800, color: P.accentLine, lines: 1 });
       return;
@@ -1282,7 +1285,7 @@
     blobs(0, phH, W, H - phH);
     var y2 = phH + 10 * u;
     y2 = tBlock(ctx, D.title, { x: m, y: y2, w: W - m * 2, size: (g.tall ? 96 : 82) * u, min: 42 * u, fam: fam, weight: 800, color: P.onBg, lines: 2 }) + 6 * u;
-    if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 24 * u;
+    if (D.say) y2 = tBlock(ctx, D.say, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 500, color: P.subBg, lines: 2 }) + 24 * u; if (D.sub) y2 = tBlock(ctx, D.sub, { x: m, y: y2, w: W - m * 2, size: 28 * u, min: 20 * u, fam: FONT, weight: 600, color: P.subBg, lines: 1 }) + 24 * u;
     var bottom = sf.bot - m - (fl.length ? 56 * u : 0);
     iList(ctx, D.items, { x: m, y: y2, w: W - m * 2, h: bottom - y2, fs: (g.tall ? 36 : 30) * u, min: 20 * u, color: P.onBg, pcolor: P.accentLine, bullet: leaf, gap: 1.75 });
     if (fl.length) tBlock(ctx, fl.join('   '), { x: m, y: sf.bot - m - 36 * u, w: W - m * 2, size: 30 * u, min: 20 * u, fam: FONT, weight: 800, color: P.accentLine, lines: 1 });
@@ -1290,9 +1293,9 @@
   LAYS.safe = LAYS.mdark;
 
   // 크기마다 사진에 넣을 줄 수 (넘치면 앞에서부터 이만큼 + "외 N가지")
-  var SNS_CAP = { sq: 4, p45: 6, story: 9, k43: 5, yt: 4, link: 3, a4: 10 };
+  var SNS_CAP = { sq: 4, p45: 6, p34: 5, story: 9, k43: 5, yt: 4, link: 3, a4: 10 };
   // 사진이 있는 인스타·피드(정사각 1:1·세로 4:5)는 사진이 주인공 — 메뉴는 대표 몇 개만 크게
-  var SNS_CAP_PHOTO = { sq: 2, p45: 3 };
+  var SNS_CAP_PHOTO = { sq: 2, p45: 3, p34: 3 };
   function snsPlan(card, opts, sizeId, pf) {
     var fromMenu = !!(card.reserve && card.reserve.menu && card.reserve.menu.length) || !!(opts && opts.menu && opts.menu.length);
     var B = bodyItems(card.body), items = frameMenu(card, opts).map(function (m) { return { n: m.n, p: m.p }; });
@@ -1316,11 +1319,19 @@
     if (/^02/.test(d)) return d.replace(/^(02)(\d{3,4})(\d{4})$/, '$1-$2-$3');
     return d.replace(/^(\d{3})(\d{3,4})(\d{4})$/, '$1-$2-$3');
   }
+  function sayLine(card) {
+    if (card.template !== 'shop') return ''; // 영업장 카드만 (모임·청첩장 등 다른 카드 그림은 그대로)
+    var g = Array.isArray(card.greet) ? card.greet : card.greet ? [card.greet] : [];
+    var t = g.map(function (x) { return String(x || '').trim(); }).filter(Boolean).join(' ');
+    return t.length > 60 ? t.slice(0, 59) + '…' : t;
+  }
   function snsData(card, design, opts, imgs, sizeId) {
     var pf = !!imgs[0] && !!SNS_CAP_PHOTO[sizeId], pl = snsPlan(card, opts, sizeId, pf);
     var title = String(card.title || '').trim() || '싸바';
     return {
       title: title, sub: String(card.subtitle || '').trim(), items: pl.items, tag: pl.tag,
+      // 11-29 대표님: 사진용 그림에 '한마디'(인사말 칸)도 — 제목 아래, 영업시간 위
+      say: sayLine(card),
       phone: telFmt(card.contact && card.contact.phone || ''), addr: frameAddr(card) || (card.place && card.place.name) || '',
       head: IND_HEAD[opts.industry] || pl.head || String(design.badge || '').replace(/\n/g, ' ') || TYPE_HEAD[card.template] || '안내', badge: design.badge || '',
       pf: pf, imgs: imgs, main: imgs[0] || null, ip: card.image ? card.ip : null, fam: famStack(design)
@@ -1349,7 +1360,7 @@
     }).then(function (imgs) {
       imgs = imgs.map(function (im) { return usable(im) ? im : null; });
       if (!card.image) imgs.unshift(null);
-      var sizes = SNS_SIZES.filter(function (s) { return !opts.sizes || opts.sizes.indexOf(s.id) >= 0; });
+      var sizes = opts.sizes ? SNS_SIZES.concat(SNS_EXTRA).filter(function (s) { return opts.sizes.indexOf(s.id) >= 0; }) : SNS_SIZES;
       var base = String(card.title || '싸바').replace(/[\\/:*?"<>|\s]+/g, '').slice(0, 16), dn = design.name.replace(/[·\s]/g, '');
       var list = sizes.map(function (sz) { return { name: base + '-' + dn + '-' + sz.places[0].replace(/[·\s]/g, '') + '-' + sz.w + 'x' + sz.h, label: sz.label + ' · ' + sz.places.join(' · '), places: sz.places, size: sz, c: drawSns(card, design, opts, imgs, sz) }; });
       return Promise.all(list.map(function (x) { return toBlob(x.c); })).then(function (blobs) {
@@ -1404,7 +1415,7 @@
   }
   function buildSlides(card, design, opts, sizeId) {
     opts = opts || {};
-    var size = SNS_SIZES.filter(function (s) { return s.id === sizeId; })[0] || SNS_SIZES[0], pics = opts.pics || {};
+    var size = SNS_SIZES.concat(SNS_EXTRA).filter(function (s) { return s.id === sizeId; })[0] || SNS_SIZES[0], pics = opts.pics || {};
     var srcs = [card.image].concat(card.gallery || []).filter(Boolean);
     srcs = srcs.filter(function (s, i) { return srcs.indexOf(s) === i; }).slice(1, 9); // 대표 사진은 첫 장에 이미 있음
     var info = !!((card.contact && card.contact.phone) || frameAddr(card));

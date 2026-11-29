@@ -169,10 +169,10 @@
     .tcard:focus-visible { outline: 3px solid #2f6bff; outline-offset: 2px; }
     .tcard .tscale { position: absolute; left: 0; top: 0; width: 390px; transform: scale(var(--gs, 0.3026)); transform-origin: 0 0; }
     /* 올릴 곳을 인스타·스토리·정사각으로 고르면 디자인 미리보기도 그 모양으로 */
-    .tcard.r-feed { height: 148px; } .tcard.r-sq { height: 118px; } .tcard.r-story { height: 210px; } .tcard.r-a4 { height: 167px; }
+    .tcard.r-feed { height: 148px; } .tcard.r-sq { height: 118px; } .tcard.r-story { height: 210px; } .tcard.r-a4 { height: 167px; } .tcard.r-p34 { height: 158px; }
     .tcard .tsns { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
     .tcard .tload { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(255,255,255,.82); color: #8E0A1C; font-size: 12px; font-weight: 800; }
-    .tcard.r-feed .tscale, .tcard.r-sq .tscale, .tcard.r-story .tscale, .tcard.r-a4 .tscale { opacity: .35; }
+    .tcard.r-feed .tscale, .tcard.r-sq .tscale, .tcard.r-story .tscale, .tcard.r-a4 .tscale, .tcard.r-p34 .tscale { opacity: .35; }
     .tcard .tname {
       position: absolute; left: 6px; bottom: 6px; padding: 3px 7px; border-radius: 8px;
       background: rgba(20,20,24,.72); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.3;
@@ -291,7 +291,7 @@
     @media (max-width: 859px) {
       .gallery { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-columns: auto; gap: 10px 8px; overflow: visible; padding: 4px 2px 12px; }
       .gallery .tcard { width: auto; height: auto; aspect-ratio: 118 / 210; }
-      .gallery .tcard.r-feed { aspect-ratio: 4 / 5; } .gallery .tcard.r-sq { aspect-ratio: 1 / 1; } .gallery .tcard.r-story { aspect-ratio: 9 / 16; } .gallery .tcard.r-a4 { aspect-ratio: 210 / 297; }
+      .gallery .tcard.r-feed { aspect-ratio: 4 / 5; } .gallery .tcard.r-sq { aspect-ratio: 1 / 1; } .gallery .tcard.r-story { aspect-ratio: 9 / 16; } .gallery .tcard.r-a4 { aspect-ratio: 210 / 297; } .gallery .tcard.r-p34 { aspect-ratio: 3 / 4; }
     }
     @media (min-width: 860px) { .gallery { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, 118px); grid-auto-columns: auto; overflow: visible; } }
 
@@ -655,7 +655,7 @@
   .mk-s3 .dcols button { flex: none; }
   /* 고른 용도(인스타 4:5·스토리 9:16·정사각 1:1)대로 미리보기도 그 모양 그대로 */
   .snspv { position: relative; margin: 0 auto; border-radius: 16px; overflow: hidden; background: #fff; border: 2px solid #eee; box-shadow: 0 10px 24px -16px rgba(0,0,0,.5); }
-  .snspv.r-feed { aspect-ratio: 4 / 5; width: 100%; } .snspv.r-sq { aspect-ratio: 1 / 1; width: 100%; } .snspv.r-story { aspect-ratio: 9 / 16; height: min(640px, 78vh); } .snspv.r-a4 { aspect-ratio: 210 / 297; width: 100%; }
+  .snspv.r-feed { aspect-ratio: 4 / 5; width: 100%; } .snspv.r-sq { aspect-ratio: 1 / 1; width: 100%; } .snspv.r-story { aspect-ratio: 9 / 16; height: min(640px, 78vh); } .snspv.r-a4 { aspect-ratio: 210 / 297; width: 100%; } .snspv.r-p34 { aspect-ratio: 3 / 4; width: 100%; }
   /* 인쇄: 종이 크기 고르기 (A5·A4·A3) */
   .papers { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
   .papers button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 2px solid #cfcfcf; background: #fff; color: #333; font: inherit; font-size: 15px; font-weight: 800; }
@@ -1425,13 +1425,13 @@
 <script src="../js/mkfun.js?v=1"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
-<script src="../js/notice.js?v=8"></script>
+<script src="../js/notice.js?v=9"></script>
 <script src="../js/render.js?v=102"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
 <script src="../js/share.js"></script>
-<script src="../js/export.js?v=95"></script>
+<script src="../js/export.js?v=96"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
@@ -1642,7 +1642,7 @@
     return el;
   }
   // 인스타 피드(4:5)·스토리(9:16)·정사각(1:1)을 골랐으면 디자인 미리보기를 SNS 사진 그대로 그려서 보여 줌
-  var SNS_OF = { feed: { sz: 'p45', cls: 'r-feed' }, kch: { sz: 'p45', cls: 'r-feed' }, story: { sz: 'story', cls: 'r-story' }, square: { sz: 'sq', cls: 'r-sq' }, print: { sz: 'a4', cls: 'r-a4' } };
+  var SNS_OF = { feed: { sz: 'p45', cls: 'r-feed' }, kch: { sz: 'p34', cls: 'r-p34' }, story: { sz: 'story', cls: 'r-story' }, square: { sz: 'sq', cls: 'r-sq' }, print: { sz: 'a4', cls: 'r-a4' } };
   var snsCache = {}, snsQ = [], snsBusy = false, snsGen = 0;
   function snsThumb(el, d) {
     var dd = (typeof dest === 'string' && SNS_OF[dest]) || null;
@@ -1668,7 +1668,7 @@
     snsBusy = true;
     SsakaExport.sns(fitCard(j.card), j.d, snsOpts({ sizes: [j.sz], lo: true })).then(function (list) {
       if (list && list[0]) { var u = URL.createObjectURL(list[0].blob); snsCache[j.key] = u; if (j.el.isConnected) putSns(j.el, u); }
-    }).catch(function () { var ld = j.el.querySelector('.tload'); if (ld) ld.remove(); j.el.classList.remove('r-feed', 'r-sq', 'r-story', 'r-a4'); })
+    }).catch(function () { var ld = j.el.querySelector('.tload'); if (ld) ld.remove(); j.el.classList.remove('r-feed', 'r-sq', 'r-story', 'r-a4', 'r-p34'); })
       .then(function () { snsBusy = false; setTimeout(runSns, 0); });
   }
   // 사진에 넣을 메뉴: 내가 적은 메뉴만. 아무것도 안 적은 예시 화면일 때만 예시 메뉴 (내 카드에 예시 메뉴가 섞이지 않게)
@@ -1698,7 +1698,7 @@
     return c;
   }
   function snsOpts(o) { o.pics = localPics; o.industry = industry; o.menu = snsMenu(); var f = fitNow(); if (f.skip && f.skip.length) o.skip = f.skip.slice(); return o; }
-  function setShape(el, dd) { el.classList.remove('r-feed', 'r-sq', 'r-story', 'r-a4'); if (dd) el.classList.add(dd.cls); }
+  function setShape(el, dd) { el.classList.remove('r-feed', 'r-sq', 'r-story', 'r-a4', 'r-p34'); if (dd) el.classList.add(dd.cls); }
   // hi: 완성 화면용 — 인쇄(A4)는 이때만 300dpi(2480×3508)로 크게 그림 (입력 중 미리보기는 가볍게)
   function pvKey(card, hi) { var dd = destSns(); return slideKey(card) + (hi && dd && dd.sz === 'a4' ? '|hi' : ''); }
   var snsPvW = 0, snsPvH = 0;
@@ -2117,7 +2117,7 @@
       addr: ['📍 ' + store + ' 주소', '[🔍 주소 찾기]를 누르면 쉽게 넣어요. 손님이 카드에서 길찾기를 눌러요.', 'i'],
       naver: ['🟢 네이버 플레이스 주소 (있으면)', '리뷰·길찾기·예약을 손님이 네이버에서 바로 봐요', 'i'],
       photo: ['📷 ' + store + ' · 대표 메뉴 사진', sns ? '이 사진이 ' + (ds ? ds.b : 'SNS') + '용 그림의 바탕이 돼요' : '맨 위 큰 사진 1장 + 아래 [사진 추가]로 10장까지', 'p'],
-      body: sns ? ['💬 그 밖에 알릴 말 (선택)', '예: 주차 가능 · 단체석 있어요 · 포장 돼요', 'm'] : dest === 'kakao' ? ['📢 오늘의 소식 · 이벤트 (선택)', '예: 오늘 굴 들어왔어요 · 평일 점심 10% 할인 · 안 적으면 카드에 안 나와요', 'm'] : ['🍽️ 메뉴 · 오늘의 소식', '한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'],
+      body: dest === 'kch' ? ['📢 오늘의 소식 · 이벤트', '예: 오늘 굴 들어왔어요 · 평일 점심 10% 할인', 'm'] : sns ? ['💬 그 밖에 알릴 말 (선택)', '예: 주차 가능 · 단체석 있어요 · 포장 돼요', 'm'] : dest === 'kakao' ? ['📢 오늘의 소식 · 이벤트 (선택)', '예: 오늘 굴 들어왔어요 · 평일 점심 10% 할인 · 안 적으면 카드에 안 나와요', 'm'] : ['🍽️ 메뉴 · 오늘의 소식', '한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'],
       resv: sns ? ['🍽️ 메뉴와 가격', '"메뉴 이름 가격" 한 줄에 하나씩. 아래 메뉴판 사진으로 자동 채우기도 돼요.', 'm'] : ['📅 예약은 어떻게 받을까요? (선택)', '싸바 직접 예약과 네이버 예약 중 편한 걸로 — 둘 다 써도 돼요', 'm']
     };
     return T[k];
@@ -2125,15 +2125,25 @@
   // 올릴 곳(용도)마다 묻는 질문 — 사진·인쇄엔 링크 단추가 안 들어가니 네이버 플레이스는 카톡 카드에서만
   var SQ_DEST = {
     kakao: ['name', 'greet', 'hours', 'phone', 'addr', 'naver', 'photo', 'body', 'resv'],
-    kch: ['name', 'greet', 'hours', 'phone', 'addr', 'photo', 'body', 'resv'],
+    // 11-29 대표님 확정: 카톡채널은 질문 7개 — 이름 → 한마디 → 영업시간 → 소식 → 메뉴 → 전화 → 사진 (주소는 채널 소식 '위치' 칸, 카드 링크는 '링크' 칸)
+    kch: ['name', 'greet', 'hours', 'body', 'resv', 'phone', 'photo'],
     feed: ['name', 'greet', 'hours', 'phone', 'photo', 'body', 'resv'],
     square: ['name', 'greet', 'hours', 'phone', 'addr', 'photo', 'body', 'resv'],
     story: ['name', 'greet', 'hours', 'phone', 'photo', 'body', 'resv'],
     print: ['name', 'greet', 'hours', 'phone', 'addr', 'photo', 'body', 'resv']
   };
   var sqFindHome = null;
+  // 카톡채널: 소식 → 메뉴를 전화·사진 앞으로 (다른 올릴 곳·다른 카드로 바꾸면 제자리)
+  var KCH_HOME = [];
+  function kchOrder(on) {
+    KCH_HOME.splice(0).reverse().forEach(function (n) { if (n._kchHome && n._kchHome.parentNode) { n._kchHome.parentNode.insertBefore(n, n._kchHome); n._kchHome.remove(); } n._kchHome = null; });
+    if (!on) return;
+    var ref = $('phone').closest('fieldset'), bf = $('body').closest('fieldset'), rf = $('resvFs');
+    [bf, rf].forEach(function (n) { n._kchHome = document.createComment('kch'); n.parentNode.insertBefore(n._kchHome, n); KCH_HOME.push(n); ref.parentNode.insertBefore(n, ref); });
+  }
   function shopQ() {
     var on = type === 'shop';
+    kchOrder(false);
     document.body.classList.toggle('shop-q', on);
     var nameDiv = $('name').parentNode;
     Object.keys(SQ_SEL).forEach(function (k) {
@@ -2177,6 +2187,7 @@
     var mp = $('mpBox'), tgt = (sns || dest === 'kakao') ? $('menu') : $('body');
     if (mp && tgt && mp.previousElementSibling !== tgt) tgt.parentNode.insertBefore(mp, tgt.nextSibling);
     if (mp) mp.hidden = false;
+    if (dest === 'kch') kchOrder(true);
     sqName();
   }
   // ---------- 11-29 대표님 확정 — 영업장 카톡 카드 질문 10개 ----------
@@ -2770,7 +2781,7 @@
       showSnsIn($('doneSnsPv'), $('doneSnsImg'), $('doneSnsLd'), buildCard().card, true);
     } else if (dd) {
       $('doneHead').textContent = '🎉 ' + ds.b + ' 사진이 완성됐어요!';
-      $('doneSub').textContent = dest === 'kch' ? '세로 4:5 그대로예요. 저장한 뒤 카카오톡 채널 관리자센터 → 소식 쓰기 → 카드형에 사진을 올리고, 링크 칸에 카드 링크를 넣으면 손님이 바로 예약·길찾기를 해요.' : ds.s + ' 크기 그대로예요. 저장해서 올리세요. 카드 링크도 카톡으로 함께 보낼 수 있어요.';
+      $('doneSub').textContent = dest === 'kch' ? '세로 3:4 그대로예요. 저장한 뒤 카카오톡 채널 관리자센터 → 소식 쓰기 → 카드형에 사진을 올리세요. 영업장 주소는 소식의 \'위치\' 칸에, 카드 링크는 \'링크\' 칸에 넣으면 손님이 바로 길찾기·예약을 해요.' : ds.s + ' 크기 그대로예요. 저장해서 올리세요. 카드 링크도 카톡으로 함께 보낼 수 있어요.';
       showSnsIn($('doneSnsPv'), $('doneSnsImg'), $('doneSnsLd'), buildCard().card, true).then(function (r) { if (r) paintSlides(r); });
     } else {
       $('doneSlides').hidden = $('doneSlidesTip').hidden = true;
@@ -2808,7 +2819,7 @@
   // 저장 단추를 누르는 순간 바로 공유창이 떠야 함(아이폰은 누른 직후가 아니면 공유를 막음) → 묶음은 미리 그려 둠
   var slideSet = null, slideGen = 0;   // { key, first:{url,blob}, list:[{url,blob,name,info}], off:{} }
   function slideKey(card) { var d = curDesign(); return dest + '|' + d.id + '|' + JSON.stringify(d.colors || '') + '|' + JSON.stringify(card) + '|' + Object.keys(localPics).length + '|' + fitSig(); }
-  function isFeed(dd) { return dd && (dd.sz === 'sq' || dd.sz === 'p45'); }
+  function isFeed(dd) { return dd && (dd.sz === 'sq' || dd.sz === 'p45' || dd.sz === 'p34'); }
   function paintSlides(first) {
     var box = $('doneSlides'), tip = $('doneSlidesTip'), dd = destSns(), card = buildCard().card, key = slideKey(card), gen = ++slideGen;
     box.hidden = tip.hidden = true; box.innerHTML = '';
@@ -4301,7 +4312,7 @@
   var DESTS = [
     { id: 'kakao', i: '💬', b: '카톡으로 보내기', s: '톡 열리는 카드' },
     { id: 'feed', i: '📷', b: '인스타 피드', s: '세로 4:5' },
-    { id: 'kch', i: '🟡', b: '카톡채널 소식', s: '세로 4:5' },
+    { id: 'kch', i: '🟡', b: '카톡채널 소식', s: '세로 3:4' },
     { id: 'story', i: '📱', b: '스토리·릴스', s: '세로 9:16' },
     { id: 'square', i: '🖼️', b: '네이버·당근', s: '정사각 1:1' },
     { id: 'print', i: '🖨️', b: '인쇄 전단·포스터', s: 'A4·A3·A5' }
@@ -4310,7 +4321,7 @@
   var dest = 'kakao';
   try { var sd = localStorage.getItem('sava-dest'); if (DEST_BY[sd]) dest = sd; } catch (e) {}
   // 11-22 대표님: 올릴 곳도 종류별로 — 카톡 / SNS / 인쇄
-  var DEST_GROUPS = [['💬 카톡으로', ['kakao', 'kch']], ['📱 SNS에 올리기', ['feed', 'story', 'square']], ['🖨️ 종이로 인쇄', ['print']]];
+  var DEST_GROUPS = [['💬 카톡으로', ['kakao', 'kch']], ['📱 SNS에 올리기', ['feed', 'story', 'square', 'print']]]; // 11-29 대표님: '종이로 인쇄' 칸 없애고 인쇄 전단·포스터는 SNS 네이버·당근 옆 빈칸에
   function renderDests() {
     var outer = $('dests'); outer.innerHTML = '';
     DEST_GROUPS.forEach(function (g) {

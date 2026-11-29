@@ -23,6 +23,9 @@
     var t = [];
     for (var i = 0; i < lines.length && t.length < 3; i++) {
       if (/^[○●◎■□▶▷★☆※\-—]|일\s*시|집\s*결|장\s*소|회\s*비|계\s*좌|코스|^\d{1,2}\s*[:시]/.test(lines[i])) break;
+      // 11-29 대표님: 제목 줄에 날짜·시간·장소가 같이 있으면 날짜 앞까지만 제목
+      var dAt = lines[i].search(/\d{1,2}\s*월\s*\d{1,2}\s*일|(?:20)?\d{2}\s*[.\/-]\s*\d{1,2}\s*[.\/-]\s*\d{1,2}|\d{1,2}\s*[.\/]\s*\d{1,2}\s*\(\s*[월화수목금토일]/);
+      if (dAt >= 0) { var tt0 = lines[i].slice(0, dAt).replace(/[\s,·\-–—:|/(\[]+$/, ''); if (tt0) t.push(tt0); break; }
       t.push(lines[i]);
     }
     out.title = sq(t.join(' ')).replace(/^(\d+)\s*회\s*/, '제$1차 ').replace(/중\s*\.\s*고/g, '중·고').slice(0, 60);
@@ -38,6 +41,17 @@
     if (d) {
       var tm = out.stops[0] ? out.stops[0].slice(0, 5).split(':') : null;
       var hm = tm ? (+tm[0] < 12 ? '오전 ' : '오후 ') + ((+tm[0] % 12) || 12) + '시' + (+tm[1] ? ' ' + (+tm[1]) + '분' : '') + ' 출발' : '';
+      // 11-29: 탑승 시간이 없으면 날짜 바로 뒤의 시간(오후 6시 · 18:30 · 6시 반)도 일시에
+      if (!hm) {
+        var af = flat.slice(flat.indexOf(d[0]) + d[0].length, flat.indexOf(d[0]) + d[0].length + 24);
+        var tq = af.match(/^\s*[,·]?\s*(오전|오후|낮|저녁|밤|새벽)?\s*(\d{1,2})\s*(?::\s*(\d{2})|시\s*(?:(\d{1,2})\s*분|(반))?)/);
+        if (tq) {
+          var th0 = +tq[2], tm0 = tq[3] ? +tq[3] : tq[4] ? +tq[4] : tq[5] ? 30 : 0, ap = tq[1];
+          if (!ap) { ap = th0 >= 12 ? (th0 === 12 ? '낮' : '오후') : (th0 <= 6 && !tq[3] ? '오후' : '오전'); }
+          if (th0 > 12) th0 -= 12;
+          if (th0 <= 24 && tm0 < 60) hm = ap + ' ' + (th0 || 12) + '시' + (tm0 ? ' ' + tm0 + '분' : '');
+        }
+      }
       out.subtitle = d[1] + '월 ' + d[2] + '일' + (d[3] ? '(' + d[3] + ')' : '') + (hm ? ' ' + hm : '');
     }
     if (out.stops[0]) out.place = out.stops[0].slice(6);

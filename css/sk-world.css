@@ -585,3 +585,5 @@
 /* 11-27 06:20 🐛 대표님: 사진 설명(.sk-cap)이 있으면 사진 + 설명 + 제목 순서라 위 규칙이 안 맞아, 제목(가게 이름)이 사진 밑으로 숨었음 */
 .sk[data-style] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-cap { position: relative; z-index: 3; margin-top: 10px; font-size: 15px; }
 .sk[data-style] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-cap + .sk-titles { margin-top: 12px !important; }
+/* 11-29 B6: 체리나무 그림 아래(잔디)가 흰 상자 위로 겹치던 것 → 나무 밑동을 제목 칸 아래 끝에 맞춤 */
+.sk[data-style="tree"] .sk-titles::before { top: auto; bottom: -30px; }

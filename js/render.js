@@ -424,6 +424,24 @@
             if (r.sub) tx.appendChild(el('small', '', r.sub));
             row.appendChild(tx);
             if (r.k === '전화' && live) { var tcb = el('a', 'sk-info-cp sk-call', '📞 걸기'); tcb.href = ctx.tel(c.phone); row.appendChild(tcb); }
+            // 11-29 B1·B2: 주소 줄 오른쪽에 작은 [📍 길찾기](큰 길찾기 단추 없음, 모임 카드와 같게) + [📋 복사]
+            if (r.k === '주소') {
+              var sbt = el('span', 'sk-info-bts');
+              if ((card.buttons || []).indexOf('map') >= 0) {
+                placeMapIn = true;
+                var smu = live ? ctx.mapUrls(card.place) : null, smb = el(smu && smu.naver ? 'a' : 'button', 'sk-info-cp sk-info-map', '📍 길찾기');
+                if (smb.tagName === 'A') smb.href = smu.naver; else smb.type = 'button';
+                if (!live) { smb.tabIndex = -1; smb.setAttribute('aria-hidden', 'true'); } else on(smb, smu && smu.onNaver);
+                sbt.appendChild(smb);
+              }
+              if (live) {
+                var acb = el('button', 'sk-info-cp sk-info-acp', '📋 복사'); acb.type = 'button';
+                (function (t, b) { on(b, function (e) { e.stopPropagation(); var ok = function () { b.textContent = '✔ 복사됨'; setTimeout(function () { b.textContent = '📋 복사'; }, 2200); };
+                  if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function () { prompt('복사하세요', t); }); else prompt('복사하세요', t); }); })(String(r.sub || r.v).replace(/\s+/g, ' ').trim(), acb);
+                sbt.appendChild(acb);
+              }
+              if (sbt.children.length) row.appendChild(sbt);
+            }
             sInfo.appendChild(row);
           });
           main.appendChild(sInfo);
@@ -588,8 +606,8 @@
     sms.appendChild(icon('sms'));
     sms.appendChild(el('span', '', '문자로 보내기'));
     if (live && ctx.onSms) on(sms, ctx.onSms); else sms.tabIndex = -1;
-    if (card.meet || card.roster) {
-      // 11-29 대표님: 모임 카드는 [카톡으로 보내기(2/3)][문자(1/3)] 한 줄
+    if (card.meet || card.roster || card.shopq) {
+      // 11-29 대표님: 모임 카드는 [카톡으로 보내기(2/3)][문자(1/3)] 한 줄 — B3: 영업장 카톡 카드도 같게
       var sendRow = el('div', 'sk-sendrow'); wrap.insertBefore(sendRow, share); sendRow.appendChild(share);
       sms.lastChild.textContent = '문자'; sendRow.appendChild(sms);
     } else wrap.appendChild(sms);

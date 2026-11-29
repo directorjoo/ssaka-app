@@ -893,3 +893,6 @@
 .sk-what-t b { font-size: 17px; font-weight: 800; color: #B3132B; line-height: 1.3; }
 .sk-what-t small { font-size: 15px; font-weight: 600; color: #4A3B36; line-height: 1.4; word-break: keep-all; white-space: pre-line; }
 .sk-what-go { flex: none; font-size: 26px; font-weight: 700; color: #B3132B; line-height: 1; }
+/* 11-29 B1·B2 영업장 주소 줄: 오른쪽에 작은 [📍 길찾기][📋 복사] 세로로 */
+.sk-info-bts { flex: 0 0 auto; align-self: center; display: flex; flex-direction: column; gap: 6px; }
+.sk-info-bts .sk-info-cp { align-self: stretch; justify-content: center; text-align: center; }

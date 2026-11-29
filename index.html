@@ -231,12 +231,12 @@
   <section class="ft mk">
     <div class="t">
       <span class="eb">🍒 싸바카드</span>
-      <h2>우리 모임 소식도,<br>우리 가게 자랑도</h2>
-      <p>모임공지 · 초대장 · 가게홍보 · 프로필 · 인사. 사진 넣고 글만 쓰면 카톡 · 인스타 · 블로그에 올릴 카드가 나와요.</p>
+      <h2>우리 모임 소식도,<br>우리 영업장 자랑도</h2>
+      <p>모임 공지와 영업장 홍보, 1분에 만들기! 사진 넣고 글만 쓰면 카톡 · 인스타 · 블로그에 올릴 카드가 나와요.</p>
     </div>
-    <a class="pic" href="make/" style="background-image:url(img/ex/party-cheers.jpg)" aria-label="싸바카드 열기"><span class="tag"><span>가게홍보</span><span>모임공지</span><span>초대장</span></span></a>
-    <div class="try"><a class="go see" data-ex="shop" href="make/">👀 구경하기</a><a class="go" href="make/">✍️ 써 보기</a></div>
-    <p class="try-s">예시 카드: 가게 홍보(압구정 순천만) · <a data-ex="club" href="make/">⛰️ 모임 공지도 보기</a></p>
+    <a class="pic" href="make/" style="background-image:url(img/ex/party-cheers.jpg)" aria-label="싸바카드 열기"><span class="tag"><span>모임 공지</span><span>영업장 홍보</span><span>초대장</span></span></a>
+    <div class="try"><a class="go see" data-ex="club" href="make/">👀 구경하기</a><a class="go" href="make/">✍️ 써 보기</a></div>
+    <p class="try-s">구경하기: 모임 공지를 받으면 이렇게 떠요 · <a data-ex="shop" href="make/">🏪 영업장 카드도 보기</a></p>
   </section>
 
   <section class="ft td">
@@ -247,7 +247,7 @@
     </div>
     <a class="pic" href="today/" style="background-image:url(img/today-tower.jpg)" aria-label="싸바 브리핑 열기"><span class="tag"><span>뉴스</span><span>날씨</span><span>혜택</span></span></a>
     <div class="try one"><a class="go see" href="today/">👀 구경하기</a></div>
-    <p class="try-s">오늘 아침 소식이 그대로 떠요 · 가입 없이</p>
+    <p class="try-s">구경하기: 오늘 아침 소식이 이렇게 떠요 · 가입 없이</p>
   </section>
 
   <section class="ft sv">
@@ -258,6 +258,7 @@
     </div>
     <a class="pic" href="savabien/" style="background-image:url(img/savabien-dome.jpg)" aria-label="싸바비앙 열기"></a>
     <div class="try one"><a class="go see" href="savabien/">👀 구경하기</a></div>
+    <p class="try-s">구경하기: 명인 작품과 명품관이 이렇게 떠요 · 가입 없이</p>
   </section>
 
   <section class="easy">
@@ -341,14 +342,20 @@ document.querySelectorAll('.faq details').forEach(function(d){d.addEventListener
   var E = SsakaCodec.encode;
   var EX = {
     eodiya: '/eodiya/?d=' + E({ m: 'ask', from: '싸바', q: ['싸바? 잘 지내?'], k: 'hi', t: Date.now() }),
-    shop: '/c/?d=' + E({ template: 'shop', theme: 'light', title: '압구정 순천만 — 오늘의 메뉴', subtitle: '11:30 – 22:00 (15–17시 쉬는 시간) · 일·공휴일 휴무',
-      body: ['인기: 짱뚱어탕 · 홍어삼합 · 생선찜', '점심: 짱뚱어탕 15,000원 · 굴국밥 · 매생이 굴떡국 12,000원', '점심 생선구이: 고등어 · 갈치 13,000원', '배달은 하지 않아요'],
-      contact: { name: '압구정 순천만', phone: '02-541-2125' }, place: { name: '압구정 순천만' },
-      copy: { label: '주소 복사', value: '서울 강남구 신사동 609-1 지하1층' }, buttons: ['call', 'map', 'save', 'copy'] }),
-    club: '/c/?d=' + E({ template: 'club', theme: 'light', kick: '함께 가요', title: '재경순천중·고 동문산악회 12월 송년 산행', subtitle: '12월 14일(일) 오전 9시 (예시)',
-      body: ['코스: 우이역 → 백운대 (약 5시간)', '준비물: 도시락, 물, 아이젠', '회비: 2만원 (뒤풀이 포함)'],
-      contact: { name: '총무 김싸바', phone: '010-0000-0000' }, place: { name: '북한산 우이역 2번 출구' },
-      copy: { label: '회비 계좌', value: 'OO은행 000-0000-0000 (예시)' }, buttons: ['call', 'map', 'copy'] })
+    // 11-29 A1: 지금 최종 모양 — 영업장 카톡 카드(shopq, 568 순서) · 모임 공지(meet, 566 순서)
+    shop: '/c/?d=' + E({ template: 'shop', design: 'restaurant-today-1', theme: 'light', shopq: 1, title: '압구정 순천만',
+      greet: ['순천만 갯벌 맛 그대로, 강남에서 만나는 남도 밥상입니다.'],
+      subtitle: '11:30 – 22:00 (15–17시 쉬는 시간) · 일·공휴일 휴무',
+      menus: [{ n: '짱뚱어탕', p: 15000 }, { n: '굴국밥', p: 12000 }, { n: '매생이 굴떡국', p: 12000 }, { n: '생선구이 (고등어·갈치)', p: 13000 }],
+      body: ['오늘의 소식: 제철 굴이 들어왔어요 · 배달은 하지 않아요'],
+      contact: { name: '압구정 순천만', phone: '02-541-2125' }, place: { name: '압구정 순천만', addr: '서울 강남구 신사동 609-1 지하1층' },
+      buttons: ['call', 'map', 'save'] }),
+    club: '/c/?d=' + E({ template: 'club', design: 'meet-today-8', theme: 'light', meet: 1, title: '재경순천중·고 동문산악회 12월 송년 산행',
+      greet: ['한 해 동안 함께 걸어 주셔서 고맙습니다.', '올해 마지막 산행, 얼굴 보러 오세요!'],
+      subtitle: '12월 14일(일) 오전 9시 (예시)', place: { name: '북한산 우이역 2번 출구' },
+      info: [{ k: '회비', v: '2만원 (뒤풀이 포함)' }, { k: '계좌', v: 'OO은행 000-0000-0000 (예시)' }, { k: '준비물', v: '도시락, 물, 아이젠' }],
+      roster: { id: 'storyex1', pub: 1, pre: [{ n: '김싸바' }, { n: '이싸바' }, { n: '박싸바' }] },
+      contact: { name: '총무 김싸바' }, buttons: ['map'] })
   };
   document.querySelectorAll('[data-ex]').forEach(function (a) { var u = EX[a.dataset.ex]; if (u) a.href = u; });
 })();

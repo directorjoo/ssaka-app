@@ -1010,7 +1010,7 @@
   var BASE = new URL('./', location.href).href.split('?')[0];
   var IMG_BASE = /(^|\.)sava\.kr$|pages\.dev$/.test(location.hostname) ? 'https://sava.kr/img/' : new URL('../img/', location.href).href; // 카톡이 그림을 잘 가져가도록 정식 주소로
   window.toast = function (m) { toast(m); }; // js/voice.js 도 씀 (11-21)
-  function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2200); }
+  function toast(m, ms) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, ms || 2200); }
   // ---------- 인사말 칩 (11-21 대표님: 말이 많아도 깔끔하게) ----------
   // 처음엔 8개만: 맨 앞(고정 1개) → ⭐ 자주 쓴 말 → 날마다 바뀌는 순서, 끝에 🎲 아무 말이나 · 더 보기
   var SV_SHOW = 8;
@@ -1338,11 +1338,13 @@
       img.src = u;
     });
   }
+  // 11-29 대표님: 위치를 못 잡으면 '설정에서 위치 서비스를 켜 주세요' 안내 (폰 종류별 길)
+  var GPS_HELP = '📍 위치를 잡지 못했어요. 설정에서 위치 서비스를 켜 주세요 ' + (/iPhone|iPad|iPod/i.test(navigator.userAgent) ? '(설정 → 개인정보 보호 및 보안 → 위치 서비스)' : '(설정 → 위치 → 켜기)');
   function getPos() {
     return new Promise(function (ok, no) {
       if (!navigator.geolocation) return no(new Error('위치를 지원하지 않는 브라우저예요'));
       navigator.geolocation.getCurrentPosition(function (p) { ok({ lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6) }); },
-        function () { no(new Error('위치 권한을 허용해 주세요')); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 20000 });
+        function () { no(new Error(GPS_HELP)); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 20000 });
     });
   }
   // 카톡으로 보내기: 카카오 공유가 안 되면 휴대폰 공유창 → 링크 복사
@@ -1788,7 +1790,7 @@
         getPos().then(function (pos) {
           var back = BASE + '?d=' + SsakaCodec.encode({ m: 'come', here: 1, t: Date.now(), from: myName(), place: { name: '', lat: pos.lat, lng: pos.lng } });
           reply({ title: '여기야!', desc: '', img: 'eodiya-here.png?v=6', btn: '지도 보기', url: back });
-        }, function (e) { toast(e.message + ' — 아래에서 답장을 골라 보내도 돼요'); $('hereText').focus(); });
+        }, function (e) { toast(e.message + ' — 아래에서 답장을 골라 보내도 돼요', 7000); $('hereText').focus(); });
       });
       if (hasLoc) playSound(card.sound || 'where');
     }
@@ -2000,7 +2002,7 @@
     toast('위치를 확인하는 중…');
     getPos().then(function (pos) {
       setPlace({ lat: pos.lat, lng: pos.lng, name: $('placeName').value.trim() }, '이제 아래 카톡이나 문자로 보내세요.');
-    }, function (e) { toast(e.message); });
+    }, function (e) { toast(e.message, 6000); });
   });
   $('usePost').addEventListener('click', function () {
     if (!window.daum || !daum.Postcode) { toast('주소 검색을 불러오는 중이에요. 잠시 뒤 다시 눌러주세요'); return; }
@@ -2039,7 +2041,7 @@
   $('placeName').addEventListener('change', function () { var v = this.value.trim(); if (v) putIn('memo', v + '에서 만나!'); });
   $('playGps').addEventListener('click', function () {
     toast('위치를 확인하는 중…');
-    getPos().then(function (pos) { playXY = pos; $('playGps').textContent = '📍 내 위치로 부를게요 ✓'; $('playGps').classList.add('on'); }, function (e) { toast(e.message); });
+    getPos().then(function (pos) { playXY = pos; $('playGps').textContent = '📍 내 위치로 부를게요 ✓'; $('playGps').classList.add('on'); }, function (e) { toast(e.message, 6000); });
   });
   function playAt() {
     var t = new Date();

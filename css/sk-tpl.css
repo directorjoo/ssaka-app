@@ -154,3 +154,133 @@
 .sk .sk-ex { opacity: .5; }
 .sk .sk-photo.sk-ex { opacity: .72; }
 .sk .sk-photo.sk-ex::before { content: "📷 눌러서 내 사진으로"; position: absolute; z-index: 3; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 6px 12px; border-radius: 999px; background: rgba(0, 0, 0, .55); color: #fff; font: 700 13px/1.2 var(--f-body, sans-serif); white-space: nowrap; }
+
+/* =========================================================
+   11-29 대표님: 영업장 홍보카드 템플릿 6가지 (모임 공지와 같은 방식, 카톡 카드)
+   sfine 와인 바닥 · sbake 살구 과자 · smint 빛 민트 · snavy 바다 남색 · slemon 레몬 안개 · ssale 세일 레드
+   받는 카드 순서(568)는 그대로 — 모양·색만 다름. 이 규칙은 이 6가지에만 걸림
+   ========================================================= */
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) { background: var(--grad, var(--bg)); }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-bg { display: none; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-photo.sk-nophoto { display: none; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-title { word-break: keep-all; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-kick::before,
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-kick::after { content: none; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-titles:not(:has(.sk-kick))::before { display: block; }
+/* 영업시간·전화·주소 칸은 모두 흰 카드(15번 흰 카드 끝 번짐) — 읽기 쉽게 */
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-shopinfo { background: linear-gradient(180deg, #fff 0%, #fff 70%, #F1F1F1 100%); border: 0; border-radius: 22px; color: #1a1a1a; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-shopinfo .sk-info-v { color: #1a1a1a; }
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-shopinfo small { color: #5a5a5a; }
+/* 오늘의 소식 (인사말이 아닌 글 목록) */
+.sk:is([data-style="sfine"], [data-style="sbake"], [data-style="smint"], [data-style="snavy"], [data-style="slemon"], [data-style="ssale"]) .sk-main > ul.sk-list:not(.sk-greet) { border-radius: 18px; padding: 12px 16px; margin: 14px 0 8px; }
+
+/* ---------- 1 와인 바닥 · 고급 음식점 ---------- */
+.sk[data-style="sfine"] .sk-wrap { padding-top: 0; }
+.sk[data-style="sfine"] .sk-hero { margin: 0 -20px; text-align: center; }
+.sk[data-style="sfine"] .sk-photo { border-radius: 0 0 28px 28px; overflow: hidden; }
+.sk[data-style="sfine"] .sk-titles { padding: 26px 24px 0; text-align: center; }
+.sk[data-style="sfine"] .sk-titles::before { content: "WELCOME"; font: 600 12px/1 var(--f-body); letter-spacing: .5em; color: #F2D7A6; margin: 0 0 14px; }
+.sk[data-style="sfine"] .sk-kick { display: block; margin: 0 0 12px; font: 600 13px/1.2 var(--f-body); letter-spacing: .3em; color: #F2D7A6; }
+.sk[data-style="sfine"] .sk-title { color: #fff; font-family: var(--f-title); font-weight: 700; font-size: clamp(28px, 8vw, 36px); line-height: 1.28; text-shadow: 0 2px 12px rgba(0, 0, 0, .25); }
+.sk[data-style="sfine"] .sk-titles::after { content: ""; display: block; width: 120px; height: 7px; margin: 16px auto 0; border-top: 1px solid #D9B77A; border-bottom: 1px solid #D9B77A; }
+.sk[data-style="sfine"] .sk-greet { text-align: center; background: transparent; border: 0; }
+.sk[data-style="sfine"] .sk-greet li { font-family: var(--f-title); font-size: 16px; line-height: 1.75; color: #FBE3E1; }
+.sk[data-style="sfine"] .sk-menu { background: transparent; border: 0; border-top: 1px solid rgba(242, 215, 166, .5); border-bottom: 1px solid rgba(242, 215, 166, .5); border-radius: 0; padding: 8px 4px; color: #fff; }
+.sk[data-style="sfine"] .sk-menu::before { content: "MENU"; display: block; text-align: center; font: 600 12px/1 var(--f-body); letter-spacing: .5em; color: #F2D7A6; margin: 8px 0 6px; }
+.sk[data-style="sfine"] .sk-menu-r { border-top: 0 !important; }
+.sk[data-style="sfine"] .sk-menu-n { font-family: var(--f-title); color: #fff; display: flex; align-items: baseline; gap: 8px; }
+.sk[data-style="sfine"] .sk-menu-n::after { content: ""; flex: 1; border-bottom: 1px dotted rgba(242, 215, 166, .6); transform: translateY(-4px); }
+.sk[data-style="sfine"] .sk-menu-p { color: #F2D7A6; font-family: var(--f-title); }
+.sk[data-style="sfine"] .sk-main > ul.sk-list:not(.sk-greet) { background: rgba(255, 255, 255, .06); border: 1px solid #D9B77A; color: #FFF3DA; text-align: center; font-family: var(--f-title); }
+.sk[data-style="sfine"] .sk-shopinfo { box-shadow: 0 12px 26px -14px rgba(60, 10, 8, .6); }
+.sk[data-style="sfine"] .sk-shopinfo .sk-info-t > b { color: #832823; }
+.sk[data-style="sfine"] .sk-shopinfo .sk-info-cp { background: #832823; }
+
+/* ---------- 2 살구 과자 · 카페·베이커리 ---------- */
+.sk[data-style="sbake"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="sbake"] .sk-photo { border-radius: 26px; overflow: hidden; border: 5px solid #FFF8EE; box-shadow: 0 14px 28px -16px rgba(120, 60, 10, .6); transform: rotate(-1.2deg); }
+.sk[data-style="sbake"] .sk-titles { padding: 0 4px; }
+.sk[data-style="sbake"] .sk-titles::before { content: "☕ FRESH TODAY"; display: inline-block !important; font: 800 12.5px/1 var(--f-body); letter-spacing: .12em; color: #6B3A10; background: rgba(255, 255, 255, .7); border-radius: 999px; padding: 7px 12px; margin: 0 0 12px; }
+.sk[data-style="sbake"] .sk-kick { display: inline-block; font: 800 12.5px/1 var(--f-body); color: #6B3A10; background: rgba(255, 255, 255, .7); border-radius: 999px; padding: 7px 12px; margin: 0 0 12px; }
+.sk[data-style="sbake"] .sk-title { color: #3A1E08; font-weight: 900; font-size: clamp(29px, 8.4vw, 36px); line-height: 1.22; letter-spacing: -.035em; text-shadow: 0 1px 0 rgba(255, 255, 255, .5); }
+.sk[data-style="sbake"] .sk-greet { background: transparent; border: 0; }
+.sk[data-style="sbake"] .sk-greet li { color: #573619; font-size: 16px; font-weight: 600; }
+.sk[data-style="sbake"] .sk-menu { background: #FFF8EE; border: 0; border-radius: 22px; padding: 8px 18px; box-shadow: 0 10px 22px -14px rgba(120, 60, 10, .55); }
+.sk[data-style="sbake"] .sk-menu-r + .sk-menu-r { border-top: 1px dashed #EBCDA8; }
+.sk[data-style="sbake"] .sk-menu-p { color: #fff; background: #B8692A; border-radius: 999px; padding: 3px 10px; font-size: 14.5px; }
+.sk[data-style="sbake"] .sk-main > ul.sk-list:not(.sk-greet) { background: #FFF3C4; border: 0; color: #4A3104; transform: rotate(.8deg); box-shadow: 0 8px 16px -10px rgba(120, 60, 10, .5); }
+.sk[data-style="sbake"] .sk-shopinfo .sk-info-t > b { color: #A5561F; }
+.sk[data-style="sbake"] .sk-shopinfo .sk-info-cp { background: #B8692A; }
+
+/* ---------- 3 빛 민트 · 미용·네일·꽃집·공방 ---------- */
+.sk[data-style="smint"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="smint"] .sk-photo { border-radius: 999px 999px 24px 24px / 60% 60% 24px 24px; overflow: hidden; border: 5px solid rgba(255, 255, 255, .9); box-shadow: 0 16px 30px -18px rgba(20, 60, 30, .6); }
+.sk[data-style="smint"] .sk-titles { padding: 0 4px; text-align: center; }
+.sk[data-style="smint"] .sk-titles::before { content: "✿ BEAUTY · FLOWER · STUDIO"; font: 700 11.5px/1 var(--f-body); letter-spacing: .22em; color: #F2FBF0; margin: 0 0 10px; }
+.sk[data-style="smint"] .sk-kick { display: block; font: 700 13px/1 var(--f-body); letter-spacing: .12em; color: #F2FBF0; margin: 0 0 10px; }
+.sk[data-style="smint"] .sk-title { color: #fff; font-weight: 800; font-size: clamp(28px, 8vw, 34px); line-height: 1.26; letter-spacing: -.02em; text-shadow: 0 2px 10px rgba(20, 60, 30, .35); }
+.sk[data-style="smint"] .sk-greet { background: transparent; border: 0; text-align: center; }
+.sk[data-style="smint"] .sk-greet li { color: #F4FBF2; font-size: 16px; font-weight: 500; text-shadow: 0 1px 4px rgba(20, 60, 30, .3); }
+.sk[data-style="smint"] .sk-menu { background: rgba(255, 255, 255, .86); border: 0; border-radius: 22px; padding: 8px 18px; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.sk[data-style="smint"] .sk-menu-r + .sk-menu-r { border-top: 1px solid #DCEBDC; }
+.sk[data-style="smint"] .sk-menu-p { color: #2F6B3A; }
+.sk[data-style="smint"] .sk-main > ul.sk-list:not(.sk-greet) { background: rgba(255, 255, 255, .22); border: 1.5px solid rgba(255, 255, 255, .75); color: #fff; text-align: center; }
+.sk[data-style="smint"] .sk-shopinfo .sk-info-t > b { color: #2F6B3A; }
+.sk[data-style="smint"] .sk-shopinfo .sk-info-cp { background: #3E7A47; }
+
+/* ---------- 4 바다 남색 · 학원·과외 ---------- */
+.sk[data-style="snavy"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="snavy"] .sk-main { background: #fff; border-radius: 22px; overflow: hidden; color: #13243a; box-shadow: 0 18px 36px -20px rgba(0, 0, 0, .55); padding-bottom: 8px; }
+.sk[data-style="snavy"] .sk-hero { margin: 0; }
+.sk[data-style="snavy"] .sk-photo { border-radius: 0; }
+.sk[data-style="snavy"] .sk-titles { padding: 18px 20px 0; }
+.sk[data-style="snavy"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) + .sk-titles { margin-top: 0 !important; }
+.sk[data-style="snavy"] .sk-titles::before { content: "ACADEMY · CLASS"; font: 800 12px/1 var(--f-body); letter-spacing: .3em; color: #B3132B; margin: 0 0 10px; }
+.sk[data-style="snavy"] .sk-kick { display: block; font: 800 12px/1 var(--f-body); letter-spacing: .2em; color: #B3132B; margin: 0 0 10px; }
+.sk[data-style="snavy"] .sk-title { color: #13243a; font-weight: 900; font-size: clamp(26px, 7.4vw, 32px); line-height: 1.24; letter-spacing: -.03em; text-shadow: none; border-left: 5px solid #B3132B; padding-left: 12px; }
+.sk[data-style="snavy"] .sk-greet { background: transparent; border: 0; margin: 12px 20px 4px; }
+.sk[data-style="snavy"] .sk-greet li { color: #4b5b70; font-size: 15.5px; }
+.sk[data-style="snavy"] .sk-menu { margin: 12px 20px 6px; background: #F3F6FA; border: 0; border-radius: 16px; color: #13243a; }
+.sk[data-style="snavy"] .sk-menu-r + .sk-menu-r { border-top: 1px solid #DCE3EC; }
+.sk[data-style="snavy"] .sk-menu-n { display: block; }
+.sk[data-style="snavy"] .sk-menu-n::before { content: "✓ "; color: #2A4373; font-weight: 900; }
+.sk[data-style="snavy"] .sk-menu-p { color: #2A4373; }
+.sk[data-style="snavy"] .sk-main > ul.sk-list:not(.sk-greet) { margin: 12px 20px 8px; background: #FFF4F5; border: 0; border-left: 5px solid #B3132B; border-radius: 10px; color: #13243a; }
+.sk[data-style="snavy"] .sk-shopinfo { margin-top: 14px; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .5); }
+.sk[data-style="snavy"] .sk-shopinfo .sk-info-t > b { color: #2A4373; }
+.sk[data-style="snavy"] .sk-shopinfo .sk-info-cp { background: #2A4373; }
+
+/* ---------- 5 레몬 안개 · 숙박·라운지·매장 ---------- */
+.sk[data-style="slemon"] .sk-wrap { padding-top: 26px; }
+.sk[data-style="slemon"] .sk-photo { border-radius: 4px; overflow: hidden; border: 10px solid #fff; box-shadow: 0 1px 0 #d8d4b0, 0 16px 30px -20px rgba(60, 60, 20, .6); }
+.sk[data-style="slemon"] .sk-titles { padding: 0 4px; }
+.sk[data-style="slemon"] .sk-titles::before { content: "OPEN · TODAY"; font: 700 11.5px/1 var(--f-body); letter-spacing: .45em; color: #575319; margin: 0 0 12px; }
+.sk[data-style="slemon"] .sk-kick { display: block; font: 700 12px/1 var(--f-body); letter-spacing: .3em; color: #575319; margin: 0 0 12px; }
+.sk[data-style="slemon"] .sk-title { color: #1A1A1A; font-weight: 300; font-size: clamp(30px, 8.6vw, 38px); line-height: 1.2; letter-spacing: -.02em; }
+.sk[data-style="slemon"] .sk-titles::after { content: ""; display: block; width: 44px; height: 3px; margin: 16px 0 0; background: #1A1A1A; }
+.sk[data-style="slemon"] .sk-greet { background: transparent; border: 0; }
+.sk[data-style="slemon"] .sk-greet li { color: #3a3818; font-size: 16px; }
+.sk[data-style="slemon"] .sk-menu { background: transparent; border: 0; border-top: 2px solid #1A1A1A; border-radius: 0; padding: 4px 2px; }
+.sk[data-style="slemon"] .sk-menu-r + .sk-menu-r { border-top: 1px solid rgba(26, 26, 26, .18); }
+.sk[data-style="slemon"] .sk-menu-n { color: #1A1A1A; }
+.sk[data-style="slemon"] .sk-menu-p { color: #1A1A1A; }
+.sk[data-style="slemon"] .sk-main > ul.sk-list:not(.sk-greet) { background: rgba(255, 255, 255, .65); border: 0; color: #1A1A1A; box-shadow: inset 4px 0 0 #E0C700; }
+.sk[data-style="slemon"] .sk-shopinfo .sk-info-t > b { color: #575319; }
+.sk[data-style="slemon"] .sk-shopinfo .sk-info-cp { background: #1A1A1A; }
+
+/* ---------- 6 세일 레드 · 이벤트·할인 (소식을 크게) ---------- */
+.sk[data-style="ssale"] .sk-wrap { padding-top: 22px; }
+.sk[data-style="ssale"] .sk-photo { border-radius: 20px; overflow: hidden; border: 4px solid #fff; box-shadow: 0 16px 30px -16px rgba(60, 10, 0, .7); }
+.sk[data-style="ssale"] .sk-titles { padding: 0 4px; }
+.sk[data-style="ssale"] .sk-titles::before { content: "EVENT"; display: inline-block !important; font: 900 14px/1 var(--f-body); letter-spacing: .25em; color: #5C1408; background: #FFD400; border-radius: 6px; padding: 7px 12px 7px 15px; margin: 0 0 12px; transform: rotate(-2deg); }
+.sk[data-style="ssale"] .sk-kick { display: inline-block; font: 900 14px/1 var(--f-body); color: #5C1408; background: #FFD400; border-radius: 6px; padding: 7px 12px; margin: 0 0 12px; }
+.sk[data-style="ssale"] .sk-title { color: #fff; font-weight: 900; font-size: clamp(30px, 8.8vw, 38px); line-height: 1.18; letter-spacing: -.04em; text-shadow: 0 3px 14px rgba(0, 0, 0, .35); }
+.sk[data-style="ssale"] .sk-greet { background: transparent; border: 0; }
+.sk[data-style="ssale"] .sk-greet li { color: #FFE3DD; font-size: 16px; font-weight: 600; }
+.sk[data-style="ssale"] .sk-main > ul.sk-list:not(.sk-greet) { background: #FFD400; border: 0; color: #3A0D05; font-size: 19px; font-weight: 900; line-height: 1.45; box-shadow: 0 12px 24px -12px rgba(0, 0, 0, .55); }
+.sk[data-style="ssale"] .sk-main > ul.sk-list:not(.sk-greet) li { font-weight: 900; }
+.sk[data-style="ssale"] .sk-menu { background: #fff; border: 0; border-radius: 20px; padding: 8px 18px; }
+.sk[data-style="ssale"] .sk-menu-r + .sk-menu-r { border-top: 1px dashed #F3C9C2; }
+.sk[data-style="ssale"] .sk-menu-p { color: #E03121; font-size: 18px; }
+.sk[data-style="ssale"] .sk-shopinfo .sk-info-t > b { color: #9D2515; }
+.sk[data-style="ssale"] .sk-shopinfo .sk-info-cp { background: #E03121; }

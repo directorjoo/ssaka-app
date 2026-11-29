@@ -220,8 +220,6 @@ const ACTOR_LINKS = [
   { t: '더뮤지컬 공연 뉴스 (뮤지컬·연극 오디션)', url: 'https://www.themusical.co.kr/News/List' },
   { t: '네이버 뉴스 · 배우 오디션', url: 'https://search.naver.com/search.naver?where=news&sort=1&query=' + encodeURIComponent('배우 오디션 모집') },
   { t: '네이버 뉴스 · 뮤지컬·연극 오디션', url: 'https://search.naver.com/search.naver?where=news&sort=1&query=' + encodeURIComponent('뮤지컬 연극 오디션 개최') },
-  { t: '쇼스타 앱 (배우 오디션 지원)', url: 'https://apps.apple.com/kr/app/id6747015500' },
-  { t: '캐스팅 앱 (보조출연 공고)', url: 'https://apps.apple.com/kr/app/id6742736481' },
   { t: '영화진흥위원회(영진위)', url: 'https://www.kofic.or.kr' }
 ];
 const BOSS_LINKS = [

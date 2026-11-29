@@ -454,6 +454,28 @@
     BY_ID[t.id] = { id: t.id, industry: 'meet', name: t.name, colorName: t.sub, style: t.style, font: t.font, mood: 'modern', badge: '', pal: t.pal, colors: colorsFor(t.style, t.pal), tpl: t.n };
   });
 
+  // 11-29 대표님: 영업장 홍보카드 템플릿 6가지 (모임 공지와 같은 방식) — 업종 상관없이 고름(industry ''). 갤러리엔 안 섞임
+  //   ex: 고르기 그림용 예시 가게 (고르면 칸엔 내 업종 예시 글이 들어감)
+  var SHOP_TPL = [
+    { n: 1, style: 'sfine', name: '와인 바닥', sub: '고급 음식점', font: 'serifkr', img: '/img/ex/suncheon-jeoneo.jpg', ex: 'restaurant',
+      pal: { bg: '#7B2D29', paper: '#ffffff', ink: '#2a1412', accent: '#D9B77A', on: '#FFFFFF', sub: '#FBE3E1', g: ['#7B2D29', '#903733', '#9D4845', '#AF5C58'] } },
+    { n: 2, style: 'sbake', name: '살구 과자', sub: '카페·베이커리', font: 'sanskr', img: '/img/ex/suncheon-banchan.jpg', ex: 'cafe',
+      pal: { bg: '#F0C080', paper: '#ffffff', ink: '#2a1a0c', accent: '#B8692A', on: '#3A1E08', sub: '#573619', g: ['#F0C080', '#F0B476', '#E5A26D', '#CB9E63'] } },
+    { n: 3, style: 'smint', name: '빛 민트', sub: '미용·네일·꽃집·공방', font: 'sanskr', img: '/img/ex/suncheon-mums.jpg', ex: 'flower',
+      pal: { bg: '#90B691', paper: '#ffffff', ink: '#16301a', accent: '#2F6B3A', on: '#FFFFFF', sub: '#F4FBF2', g: ['#90B691', '#9BBF9B', '#68976D'] } },
+    { n: 4, style: 'snavy', name: '바다 남색', sub: '학원·과외', font: 'sanskr', img: '/img/ex/jok-class.jpg', ex: 'toefl',
+      pal: { bg: '#3B6C88', paper: '#ffffff', ink: '#13243a', accent: '#2A4373', on: '#FFFFFF', sub: '#D1FDFE', g: ['#3B6C88', '#356389', '#2A4373'] } },
+    { n: 5, style: 'slemon', name: '레몬 안개', sub: '숙박·라운지·매장', font: 'sanskr', img: '/img/ex/bonb-lounge.jpg', ex: 'beauty',
+      pal: { bg: '#E8E78D', paper: '#ffffff', ink: '#1A1A1A', accent: '#575319', on: '#1A1A1A', sub: '#575319', g: ['#E8E78D', '#ECE7BF', '#C8D7DA'] } },
+    { n: 6, style: 'ssale', name: '세일 레드', sub: '이벤트·할인', font: 'sanskr', img: '/img/gatkimchi-gloss.jpg', ex: 'product',
+      pal: { bg: '#E73924', paper: '#ffffff', ink: '#1a1a1a', accent: '#E03121', on: '#FFFFFF', sub: '#FFE3DD', g: ['#E73924', '#E03121', '#9D2515', '#5C1408'] } }
+  ];
+  SHOP_TPL.forEach(function (t) {
+    t.id = 'shop-tpl-' + t.n; t.thumb = '/img/tpl/shop-' + t.n + '.jpg';
+    STYLES[t.style] = { label: t.name, title: t.font, mood: 'modern', palettes: [t.pal] };
+    BY_ID[t.id] = { id: t.id, industry: '', name: t.name, colorName: t.sub, style: t.style, font: t.font, mood: 'modern', badge: '', pal: t.pal, colors: colorsFor(t.style, t.pal), tpl: t.n, shopTpl: 1 };
+  });
+
   // 예전 디자인 번호 → 같은 업종 1번 (지난 링크가 깨지지 않게만)
   function legacy(id) {
     var m = String(id || '').match(/^([a-z]+)-/);
@@ -548,7 +570,7 @@
     FONTS: FONTS, STYLES: STYLES, INDUSTRIES: INDUSTRIES, GROUPS: GROUPS, ALL_GROUPS: ALL_GROUPS, NOPICK: NOPICK, groupOf: groupOf, MOODS: MOODS,
     isOpen: isOpen, OPEN: OPEN, showAll: showAll,
     get: function (id) { return BY_ID[id] || null; },
-    colorsOf: colorsOf, TWELVE: TWELVE, TPL: TPL,
+    colorsOf: colorsOf, TWELVE: TWELVE, TPL: TPL, SHOP_TPL: SHOP_TPL,
     list: function (industryId) { return BY_INDUSTRY[industryId] || []; },
     industry: function (id) { return INDUSTRIES.filter(function (x) { return x.id === id; })[0] || null; },
     all: function () { return Object.keys(BY_ID).map(function (k) { return BY_ID[k]; }); },

@@ -639,7 +639,10 @@
     });
     // 11-29 모임 공지 템플릿: 아직 안 바꾼 예시 칸은 흐리게 (만들기 미리보기에서만 card.exk가 있음 — 보내는 카드엔 없음)
     if (Array.isArray(card.exk) && card.exk.length) {
-      var EXS = { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="일시"]', place: '.sk-info-r[data-k="장소"]', mFee: '.sk-info-r[data-k="회비"]' };
+      var EXS = card.shopq
+        // 11-29 영업장 템플릿: 영업시간·전화·주소·메뉴·소식
+        ? { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="영업시간"]', phone: '.sk-info-r[data-k="전화"]', place: '.sk-info-r[data-k="주소"]', menu: '.sk-menu', body: '.sk-main > ul.sk-list:not(.sk-greet)' }
+        : { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="일시"]', place: '.sk-info-r[data-k="장소"]', mFee: '.sk-info-r[data-k="회비"]' };
       card.exk.forEach(function (k) { if (EXS[k]) Array.prototype.forEach.call(root.querySelectorAll(EXS[k]), function (n) { n.classList.add('sk-ex'); }); });
     }
     return root;

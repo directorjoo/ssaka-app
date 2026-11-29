@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-29 (지금 sava.kr 버전 2026.11.29-580 · sw sava-v540)
+마지막 갱신: 2026-11-29 (지금 sava.kr 버전 2026.11.29-581 · sw sava-v541)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -99,7 +99,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.11.29-580 · sw sava-v540 · js/export.js v=96 · js/notice.js v=10 · js/render.js v=107 · demo/js/card.js v=111 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=97 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.11.29-581 · sw sava-v541 · js/export.js v=96 · js/notice.js v=10 · js/render.js v=107 · demo/js/card.js v=111 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=98 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로
@@ -166,7 +166,7 @@
   |---|---|---|---|---|
   | 🥂 모임·행사 (meet) | 주황 #D9822B | #FFF1E2 | #F0C595 | 송년회·신년회, 산악회·동호회, 동문회·향우회, 행사·초대 |
   | 💌 경조사·인사 (life) | 보라 #8A63B0 | #F4EEFA | #D3C1E6 | 청첩장, 부고, 연말·새해 인사 |
-  | 🛡️ 소식·안심 (care) | 초록 #3F9A5C | #EAF6EC | #B7DDBF | 뉴스·소식지, 어린이 안심, 어르신 안심 |
+  | 📰 소식 (care, 581 이름 바꿈) | 초록 #3F9A5C | #EAF6EC | #B7DDBF | 뉴스·소식지 (어린이·어르신 안심은 어디야 '안심 보내기'로) |
   | 🍽️ 음식·카페 (food) | 코랄 빨강 #D04A3A | #FFEDE9 | #F3BDB3 | 음식점, 카페·베이커리 |
   | 🛍️ 매장·서비스 (shop) | 신호등 노랑 #E0A800 | #FFF9DB | #F2DC85 | 상품 홍보, 미용·네일, 헬스·필라테스, 꽃집·공방, 숙박·펜션 |
   | 📚 학원 (edu) | 파랑 #2F73C4 | #E9F2FD | #B4D0F0 | 토플·어학원, 대형 어학원, 보습·내신학원, 입시·수능 |

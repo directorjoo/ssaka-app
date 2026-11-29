@@ -490,7 +490,7 @@
   var GROUPS = [
     { id: 'meet', label: '모임', emoji: '🥂', ids: ['meet'] },
     { id: 'life', label: '경조사·인사', emoji: '💌', ids: ['wedding', 'funeral', 'greeting'] },
-    { id: 'care', label: '소식·안심', emoji: '🛡️', ids: ['news', 'kid', 'senior'] },
+    { id: 'care', label: '소식', emoji: '📰', ids: ['news', 'kid', 'senior'] },
     { id: 'food', label: '음식·카페', emoji: '🍽️', ids: ['restaurant', 'cafe'] },
     { id: 'shop', label: '매장·서비스', emoji: '🛍️', ids: ['product', 'beauty', 'fitness', 'flower', 'stay'] },
     { id: 'edu', label: '학원', emoji: '📚', ids: ['toefl', 'bigacademy', 'academy', 'entrance'] },
@@ -515,7 +515,7 @@
   var FULL_GROUPS = GROUPS;
   var ALL_GROUPS = GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(function (id) { return NOPICK.indexOf(id) < 0; }) }; });
   GROUPS = ALL_GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(isOpen) }; }).filter(function (g) { return g.ids.length; });
-  // 순서: 모임 → 경조사 → 소식·안심 → 음식·카페 → 매장 → 학원 → 과외 → 영업 → 프로필 (연말 모임 철이라 모임 먼저)
+  // 순서: 모임 → 경조사 → 소식 → 음식·카페 → 매장 → 학원 → 과외 → 영업 → 프로필 (연말 모임 철이라 모임 먼저)
   var G_ORDER = ['meet', 'life', 'care', 'food', 'shop', 'edu', 'tutor', 'sales', 'pro'];
   GROUPS.sort(function (a, b) { return G_ORDER.indexOf(a.id) - G_ORDER.indexOf(b.id); });
   function groupOf(id) {

@@ -1,0 +1,101 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+body{margin:0;background:#e9e6e1;font-family:"Noto Sans CJK KR",sans-serif;display:flex;gap:26px;padding:26px;align-items:flex-start}
+.card{width:360px;border-radius:6px;position:relative;box-shadow:0 22px 44px -22px rgba(0,0,0,.55);text-align:center}
+.serif{font-family:"Noto Serif CJK KR",serif}
+.cap{font:700 15px "Noto Sans CJK KR";text-align:center;margin:12px 0 0;color:#333}
+.go{display:inline-block;font-size:12px;text-decoration:underline;text-underline-offset:3px;margin-left:6px}
+
+/* A 왕실 초청장 */
+.A{background:#FBF8F1;color:#2A2418;padding:42px 34px 34px}
+.A .b1{position:absolute;inset:12px;border:1.5px solid #B8964F}
+.A .b2{position:absolute;inset:17px;border:.6px solid #B8964F}
+.A .crest{width:74px;height:74px;margin:0 auto 14px}
+.A .who{font-size:13px;letter-spacing:.06em;color:#6B5A3A;line-height:1.9}
+.A h1{font-size:27px;font-weight:600;letter-spacing:.02em;margin:12px 0 4px;color:#1F1A10;line-height:1.35}
+.A .ev{font-size:11px;letter-spacing:.5em;color:#9A7A3C;margin-top:6px}
+.A .orn{margin:20px auto 18px;width:120px;height:12px}
+.A .d{font-size:14.5px;line-height:2;color:#2A2418}
+.A .d small{display:block;font-size:12px;color:#7A6A4C;line-height:1.6}
+.A .rs{margin-top:22px;font-size:11px;letter-spacing:.35em;color:#9A7A3C}
+.A .bt{display:flex;gap:10px;justify-content:center;margin-top:10px}
+.A .bt span{padding:9px 16px;border:1px solid #B8964F;font-size:13.5px;font-weight:600;color:#5A4520;border-radius:2px}
+.A .bt span.on{background:#2A2418;color:#F6EEDC;border-color:#2A2418}
+
+/* B 청와대 느낌 — 쪽빛 + 구름무늬 금 */
+.B{background:linear-gradient(180deg,#14315E 0%,#0F2547 100%);color:#F3E6C4;padding:40px 30px 32px;overflow:hidden}
+.B .pat{position:absolute;left:0;right:0;height:34px;opacity:.55}
+.B .pat.t{top:0}.B .pat.b{bottom:0;transform:scaleY(-1)}
+.B .in{position:relative;border:1px solid rgba(214,180,106,.55);padding:30px 18px 24px}
+.B .ttl{font-size:13px;letter-spacing:1.1em;color:#D6B46A;margin-left:1.1em}
+.B .who{font-size:13px;color:#C9D2E3;margin-top:18px;line-height:1.9}
+.B h1{font-size:28px;font-weight:700;margin:10px 0 0;color:#FBF3DE;line-height:1.35}
+.B .line{width:40px;height:1px;background:#D6B46A;margin:20px auto}
+.B .d{font-size:14.5px;line-height:2;color:#F3E6C4}
+.B .d small{display:block;font-size:12px;color:#AEB9CF;line-height:1.6}
+.B .go{color:#D6B46A}
+.B .bt{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.B .bt span{padding:9px 16px;border:1px solid #D6B46A;font-size:13.5px;font-weight:600;color:#F3E6C4}
+.B .bt span.on{background:#D6B46A;color:#14243F}
+
+/* C 올림픽·월드컵 갈라 — 아르데코 */
+.C{background:#0E3B34;color:#EFE3C2;padding:0 0 30px;overflow:hidden}
+.C .fan{display:block;width:100%;height:150px}
+.C .k{font-size:11px;letter-spacing:.55em;color:#D9B96A;margin-top:4px}
+.C h1{font-size:30px;font-weight:800;margin:10px 26px 0;color:#F6ECD0;line-height:1.3;letter-spacing:-.01em}
+.C .who{font-size:13px;color:#B9CFC6;margin-top:10px}
+.C .rule{display:flex;align-items:center;gap:10px;justify-content:center;margin:20px 0 16px;color:#D9B96A;font-size:10px}
+.C .rule i{width:70px;height:1px;background:#D9B96A}
+.C .d{display:flex;justify-content:center;gap:0;margin:0 22px;border-top:1px solid rgba(217,185,106,.4);border-bottom:1px solid rgba(217,185,106,.4)}
+.C .d div{flex:1;padding:12px 4px}
+.C .d div+div{border-left:1px solid rgba(217,185,106,.4)}
+.C .d b{display:block;font-size:10px;letter-spacing:.3em;color:#D9B96A;font-weight:600}
+.C .d span{display:block;font-size:13.5px;margin-top:4px;color:#F6ECD0;font-weight:600;line-height:1.35}
+.C .go{color:#D9B96A;font-size:11px;margin:0}
+.C .bt{display:flex;gap:10px;justify-content:center;margin-top:20px}
+.C .bt span{padding:9px 16px;border:1px solid #D9B96A;font-size:13.5px;font-weight:600;color:#EFE3C2;border-radius:30px}
+.C .bt span.on{background:linear-gradient(180deg,#E9CD86,#C29A4A);color:#0E2E28;border-color:transparent}
+</style></head><body>
+
+<div><div class="card A"><div class="b1"></div><div class="b2"></div>
+ <svg class="crest" viewBox="0 0 80 80"><g fill="none" stroke="#B8964F" stroke-width="1.3">
+  <path d="M40 72 C20 66 10 50 12 30" /><path d="M40 72 C60 66 70 50 68 30"/>
+  <g fill="#B8964F" stroke="none">
+   <ellipse cx="13" cy="36" rx="2.4" ry="5" transform="rotate(-20 13 36)"/><ellipse cx="15" cy="46" rx="2.4" ry="5" transform="rotate(-35 15 46)"/><ellipse cx="20" cy="55" rx="2.4" ry="5" transform="rotate(-50 20 55)"/><ellipse cx="27" cy="63" rx="2.4" ry="5" transform="rotate(-65 27 63)"/>
+   <ellipse cx="67" cy="36" rx="2.4" ry="5" transform="rotate(20 67 36)"/><ellipse cx="65" cy="46" rx="2.4" ry="5" transform="rotate(35 65 46)"/><ellipse cx="60" cy="55" rx="2.4" ry="5" transform="rotate(50 60 55)"/><ellipse cx="53" cy="63" rx="2.4" ry="5" transform="rotate(65 53 63)"/></g>
+  <circle cx="40" cy="36" r="17"/></g>
+  <text x="40" y="42" text-anchor="middle" font-family="Noto Serif CJK KR" font-size="15" font-weight="700" fill="#8A6A2C">順</text></svg>
+ <div class="who serif">순천중고 동창회 회장은<br>2026년 한 해를 마무리하는 자리에<br>귀하를 정중히 초대합니다</div>
+ <h1 class="serif">송년의 밤</h1>
+ <div class="ev">YEAR-END GALA</div>
+ <svg class="orn" viewBox="0 0 120 12"><path d="M0 6 H48 M72 6 H120" stroke="#B8964F" stroke-width=".8"/><path d="M60 1 L65 6 L60 11 L55 6Z" fill="#B8964F"/></svg>
+ <div class="d serif">2026년 12월 20일 토요일 저녁 7시<br>압구정 순천만<a class="go">📍 길찾기</a><small>서울 강남구 신사동 609-1 지하1층</small><small style="margin-top:6px">회비 5만원 · 국민 000-0000-0000 (총무) <a class="go" style="margin:0">복사</a></small></div>
+ <div class="rs">R . S . V . P</div>
+ <div class="bt"><span class="on">참석하겠습니다</span><span>참석자 명단</span></div>
+</div><p class="cap">A · 왕실 초청장 (상아색 · 금 두 줄 테 · 문장)</p></div>
+
+<div><div class="card B">
+ <svg class="pat t" viewBox="0 0 360 34" preserveAspectRatio="none"><g fill="none" stroke="#D6B46A" stroke-width="1.2"><path d="M0 22 q15 -16 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/><path d="M15 22 q0 -8 8 -8" /><path d="M75 22 q0 -8 8 -8"/><path d="M135 22 q0 -8 8 -8"/><path d="M195 22 q0 -8 8 -8"/><path d="M255 22 q0 -8 8 -8"/><path d="M315 22 q0 -8 8 -8"/></g></svg>
+ <div class="in">
+ <div class="ttl serif">초 청 장</div>
+ <div class="who serif">새해를 맞아 그동안의 성원에 감사드리며<br>아래와 같이 신년 하례회를 마련하였습니다</div>
+ <h1 class="serif">재경순천중·고<br>2027 신년 하례회</h1>
+ <div class="line"></div>
+ <div class="d serif">2027년 1월 10일 토요일 낮 12시<br>압구정 순천만<a class="go">📍 길찾기</a><small>서울 강남구 신사동 609-1 지하1층</small><small style="margin-top:6px">회비 3만원</small></div>
+ <div class="bt"><span class="on">참석하겠습니다</span><span>참석자 명단</span></div>
+ </div>
+ <svg class="pat b" viewBox="0 0 360 34" preserveAspectRatio="none"><g fill="none" stroke="#D6B46A" stroke-width="1.2"><path d="M0 22 q15 -16 30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0 t30 0"/></g></svg>
+</div><p class="cap">B · 국가 행사 초청장 느낌 (쪽빛 · 구름무늬 금)</p></div>
+
+<div><div class="card C">
+ <svg class="fan" viewBox="0 0 360 150"><g fill="none" stroke="#D9B96A" stroke-width="1"><path d="M180 150 L20 0"/><path d="M180 150 L70 0"/><path d="M180 150 L125 0"/><path d="M180 150 L180 0"/><path d="M180 150 L235 0"/><path d="M180 150 L290 0"/><path d="M180 150 L340 0"/>
+  <path d="M110 150 A70 70 0 0 1 250 150"/><path d="M90 150 A90 90 0 0 1 270 150"/><path d="M60 150 A120 120 0 0 1 300 150"/></g>
+  <circle cx="180" cy="150" r="46" fill="#0E3B34" stroke="#D9B96A" stroke-width="1.4"/><text x="180" y="142" text-anchor="middle" font-family="Noto Serif CJK KR" font-size="22" font-weight="800" fill="#E9CD86">2026</text></svg>
+ <div class="k">GALA NIGHT</div>
+ <h1 class="serif">순천중고 동창회<br>송년 갈라</h1>
+ <div class="who">한 해의 승리를 함께 축하합니다</div>
+ <div class="rule"><i></i>◆<i></i></div>
+ <div class="d"><div><b>DATE</b><span>12.20 토<br>저녁 7시</span></div><div><b>PLACE</b><span>압구정 순천만<br><a class="go">📍 길찾기</a></span></div><div><b>FEE</b><span>5만원</span></div></div>
+ <div class="bt"><span class="on">참석하겠습니다</span><span>참석자 명단</span></div>
+</div><p class="cap">C · 갈라·올림픽 느낌 (아르데코 금 부채 · 에메랄드)</p></div>
+</body></html>

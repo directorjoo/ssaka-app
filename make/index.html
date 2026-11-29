@@ -3266,13 +3266,13 @@
   function shareImage(card) {
     var gal = (card.gallery || []).filter(Boolean), main = card.image || gal[0];
     if (!main || gal.length < 1 || !window.SsakaKakao) return Promise.resolve(null);
-    var small = gal.filter(function (u) { return u !== main; }).slice(0, 3), key = main + '|' + small.join('|') + '|' + gal.length;
+    var small = gal.filter(function (u) { return u !== main; }).slice(0, 3), key = main + '|' + small.join('|') + '|' + gal.length + '|' + (card.title || '');
     if (shareImgCache[key]) return Promise.resolve(shareImgCache[key]);
     var work = Promise.all([main].concat(small).map(function (u) { return loadImg(u).catch(function () { return null; }); })).then(function (ims) {
       if (!ims[0]) return null;
       var W = 1000, H = 1000, TOP = 667, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
-      if (Array.isArray(card.ip) && ims[0] && main === card.image) framedDraw(cx, ims[0], 0, 0, W, TOP, { z: +card.ip[0] || 100, x: +card.ip[1], y: +card.ip[2], f: card.ip[3] }); else coverDraw(cx, ims[0], 0, 0, W, TOP);
+      if (Array.isArray(card.ip) && ims[0] && main === card.image) framedDraw(cx, ims[0], 0, 0, W, TOP, { z: +card.ip[0] || 100, x: +card.ip[1], y: +card.ip[2], f: card.ip[3] }); else coverDraw(cx, ims[0], 0, 0, W, TOP); titleBand(cx, 0, W, TOP, card.title, 76);
       var th = ims.slice(1).filter(Boolean), n = Math.max(1, th.length), tw = (W - (n - 1) * 6) / n;
       th.forEach(function (im, i) { coverDraw(cx, im, i * (tw + 6), TOP + 6, tw, H - TOP - 6); });
       var more = gal.length - th.length;
@@ -3437,7 +3437,28 @@
   function ipChanged() { applyIp(); clearTimeout(ipTimer); ipTimer = setTimeout(update, 250); ogSoon(); }
   // ---------- 11-29 대표님: 카톡 말풍선·링크 미리보기 사진도 내가 맞춘 모양(위치·크기) 그대로 → 정사각 800 그림을 만들어 올려 card.og ----------
   var OG = { key: '', url: '' }, ogTimer = null, ogBusy = '';
-  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') : ''; }
+  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') + '|' + v('title') : ''; }
+  // 11-29 대표님 A안: 카톡 말풍선 그림 아래쪽을 어둡게 번지게 하고 흰 큰 제목(두 줄까지)
+  function titleBand(cx, X, W, B, title, fs) {
+    title = String(title || '').replace(/\s+/g, ' ').trim(); if (!title) return;
+    var F = '800 ' + fs + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif', pad = Math.round(fs * .6), maxW = W - pad * 2;
+    cx.save(); cx.font = F;
+    var lines = [], cur = '';
+    title.split(' ').forEach(function (w) { // 띄어쓰기에서 줄 바꿈, 한 낱말이 너무 길 때만 글자에서
+      var t = cur ? cur + ' ' + w : w;
+      if (cx.measureText(t).width <= maxW) { cur = t; return; }
+      if (cur) lines.push(cur); cur = '';
+      for (var i = 0; i < w.length; i++) { var u = cur + w[i]; if (cur && cx.measureText(u).width > maxW) { lines.push(cur); cur = w[i]; } else cur = u; }
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > 2) { var l2 = lines[1]; while (l2 && cx.measureText(l2 + '…').width > maxW) l2 = l2.slice(0, -1); lines = [lines[0], l2.trim() + '…']; }
+    var lh = Math.round(fs * 1.2), bh = lh * lines.length + pad * 2.6;
+    var g = cx.createLinearGradient(0, B - bh, 0, B); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,.72)');
+    cx.fillStyle = g; cx.fillRect(X, B - bh, W, bh);
+    cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = Math.round(fs * .25);
+    lines.forEach(function (ln, k) { cx.fillText(ln, X + pad, B - pad - (lines.length - 1 - k) * lh); });
+    cx.restore();
+  }
   function framedDraw(cx, im, X, Y, w, h, ip) {
     var z = Math.min(4, Math.max(1, (+ip.z || 100) / 100)), px = ip.x / 100, py = ip.y / 100, iw = im.naturalWidth, ih = im.naturalHeight;
     cx.save(); cx.beginPath(); cx.rect(X, Y, w, h); cx.clip();
@@ -3453,10 +3474,10 @@
   function ogSoon() { clearTimeout(ogTimer); ogTimer = setTimeout(ogMake, 1200); }
   function ogMake() {
     var key = ogKey(); if (!key || OG.key === key || ogBusy === key || !window.SsakaKakao) return;
-    ogBusy = key; var ip = { z: IP.z, x: IP.x, y: IP.y, f: IP.f };
+    ogBusy = key; var ip = { z: IP.z, x: IP.x, y: IP.y, f: IP.f }; var ttl = v('title');
     loadImg(v('image')).then(function (im) {
       var cv = document.createElement('canvas'); cv.width = 800; cv.height = 800;
-      var cx = cv.getContext('2d'); cx.fillStyle = '#222'; cx.fillRect(0, 0, 800, 800); framedDraw(cx, im, 0, 0, 800, 800, ip);
+      var cx = cv.getContext('2d'); cx.fillStyle = '#222'; cx.fillRect(0, 0, 800, 800); framedDraw(cx, im, 0, 0, 800, 800, ip); titleBand(cx, 0, 800, 800, ttl, 72);
       return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.88); });
     }).then(function (blob) {
       if (!blob) throw 0;
@@ -3468,6 +3489,7 @@
       if (url && ogBusy === key) { OG = { key: key, url: url.replace(/^http:/, 'https:') }; update(); }
     }).catch(function () {}).then(function () { if (ogBusy === key) ogBusy = ''; });
   }
+  if ($('title')) $('title').addEventListener('input', ogSoon); // 제목을 바꾸면 말풍선 그림 제목도 다시
   $('fitCover').addEventListener('click', function () { IP.f = 0; autoFit = false; ipChanged(); });
   $('fitAll').addEventListener('click', function () { IP.f = 1; autoFit = false; ipChanged(); });
   $('zoom').addEventListener('input', function () { IP.z = +this.value; ipChanged(); });

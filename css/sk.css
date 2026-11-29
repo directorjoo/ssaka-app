@@ -933,3 +933,10 @@
 .sk-info-pline { display: flex; flex-wrap: nowrap; align-items: baseline; gap: 0 12px; flex: 1; min-width: 0; }
 .sk-info-pl .sk-info-maplink { flex: none; margin: 0 0 0 auto; }
 .sk-info-adr .sk-info-v { font-size: 14.5px !important; font-weight: 600; opacity: .9; }
+
+/* 11-30 00:36 대표님: '싸바가 뭐지?' 탭 작게 두 줄 · 옅은 체리색 */
+.sk-what { min-height: 0; padding: 9px 14px; margin-top: 12px; border-radius: 14px; background: linear-gradient(110deg, #FCE8EB 0%, #F8DADF 100%); border: 1px solid #F0BAC3; box-shadow: none; gap: 8px; }
+.sk-what-t { gap: 1px; }
+.sk-what-t b { font-size: 15px; }
+.sk-what-t small { font-size: 13px; color: #7A3B45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-what-go { font-size: 20px; }

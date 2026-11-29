@@ -630,7 +630,7 @@
     wrap.appendChild(more);
     // 11-29 대표님: 모든 싸바카드 맨 아래엔 늘 '싸바가 뭐지?' 탭 (너무 크지도 작지도 않게) + 한 줄 설명
     var what = el(live ? 'a' : 'div', 'sk-what');
-    var wt = el('span', 'sk-what-t'); wt.appendChild(el('b', '', '🍒 싸바가 뭐지?')); wt.appendChild(el('small', '', '싸바카드 · 모임 공지와 영업장 홍보\n1분에 만들기!'));
+    var wt = el('span', 'sk-what-t'); wt.appendChild(el('b', '', '🍒 싸바가 뭐지?')); wt.appendChild(el('small', '', '모임 공지 · 영업장 홍보 1분에 만들기!')); // 11-30 00:36 대표님: 두 줄만
     what.appendChild(wt); what.appendChild(el('span', 'sk-what-go', '›'));
     if (live) { what.href = '/?story=1'; what.target = '_top'; } else what.tabIndex = -1;
     wrap.appendChild(what);

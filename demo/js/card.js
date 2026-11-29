@@ -3,6 +3,14 @@
  *  ?card=<이름>   — cards/<이름>.json 샘플 카드
  */
 (function () {
+  function skSoftBg(cx, im, X, Y, w, h) { // 11-29: 흐린 뒷사진 — 아이폰은 canvas filter(blur)가 안 먹어 또렷한 사진이 겹쳐 보였음 → 작게 줄였다 키워서 흐리게 (모든 폰 같게)
+    var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, cb = Math.max(w / iw, h / ih) * 1.2;
+    var mk = function (W, H) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W)); c.height = Math.max(1, Math.round(H)); return c; };
+    var a = mk(24, 24 * h / w), s = a.width / w, ac = a.getContext('2d'); ac.imageSmoothingEnabled = true;
+    ac.drawImage(im, (a.width - iw * cb * s) / 2, (a.height - ih * cb * s) / 2, iw * cb * s, ih * cb * s);
+    var b = mk(96, 96 * h / w), bc = b.getContext('2d'); bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = 'high'; bc.drawImage(a, 0, 0, b.width, b.height);
+    cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(b, X, Y, w, h); cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(X, Y, w, h); cx.restore();
+  }
 
   // ---------- 11-29 대표님 A안(576): 카드 안 [카톡으로 전달하기]도 말풍선 사진 아래쪽에 흰 큰 제목 ----------
   // 만들기에서 이미 제목 넣은 그림(card.ogb)은 그대로. 늦거나 실패하면 null → 예전처럼 사진만
@@ -39,7 +47,7 @@
       var cx = cv.getContext('2d'), iw = im.naturalWidth, ih = im.naturalHeight; cx.fillStyle = '#222'; cx.fillRect(0, 0, S, S);
       var ip = !card.og && Array.isArray(card.ip) ? card.ip : null, z = ip ? Math.min(4, Math.max(1, (+ip[0] || 100) / 100)) : 1;
       var px = ip && ip[1] != null ? +ip[1] / 100 : .5, py = ip && ip[2] != null ? +ip[2] / 100 : (card.og ? .5 : .4), full = ip && ip[3];
-      if (full) { var cb = Math.max(S / iw, S / ih) * 1.2; try { cx.filter = 'blur(20px)'; } catch (e) {} cx.globalAlpha = .85; cx.drawImage(im, (S - iw * cb) / 2, (S - ih * cb) / 2, iw * cb, ih * cb); cx.globalAlpha = 1; try { cx.filter = 'none'; } catch (e) {} }
+      if (full) skSoftBg(cx, im, 0, 0, S, S);
       var c = full ? Math.min(S / iw, S / ih) : Math.max(S / iw, S / ih), dw = iw * c, dh = ih * c, L = (S - dw) * px, T = (S - dh) * py, ox = S * px, oy = S * py;
       cx.drawImage(im, ox + (L - ox) * z, oy + (T - oy) * z, dw * z, dh * z);
       bandTitle(cx, S, S, card.title, 72);

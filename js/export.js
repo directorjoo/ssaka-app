@@ -5,6 +5,14 @@
  * 없으면 링크의 사진을 불러오되 막히면 사진 없이 그립니다.
  */
 (function (global) {
+  function skSoftBg(cx, im, X, Y, w, h) { // 11-29: 흐린 뒷사진 — 아이폰은 canvas filter(blur)가 안 먹어 또렷한 사진이 겹쳐 보였음 → 작게 줄였다 키워서 흐리게 (모든 폰 같게)
+    var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, cb = Math.max(w / iw, h / ih) * 1.2;
+    var mk = function (W, H) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W)); c.height = Math.max(1, Math.round(H)); return c; };
+    var a = mk(24, 24 * h / w), s = a.width / w, ac = a.getContext('2d'); ac.imageSmoothingEnabled = true;
+    ac.drawImage(im, (a.width - iw * cb * s) / 2, (a.height - ih * cb * s) / 2, iw * cb * s, ih * cb * s);
+    var b = mk(96, 96 * h / w), bc = b.getContext('2d'); bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = 'high'; bc.drawImage(a, 0, 0, b.width, b.height);
+    cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(b, X, Y, w, h); cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(X, Y, w, h); cx.restore();
+  }
   var FONT = "'Pretendard', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif";
   var SEASON = { snow: '첫눈 오는 날', xmas: 'Merry Christmas', yearend: '올해도 고마웠어요', newyear: '새해 복 많이 받으세요' };
 
@@ -35,8 +43,7 @@
     if (ip && isNaN(+ip[1])) px = 0.5; if (ip && isNaN(+ip[2])) py = 0.5;
     ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     if (ip && ip[3]) {
-      var rb = Math.max(w / img.width, h / img.height) * 1.2;
-      ctx.filter = 'blur(28px)'; ctx.drawImage(img, x + (w - img.width * rb) / 2, y + (h - img.height * rb) / 2, img.width * rb, img.height * rb); ctx.filter = 'none';
+      skSoftBg(ctx, img, x, y, w, h);
     }
     var r = (ip && ip[3] ? Math.min(w / img.width, h / img.height) : Math.max(w / img.width, h / img.height)), iw = img.width * r, ih = img.height * r;
     var dx = x + (w - iw) * px, dy = y + (h - ih) * py;

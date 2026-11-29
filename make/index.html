@@ -1470,7 +1470,7 @@
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
 <script src="../js/share.js"></script>
-<script src="../js/export.js?v=96"></script>
+<script src="../js/export.js?v=97"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
@@ -3522,12 +3522,19 @@
     lines.forEach(function (ln, k) { cx.fillText(ln, X + pad, B - pad - (lines.length - 1 - k) * lh); });
     cx.restore();
   }
+  function skSoftBg(cx, im, X, Y, w, h) { // 11-29: 흐린 뒷사진 — 아이폰은 canvas filter(blur)가 안 먹어 또렷한 사진이 겹쳐 보였음 → 작게 줄였다 키워서 흐리게 (모든 폰 같게)
+    var iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height, cb = Math.max(w / iw, h / ih) * 1.2;
+    var mk = function (W, H) { var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(W)); c.height = Math.max(1, Math.round(H)); return c; };
+    var a = mk(24, 24 * h / w), s = a.width / w, ac = a.getContext('2d'); ac.imageSmoothingEnabled = true;
+    ac.drawImage(im, (a.width - iw * cb * s) / 2, (a.height - ih * cb * s) / 2, iw * cb * s, ih * cb * s);
+    var b = mk(96, 96 * h / w), bc = b.getContext('2d'); bc.imageSmoothingEnabled = true; bc.imageSmoothingQuality = 'high'; bc.drawImage(a, 0, 0, b.width, b.height);
+    cx.save(); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(b, X, Y, w, h); cx.fillStyle = 'rgba(0,0,0,.22)'; cx.fillRect(X, Y, w, h); cx.restore();
+  }
   function framedDraw(cx, im, X, Y, w, h, ip) {
     var z = Math.min(4, Math.max(1, (+ip.z || 100) / 100)), px = ip.x / 100, py = ip.y / 100, iw = im.naturalWidth, ih = im.naturalHeight;
     cx.save(); cx.beginPath(); cx.rect(X, Y, w, h); cx.clip();
     if (ip.f) { // 전체 보이기: 뒤에 흐린 사진
-      var cb = Math.max(w / iw, h / ih) * 1.2; try { cx.filter = 'blur(20px)'; } catch (e) {}
-      cx.globalAlpha = .85; cx.drawImage(im, X + (w - iw * cb) / 2, Y + (h - ih * cb) / 2, iw * cb, ih * cb); cx.globalAlpha = 1; try { cx.filter = 'none'; } catch (e) {}
+      skSoftBg(cx, im, X, Y, w, h);
     }
     var c = ip.f ? Math.min(w / iw, h / ih) : Math.max(w / iw, h / ih), dw = iw * c, dh = ih * c;
     var L = (w - dw) * px, T = (h - dh) * py, ox = w * px, oy = h * py; // object-position + scale(z) (기준점 = 같은 %)

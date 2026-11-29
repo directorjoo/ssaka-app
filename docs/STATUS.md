@@ -89,7 +89,7 @@
 
 ## 5. 🔑 키 현황 (참고만 — 대표님이 먼저 말씀하실 때까지 꺼내지 않음)
 - Cloudflare 프로젝트 ssaka-app → 설정 → 변수 및 비밀 (넣은 뒤 다시 배포). 키 입력은 대표님, 진행 안내는 Claude
-- 네이버 키(11-29 새벽): 네이버 클라우드 개인 가입 4/4 실명 인증에서 막힘 — KG모빌리언스 문자가 대표님 선불 알뜰폰(앤텔레콤 KT망)으로 안 옴(다른 곳 인증은 됨). 평일 낮 네이버 클라우드 고객센터에 다른 인증 방법 문의 예정. 그동안 브리핑(today.js)은 원래대로 구글·빙 뉴스, 아침카드(letter.js)도 키 없으면 자동으로 구글·빙 — 키만 넣으면 코드 손댈 것 없이 네이버 먼저
+- 네이버 키(11-29 새벽): 네이버 클라우드 개인 가입 4/4 실명 인증에서 막힘 — KG모빌리언스 문자가 대표님 선불 알뜰폰(앤텔레콤 KT망)으로 안 옴(다른 곳 인증은 됨). 11-29 저녁 Safari·네이버 아이디 가입도 실패 → 네이버 클라우드 [문의하기]에 다른 실명 인증 방법 문의 남김(답 기다림). 그동안 브리핑(today.js)은 원래대로 구글·빙 뉴스, 아침카드(letter.js)도 키 없으면 자동으로 구글·빙 — 키만 넣으면 코드 손댈 것 없이 네이버 먼저
 - 있음: ADMIN_KEY, ANTHROPIC_API_KEY, BLOG_AI_KEY, COUPON_PIN, DATA_API_KEY, SAVA_ADMIN_UID=1
 - 없음: NAVER_ID·NAVER_SECRET(네이버 클라우드 NAVER API HUB — 개발자센터는 검색 API 새 발급 안 됨), YOUTUBE_API_KEY, KOBIS_KEY, KAMIS_KEY·KAMIS_ID, TOUR_API_KEY·BIZINFO_API_KEY, KAKAO_REST_KEY, PHONE_KEY·KAKAO_ADMIN_KEY
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임

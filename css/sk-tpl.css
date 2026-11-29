@@ -3,16 +3,16 @@
    tgala 와인 장미 · tgold 가을황금체리나무 · tarch 하늘 풀밭 · tinvite 살구 크림 · tticket 바다 남색 · tred 체리나무 레드
    이 파일의 규칙은 이 6가지 모양에만 걸림 (다른 카드는 그대로)
    ========================================================= */
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) { background: var(--grad, var(--bg)); }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-bg { display: none; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-nophoto .sk-mono { display: none; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-photo.sk-nophoto { display: none; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-title { word-break: keep-all; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-kick::before,
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-kick::after { content: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) { background: var(--grad, var(--bg)); }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-bg { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-nophoto .sk-mono { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-photo.sk-nophoto { display: none; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-title { word-break: keep-all; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-kick::before,
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-kick::after { content: none; }
 /* 머리말: 직접 쓴 한마디가 없을 때만 템플릿 머리말 */
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-titles:not(:has(.sk-kick))::before { display: block; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r + .sk-info-r { border-top: 0; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-titles:not(:has(.sk-kick))::before { display: block; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-info-r + .sk-info-r { border-top: 0; }
 
 /* ---------- 1 와인 장미 · 갈라 디너 ---------- */
 .sk[data-style="tgala"] .sk-wrap { padding-top: 0; }
@@ -301,7 +301,7 @@
 /* 나머지 모임 템플릿도 참석 상자만 작게 (색은 그대로) */
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-roster { padding: 10px; margin: 10px 0 4px; border-radius: 16px; }
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns { margin-top: 0; }
-.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns > button { min-height: 46px; border-radius: 12px; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"], [data-style="troyal"]) .sk-ro-btns > button { min-height: 46px; border-radius: 12px; }
 /* 11-30 00:07 장소 아래 작은 줄(주소 · 길찾기): 와인 장미는 이름 줄 아래로 내려 씀 */
 .sk[data-style="tgala"] .sk-info-t { flex-wrap: wrap; }
 .sk[data-style="tgala"] .sk-info-t > b { width: 43px; }
@@ -319,3 +319,74 @@
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t > b { flex: none; width: 44px; font-size: 13px; letter-spacing: .15em; }
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-v { flex: 1; min-width: 0; text-align: left; font-size: 16.5px; }
 .sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t > small { flex-basis: 100%; padding-left: 56px; margin-top: 2px; }
+
+/* =========================================================
+   7 왕실 초청장 (troyal) — 11-30 대표님 ㅇㅋ: 자료 벤치마킹(docs/designs/benchmark-royal)
+   글씨 5단계: ① 행사 이름 32 · ② 초대 문장 13 · ③ 일시·장소 13.5 보통 굵기 · ④ 주소·회비 등 12 옅게 · ⑤ RSVP 10.5
+   굵게는 행사 이름 하나만 · 표 칸 없음 · 가운데 맞춤 · 명조 하나 + 단추만 고딕
+   ========================================================= */
+.sk[data-style="troyal"] { background: linear-gradient(180deg, #EFE9DD, #E7E0D2); }
+.sk[data-style="troyal"] .sk-main { position: relative; background: #FBF8F1; color: #2A2418; padding: 40px 30px 30px; margin-top: 8px; display: flex; flex-direction: column; text-align: center; box-shadow: 0 22px 44px -26px rgba(60, 40, 10, .55), inset 0 0 0 12px #FBF8F1, inset 0 0 0 13.2px #B8964F, inset 0 0 0 16.5px #FBF8F1, inset 0 0 0 17px #B8964F; }
+.sk[data-style="troyal"] .sk-hero, .sk[data-style="troyal"] .sk-body { display: contents; }
+/* 순서: 문장(紋章) → 초대 문장 → 행사 이름 → 구분선 → 일시·장소 → 주소·회비 → RSVP */
+.sk[data-style="troyal"] .sk-photo { order: 0; }
+.sk[data-style="troyal"] .sk-greet { order: 1; }
+.sk[data-style="troyal"] .sk-titles { order: 2; }
+.sk[data-style="troyal"] .sk-info { order: 3; }
+.sk[data-style="troyal"] .sk-ro-slot, .sk[data-style="troyal"] .sk-roster { order: 4; }
+.sk[data-style="troyal"] .sk-body > :not(.sk-greet):not(.sk-info):not(.sk-ro-slot):not(.sk-roster) { order: 5; }
+/* 사진 없으면 문장(월계수 원) · 있으면 금 테 사진 */
+.sk[data-style="troyal"] .sk-photo.sk-nophoto { display: block !important; width: 56px; height: 56px; margin: 0 auto 18px; aspect-ratio: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23B8964F' stroke-width='1.4'%3E%3Cpath d='M40 72C20 66 10 50 12 30'/%3E%3Cpath d='M40 72C60 66 70 50 68 30'/%3E%3Ccircle cx='40' cy='36' r='17'/%3E%3Cpath d='M33 36h14M40 29v14' stroke-width='1'/%3E%3C/g%3E%3Cg fill='%23B8964F'%3E%3Cellipse cx='13' cy='38' rx='2.4' ry='5' transform='rotate(-20 13 38)'/%3E%3Cellipse cx='17' cy='50' rx='2.4' ry='5' transform='rotate(-40 17 50)'/%3E%3Cellipse cx='25' cy='61' rx='2.4' ry='5' transform='rotate(-60 25 61)'/%3E%3Cellipse cx='67' cy='38' rx='2.4' ry='5' transform='rotate(20 67 38)'/%3E%3Cellipse cx='63' cy='50' rx='2.4' ry='5' transform='rotate(40 63 50)'/%3E%3Cellipse cx='55' cy='61' rx='2.4' ry='5' transform='rotate(60 55 61)'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat; box-shadow: none; border: 0; }
+.sk[data-style="troyal"] .sk-photo:not(.sk-nophoto) { margin: 0 0 22px; border-radius: 2px; overflow: hidden; box-shadow: 0 0 0 1px #B8964F, 0 0 0 4px #FBF8F1, 0 0 0 4.6px #B8964F; }
+/* ② 초대 문장 13 */
+.sk[data-style="troyal"] .sk-greet { margin: 0; padding: 0; }
+.sk[data-style="troyal"] .sk-greet li { font-family: var(--f-title); font-size: 13px; line-height: 1.85; color: #6B5A3A; letter-spacing: .03em; margin: 0; font-weight: 400; }
+/* ① 행사 이름 32 */
+.sk[data-style="troyal"] .sk-titles { padding: 0; margin: 16px 0 0; text-align: center; }
+.sk[data-style="troyal"] .sk-titles::before { content: none !important; }
+.sk[data-style="troyal"] .sk-kick { display: block; margin: 0 0 8px; font: 500 10.5px/1.3 var(--f-body); letter-spacing: .45em; color: #9A7A3C; }
+.sk[data-style="troyal"] .sk-title { font-family: var(--f-title); font-weight: 600; font-size: 32px; line-height: 1.3; letter-spacing: .01em; color: #1F1A10; text-shadow: none; }
+.sk[data-style="troyal"] .sk-titles::after { content: ""; display: block; width: 110px; height: 10px; margin: 20px auto 18px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 10'%3E%3Cpath d='M0 5H44M66 5H110' stroke='%23B8964F' stroke-width='.8'/%3E%3Cpath d='M55 1L59 5L55 9L51 5Z' fill='%23B8964F'/%3E%3C/svg%3E") center / contain no-repeat; border: 0; }
+/* ③·④ 일시·장소 / 주소·회비 — 표 칸 없이 가운데 문장 줄 */
+.sk[data-style="troyal"] .sk-info { display: block; background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 0; color: #2A2418; }
+.sk[data-style="troyal"] .sk-info-r { display: block; padding: 0; border: 0 !important; background: none; }
+.sk[data-style="troyal"] .sk-info-i { display: none; }
+.sk[data-style="troyal"] .sk-info-t { display: block; text-align: center; }
+.sk[data-style="troyal"] .sk-info-t > b { display: none; }
+.sk[data-style="troyal"] .sk-info-v { display: inline; font-family: var(--f-title); font-size: 13.5px; font-weight: 400; line-height: 1.95; color: #2A2418; }
+.sk[data-style="troyal"] .sk-info-pline { display: inline; }
+.sk[data-style="troyal"] .sk-info-pl .sk-info-v { flex: none !important; }
+.sk[data-style="troyal"] .sk-info-maplink { margin-left: 6px !important; font-size: 11.5px; font-weight: 500; color: #8A6A2C; }
+/* ④ 주소·회비·계좌·준비물·특별당부 — 12 옅게, 항목 이름은 작게 앞에 */
+.sk[data-style="troyal"] .sk-info-r:not([data-k="일시"]):not([data-k="날짜"]):not([data-k="시간"]):not(.sk-info-pl) .sk-info-v { font-size: 12px; color: #7A6A4C; line-height: 1.75; }
+.sk[data-style="troyal"] .sk-info-r:not([data-k="일시"]):not([data-k="날짜"]):not([data-k="시간"]):not([data-k="장소"]):not([data-k="주소"]) .sk-info-t > b { display: inline; margin-right: 6px; font: 500 11px var(--f-title); color: #9A7A3C; letter-spacing: .1em; }
+.sk[data-style="troyal"] .sk-info-r[data-k="회비"] { margin-top: 6px; }
+.sk[data-style="troyal"] .sk-info-cp { display: inline; padding: 0; margin-left: 6px; background: none; color: #8A6A2C; font-size: 11.5px; font-weight: 500; text-decoration: underline; text-underline-offset: 3px; border: 0; }
+/* ⑤ RSVP 10.5 + 작은 단추 */
+.sk[data-style="troyal"] .sk-roster { background: none; border: 0; box-shadow: none; padding: 0; margin: 24px 0 0; color: #2A2418; }
+.sk[data-style="troyal"] .sk-roster::before { content: "R · S · V · P"; display: block; font: 500 10.5px var(--f-body); letter-spacing: .4em; color: #9A7A3C; margin-bottom: 10px; }
+.sk[data-style="troyal"] .sk-ro-btns { justify-content: center; gap: 8px; margin: 0; }
+.sk[data-style="troyal"] .sk-ro-btns > button { flex: 0 1 auto; min-height: 40px !important; padding: 0 14px; border-radius: 2px !important; font-size: 13px; font-weight: 600; }
+.sk[data-style="troyal"] .sk-ro-btns .sk-ro-join { background: #2A2418; color: #F6EEDC; border: 0; }
+.sk[data-style="troyal"] .sk-ro-btns .sk-ro-open { background: transparent; border: 1px solid #B8964F; color: #5A4520; }
+.sk[data-style="troyal"] .sk-ro-open small { font-size: 11px; color: #9A7A3C; }
+.sk[data-style="troyal"] .sk-ro-stat, .sk[data-style="troyal"] .sk-ro-bar { display: none; }
+.sk[data-style="troyal"] .sk-photo.sk-nophoto::before, .sk[data-style="troyal"] .sk-photo.sk-nophoto::after { display: none !important; }
+.sk[data-style="troyal"] .sk-info-r { text-align: center; }
+.sk[data-style="troyal"] .sk-info-t { display: inline; }
+.sk[data-style="troyal"] .sk-info-cp { display: inline-block; vertical-align: baseline; }
+.sk[data-style="troyal"] .sk-ro-btns > button { flex: 0 0 auto !important; white-space: nowrap; }
+.sk[data-style="troyal"] .sk-ro-mine:empty { display: none; }
+.sk[data-style="troyal"] .sk-ro-btns > button { width: auto !important; padding: 4px 18px !important; }
+/* 11-30 대표님 ㅇㅋ: 벤치마킹 글씨 기준을 모임 템플릿 1~6에도 — 굵게는 모임 이름 하나만, 일시·장소는 보통 굵기로 작게, 주소·회비는 한 단계 더 작고 옅게, 참석 단추 낮게 */
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-v { font-size: 14.5px !important; font-weight: 500 !important; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r:not([data-k="일시"]):not([data-k="장소"]) .sk-info-v { font-size: 13px !important; opacity: .88; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-t > b { font-size: 11.5px !important; font-weight: 600; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-info-r { padding-top: 7px !important; padding-bottom: 7px !important; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns > button { min-height: 42px !important; font-size: 14.5px !important; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-greet li { font-size: 14px !important; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-mine:empty { display: none; }
+/* 7 왕실: 카드 아래 단추(문자·밴드·링크 복사) 글씨가 상아 바탕에 안 보이던 것 */
+.sk[data-style="troyal"] :is(.sk-sms, .sk-band, .sk-link) { color: #2A2418 !important; border-color: rgba(184, 150, 79, .55) !important; background: rgba(255, 255, 255, .55) !important; }
+.sk[data-style="troyal"] :is(.sk-sms, .sk-band, .sk-link) svg { color: #2A2418; stroke: currentColor; }
+.sk[data-style="troyal"] .sk-info-adr .sk-info-v { font-size: 12px !important; font-weight: 400; color: #7A6A4C; line-height: 1.6; }

@@ -446,7 +446,10 @@
     { n: 5, style: 'tticket', name: '바다 남색', sub: '모던 티켓', font: 'sanskr', img: '/img/ex/suncheon-bay.jpg',
       pal: { bg: '#3B6C88', paper: '#ffffff', ink: '#13243a', accent: '#B3132B', on: '#FFFFFF', sub: '#D1FDFE', g: ['#3B6C88', '#356389', '#2A4373'] } },
     { n: 6, style: 'tred', name: '체리나무', sub: '크리에이터 레드', font: 'sanskr', img: '/img/ex/party-table.jpg',
-      pal: { bg: '#CA4138', paper: '#ffffff', ink: '#1a1a1a', accent: '#B3132B', on: '#FFFFFF', sub: '#FFE6E2', g: ['#CA4138', '#C03F3C', '#B83A36'] } }
+      pal: { bg: '#CA4138', paper: '#ffffff', ink: '#1a1a1a', accent: '#B3132B', on: '#FFFFFF', sub: '#FFE6E2', g: ['#CA4138', '#C03F3C', '#B83A36'] } },
+    // 11-30 대표님 ㅇㅋ: 자료 벤치마킹한 왕실 초청장 (사진 없이 월계수 문장 — 사진 넣으면 금 테 사진)
+    { n: 7, style: 'troyal', name: '왕실 초청장', sub: '상아·금 두 줄 테', font: 'serifkr', img: '', exGreet: '순천중고 동창회 회장은\n한 해를 마무리하는 자리에\n귀하를 정중히 초대합니다',
+      pal: { bg: '#EFE9DD', paper: '#FBF8F1', ink: '#2A2418', accent: '#2A2418', on: '#F6EEDC', sub: '#6B5A3A', g: ['#EFE9DD', '#E7E0D2'] } }
   ];
   TPL.forEach(function (t) {
     t.id = 'meet-tpl-' + t.n; t.thumb = '/img/tpl/meet-' + t.n + '.jpg';

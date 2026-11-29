@@ -285,3 +285,20 @@
 .sk[data-style="ssale"] .sk-menu-p { color: #E03121; font-size: 18px; }
 .sk[data-style="ssale"] .sk-shopinfo .sk-info-t > b { color: #9D2515; }
 .sk[data-style="ssale"] .sk-shopinfo .sk-info-cp { background: #E03121; }
+
+/* ---------- 11-29 23:48 대표님: 일시·장소·회비 한 묶음으로 작게 · 참석 상자 작고 예쁘게 ---------- */
+.sk[data-style="tgala"] .sk-info { background: rgba(255, 255, 255, .07); border: 1px solid rgba(242, 215, 166, .45); border-radius: 16px; padding: 2px 14px; margin: 16px 0 6px; }
+.sk[data-style="tgala"] .sk-info-r { padding: 9px 0; }
+.sk[data-style="tgala"] .sk-info-r:last-child { border-bottom: 0; }
+.sk[data-style="tgala"] .sk-info-v { font-size: 16.5px; }
+.sk[data-style="tgala"] .sk-info-cp { padding: 5px 10px; font-size: 13px; }
+/* 참석 상자: 큰 흰 상자 대신 카드 바탕에 녹는 얇은 금테 */
+.sk[data-style="tgala"] .sk-roster { background: rgba(255, 255, 255, .07); border: 1px solid rgba(242, 215, 166, .45); border-radius: 16px; padding: 10px; margin: 10px 0 4px; color: #fff; }
+.sk[data-style="tgala"] .sk-ro-btns { margin-top: 0; }
+.sk[data-style="tgala"] .sk-ro-btns .sk-ro-join { min-height: 46px; background: linear-gradient(180deg, #EBCF95, #C9A15A); color: #3a210c; font-size: 16px; border-radius: 12px; }
+.sk[data-style="tgala"] .sk-ro-btns .sk-ro-open { min-height: 46px; background: transparent; border: 1px solid #E7C98F; color: #FFF3DA; font-size: 15px; border-radius: 12px; }
+.sk[data-style="tgala"] .sk-ro-open small { color: #F2D7A6; opacity: 1; font-size: 12.5px; }
+/* 나머지 모임 템플릿도 참석 상자만 작게 (색은 그대로) */
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-roster { padding: 10px; margin: 10px 0 4px; border-radius: 16px; }
+.sk:is([data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns { margin-top: 0; }
+.sk:is([data-style="tgala"], [data-style="tgold"], [data-style="tarch"], [data-style="tinvite"], [data-style="tticket"], [data-style="tred"]) .sk-ro-btns > button { min-height: 46px; border-radius: 12px; }

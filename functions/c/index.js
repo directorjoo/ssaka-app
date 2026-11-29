@@ -56,6 +56,8 @@ export async function onRequest({ request, env }) {
     if (isBad(c) || (env.DB && cid && await isBlocked(env.DB, cid))) return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>볼 수 없는 카드 · 싸바</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px;color:#333"><div style="font-size:48px">🍒</div><h2>이 카드는 볼 수 없어요</h2><p>싸바 이용 규칙에 맞지 않거나 신고된 내용이에요.</p><p><a href="/app/" style="color:#B3142B;font-weight:800">싸바로 가기</a></p></body>', { status: 451, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   }
   if (!c || !c.title) return res;
-  const img = /^https:\/\//.test(c.og || '') ? c.og : /^https:\/\//.test(c.image || '') ? c.image : null; // 11-29: 대표 사진을 맞춘 모양 그대로(og) 먼저
+  // 11-29 23:49: 템플릿 예시 사진('/img/ex/…')처럼 우리 사이트 사진이면 https 주소로 바꿔 씀 (예전엔 빠져서 기본 '싸카' 그림이 떴음)
+  const own = /^\/(img|pics)\//.test(c.image || '') ? 'https://sava.kr' + c.image : '';
+  const img = /^https:\/\//.test(c.og || '') ? c.og : /^https:\/\//.test(c.image || '') ? c.image : own || null; // 11-29: 대표 사진을 맞춘 모양 그대로(og) 먼저
   return rewrite(res, { title: clip(c.title, 60), desc: clip(c.subtitle || '눌러서 싸바카드를 열어보세요', 80), image: img || undefined, w: img ? null : undefined, h: img ? null : undefined });
 }

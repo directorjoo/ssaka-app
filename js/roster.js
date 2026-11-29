@@ -59,7 +59,7 @@
     var myLine = el('p', 'sk-ro-mine'); myLine.hidden = true; box.appendChild(myLine);
     var byStop = el('div', 'sk-ro-stops'); box.appendChild(byStop);
     // 11-27 대표님: 카드엔 '📋 참석자 명단 보기' 탭만 — 누르면 명단만 모두 보이는 화면 (길어도 끝까지)
-    var openL = el('button', 'sk-ro-open', '📋 참석자 명단 보기 ›'); openL.type = 'button'; box.appendChild(openL);
+    var openL = el('button', 'sk-ro-open', '📋 참석자 명단 ›'); openL.type = 'button'; box.appendChild(openL);
     var lsh = el('div', 'sk-sheet sk-ro-sheet'), lbx = el('div', 'sk-sheet-box'), lhd = el('div', 'sk-sheet-head'), lx = el('button', 'sk-x', '닫기'); lx.type = 'button';
     var olT = el('strong', 'sk-ro-ttl', ''); lhd.appendChild(olT); lhd.appendChild(lx); lbx.appendChild(lhd);
     var ol = el('ol', 'sk-ro-list'); lbx.appendChild(ol);
@@ -71,7 +71,7 @@
     var nos = el('div', 'sk-ro-nos'); box.appendChild(nos);
     var btns = el('div', 'sk-ro-btns');
     var join = el('button', 'sk-ro-join', '🙋 참석할게요'); join.type = 'button'; btns.appendChild(join);
-    var nogo = el('button', 'sk-ro-no', '🙅 못 가요'); nogo.type = 'button'; btns.appendChild(nogo);
+    var nogo = el('button', 'sk-ro-no', '🙅 못 가요'); nogo.type = 'button'; // 11-29 23:39 대표님: [못 가요] 단추는 뺌 (참석한 분은 내 줄의 '불참으로 바꿀게요'로 취소)
     box.appendChild(btns);
     box.appendChild(openL); // 11-27 대표님: 참석·불참 단추 다음에 '📋 참석자 명단 보기' 탭
     // 주최자 도구: 카톡 안 하는 분 — 문자로 공지 보내기 · 전화로 받은 답 대신 적기 (11-23)
@@ -86,7 +86,9 @@
     //   그 위에 있던 제목줄·숫자줄은 없앰(숫자는 명단 보기 단추 안에), 모임 연 분 도구(공개 방식·대신 적기·문자 공지)는 맨 아래
     head.style.display = 'none';
     // 11-29 04:41 대표님: [참석][불참] 다음엔 마지막 '참석자 명단 보기'만 — 안내 글(fine)은 뺌, 공개 방식 탭은 모임 연 분에게만(명단 보기 바로 위)
-    [btns, myLine, stat, bar, byStop, mode, openL].forEach(function (n) { box.appendChild(n); });
+    // 11-29 23:39 대표님: [🙋 참석할게요] 바로 옆에 [📋 참석자 명단] — 한 줄로 칸을 줄임
+    btns.appendChild(openL);
+    [btns, myLine, stat, bar, byStop, mode].forEach(function (n) { box.appendChild(n); });
     mode.style.display = 'none';
     MODES.forEach(function (m) {
       var b = el('button', '', m[1]); b.type = 'button'; b.dataset.p = m[0];
@@ -198,7 +200,7 @@
       var lcnt = cN + '명' + (nP > cN ? ' (동반 포함 ' + nP + '명)' : '');
       olT.textContent = '📋 참석자 ' + lcnt;
       openL.style.display = showNames ? '' : 'none'; // 11-27: 아직 아무도 없어도 탭은 늘 보임
-      openL.textContent = '📋 참석자 명단 보기 · 참석 ' + cN + '명' + (nP > cN ? ' (동반 포함 ' + nP + '명)' : '') + (cNo ? ' · 불참 ' + cNo + '명' : '') + ' ›';
+      openL.textContent = '📋 참석자 명단 ›'; openL.appendChild(el('small', '', '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
       if (!Y.length && !hid && !ol.querySelector('.sk-ro-none')) { ol.innerHTML = ''; ol.appendChild(el('li', 'sk-ro-sep sk-ro-none', '아직 신청한 분이 없어요 · 카드에서 [🙋 참석할게요]를 누르면 여기에 번호대로 올라와요')); }
       myLine.style.display = mine && !isOwner ? '' : 'none';
     }

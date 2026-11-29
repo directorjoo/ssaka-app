@@ -241,6 +241,9 @@
           img.style.objectFit = 'contain'; img.style.position = 'relative'; img.style.zIndex = '1';
           var blur = el('img', 'sk-photo-blur'); blur.src = card.image; blur.alt = ''; blur.setAttribute('aria-hidden', 'true');
           photo.appendChild(blur); photo.classList.add('sk-fit');
+          // 11-29 대표님: 사진과 제목 사이가 너무 넓음 — '전체 보이기' 사진은 칸을 사진 모양에 맞춰 위아래 흐린 빈자리를 없앰 (모든 카드)
+          var fitBox = function () { var r = img.naturalWidth / img.naturalHeight; if (!r || !isFinite(r)) return; r = Math.min(2, Math.max(0.8, r)); if (Math.abs(r - 1) > 0.03) photo.style.setProperty('aspect-ratio', String(Math.round(r * 1000) / 1000), 'important'); };
+          if (img.complete && img.naturalWidth) fitBox(); else img.addEventListener('load', fitBox);
         }
       }
       photo.appendChild(img);

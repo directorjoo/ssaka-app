@@ -20,7 +20,7 @@
     var amt = Math.max(0, D.amt | 0), list = [], owner = false;
 
     var box = el('section', 'sk-dues'); box.setAttribute('aria-label', '모임 회비');
-    var head = el('div', 'sk-du-head'); head.appendChild(el('b', '', '💰 회비')); head.appendChild(el('span', 'sk-du-amt', amt ? won(amt) + (rid ? ' · 1인' : '') : '')); box.appendChild(head);
+    // 11-29 대표님: '💰 회비 50,000원 · 1인' 머리 줄은 없앰 — 회비는 위 일시·장소 상자에 이미 있음 (모든 카드)
     if (D.memo) box.appendChild(el('p', 'sk-du-memo', D.memo));
     // 11-27 모임 공지: 계좌가 위 일시·장소·회비 상자에 이미 있으면 여기선 안 보여 줌 (중복 빼기)
     var acctUp = card.meet && (card.info || []).some(function (r) { return r && r.k === '계좌' && String(r.v).replace(/\s+/g, '') === String(D.acct || '').replace(/\s+/g, ''); });
@@ -51,6 +51,12 @@
     function going(x) { return x && x.a !== 'n' && x.a !== 'm'; }
 
     function draw() {
+      draw2();
+      // 11-29: 보여 줄 것(계좌·송금 단추·내 입금·모임 연 분 체크)이 없으면 상자째 숨김
+      box.hidden = !box.querySelector('.sk-du-memo, .sk-du-acct, .sk-du-pay') && mine.hidden && host.hidden;
+      fine.hidden = !rid || (mine.hidden && host.hidden);
+    }
+    function draw2() {
       var me = list.filter(function (x) { return x.me; })[0];
       // 받는 사람: 내 입금 표시
       mine.innerHTML = ''; mine.hidden = owner || !going(me);
@@ -89,7 +95,7 @@
         });
         host.appendChild(ul);
         fine.textContent = '이름을 누르면 입금 확인 ✓ · 다시 누르면 취소. 누가 냈는지는 모임 연 분과 본인만 봐요. 안 낸 분께 알림은 가지 않아요.';
-      } else if (rid) fine.textContent = '참석 신청 뒤 입금하고 [입금했어요]를 눌러 주세요. 누가 냈는지는 모임 연 분과 본인만 봐요.';
+      } else if (rid) fine.textContent = '입금하고 [입금했어요]를 눌러 주세요. 누가 냈는지는 모임 연 분과 본인만 봐요.';
     }
     function take(j) { if (!j || !j.list) return; owner = !!j.owner; list = j.list; draw(); }
     root.addEventListener('sava-roster', function (e) { take(e.detail); });

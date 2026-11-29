@@ -67,7 +67,13 @@
     setTimeout(function () { lbx.appendChild(nos); }, 0); // 불참·미정도 명단 화면 안에 (단추·고치기 그대로)
     function lshut() { if (lsh.parentNode) lsh.parentNode.removeChild(lsh); }
     lx.addEventListener('click', lshut); lsh.addEventListener('click', function (ev) { if (ev.target === lsh) lshut(); });
-    openL.addEventListener('click', function () { root.appendChild(lsh); lbx.scrollTop = 0; });
+    // 11-29 23:44 대표님: 만들기 미리보기에서 작성자가 [참석자 명단]을 누르면 → '이미 참석한 분 이름을 복사해 붙여넣으세요' 창이 바로 뜸
+    var mkPE = null; try { mkPE = window.self !== window.top && window.parent.SavaPreviewEdit; } catch (e) {}
+    if (mkPE) openL.appendChild(el('small', '', '👆 눌러서 명단 넣기'));
+    openL.addEventListener('click', function (ev) {
+      if (mkPE) { ev.preventDefault(); ev.stopPropagation(); mkPE('pe', -1, 'pre', ''); return; }
+      root.appendChild(lsh); lbx.scrollTop = 0;
+    });
     var nos = el('div', 'sk-ro-nos'); box.appendChild(nos);
     var btns = el('div', 'sk-ro-btns');
     var join = el('button', 'sk-ro-join', '🙋 참석할게요'); join.type = 'button'; btns.appendChild(join);
@@ -200,7 +206,7 @@
       var lcnt = cN + '명' + (nP > cN ? ' (동반 포함 ' + nP + '명)' : '');
       olT.textContent = '📋 참석자 ' + lcnt;
       openL.style.display = showNames ? '' : 'none'; // 11-27: 아직 아무도 없어도 탭은 늘 보임
-      openL.textContent = '📋 참석자 명단 ›'; openL.appendChild(el('small', '', '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
+      openL.textContent = '📋 참석자 명단 ›'; openL.appendChild(el('small', '', mkPE ? (cN ? '참석 ' + cN + '명 · 더 넣기' : '👆 눌러서 명단 넣기') : '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
       if (!Y.length && !hid && !ol.querySelector('.sk-ro-none')) { ol.innerHTML = ''; ol.appendChild(el('li', 'sk-ro-sep sk-ro-none', '아직 신청한 분이 없어요 · 카드에서 [🙋 참석할게요]를 누르면 여기에 번호대로 올라와요')); }
       myLine.style.display = mine && !isOwner ? '' : 'none';
     }

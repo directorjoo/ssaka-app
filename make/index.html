@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=2">
-  <link rel="stylesheet" href="../css/sk.css?v=120">
+  <link rel="stylesheet" href="../css/sk.css?v=121">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
   <link rel="stylesheet" href="../css/sk-tpl.css?v=3">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
@@ -318,6 +318,12 @@
     .pe-sheet .pe-h b { font-size: 18px; }
     .pe-sheet .pe-h button { border: 0; border-radius: 12px; background: #B3132B; color: #fff; font: inherit; font-size: 16px; font-weight: 800; padding: 10px 16px; }
     .pe-sheet fieldset, .pe-sheet [data-part="pre"] { display: block !important; margin: 0; border: 0; padding: 0; }
+    /* 11-29 23:44 이미 참석한 분 넣기: 할 일을 크게 먼저 */
+    .pre-how { display: none; margin: 0 0 10px; padding: 12px 14px; border-radius: 14px; background: #FFF4D6; border: 2px solid #F2D27A; }
+    .pre-how b { display: block; font-size: 18px; line-height: 1.4; color: #1a1a1a; }
+    .pre-how span { display: block; margin-top: 6px; font-size: 15px; line-height: 1.5; color: #5a4a20; }
+    .pe-sheet .pre-how { display: block; }
+    .pe-sheet .prebox > label, .pe-sheet .prebox > .hint, .pe-sheet .prebox > .mq { display: none !important; }
     input:focus, textarea:focus { outline: 2px solid var(--text); outline-offset: 1px; }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; clear: both; }
     .row > div { min-width: 0; }
@@ -1185,6 +1191,7 @@
         <div id="rosterBox">
           <div data-part="pre" class="prebox">
           <label for="pre">💬 카톡에서 이미 받은 참석자 명단 이어 붙이기 <small>(선택)</small></label>
+          <div class="pre-how"><b>단톡방에서 이미 참석한다고 한 분들 이름을<br>복사해서 아래 칸에 붙여넣으세요</b><span>① 단톡방 명단 글을 길게 눌러 [복사] → ② 아래 칸을 길게 눌러 [붙여넣기] → ③ 위 [✓ 됐어요]</span></div>
           <div class="hint" style="margin:2px 0 6px">카톡 글로 먼저 공지해서 받은 '참석자 이어가기' 명단을 그대로 복사해 붙여 넣으세요. 이분들이 새 카드 명단 맨 앞에 먼저 보이고, 이 카드로 새로 신청한 분은 그 뒤로 번호가 이어져요.</div>
           <textarea id="pre" maxlength="3000" placeholder="👉 길게 눌러 [붙여넣기]&#10;참석자 이어가기&#10;1. 홍길동 32회&#10;2. 김싸바(35기) +1&#10;3. 이싸바 부부"></textarea>
           <div class="pre-st" id="preSt" hidden role="status"></div>

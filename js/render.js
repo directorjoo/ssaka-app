@@ -214,7 +214,7 @@
       root.appendChild(fall);
     }
 
-    var wrap = el('div', 'sk-wrap');
+    var wrap = el('div', 'sk-wrap'), placeMapIn = false; // 장소 줄에 작은 길찾기가 들어가면 큰 길찾기 단추는 안 만듦
     var main = el('div', 'sk-main');
     var hero = el('header', 'sk-hero');
     // 만들기 화면 미리보기에서 대표 사진이 아직 없으면: 결과와 똑같은 정사각형 자리를 보여 줌 (실제 카드에는 안 나옴)
@@ -378,8 +378,18 @@
         var tx = el('div', 'sk-info-t');
         tx.appendChild(el('b', '', r.k));
         tx.appendChild(el('span', 'sk-info-v', r.v));
-        if (r.sub) tx.appendChild(el('small', '', r.sub));
+        // 11-29 대표님: 장소 줄 — 큰 길찾기 단추 대신 오른쪽에 작은 [📍 길찾기], 그 자리엔 장소 이름 아래 주소 (모든 카드)
+        var plMap = r.k === '장소' && card.place && card.place.name && (card.buttons || []).indexOf('map') >= 0;
+        var plAddr = plMap && !r.sub && card.place.addr && String(card.place.addr).replace(/\s+/g, '') !== String(r.v).replace(/\s+/g, '') ? String(card.place.addr) : '';
+        if (r.sub || plAddr) tx.appendChild(el('small', plAddr ? 'sk-info-addr' : '', r.sub || plAddr));
         row.appendChild(tx);
+        if (plMap) {
+          placeMapIn = true;
+          var mu = live ? ctx.mapUrls(card.place) : null, mb = el(mu && mu.naver ? 'a' : 'button', 'sk-info-cp sk-info-map', '📍 길찾기');
+          if (mb.tagName === 'A') mb.href = mu.naver; else mb.type = 'button';
+          if (!live) { mb.tabIndex = -1; mb.setAttribute('aria-hidden', 'true'); } else on(mb, mu && mu.onNaver);
+          row.appendChild(mb);
+        }
         // 11-27 모임 공지: 회비 계좌는 회비 바로 아래, 누르면 복사
         if (r.k === '계좌' && live) {
           var cpb = el('button', 'sk-info-cp', '📋 복사'); cpb.type = 'button'; row.appendChild(cpb);
@@ -505,7 +515,7 @@
         acts.appendChild(action('reserve', rv.label || '예약하기', rmeta, null, live && ctx.onReserve, live));
       }
       if (b === 'rsvp' && c.phone && !(inv && card.roster)) acts.appendChild(action('rsvp', '참석·불참', '카톡·문자로 답장', null, live && ctx.onRsvp, live));
-      if (b === 'map' && card.place && card.place.name) {
+      if (b === 'map' && card.place && card.place.name && !placeMapIn) {
         // 길찾기 = 바로 네이버지도 (앱 있으면 앱, 없으면 1.5초 뒤 웹)
         var u = live ? ctx.mapUrls(card.place) : null;
         acts.appendChild(action('map', '길찾기', card.place.name, u && u.naver, u && u.onNaver, live));

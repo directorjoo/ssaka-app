@@ -884,3 +884,6 @@
 .sk-menu-n { flex: 1; min-width: 0; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
 .sk-menu-p { flex: none; font-weight: 800; color: var(--accent); white-space: nowrap; }
 .sk-rvnav { margin-top: 12px; }
+/* 11-29 대표님: 장소 줄 오른쪽 작은 [📍 길찾기] (계좌 [복사]와 같은 모양) + 장소 이름 아래 주소 */
+.sk-info-cp.sk-info-map { text-decoration: none; display: inline-flex; align-items: center; white-space: nowrap; }
+.sk-info-t > small.sk-info-addr { display: block; margin-top: 2px; font-size: 15px; line-height: 1.4; opacity: .8; word-break: keep-all; }

@@ -3,6 +3,58 @@
  *  ?card=<이름>   — cards/<이름>.json 샘플 카드
  */
 (function () {
+
+  // ---------- 11-29 대표님 A안(576): 카드 안 [카톡으로 전달하기]도 말풍선 사진 아래쪽에 흰 큰 제목 ----------
+  // 만들기에서 이미 제목 넣은 그림(card.ogb)은 그대로. 늦거나 실패하면 null → 예전처럼 사진만
+  var bandCache = {};
+  function bandTitle(cx, W, B, title, fs) {
+    title = String(title || '').replace(/\s+/g, ' ').trim(); if (!title) return;
+    var pad = Math.round(fs * .6), maxW = W - pad * 2, lines = [], cur = '';
+    cx.save(); cx.font = '800 ' + fs + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    title.split(' ').forEach(function (w) {
+      var t = cur ? cur + ' ' + w : w;
+      if (cx.measureText(t).width <= maxW) { cur = t; return; }
+      if (cur) lines.push(cur); cur = '';
+      for (var i = 0; i < w.length; i++) { var x = cur + w[i]; if (cur && cx.measureText(x).width > maxW) { lines.push(cur); cur = w[i]; } else cur = x; }
+    });
+    if (cur) lines.push(cur);
+    if (lines.length > 2) { var l2 = lines[1]; while (l2 && cx.measureText(l2 + '…').width > maxW) l2 = l2.slice(0, -1); lines = [lines[0], l2.trim() + '…']; }
+    var lh = Math.round(fs * 1.2), bh = lh * lines.length + pad * 2.6, g = cx.createLinearGradient(0, B - bh, 0, B);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,.72)');
+    cx.fillStyle = g; cx.fillRect(0, B - bh, W, bh);
+    cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = Math.round(fs * .25);
+    lines.forEach(function (ln, k) { cx.fillText(ln, pad, B - pad - (lines.length - 1 - k) * lh); });
+    cx.restore();
+  }
+  function bandImage(card) {
+    var src = /^https:/.test(card.og || '') ? card.og : /^https:/.test(card.image || '') ? card.image : '';
+    if (!src || card.ogb || !card.title || !window.SsakaKakao || !window.HTMLCanvasElement) return Promise.resolve(null);
+    var key = src + '|' + card.title;
+    if (bandCache[key]) return Promise.resolve(bandCache[key]);
+    var work = new Promise(function (ok, no) {
+      var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { ok(im); }; im.onerror = no;
+      im.src = src.indexOf(location.origin) === 0 ? src : '/api/pic?u=' + encodeURIComponent(src);
+    }).then(function (im) {
+      var S = 800, cv = document.createElement('canvas'); cv.width = S; cv.height = S;
+      var cx = cv.getContext('2d'), iw = im.naturalWidth, ih = im.naturalHeight; cx.fillStyle = '#222'; cx.fillRect(0, 0, S, S);
+      var ip = !card.og && Array.isArray(card.ip) ? card.ip : null, z = ip ? Math.min(4, Math.max(1, (+ip[0] || 100) / 100)) : 1;
+      var px = ip && ip[1] != null ? +ip[1] / 100 : .5, py = ip && ip[2] != null ? +ip[2] / 100 : (card.og ? .5 : .4), full = ip && ip[3];
+      if (full) { var cb = Math.max(S / iw, S / ih) * 1.2; try { cx.filter = 'blur(20px)'; } catch (e) {} cx.globalAlpha = .85; cx.drawImage(im, (S - iw * cb) / 2, (S - ih * cb) / 2, iw * cb, ih * cb); cx.globalAlpha = 1; try { cx.filter = 'none'; } catch (e) {} }
+      var c = full ? Math.min(S / iw, S / ih) : Math.max(S / iw, S / ih), dw = iw * c, dh = ih * c, L = (S - dw) * px, T = (S - dh) * py, ox = S * px, oy = S * py;
+      cx.drawImage(im, ox + (L - ox) * z, oy + (T - oy) * z, dw * z, dh * z);
+      bandTitle(cx, S, S, card.title, 72);
+      return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.88); });
+    }).then(function (blob) {
+      if (!blob) return null;
+      var f = new File([blob], 'sava-og.jpg', { type: 'image/jpeg' }), list = [f];
+      try { var dt = new DataTransfer(); dt.items.add(f); list = dt.files; } catch (e) {}
+      return window.SsakaKakao().then(function (Kakao) { return Kakao.Share.uploadImage({ file: list }); }).then(function (res) {
+        var info = (res && (res.infos || res)) || {}, url = info.original && info.original.url;
+        return url ? (bandCache[key] = { url: url.replace(/^http:/, 'https:'), w: 800, h: 800 }) : null;
+      });
+    }).catch(function () { return null; });
+    return Promise.race([work, new Promise(function (ok) { setTimeout(function () { ok(null); }, 6000); })]);
+  }
   var app = document.getElementById('app');
   var toastEl = document.getElementById('toast');
   var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -158,11 +210,12 @@
       },
       onLocation: function () { sendMyLocation(card); },
       onShare: function () {
-        shortHere().then(function (u) {
-          if (window.SsakaShare) window.SsakaShare({
+        Promise.all([shortHere(), bandImage(card)]).then(function (r) {
+          var u = r[0], im = r[1];
+          if (window.SsakaShare) window.SsakaShare(Object.assign({
             title: card.title, description: card.subtitle || '',
             imageUrl: /^https:/.test(card.og || '') ? card.og : /^https:/.test(card.image || '') ? card.image : undefined, url: u // 11-29: 맞춘 모양 그대로(og)
-          });
+          }, im ? { imageUrl: im.url, imageWidth: im.w, imageHeight: im.h } : card.ogb ? { imageWidth: 800, imageHeight: 800 } : {}));
         });
       },
       onBand: function () {

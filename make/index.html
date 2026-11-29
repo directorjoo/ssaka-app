@@ -2531,7 +2531,7 @@
     };
     if (/^ph-/.test(design)) { if (PHPAL && PHPAL[design] && v('image')) card.pal = PHPAL[design]; else card.design = D.list(industry)[0].id; }
     if (card.image && v('image') && (IP.z !== 100 || IP.x !== 50 || IP.y !== 50 || IP.f)) card.ip = [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0];
-    if (card.image && v('image') && OG.url && OG.key === ogKey()) card.og = OG.url; // 카톡 말풍선·링크 미리보기용 (맞춘 모양 그대로)
+    if (card.image && v('image') && OG.url && OG.key === ogKey()) { card.og = OG.url; card.ogb = 1; } // ogb = 큰 제목 이미 들어감(576) · 카톡 말풍선·링크 미리보기용 (맞춘 모양 그대로)
     if (g('place')) card.place = { name: g('place') };
     // 11-27 모임 공지: 회비·준비물·특별당부는 따로 적은 칸 — 안 적은 칸은 카드에 아예 안 나옴
     if (industry === 'meet') {

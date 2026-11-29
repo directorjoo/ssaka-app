@@ -145,7 +145,7 @@
     toast('위치를 확인하는 중…');
     navigator.geolocation.getCurrentPosition(function (pos) {
       var lat = pos.coords.latitude.toFixed(6), lng = pos.coords.longitude.toFixed(6);
-      var link = 'https://map.kakao.com/link/map/' + encodeURIComponent('지금 여기') + ',' + lat + ',' + lng;
+      var link = 'https://map.naver.com/p/directions/-/' + lng + ',' + lat + ',' + encodeURIComponent('지금 여기') + '/-/transit'; // 11-29 대표님: 기본 지도는 네이버지도
       var msg = (card.locationMessage || '나 지금 여기야!') + '\n' + link;
       if (guardian) {
         location.href = smsHref(guardian, msg);

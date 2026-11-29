@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-29 (지금 sava.kr 버전 2026.11.29-578 · sw sava-v538)
+마지막 갱신: 2026-11-29 (지금 sava.kr 버전 2026.11.29-579 · sw sava-v539)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -12,6 +12,7 @@
 3. 올리기 전에 약속 목록과 하나하나 대조 — 다른 칸·다른 카드가 바뀌지 않았는지 확인
 4. 올린 뒤 바꾼 것 / 안 건드린 것을 짧게 보고
 5. 이 노트의 결정과 부딪히면 실행 전에 먼저 여쭘
+- 🗺️ 기본 지도는 늘 네이버지도(11-29 대표님): 길찾기·위치 링크·첫 단추 모두 네이버지도 먼저, 카카오·구글은 그다음. 579: 어디야 받는 화면 [네이버지도] 빨간 첫 단추, 카드 '내 위치 보내기' 링크 네이버지도. 화면 안 작은 지도 그림(어디야 osm·구글)은 네이버 클라우드 키 받으면 네이버로
 - 올리기 전 한 바퀴 점검(11-29 대표님 '하나 되면 하나 안 되고 그러지 말자'): 어디야 위치 잡기(허용·거부) · 모임 카드 만들기·카톡 보내기 · 영업장 카드 열기 · 카드 안 카톡으로 전달하기 — 헤드리스로 눌러 보고 올림
 - 일하는 순서: 질문지·구성 설명 → 확정 → 만들기 → 헤드리스로 확인 → 올리기
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 순천중고 동창회 / 재경순천중·고 동문산악회, 나머지는 "싸바"
@@ -97,7 +98,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.11.29-578 · sw sava-v538 · js/export.js v=96 · js/notice.js v=10 · js/render.js v=107 · demo/js/card.js v=110 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=96 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.11.29-579 · sw sava-v539 · js/export.js v=96 · js/notice.js v=10 · js/render.js v=107 · demo/js/card.js v=111 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=96 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

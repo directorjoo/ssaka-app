@@ -3336,7 +3336,7 @@
     var btn = this; btn.disabled = true; setTimeout(function () { btn.disabled = false; }, 4000);
     // 11-29 23:49 🐛 고침: 템플릿 예시 사진·미리보기에서 바꾼 제목은 말풍선 그림(og)을 안 만들어 → 사진 대신 기본 '싸카' 그림이 떴음
     //   → 보낼 때 그림이 아직 없으면 그 자리에서 만들어(6초까지 기다림) 씀, 그래도 없으면 우리 사이트 사진을 https 주소로
-    Promise.all([ensureShort(c), shareImage(c.card), ogNow()]).then(function (r) {
+    Promise.all([ensureShort(c), shareImage(c.card), ogNow(), c.card.image ? null : titleOnlyImg(c.card)]).then(function (r) {
       var u = r[0], im = r[1]; btn.disabled = false;
       if (!u) return;
       var o = { title: c.card.title, description: c.card.subtitle || '눌러서 카드를 열어보세요', url: u };
@@ -3345,6 +3345,7 @@
       else if (ogU) { o.imageUrl = ogU; o.imageWidth = 800; o.imageHeight = 800; }
       else if (/^https:/.test(c.card.image || '')) o.imageUrl = c.card.image;
       else if (/^\/(img|pics)\//.test(c.card.image || '')) o.imageUrl = 'https://sava.kr' + c.card.image;
+      else if (r[3]) { o.imageUrl = r[3]; o.imageWidth = 800; o.imageHeight = 800; } // 11-29 23:54 대표님: 사진 없는 카드는 모임 제목 그림
       window.SsakaShare(o);
     });
   });
@@ -3579,6 +3580,39 @@
     cx.restore();
   }
   function ogSoon() { clearTimeout(ogTimer); ogTimer = setTimeout(ogMake, 1200); }
+  // 11-29 23:54 대표님: 카드 사진이 없으면 말풍선엔 기본 '싸카' 그림 대신 모임 제목을 크게 (와인 장미 바탕 + 흰 큰 제목 + 일시)
+  var titleImgCache = {};
+  function titleOnlyImg(card) {
+    var ttl = String(card.title || '').replace(/\s+/g, ' ').trim(); if (!ttl || !window.SsakaKakao) return Promise.resolve(null);
+    var key = ttl + '|' + (card.subtitle || ''); if (titleImgCache[key]) return Promise.resolve(titleImgCache[key]);
+    var work = new Promise(function (ok) {
+      var cv = document.createElement('canvas'); cv.width = 800; cv.height = 800; var cx = cv.getContext('2d');
+      var g = cx.createLinearGradient(0, 0, 0, 800); g.addColorStop(0, '#7B2D29'); g.addColorStop(.3, '#903733'); g.addColorStop(.65, '#9D4845'); g.addColorStop(1, '#AF5C58');
+      cx.fillStyle = g; cx.fillRect(0, 0, 800, 800);
+      cx.strokeStyle = 'rgba(242,215,166,.6)'; cx.lineWidth = 3; cx.strokeRect(36, 36, 728, 728);
+      var F = function (w, px) { return w + ' ' + px + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif'; };
+      var fs = 92, lines;
+      var wrap = function () { cx.font = F(900, fs); var out = [], cur = ''; ttl.split(' ').forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width <= 640) { cur = t; return; } if (cur) out.push(cur); cur = ''; for (var i = 0; i < w.length; i++) { var u = cur + w[i]; if (cur && cx.measureText(u).width > 640) { out.push(cur); cur = w[i]; } else cur = u; } }); if (cur) out.push(cur); return out; };
+      lines = wrap(); while (lines.length > 3 && fs > 56) { fs -= 8; lines = wrap(); } if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].slice(0, -1) + '…'; }
+      var lh = Math.round(fs * 1.22), sub = String(card.subtitle || '').replace(/\s+/g, ' ').trim(), top = 400 - (lh * lines.length + (sub ? 70 : 0)) / 2;
+      cx.textAlign = 'center'; cx.textBaseline = 'top'; cx.fillStyle = '#F2D7A6'; cx.font = F(700, 28); cx.fillText('S A V E   T H E   D A T E', 400, top - 70);
+      cx.fillStyle = '#fff'; cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 12; cx.font = F(900, fs);
+      lines.forEach(function (l, i) { cx.fillText(l, 400, top + i * lh); });
+      cx.shadowBlur = 0;
+      if (sub) { cx.fillStyle = '#FBE3E1'; cx.font = F(700, 40); var y = top + lines.length * lh + 26; while (sub && cx.measureText(sub).width > 680) sub = sub.slice(0, -1); cx.fillText(sub, 400, y); }
+      cx.fillStyle = 'rgba(242,215,166,.85)'; cx.font = F(700, 24); cx.fillText('🍒 싸바카드', 400, 718);
+      cv.toBlob(ok, 'image/jpeg', 0.9);
+    }).then(function (blob) {
+      if (!blob) return null;
+      var f = new File([blob], 'sava-title.jpg', { type: 'image/jpeg' }), list = [f];
+      try { var dt = new DataTransfer(); dt.items.add(f); list = dt.files; } catch (e) {}
+      return window.SsakaKakao().then(function (Kakao) { return Kakao.Share.uploadImage({ file: list }); }).then(function (res) {
+        var info = (res && (res.infos || res)) || {}, url = info.original && info.original.url;
+        return url ? (titleImgCache[key] = url.replace(/^http:/, 'https:')) : null;
+      });
+    }).catch(function () { return null; });
+    return Promise.race([work, new Promise(function (ok) { setTimeout(function () { ok(null); }, 6000); })]);
+  }
   // 보낼 때: 지금 사진·제목에 맞는 말풍선 그림이 없으면 바로 만들고 끝날 때까지(최대 6초) 기다림
   function ogNow() {
     var key = ogKey(); if (!key || OG.key === key || !window.SsakaKakao) return Promise.resolve();

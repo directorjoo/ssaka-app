@@ -29,9 +29,10 @@
 .sk[data-style="tgala"] .sk-info { background: transparent; border: 0; border-radius: 0; padding: 4px 6px; margin: 22px 0 8px; color: #fff; }
 .sk[data-style="tgala"] .sk-info-r { align-items: center; padding: 13px 0; border-bottom: 1px solid rgba(242, 215, 166, .35); }
 .sk[data-style="tgala"] .sk-info-i { display: none; }
-.sk[data-style="tgala"] .sk-info-t { flex-direction: row; align-items: baseline; justify-content: space-between; gap: 12px; }
+.sk[data-style="tgala"] .sk-info-t { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 14px; } /* 11-29 23:37 대표님: 글은 왼쪽부터 */
 .sk[data-style="tgala"] .sk-info-t > b { flex: none; font-size: 12px; letter-spacing: .35em; color: #F2D7A6; font-weight: 600; }
-.sk[data-style="tgala"] .sk-info-v { text-align: right; font-size: 17px; color: #fff; }
+.sk[data-style="tgala"] .sk-info-t > b { width: 3.6em; }
+.sk[data-style="tgala"] .sk-info-v { flex: 1; min-width: 0; text-align: left; font-size: 17px; color: #fff; }
 .sk[data-style="tgala"] .sk-info-t > small { display: none; }
 .sk[data-style="tgala"] .sk-info-cp { background: transparent; border: 1px solid #E7C98F; color: #FFF3DA; }
 

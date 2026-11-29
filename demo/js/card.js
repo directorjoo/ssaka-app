@@ -385,6 +385,49 @@
           try { ta.focus({ preventScroll: true }); } catch (x) { ta.focus(); }
           try { var L = ta.value.length; ta.setSelectionRange(L, L); } catch (x) {}
         };
+        // 11-29 23:37 대표님: 모임 공지 일시·장소·회비는 큰 창 하나에 세 칸 — 어느 줄을 눌러도 같은 창, 왼쪽부터 써짐
+        var bigEditMany = function (fields, tapped) {
+          var ob = document.querySelector('.sk-big'); if (ob) ob.remove();
+          var wrap = el2('div', 'sk-big'), box = el2('div', 'sk-big-box');
+          var hd = el2('div', 'sk-big-h'); hd.appendChild(h('b', { text: '✏️ 일시 · 장소 · 회비' })); box.appendChild(hd);
+          var tas = [], first = null;
+          fields.forEach(function (f) {
+            var lb = el2('div', 'sk-big-lb'); lb.textContent = f.k; box.appendChild(lb);
+            var ta = document.createElement('textarea'); ta.className = 'sk-big-ta sk-big-one'; ta.rows = 1;
+            ta.setAttribute('autocomplete', 'off'); ta.setAttribute('dir', 'ltr');
+            if (f.ex || !f.v) { ta.value = ''; ta.placeholder = f.v ? '예시) ' + f.v : (f.k === '일시' ? '예) 12월 3일(목) 오후 6시 30분' : f.k === '장소' ? '예) 압구정 순천만' : '예) 5만원'); } else ta.value = f.v;
+            ta.addEventListener('keydown', function (k) {
+              if (k.key !== 'Enter' || k.isComposing) return; k.preventDefault();
+              var nx = tas[tas.indexOf(ta) + 1]; if (nx) nx.focus(); else finish();
+            });
+            box.appendChild(ta); tas.push(ta);
+            if (f.k === tapped) first = ta;
+          });
+          var tip = el2('div', 'sk-big-tip'); tip.textContent = '흐린 글은 예시예요 · 엔터 = 다음 칸 · 비우면 그 줄을 빼요'; box.appendChild(tip);
+          var bts = el2('div', 'sk-big-bts');
+          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 다 고쳤어요' });
+          bts.appendChild(no); bts.appendChild(ok); box.appendChild(bts); wrap.appendChild(box);
+          var shut = function () { wrap.remove(); };
+          var finish = function () {
+            var out = {};
+            fields.forEach(function (f, i) {
+              var val = tas[i].value.replace(/\s+/g, ' ').trim();
+              if ((f.ex || !f.v) && !val) return; // 예시·빈 칸을 그대로 두면 손대지 않음
+              out[f.k] = val;
+              if (f.row && val) { var vv = f.row.querySelector('.sk-info-v'); if (vv) vv.textContent = val; f.row.classList.remove('sk-ex'); }
+            });
+            shut();
+            if (Object.keys(out).length) PE('infoMany', -1, 'all', JSON.stringify(out));
+          };
+          ok.addEventListener('mousedown', function (m) { m.preventDefault(); });
+          ok.addEventListener('click', function (m) { m.preventDefault(); finish(); });
+          no.addEventListener('click', function (m) { m.preventDefault(); shut(); });
+          wrap.addEventListener('click', function (m) { if (m.target === wrap) shut(); });
+          document.body.appendChild(wrap);
+          var go = first || tas[0];
+          try { go.focus({ preventScroll: true }); } catch (x) { go.focus(); }
+          try { var L = go.value.length; go.setSelectionRange(L, L); } catch (x) {}
+        };
         var fsNodes = function (nodes, ix) { return ix == null ? null : function (d) { nodes.forEach(function (n) { var px = parseFloat(getComputedStyle(n).fontSize); if (px) n.style.fontSize = Math.max(10, Math.min(64, px * (d > 0 ? 1.12 : 0.89))).toFixed(1) + 'px'; }); PE('fs', ix, String(d), ''); }; };
         // 사진: 누르면 만들기 화면의 사진 바꾸기·키우기 창
         root.addEventListener('click', function (e) {
@@ -424,6 +467,14 @@
             var vv = own.querySelector('.sk-info-v'); if (!vv || vv.isContentEditable) return;
             var k = own.dataset.k, sz = Array.prototype.slice.call(own.querySelectorAll('.sk-info-t > b, .sk-info-v, .sk-info-t > small'));
             var isEx = own.classList.contains('sk-ex');
+            if (card.meet && !card.shopq && /^(일시|날짜|시간|장소|회비)$/.test(k)) {
+              var tk = /^(날짜|시간)$/.test(k) ? '일시' : k;
+              bigEditMany(['일시', '장소', '회비'].map(function (kk) {
+                var r = root.querySelector('.sk-info-r[data-own][data-k="' + kk + '"]'), v0 = r && r.querySelector('.sk-info-v');
+                return { k: kk, row: r, v: v0 ? v0.textContent.replace(/\s+/g, ' ').trim() : '', ex: !!(r && r.classList.contains('sk-ex')) };
+              }), tk);
+              return;
+            }
             bigEdit({ label: k, value: vv.textContent.replace(/\s+/g, ' ').trim(), ex: isEx, fs: fsNodes(sz, FIX[k]), done: function (val) {
               var tx = val.replace(/\s+/g, ' ').trim();
               if (tx) { vv.textContent = tx; own.classList.remove('sk-ex'); }

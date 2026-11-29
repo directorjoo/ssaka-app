@@ -29,9 +29,9 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=2">
-  <link rel="stylesheet" href="../css/sk.css?v=118">
+  <link rel="stylesheet" href="../css/sk.css?v=119">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
-  <link rel="stylesheet" href="../css/sk-tpl.css?v=2">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=3">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
   <link rel="stylesheet" href="../css/steps.css?v=6">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -3003,6 +3003,19 @@
       $(fid).value = text.slice(0, +$(fid).maxLength > 0 ? +$(fid).maxLength : 120);
       keepPv = !!text; // 지운 줄은 미리보기를 다시 그려 그 줄을 없앰
       update(); toast(text ? '✏️ 고쳤어요' : '🗑 그 줄을 뺐어요'); return;
+    }
+    // 11-29 23:37 대표님: 일시·장소·회비를 큰 창 하나에서 한꺼번에 고침 → 세 칸 같이 넣고 카드를 한 번만 새로 그림
+    if (key === 'infoMany') {
+      var IM = { '일시': 'subtitle', '장소': 'place', '회비': 'mFee' }, got = {}, ch = 0;
+      try { got = JSON.parse(text || '{}'); } catch (e) {}
+      Object.keys(IM).forEach(function (k) {
+        if (!(k in got) || !$(IM[k])) return;
+        var nv = String(got[k] || '').replace(/\s+/g, ' ').trim();
+        if ($(IM[k]).value.replace(/\s+/g, ' ').trim() === nv) return;
+        $(IM[k]).value = nv.slice(0, +$(IM[k]).maxLength > 0 ? +$(IM[k]).maxLength : 120); $(IM[k]).classList.remove('missing'); ch++;
+      });
+      if (!ch) return;
+      keepPv = false; update(); toast('✏️ 일시·장소·회비를 고쳤어요'); return;
     }
     if (key === 'menu') { if ($('menu').value.trim() === String(text || '').trim()) return; $('menu').value = String(text || '').slice(0, 800); keepPv = false; update(); toast('✏️ 메뉴를 고쳤어요'); return; }
     if (key === 'greet') {

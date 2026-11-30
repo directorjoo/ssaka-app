@@ -911,6 +911,8 @@
 .sk-big-fs small { font-size: 13px; font-weight: 800; color: #6b4a3c; }
 .sk-big-fs button { min-width: 44px; min-height: 38px; border-radius: 12px; border: 2px solid #B3132B; background: #fff; color: #B3132B; font: 900 20px/1 system-ui, sans-serif; }
 .sk-big-ta { display: block; width: 100%; box-sizing: border-box; min-height: 96px; resize: none; border: 2px solid #B3132B; border-radius: 12px; padding: 12px; font: 600 20px/1.45 system-ui, -apple-system, sans-serif; color: #1a1a1a; background: #fff; text-align: left; direction: ltr; outline: none; }
+.sk-big-ta { max-height: 36vh; overflow-y: auto; } /* 12-01 긴 글이어도 ✓ 단추가 늘 보이게 */
+.sk-big { overflow-y: auto; }
 .sk-big-ta::placeholder { color: #9a9a9a; font-weight: 500; }
 /* 11-29 23:37 일시·장소·회비 한 창 */
 .sk-big-lb { margin: 10px 2px 4px; font-size: 15px; font-weight: 800; color: #B3132B; }

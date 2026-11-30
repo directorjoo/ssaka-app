@@ -58,6 +58,8 @@ export async function onRequest({ request, env }) {
   if (!c || !c.title) return res;
   // 11-29 23:49: 템플릿 예시 사진('/img/ex/…')처럼 우리 사이트 사진이면 https 주소로 바꿔 씀 (예전엔 빠져서 기본 '싸카' 그림이 떴음)
   const own = /^\/(img|pics)\//.test(c.image || '') ? 'https://sava.kr' + c.image : '';
-  const img = /^https:\/\//.test(c.og || '') ? c.og : /^https:\/\//.test(c.image || '') ? c.image : own || null; // 11-29: 대표 사진을 맞춘 모양 그대로(og) 먼저
+  // 12-01: 사진도 제목 그림도 없는 카드는 '싸카' 대신 '모임 공지'·'우리 영업장' 그림
+  const dz = String(c.design || ''), tpl = 'https://sava.kr/img/' + (c.shopq || /^shop-|^(restaurant|cafe|beauty|shop|academy|tutor)-/.test(dz) ? 'card-share-shop' : c.meet || /^(meet|club|alumni|party|event)-/.test(dz) ? 'card-share-meet' : 'card-share') + '.jpg?v=1';
+  const img = /^https:\/\//.test(c.og || '') ? c.og : /^https:\/\//.test(c.image || '') ? c.image : own || tpl || null; // 11-29: 대표 사진을 맞춘 모양 그대로(og) 먼저
   return rewrite(res, { title: clip(c.title, 60), desc: clip(c.subtitle || '눌러서 싸바카드를 열어보세요', 80), image: img || undefined, w: img ? null : undefined, h: img ? null : undefined });
 }

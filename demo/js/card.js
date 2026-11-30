@@ -218,12 +218,20 @@
       },
       onLocation: function () { sendMyLocation(card); },
       onShare: function () {
-        Promise.all([shortHere(), bandImage(card)]).then(function (r) {
-          var u = r[0], im = r[1];
-          if (window.SsakaShare) window.SsakaShare(Object.assign({
-            title: card.title, description: card.subtitle || '',
-            imageUrl: /^https:/.test(card.og || '') ? card.og : /^https:/.test(card.image || '') ? card.image : undefined, url: u // 11-29: 맞춘 모양 그대로(og)
-          }, im ? { imageUrl: im.url, imageWidth: im.w, imageHeight: im.h } : card.ogb ? { imageWidth: 800, imageHeight: 800 } : {}));
+        // 12-01 🐛 고침: 사진 없는 카드는 기본 '싸카' 그림이 나가던 것 → 제목 그림을 그 자리에서 만들어 보냄, 우리 사이트 사진(/img/…)은 https 주소로
+        //   그래도 안 되면 '모임 공지'·'우리 영업장' 그림 — 카드 전달에선 '싸카' 그림 안 씀
+        var ownImg = /^\/(img|pics)\//.test(card.image || '') ? 'https://sava.kr' + card.image : String(card.image || '').indexOf(location.origin + '/img/') === 0 || String(card.image || '').indexOf(location.origin + '/pics/') === 0 ? 'https://sava.kr' + card.image.slice(location.origin.length) : '';
+        var hasPic = /^https:/.test(card.og || '') || /^https:/.test(card.image || '') || !!ownImg;
+        Promise.all([shortHere(), bandImage(card), hasPic || !window.SsakaTitleImg ? null : SsakaTitleImg({ title: card.title, subtitle: card.subtitle || '' })]).then(function (r) {
+          var u = r[0], im = r[1], tt = r[2], tpl = window.SsakaTplImg ? SsakaTplImg(card) : '';
+          var o = { title: card.title, description: card.subtitle || '', url: u };
+          if (im) { o.imageUrl = im.url; o.imageWidth = im.w; o.imageHeight = im.h; }
+          else if (/^https:/.test(card.og || '')) { o.imageUrl = card.og; if (card.ogb) { o.imageWidth = 800; o.imageHeight = 800; } } // 11-29: 맞춘 모양 그대로(og)
+          else if (/^https:/.test(card.image || '')) o.imageUrl = card.image;
+          else if (ownImg) o.imageUrl = ownImg;
+          else if (tt) { o.imageUrl = tt; o.imageWidth = 800; o.imageHeight = 800; }
+          else if (tpl) { o.imageUrl = tpl; o.imageWidth = 800; o.imageHeight = 800; }
+          if (window.SsakaShare) window.SsakaShare(o);
         });
       },
       onBand: function () {
@@ -263,15 +271,8 @@
         var addX = function () {
           XS.forEach(function (x) {
             Array.prototype.forEach.call(root.querySelectorAll(x[0]), function (n) {
-              if (n.querySelector(':scope > .sk-hidex')) return;
-              var b = document.createElement('button'); b.type = 'button'; b.className = 'sk-hidex'; b.textContent = '✕ ' + x[2] + ' 빼기';
-              b.addEventListener('click', function (e) {
-                e.preventDefault(); e.stopPropagation(); PEx('hide', -1, x[1], '');
-                // 11-27: 미리보기에서도 바로 사라지게 (새로 안 그려도)
-                var sel = (window.SsakaRender && SsakaRender.HIDE && SsakaRender.HIDE[x[1]]) || x[0];
-                Array.prototype.forEach.call(root.querySelectorAll(sel + ',' + x[0]), function (m) { m.remove(); });
-              }, true);
-              n.classList.add('sk-xable'); n.appendChild(b);
+              // 12-01 대표님: ✕ 빼기 탭은 없앰 — 안 적은 칸은 카드에서 저절로 빠짐 (고칠 수 있는 곳 점선 표시만 남김)
+              n.classList.add('sk-xable');
             });
           });
         };
@@ -350,6 +351,32 @@
         };
         // 11-29 23:10 대표님(캡처): 칸을 누르면 그 자리 작은 칸 대신 카드 위에 큰 입력창 — 글씨 크게, 왼쪽부터 차례로 써짐
         //   예시 글이면 빈 칸에 예시를 흐리게 보여 줌 (그냥 쓰면 바로 내 글). 글씨 −/＋ 는 창 안에
+        // 12-01 대표님: 어느 칸을 눌러도 글쓰기 창은 늘 같은 자리(화면 맨 위, 머리 띠 바로 아래)에 — 아래로 내려가 찾아 헤매지 않게
+        //   만들기 화면을 미리보기 폰 맨 위가 보이게 먼저 올리고, 창은 미리보기 안 맨 위에 붙임
+        var placeBig = function (wrap) {
+          try {
+            var fe = window.frameElement, P = window.parent; if (!fe || !P) return;
+            var pd = P.document, hb = 0, W = P.innerWidth || 360;
+            var headBottom = function () {
+              var b = 0;
+              [W * .25, W * .5, W * .75].forEach(function (x) {
+                (pd.elementsFromPoint ? pd.elementsFromPoint(x, 4) : []).forEach(function (el) {
+                  for (var e = el; e && e !== pd.body && e !== pd.documentElement; e = e.parentElement) {
+                    if (e === fe) return;
+                    var ps = P.getComputedStyle(e).position;
+                    if (ps === 'fixed' || ps === 'sticky') { var r = e.getBoundingClientRect(); if (r.top <= 4 && r.bottom < (P.innerHeight || 700) * .4) b = Math.max(b, r.bottom); return; }
+                  }
+                });
+              });
+              return b;
+            };
+            hb = headBottom();
+            var top = fe.getBoundingClientRect().top;
+            if (Math.abs(top - (hb + 8)) > 2) P.scrollBy(0, top - (hb + 8));
+            var t2 = fe.getBoundingClientRect().top, pad = Math.max(0, (headBottom() + 8) - t2);
+            wrap.style.paddingTop = (10 + pad) + 'px';
+          } catch (x) {}
+        };
         var bigEdit = function (o) {
           var ob = document.querySelector('.sk-big'); if (ob) ob.remove();
           var wrap = el2('div', 'sk-big'), box = el2('div', 'sk-big-box');
@@ -381,7 +408,7 @@
           ok.addEventListener('click', function (m) { m.preventDefault(); finish(); });
           no.addEventListener('click', function (m) { m.preventDefault(); shut(); });
           wrap.addEventListener('click', function (m) { if (m.target === wrap) shut(); });
-          document.body.appendChild(wrap); fit();
+          document.body.appendChild(wrap); placeBig(wrap); fit();
           try { ta.focus({ preventScroll: true }); } catch (x) { ta.focus(); }
           try { var L = ta.value.length; ta.setSelectionRange(L, L); } catch (x) {}
         };
@@ -423,7 +450,7 @@
           ok.addEventListener('click', function (m) { m.preventDefault(); finish(); });
           no.addEventListener('click', function (m) { m.preventDefault(); shut(); });
           wrap.addEventListener('click', function (m) { if (m.target === wrap) shut(); });
-          document.body.appendChild(wrap);
+          document.body.appendChild(wrap); placeBig(wrap);
           var go = first || tas[0];
           try { go.focus({ preventScroll: true }); } catch (x) { go.focus(); }
           try { var L = go.value.length; go.setSelectionRange(L, L); } catch (x) {}
@@ -440,21 +467,9 @@
           var mb0 = card.shopq && e.target.closest('.sk-menu');
           if (!mb0 || e.target.closest('.sk-hidex')) return;
           e.preventDefault(); e.stopPropagation();
-          var mta = document.createElement('textarea'); mta.className = 'sk-edta';
-          mta.value = (pristine.menus || []).map(function (m) { return m.n + (m.p ? ' ' + m.p : ''); }).join('\n');
+          // 12-01: 메뉴도 다른 칸과 같은 큰 글쓰기 창 (그 자리 작은 칸은 아래로 밀려 찾기 힘들었음)
           var msz = Array.prototype.slice.call(mb0.querySelectorAll('.sk-menu-r > span'));
-          mb0.replaceWith(mta);
-          var mfit = function () { mta.style.height = 'auto'; mta.style.height = (mta.scrollHeight + 4) + 'px'; };
-          mta.addEventListener('input', mfit); mfit(); mta.focus({ preventScroll: true });
-          var mfb = fsBar(mta, 6, [mta].concat(msz));
-          var mdone = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' });
-          mta.insertAdjacentElement('afterend', mdone);
-          mdone.addEventListener('mousedown', function (x) { x.preventDefault(); mta.blur(); });
-          mta.addEventListener('blur', function () {
-            mdone.remove(); if (mfb) mfb.remove();
-            mta.replaceWith(mb0);
-            PE('menu', -1, 'all', mta.value);
-          }, { once: true });
+          bigEdit({ label: '메뉴·가격 (한 줄에 하나)', multi: true, value: (pristine.menus || []).map(function (m) { return m.n + (m.p ? ' ' + m.p : ''); }).join('\n'), fs: fsNodes(msz, 6), done: function (val) { PE('menu', -1, 'all', val); } });
         }, true);
         root.addEventListener('click', function (e) {
           if (e.target.closest('.sk-info-cp, .sk-info-maplink, .sk-info-adr')) return; // 11-30: 주소 줄은 장소 찾기로 들어간 것이라 그 자리 고치기 없음 // 11-29: 줄 안의 [📍 길찾기]·[📋 복사]는 고치기 대신 그 단추대로 (네이버지도 열기)
@@ -486,50 +501,31 @@
           var gl0 = (card.meet || card.shopq) && t.closest('.sk-greet');
           if (gl0) {
             e.preventDefault(); e.stopPropagation();
-            var gta = document.createElement('textarea'); gta.className = 'sk-edta';
-            gta.value = (pristine.greet || []).join('\n');
+            // 12-01: 인사말도 큰 글쓰기 창 — 늘 같은 자리
             var gsz = Array.prototype.slice.call(gl0.querySelectorAll('li'));
-            gl0.replaceWith(gta);
-            var gfit = function () { gta.style.height = 'auto'; gta.style.height = (gta.scrollHeight + 4) + 'px'; };
-            gta.addEventListener('input', gfit); gfit(); gta.focus({ preventScroll: true }); if (gl0.classList.contains('sk-ex')) gta.select(); // 11-29 템플릿 예시 글은 통째로 골라 둠 → 바로 내 글로 바꿔 씀
-            var gfb = fsBar(gta, 3, [gta].concat(gsz));
-            var gdone = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' });
-            gta.insertAdjacentElement('afterend', gdone);
-            gdone.addEventListener('mousedown', function (x) { x.preventDefault(); gta.blur(); });
-            gta.addEventListener('blur', function () {
-              gdone.remove(); if (gfb) gfb.remove();
-              var gls = gta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+            bigEdit({ label: '인사말', multi: true, value: (pristine.greet || []).join('\n'), ex: gl0.classList.contains('sk-ex'), fs: fsNodes(gsz, 3), done: function (val) {
+              var gls = val.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
               pristine.greet = gls;
-              // 11-27 13:04 🐛 원위치 고침: 예전 인사말 상자를 다시 붙이던 것 → 고친 글로 새로 그림 (만들기 화면이 카드도 새로 그려 줌)
-              gl0.innerHTML = ''; gls.forEach(function (l) { var li = document.createElement('li'); li.className = 'sk-p'; li.textContent = l; gl0.appendChild(li); });
-              gta.replaceWith(gl0);
+              gl0.innerHTML = ''; gls.forEach(function (l) { var li2 = document.createElement('li'); li2.className = 'sk-p'; li2.textContent = l; gl0.appendChild(li2); });
+              gl0.classList.remove('sk-ex');
               PE('greet', -1, 'all', gls.join('\n'));
-            }, { once: true });
+            } });
             return;
           }
           var li = t.closest('.sk-list li, .sk-info-r'), key, idx = -1, part = 'all';
           if (li) {
             // 내용은 한 칸에서 여러 줄을 한꺼번에 고침 (줄 추가·삭제·이어서 고치기)
             e.preventDefault(); e.stopPropagation();
-            var ul = li.closest('.sk-body') || li.parentNode, ta = document.createElement('textarea'); ta.className = 'sk-edta';
-            ta._slot = ul.querySelector('.sk-ro-slot');
-            ta.value = (pristine.body || []).join('\n');
-            ul.replaceWith(ta);
-            var fit = function () { ta.style.height = 'auto'; ta.style.height = (ta.scrollHeight + 4) + 'px'; };
-            ta.addEventListener('input', fit); fit(); ta.focus({ preventScroll: true });
-            var done = h('button', { type: 'button', class: 'sk-edok', text: '✓ 다 고쳤어요' });
-            ta.insertAdjacentElement('afterend', done);
-            done.addEventListener('mousedown', function (x) { x.preventDefault(); ta.blur(); });
-            ta.addEventListener('blur', function () {
-              done.remove();
-              var lines = ta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
-              // 미리보기를 새로 불러오지 않고 그 자리에서 다시 그림 → 화면이 위로 튀지 않음
+            // 12-01: 내용 칸도 큰 글쓰기 창 — 늘 같은 자리
+            var ul = li.closest('.sk-body') || li.parentNode, slot = ul.querySelector('.sk-ro-slot');
+            bigEdit({ label: '내용 (한 줄에 하나)', multi: true, value: (pristine.body || []).join('\n'), done: function (val) {
+              var lines = val.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
               pristine.body = lines;
               var tmp = SsakaRender.build(Object.assign({}, card, { body: lines }), design, ctx);
               var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list') || el2('ul', 'sk-list');
-              keepSlot(ta._slot, nl); ta.replaceWith(nl);
+              keepSlot(slot, nl); ul.replaceWith(nl);
               PE('bodyAll', -1, 'all', lines.join('\n'));
-            }, { once: true });
+            } });
             return;
           }
           if (li) {

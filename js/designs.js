@@ -568,7 +568,7 @@
   } catch (e) {}
   function isOpen(id) { return showAll || OPEN.indexOf(id) >= 0; }
   // 11-29 대표님: 어린이·어르신 안심은 카드 만들기 필요 없음 → 어디야 '여기야!' 안심 보내기로. 고르는 곳에서만 빼고, 예전 안심 카드는 그대로 열림
-  var NOPICK = ['kid', 'senior'];
+  var NOPICK = ['kid', 'senior', 'wedding', 'funeral']; // 12-01 대표님: 청첩장·부고도 고르는 곳에서 뺌 (예전 카드는 그대로 열림)
   var FULL_GROUPS = GROUPS;
   var ALL_GROUPS = GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(function (id) { return NOPICK.indexOf(id) < 0; }) }; });
   GROUPS = ALL_GROUPS.map(function (g) { return { id: g.id, label: g.label, emoji: g.emoji, ids: g.ids.filter(isOpen) }; }).filter(function (g) { return g.ids.length; });

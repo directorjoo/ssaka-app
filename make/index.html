@@ -1475,7 +1475,7 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=102"></script>
+<script src="../js/designs.js?v=103"></script>
 <script src="../js/mkfun.js?v=1"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
@@ -1618,7 +1618,7 @@
     var bShop = big('m-shop', '🏪', '우리 영업장 홍보카드', '1분에 만들기 · 무슨 영업장인지만 쓰세요'); bShop.setAttribute('aria-expanded', 'false');
     var shop = document.createElement('div'); shop.className = 'mk3-shop'; shop.hidden = true;
     shop.innerHTML = '<div class="mk3-q">어떤 영업장이에요? 한 단어로 써 주세요</div>';
-    top3.appendChild(bMeet); top3.appendChild(bLife); top3.appendChild(life); top3.appendChild(bShop); top3.appendChild(shop);
+    top3.appendChild(bMeet); top3.appendChild(bShop); top3.appendChild(shop); // 12-01 대표님: 경조사(청첩장·부고) 고르기에서 뺌 — 예전 카드는 그대로 열림
     var q = document.createElement('div'); q.className = 'indq';
     q.innerHTML = '<input id="indQ" type="search" enterkeyhint="go" autocomplete="off" aria-label="무슨 영업장인지" placeholder="예: 김밥집, 네일숍, 피아노 학원"><button type="button" class="indq-x" aria-label="지우기" hidden>✕</button>';
     var res = document.createElement('div'); res.className = 'indq-res'; res.id = 'indRes';

@@ -49,7 +49,7 @@
     toefl: 'edu', bigacademy: 'edu', academy: 'edu', entrance: 'edu', tutor: 'edu', arts: 'edu',
     insurance: 'pro', newcar: 'pro', usedcar: 'pro', realty: 'pro', sales: 'pro', freelancer: 'pro', actor: 'pro', director: 'pro',
     party: 'meet', club: 'meet', alumni: 'meet', event: 'meet', wedding: 'life', funeral: 'life', greeting: 'life', news: 'life' };
-  var HERO_X = ['🍲 오늘의 메뉴', '💍 사진 가득 청첩장', '⛰️ 산악회 공지', '🥂 송년회 초대', '🎬 배우 프로필', '📚 특강 안내', '🏠 추천 매물', '☕ 신메뉴 소식', '🎍 새해 인사', '🚘 이달 출고 혜택', '💐 꽃집 예약', '📰 우리 소식지'];
+  var HERO_X = ['🍲 오늘의 메뉴', '⛰️ 산악회 공지', '🥂 송년회 초대', '🎬 배우 프로필', '📚 특강 안내', '🏠 추천 매물', '☕ 신메뉴 소식', '🎍 새해 인사', '🚘 이달 출고 혜택', '💐 꽃집 예약', '📰 우리 소식지'];
   var reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

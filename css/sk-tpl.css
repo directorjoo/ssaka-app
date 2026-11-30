@@ -552,3 +552,8 @@
 .sk[data-style="tenvel"] :is(.sk-sms, .sk-band, .sk-link) { color: #F6EEDC !important; border-color: rgba(246, 238, 220, .35) !important; background: rgba(255, 255, 255, .07) !important; }
 .sk[data-style="tenvel"] :is(.sk-sms, .sk-band, .sk-link) svg { stroke: currentColor; }
 
+/* 12-01 대표님: 템플릿 예시 글(아직 안 바꾼 칸)은 만들기 미리보기에서 점선과 함께 계속 깜빡임 — 내 글로 바꾸면 멈춤. 받는 카드엔 없음(.sk-pe = 만들기 미리보기만) */
+@keyframes skExBlink { 0%, 100% { opacity: .9; } 50% { opacity: .22; } }
+.sk-pe .sk-ex { animation: skExBlink 1.4s ease-in-out infinite; outline: 2px dashed rgba(179, 19, 43, .8); outline-offset: 3px; border-radius: 6px; }
+.sk-pe .sk-photo.sk-ex { animation-name: skExBlinkPh; }
+@keyframes skExBlinkPh { 0%, 100% { opacity: .95; } 50% { opacity: .45; } }

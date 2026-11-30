@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-598 · sw sava-v558)
+마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-599 · sw sava-v559)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,6 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 순천중고 동창회 / 재경순천중·고 동문산악회, 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
+- ✨ 599(12-01 03:09 대표님 ㅇㅋ): 템플릿 예시 글(아직 안 바꾼 칸, .sk-ex)은 만들기 미리보기에서 점선+계속 깜빡임(1.4초), 내 글로 바꾸면 그 칸만 멈춤 — 받는 카드엔 없음(sk-tpl.css 맨 아래 .sk-pe .sk-ex) · 미리보기 위 노란 안내 줄 '👆 깜빡이는 점선 칸을 누르면 바로 쓸 수 있어요'(make #tplHint, 템플릿 편집 때만) · 고르기 설명 끝 '점선을 누르면 작성이 시작돼요'. 모임·영업장 템플릿 둘 다(같은 장치). 대표님: 앞으로 모든 카드 템플릿에 이 방식 — 모임 카드 먼저 완벽하게 → 그다음. 폰 확인 남음
 - 🐛 598(12-01 대표님 '왜 또 싸카'): 카톡 말풍선에 '싸카' 그림이 다시 나오던 것 — 원인: 사진 없는 카드는 보낼 때 제목 그림을 만들어 카카오에 올리는데 늦거나 실패하면 싸카, 카드 안 [카톡으로 전달하기]는 사진 없으면 제목 그림을 아예 안 만들었음. 고침: ① 고치는 동안 제목 그림 미리 만들어 둠(make TT·ttSoon) + 카드에 저장(card.og, ogb=1) ② 제목 그림은 share.js SsakaTitleImg 하나로(만들기·전달하기 같이) ③ 전달하기도 사진 없으면 그 자리에서 제목 그림 ④ 끝내 실패하면 싸카 대신 img/card-share-meet.jpg('모임 공지')·card-share-shop.jpg('우리 영업장')·card-share.jpg (SsakaTplImg, functions/c 링크 미리보기도). 카드 보내기에선 ssaka 그림 안 씀. 헤드리스: 템플릿×사진×업로드 성공·실패×보내기·전달하기 싸카 0건. 폰 확인 남음
 - ✕ 598(12-01 대표님): 미리보기 '✕ … 빼기' 탭 모두 없앰 — 안 적은 칸은 저절로 빠짐, 점선 표시는 남김 (card.js addX). 예전에 뺀 칸(hideList)·↺ 되살리기는 그대로
 - ✏️ 598(12-01 대표님): 점선 칸을 누르면 글쓰기 창이 늘 같은 자리(만들기 화면을 미리보기 맨 위가 보이게 올리고 창은 미리보기 맨 위, card.js placeBig) — 인사말·내용·메뉴도 그 자리 작은 칸 대신 같은 큰 창(bigEdit)으로. 긴 글은 창 안에서 넘김(36vh), ✓ 단추 늘 보임. 폰 확인 남음
@@ -127,7 +128,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.01-598 · sw sava-v558 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=8 · js/designs.js v=102 · js/roster.js v=23 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.01-599 · sw sava-v559 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=102 · js/roster.js v=23 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

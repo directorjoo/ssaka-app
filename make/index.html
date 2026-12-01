@@ -1479,7 +1479,7 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=104"></script>
+<script src="../js/designs.js?v=105"></script>
 <script src="../js/mkfun.js?v=2"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
@@ -1504,7 +1504,7 @@
     club: {
       theme: 'light', buttons: ['call', 'rsvp', 'map', 'save', 'copy'],
       labels: { title: '모임 제목', subtitle: '날짜 · 시간', contact: '보내는 사람', name: '보내는 사람 이름', phone: '답장 받을 전화번호', body: '코스 · 준비물 · 회비 (한 줄에 하나씩)' },
-      ex: { title: '순천중고 산악회 11월 정기산행', subtitle: '11월 16일(일) 오전 9시', name: '박영수', body: '코스: 우이역 → 백운대 (약 5시간)\n준비물: 도시락, 물\n회비: 2만원', copyLabel: '회비 계좌', copyValue: 'OO은행 000-0000-0000 순천중고산악회', place: '북한산 우이역 2번 출구' }
+      ex: { title: '싸바중고 산악회 11월 정기산행', subtitle: '11월 16일(일) 오전 9시', name: '박영수', body: '코스: 우이역 → 백운대 (약 5시간)\n준비물: 도시락, 물\n회비: 2만원', copyLabel: '회비 계좌', copyValue: 'OO은행 000-0000-0000 싸바중고산악회', place: '북한산 우이역 2번 출구' }
     },
     shop: {
       theme: 'light', buttons: ['call', 'map', 'save', 'copy'],
@@ -2116,7 +2116,7 @@
     mm.open = ['kick', 'stops', 'rCap', 'rDl', 'clip', 'body', 'motion'].some(function (f) { return $(f) && $(f).value && $(f).value !== '없음'; }) || $('albumOn').checked;
     // 번호 질문
     var put = function (head, before) { if (before) before.parentNode.insertBefore(head, before); };
-    put(mqHead(1, '🥂 모임 이름은 무엇인가요?', '카드 맨 위에 가장 크게 나와요. 예: 순천중고 동창회 송년회'), $('title')); mqFs(0, $('title'));
+    put(mqHead(1, '🥂 모임 이름은 무엇인가요?', '카드 맨 위에 가장 크게 나와요. 예: 싸바중고 동창회 송년회'), $('title')); mqFs(0, $('title'));
     put(mqHead(2, '👋 인사말 (선택)', '모임 이름 바로 아래에 나와요. 예: 한 해 동안 고마웠습니다. 꼭 오세요.'), $('greet')); mqFs(3, $('greet'));
     put(mqHead(3, '📅 언제 모이나요?', '예: 12월 20일(토) 저녁 7시'), $('subtitle')); mqFs(1, $('subtitle'));
     put(mqHead(4, '📍 어디서 모이나요?', '장소 이름이나 주소 · 받는 분이 카드에서 길찾기를 눌러요'), placeF.querySelector('.addr')); mqFs(5, placeF.querySelector('.hint'));

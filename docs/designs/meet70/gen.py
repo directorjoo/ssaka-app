@@ -12,7 +12,7 @@ O={
  'pine':lambda c:svg(f'<g fill="none" stroke="{c}" stroke-width="1.6" stroke-linecap="round"><path d="M20 95 C24 70 30 50 46 30"/><path d="M46 30 c-10 2-18 0-24-6 M40 40 c-10 2-18 1-25-4 M34 52 c-9 3-17 3-23-1 M46 30 c8-6 18-8 28-6 M41 42 c9-4 18-5 27-2"/></g>'),
  'glass':lambda c:svg(f'<g fill="none" stroke="{c}" stroke-width="2" stroke-linejoin="round"><path d="M30 20h18l-2 22a7 7 0 0 1-14 0z"/><path d="M39 49v26M31 76h16"/><path d="M58 22h18l-2 22a7 7 0 0 1-14 0z" transform="rotate(14 67 40)"/><path d="M67 51v26M59 78h16" transform="rotate(14 67 60)"/></g><g fill="{c}"><circle cx="54" cy="12" r="2"/><circle cx="48" cy="6" r="1.4"/><circle cx="60" cy="6" r="1.2"/></g>'),
  'snow':lambda c:svg(''.join(f'<g transform="translate({x} {y}) scale({s})" stroke="{c}" stroke-width="1.4" stroke-linecap="round"><path d="M0-8V8M-7-4L7 4M-7 4L7-4"/></g>' for x,y,s in [(15,20,1),(80,15,.8),(60,45,.6),(30,70,.9),(88,80,1.1),(48,10,.5)])),
- 'badge':lambda c:svg(f'<g fill="none" stroke="{c}" stroke-width="2"><path d="M50 8 L84 20 V48 C84 70 68 84 50 92 C32 84 16 70 16 48 V20 Z"/><path d="M50 16 L76 25 V48 C76 65 64 76 50 83 C36 76 24 65 24 48 V25 Z" stroke-width="1"/></g><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="{c}" font-family="Noto Serif CJK KR">順</text>'),
+ 'badge':lambda c:svg(f'<g fill="none" stroke="{c}" stroke-width="2"><path d="M50 8 L84 20 V48 C84 70 68 84 50 92 C32 84 16 70 16 48 V20 Z"/><path d="M50 16 L76 25 V48 C76 65 64 76 50 83 C36 76 24 65 24 48 V25 Z" stroke-width="1"/></g><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="{c}" font-family="Noto Serif CJK KR">S</text>'),
  'chalk':lambda c:svg(f'<g fill="none" stroke="{c}" stroke-width="1.5" stroke-linecap="round" opacity=".8"><path d="M10 80 q20-10 40 0 t40 0"/><path d="M70 15 l8 8 -22 22 -10 2 2-10z"/><circle cx="22" cy="24" r="8"/></g>'),
  'pencil':lambda c:svg(f'<g transform="rotate(-35 50 50)"><rect x="10" y="44" width="62" height="12" fill="{c}"/><path d="M72 44l16 6-16 6z" fill="#E8C9A0"/><path d="M84 48.5l4 1.5-4 1.5z" fill="#333"/><rect x="4" y="44" width="8" height="12" fill="#E79" /></g>'),
  'button':lambda c:svg(''.join(f'<g transform="translate(50 {y})"><circle r="9" fill="none" stroke="{c}" stroke-width="2"/><circle cx="-3" cy="-3" r="1.5" fill="{c}"/><circle cx="3" cy="-3" r="1.5" fill="{c}"/><circle cx="-3" cy="3" r="1.5" fill="{c}"/><circle cx="3" cy="3" r="1.5" fill="{c}"/></g>' for y in [18,50,82])),
@@ -63,10 +63,10 @@ def L(kind,p,ex):
     raise Exception(kind)
 # ---------- 용도별 예시 글 ----------
 EX={
- 'ye':dict(title='순천중고 동창회\n2026 송년의 밤',greet='한 해 동안 고마웠습니다\n따뜻한 저녁 함께해요',date='12월 19일 (토) 오후 6시',place='압구정 순천만',fee='5만 원'),
- 'al':dict(title='순천중고 32회\n동창회',greet='보고 싶은 얼굴들\n오랜만에 다 같이 모입시다',date='12월 12일 (토) 오후 5시',place='순천 연향동 싸바홀',fee='3만 원'),
- 'mt':dict(title='재경순천중·고\n동문산악회 12월 정기산행',greet='겨울 북한산, 천천히 함께 걸어요',date='12월 13일 (일) 오전 8시 30분',place='구파발역 2번 출구',fee='2만 원 (점심 포함)'),
- 'gf':dict(title='순천중고 골프회\n12월 정기 라운딩',greet='한 해 마무리 라운딩입니다\n시상·만찬도 준비했어요',date='12월 6일 (일) 오전 7시 티업',place='싸바 컨트리클럽',fee='그린피 각자 · 만찬 3만 원'),
+ 'ye':dict(title='싸바중고 동창회\n2026 송년의 밤',greet='한 해 동안 고마웠습니다\n따뜻한 저녁 함께해요',date='12월 19일 (토) 오후 6시',place='압구정 순천만',fee='5만 원'),
+ 'al':dict(title='싸바중고 32회\n동창회',greet='보고 싶은 얼굴들\n오랜만에 다 같이 모입시다',date='12월 12일 (토) 오후 5시',place='순천 연향동 싸바홀',fee='3만 원'),
+ 'mt':dict(title='재경싸바중·고\n동문산악회 12월 정기산행',greet='겨울 북한산, 천천히 함께 걸어요',date='12월 13일 (일) 오전 8시 30분',place='구파발역 2번 출구',fee='2만 원 (점심 포함)'),
+ 'gf':dict(title='싸바중고 골프회\n12월 정기 라운딩',greet='한 해 마무리 라운딩입니다\n시상·만찬도 준비했어요',date='12월 6일 (일) 오전 7시 티업',place='싸바 컨트리클럽',fee='그린피 각자 · 만찬 3만 원'),
  'fr':dict(title='순천 향우회\n송년 친목 모임',greet='고향 친구들과 정 나누는 자리\n편하게 오세요',date='12월 20일 (일) 오후 12시',place='싸바 한정식',fee='3만 원'),
  'rg':dict(title='싸바 독서회\n12월 월례 모임',greet='이달의 책 · 한 해 돌아보기',date='매월 셋째 주 목요일 오후 7시',place='카페 싸바 2층',fee='1만 원'),
  'ws':dict(title='2026 정기총회\n& 신년 워크숍',greet='한 해 사업 보고와 임원 선출\n꼭 참석 부탁드립니다',date='1월 10일 (토) 오후 2시',place='싸바 컨벤션 3층',fee='무료 (식사 제공)'),

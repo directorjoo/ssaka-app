@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-604 · sw sava-v564)
+마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-605 · sw sava-v565)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -15,7 +15,7 @@
 - 🗺️ 기본 지도는 늘 네이버지도(11-29 대표님): 길찾기·위치 링크·첫 단추 모두 네이버지도 먼저, 카카오·구글은 그다음. 579: 어디야 받는 화면 [네이버지도] 빨간 첫 단추, 카드 '내 위치 보내기' 링크 네이버지도. 화면 안 작은 지도 그림(어디야 osm·구글)은 네이버 클라우드 키 받으면 네이버로
 - 올리기 전 한 바퀴 점검(11-29 대표님 '하나 되면 하나 안 되고 그러지 말자'): 어디야 위치 잡기(허용·거부) · 모임 카드 만들기·카톡 보내기 · 영업장 카드 열기 · 카드 안 카톡으로 전달하기 — 헤드리스로 눌러 보고 올림
 - 일하는 순서: 질문지·구성 설명 → 확정 → 만들기 → 헤드리스로 확인 → 올리기
-- 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 순천중고 동창회 / 재경순천중·고 동문산악회, 나머지는 "싸바"
+- 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
 - 🙋 604(12-01 대표님 ㅇㅋ): 참석 받는 모임 카드(card.roster)는 카톡 말풍선 그림에서 제목 마지막 줄 옆에 '🙋 참석' 탭 모양(그림 — 따로 안 눌림, 어디를 눌러도 카드 열림). 사진 카드=흰 탭(make titleBand·card.js bandTitle), 사진 없는 제목 그림=금빛 탭(share.js titleImg). 자리가 모자라면 제목 줄 폭을 줄여 다시 나눔. 말풍선 아래 첫 단추 이름 '카드 열기' → '🙋 참석하기'(누르면 카드만 열림, 신청 창 안 띄움 — 대표님: 공지 전체가 보이면 됨). share.js SsakaRsvpPill. 폰 확인 남음
@@ -131,7 +131,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.01-604 · sw sava-v564 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=23 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.01-605 · sw sava-v565 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=23 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

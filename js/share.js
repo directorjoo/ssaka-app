@@ -136,11 +136,23 @@
     }
   }
 
+  // ---------- 604 (12-01 대표님 ㅇㅋ): 카톡 말풍선 그림에 제목 옆 '🙋 참석' 탭 모양 (그림이라 따로 눌리진 않음 — 어디를 눌러도 카드가 열림) ----------
+  //   x = 왼쪽 끝, cy = 가운데 높이, h = 높이 · light: 밝은 바탕용(금빛) · 돌려주는 값 = 너비
+  function rsvpPillW(cx, h) { cx.save(); cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif'; var w = cx.measureText('🙋 참석').width + h * .9; cx.restore(); return Math.round(w); }
+  function rsvpPill(cx, x, cy, h, gold) {
+    var w = rsvpPillW(cx, h);
+    cx.save(); cx.shadowColor = 'rgba(0,0,0,.28)'; cx.shadowBlur = Math.round(h * .25); cx.shadowOffsetY = Math.round(h * .06);
+    cx.fillStyle = gold ? '#F2D7A6' : '#ffffff'; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, cy - h / 2, w, h, h / 2); else cx.rect(x, cy - h / 2, w, h); cx.fill();
+    cx.shadowColor = 'transparent'; cx.fillStyle = gold ? '#7B2D29' : '#B3132B'; cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('🙋 참석', x + w / 2, cy + h * .03); cx.restore();
+    return w;
+  }
+  window.SsakaRsvpPill = rsvpPill; window.SsakaRsvpPillW = rsvpPillW;
   // ---------- 12-01 사진 없는 카드의 카톡 말풍선 그림: 와인 장미 바탕 + 흰 큰 제목 + 일시 (만들기·카드 안 전달하기 같이 씀) ----------
   var titleImgCache = {}, titleImgWork = {};
   function titleImg(card) {
     var ttl = String(card.title || '').replace(/\s+/g, ' ').trim(); if (!ttl || !KAKAO_JS_KEY) return Promise.resolve(null);
-    var key = ttl + '|' + (card.subtitle || ''); if (titleImgCache[key]) return Promise.resolve(titleImgCache[key]);
+    var key = ttl + '|' + (card.subtitle || '') + (card.rsvp ? '|r' : ''); if (titleImgCache[key]) return Promise.resolve(titleImgCache[key]);
     // 12-01: 미리 만들기 시작한 그림이 아직 올라가는 중이면 새로 만들지 않고 그걸 기다림
     var work = titleImgWork[key] || (titleImgWork[key] = new Promise(function (ok) {
       var cv = document.createElement('canvas'); cv.width = 800; cv.height = 800; var cx = cv.getContext('2d');
@@ -149,12 +161,21 @@
       cx.strokeStyle = 'rgba(242,215,166,.6)'; cx.lineWidth = 3; cx.strokeRect(36, 36, 728, 728);
       var F = function (w, px) { return w + ' ' + px + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif'; };
       var fs = 92, lines;
-      var wrap = function () { cx.font = F(900, fs); var out = [], cur = ''; ttl.split(' ').forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width <= 640) { cur = t; return; } if (cur) out.push(cur); cur = ''; for (var i = 0; i < w.length; i++) { var u = cur + w[i]; if (cur && cx.measureText(u).width > 640) { out.push(cur); cur = w[i]; } else cur = u; } }); if (cur) out.push(cur); return out; };
-      lines = wrap(); while (lines.length > 3 && fs > 56) { fs -= 8; lines = wrap(); } if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].slice(0, -1) + '…'; }
+      var MW = 640, PH = 70, PG = 18;
+      var wrap = function () { cx.font = F(900, fs); var out = [], cur = ''; ttl.split(' ').forEach(function (w) { var t = cur ? cur + ' ' + w : w; if (cx.measureText(t).width <= MW) { cur = t; return; } if (cur) out.push(cur); cur = ''; for (var i = 0; i < w.length; i++) { var u = cur + w[i]; if (cur && cx.measureText(u).width > MW) { out.push(cur); cur = w[i]; } else cur = u; } }); if (cur) out.push(cur); return out; };
+      lines = wrap();
+      // 604: 참석 받는 모임 카드 — 마지막 줄 옆에 '🙋 참석' 자리가 없으면 줄 폭을 줄여 다시 나눔
+      var pw = card.rsvp ? rsvpPillW(cx, PH) : 0, lastFit = function () { cx.font = F(900, fs); return cx.measureText(lines[lines.length - 1]).width + PG + pw <= 660; };
+      if (pw && !lastFit()) { MW = 660 - PG - pw; lines = wrap(); } while (lines.length > 3 && fs > 56) { fs -= 8; lines = wrap(); } if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].slice(0, -1) + '…'; }
       var lh = Math.round(fs * 1.22), sub = String(card.subtitle || '').replace(/\s+/g, ' ').trim(), top = 400 - (lh * lines.length + (sub ? 70 : 0)) / 2;
       cx.textAlign = 'center'; cx.textBaseline = 'top'; cx.fillStyle = '#F2D7A6'; cx.font = F(700, 28); cx.fillText('S A V E   T H E   D A T E', 400, top - 70);
       cx.fillStyle = '#fff'; cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 12; cx.font = F(900, fs);
-      lines.forEach(function (l, i) { cx.fillText(l, 400, top + i * lh); });
+      lines.forEach(function (l, i) {
+        if (pw && i === lines.length - 1) { // 마지막 줄 + 참석 탭을 한 덩어리로 가운데
+          var lw = cx.measureText(l).width, x0 = 400 - (lw + PG + pw) / 2; cx.textAlign = 'left'; cx.fillText(l, x0, top + i * lh); cx.textAlign = 'center';
+          cx.shadowBlur = 0; rsvpPill(cx, x0 + lw + PG, top + i * lh + fs * .56, PH, true); cx.shadowBlur = 12; cx.font = F(900, fs); cx.fillStyle = '#fff';
+        } else cx.fillText(l, 400, top + i * lh);
+      });
       cx.shadowBlur = 0;
       if (sub) { cx.fillStyle = '#FBE3E1'; cx.font = F(700, 40); var y = top + lines.length * lh + 26; while (sub && cx.measureText(sub).width > 680) sub = sub.slice(0, -1); cx.fillText(sub, 400, y); }
       cx.fillStyle = 'rgba(242,215,166,.85)'; cx.font = F(700, 24); cx.fillText('🍒 싸바카드', 400, 718);

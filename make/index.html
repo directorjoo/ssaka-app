@@ -1488,7 +1488,7 @@
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
-<script src="../js/share.js?v=21"></script>
+<script src="../js/share.js?v=22"></script>
 <script src="../js/export.js?v=97"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
@@ -3349,6 +3349,7 @@
       var u = r[0], im = r[1]; btn.disabled = false;
       if (!u) return;
       var o = { title: c.card.title, description: c.card.subtitle || '눌러서 카드를 열어보세요', url: u };
+      if (c.card.roster) o.buttonTitle = '🙋 참석하기'; // 604: 누르면 카드가 열림 (신청 창은 안 띄움)
       var ogU = /^https:/.test(c.card.og || '') ? c.card.og : (v('image') && OG.url && OG.key === ogKey() ? OG.url : '');
       if (im) { o.imageUrl = im.url; o.imageWidth = im.w; o.imageHeight = im.h; }
       else if (ogU) { o.imageUrl = ogU; o.imageWidth = 800; o.imageHeight = 800; }
@@ -3383,7 +3384,7 @@
       if (!ims[0]) return null;
       var W = 1000, H = 1000, TOP = 667, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
       var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
-      if (Array.isArray(card.ip) && ims[0] && main === card.image) framedDraw(cx, ims[0], 0, 0, W, TOP, { z: +card.ip[0] || 100, x: +card.ip[1], y: +card.ip[2], f: card.ip[3] }); else coverDraw(cx, ims[0], 0, 0, W, TOP); titleBand(cx, 0, W, TOP, card.title, 76);
+      if (Array.isArray(card.ip) && ims[0] && main === card.image) framedDraw(cx, ims[0], 0, 0, W, TOP, { z: +card.ip[0] || 100, x: +card.ip[1], y: +card.ip[2], f: card.ip[3] }); else coverDraw(cx, ims[0], 0, 0, W, TOP); titleBand(cx, 0, W, TOP, card.title, 76, !!card.roster);
       var th = ims.slice(1).filter(Boolean), n = Math.max(1, th.length), tw = (W - (n - 1) * 6) / n;
       th.forEach(function (im, i) { coverDraw(cx, im, i * (tw + 6), TOP + 6, tw, H - TOP - 6); });
       var more = gal.length - th.length;
@@ -3550,8 +3551,8 @@
   var OG = { key: '', url: '' }, ogTimer = null, ogBusy = '';
   // 12-01 사진 없는 카드: 고치는 동안 제목 그림을 미리 만들어 둠 → 보낼 때 기다리지 않고, 카드에도 저장(card.og)해 카드 안 전달하기·링크 미리보기도 같은 그림
   var TT = { key: '', url: '' }, ttTimer = null;
-  function ttKey() { var t = v('title'); return !v('image') && t ? t.replace(/\s+/g, ' ').trim() + '|' + v('subtitle').replace(/\s+/g, ' ').trim() : ''; }
-  function ttCard() { return { title: v('title').replace(/\s+/g, ' ').trim(), subtitle: v('subtitle').replace(/\s+/g, ' ').trim() }; }
+  function ttKey() { var t = v('title'); return !v('image') && t ? t.replace(/\s+/g, ' ').trim() + '|' + v('subtitle').replace(/\s+/g, ' ').trim() + (rsvpOn() ? '|r' : '') : ''; }
+  function ttCard() { return { title: v('title').replace(/\s+/g, ' ').trim(), subtitle: v('subtitle').replace(/\s+/g, ' ').trim(), rsvp: rsvpOn() }; }
   function ttSoon() {
     clearTimeout(ttTimer);
     ttTimer = setTimeout(function () {
@@ -3559,13 +3560,17 @@
       titleOnlyImg(ttCard()).then(function (u) { if (u && ttKey() === k) TT = { key: k, url: u }; });
     }, 1200);
   }
-  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') + '|' + v('title') : ''; }
+  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') + '|' + v('title') + (rsvpOn() ? '|r' : '') : ''; }
+  function rsvpOn() { var r = $('rosterOn'); return !!(r && r.checked && type === 'club'); } // 604: 참석 받는 모임 카드
   // 11-29 대표님 A안: 카톡 말풍선 그림 아래쪽을 어둡게 번지게 하고 흰 큰 제목(두 줄까지)
-  function titleBand(cx, X, W, B, title, fs) {
+  function titleBand(cx, X, W, B, title, fs, rsvp) {
     title = String(title || '').replace(/\s+/g, ' ').trim(); if (!title) return;
     var F = '800 ' + fs + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif', pad = Math.round(fs * .6), maxW = W - pad * 2;
+    // 604: 참석 받는 모임 카드는 제목 옆에 '🙋 참석' 탭 모양 (마지막 줄 옆 자리가 모자라면 줄 폭을 줄임)
+    var PH = Math.round(fs * .92), PG = Math.round(fs * .3), pw = rsvp && window.SsakaRsvpPillW ? SsakaRsvpPillW(cx, PH) : 0, fullW = maxW;
     cx.save(); cx.font = F;
     var lines = [], cur = '';
+    var wrapAll = function () { lines = []; cur = '';
     title.split(' ').forEach(function (w) { // 띄어쓰기에서 줄 바꿈, 한 낱말이 너무 길 때만 글자에서
       var t = cur ? cur + ' ' + w : w;
       if (cx.measureText(t).width <= maxW) { cur = t; return; }
@@ -3574,11 +3579,15 @@
     });
     if (cur) lines.push(cur);
     if (lines.length > 2) { var l2 = lines[1]; while (l2 && cx.measureText(l2 + '…').width > maxW) l2 = l2.slice(0, -1); lines = [lines[0], l2.trim() + '…']; }
+    };
+    wrapAll();
+    if (pw && cx.measureText(lines[lines.length - 1]).width + PG + pw > fullW) { maxW = fullW - PG - pw; wrapAll(); }
     var lh = Math.round(fs * 1.2), bh = lh * lines.length + pad * 2.6;
     var g = cx.createLinearGradient(0, B - bh, 0, B); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,.72)');
     cx.fillStyle = g; cx.fillRect(X, B - bh, W, bh);
     cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = Math.round(fs * .25);
     lines.forEach(function (ln, k) { cx.fillText(ln, X + pad, B - pad - (lines.length - 1 - k) * lh); });
+    if (pw) { var lw = cx.measureText(lines[lines.length - 1]).width; cx.shadowBlur = 0; SsakaRsvpPill(cx, X + pad + lw + PG, B - pad - fs * .36, PH, false); }
     cx.restore();
   }
   function skSoftBg(cx, im, X, Y, w, h) { // 11-29: 흐린 뒷사진 — 아이폰은 canvas filter(blur)가 안 먹어 또렷한 사진이 겹쳐 보였음 → 작게 줄였다 키워서 흐리게 (모든 폰 같게)
@@ -3615,7 +3624,7 @@
     ogBusy = key; var ip = { z: IP.z, x: IP.x, y: IP.y, f: IP.f }; var ttl = v('title');
     loadImg(v('image')).then(function (im) {
       var cv = document.createElement('canvas'); cv.width = 800; cv.height = 800;
-      var cx = cv.getContext('2d'); cx.fillStyle = '#222'; cx.fillRect(0, 0, 800, 800); framedDraw(cx, im, 0, 0, 800, 800, ip); titleBand(cx, 0, 800, 800, ttl, 72);
+      var cx = cv.getContext('2d'); cx.fillStyle = '#222'; cx.fillRect(0, 0, 800, 800); framedDraw(cx, im, 0, 0, 800, 800, ip); titleBand(cx, 0, 800, 800, ttl, 72, rsvpOn());
       return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.88); });
     }).then(function (blob) {
       if (!blob) throw 0;

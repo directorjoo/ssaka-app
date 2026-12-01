@@ -15,10 +15,12 @@
   // ---------- 11-29 대표님 A안(576): 카드 안 [카톡으로 전달하기]도 말풍선 사진 아래쪽에 흰 큰 제목 ----------
   // 만들기에서 이미 제목 넣은 그림(card.ogb)은 그대로. 늦거나 실패하면 null → 예전처럼 사진만
   var bandCache = {};
-  function bandTitle(cx, W, B, title, fs) {
+  function bandTitle(cx, W, B, title, fs, rsvp) {
     title = String(title || '').replace(/\s+/g, ' ').trim(); if (!title) return;
     var pad = Math.round(fs * .6), maxW = W - pad * 2, lines = [], cur = '';
+    var PH = Math.round(fs * .92), PG = Math.round(fs * .3), pw = rsvp && window.SsakaRsvpPillW ? SsakaRsvpPillW(cx, PH) : 0, fullW = maxW; // 604: 제목 옆 '🙋 참석'
     cx.save(); cx.font = '800 ' + fs + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    var wrapAll = function () { lines = []; cur = '';
     title.split(' ').forEach(function (w) {
       var t = cur ? cur + ' ' + w : w;
       if (cx.measureText(t).width <= maxW) { cur = t; return; }
@@ -27,17 +29,21 @@
     });
     if (cur) lines.push(cur);
     if (lines.length > 2) { var l2 = lines[1]; while (l2 && cx.measureText(l2 + '…').width > maxW) l2 = l2.slice(0, -1); lines = [lines[0], l2.trim() + '…']; }
+    };
+    wrapAll();
+    if (pw && cx.measureText(lines[lines.length - 1]).width + PG + pw > fullW) { maxW = fullW - PG - pw; wrapAll(); }
     var lh = Math.round(fs * 1.2), bh = lh * lines.length + pad * 2.6, g = cx.createLinearGradient(0, B - bh, 0, B);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(.45, 'rgba(0,0,0,.45)'); g.addColorStop(1, 'rgba(0,0,0,.72)');
     cx.fillStyle = g; cx.fillRect(0, B - bh, W, bh);
     cx.fillStyle = '#fff'; cx.textAlign = 'left'; cx.textBaseline = 'alphabetic'; cx.shadowColor = 'rgba(0,0,0,.55)'; cx.shadowBlur = Math.round(fs * .25);
     lines.forEach(function (ln, k) { cx.fillText(ln, pad, B - pad - (lines.length - 1 - k) * lh); });
+    if (pw) { var lw = cx.measureText(lines[lines.length - 1]).width; cx.shadowBlur = 0; SsakaRsvpPill(cx, pad + lw + PG, B - pad - fs * .36, PH, false); }
     cx.restore();
   }
   function bandImage(card) {
     var src = /^https:/.test(card.og || '') ? card.og : /^https:/.test(card.image || '') ? card.image : '';
     if (!src || card.ogb || !card.title || !window.SsakaKakao || !window.HTMLCanvasElement) return Promise.resolve(null);
-    var key = src + '|' + card.title;
+    var key = src + '|' + card.title + (card.roster ? '|r' : '');
     if (bandCache[key]) return Promise.resolve(bandCache[key]);
     var work = new Promise(function (ok, no) {
       var im = new Image(); im.crossOrigin = 'anonymous'; im.onload = function () { ok(im); }; im.onerror = no;
@@ -50,7 +56,7 @@
       if (full) skSoftBg(cx, im, 0, 0, S, S);
       var c = full ? Math.min(S / iw, S / ih) : Math.max(S / iw, S / ih), dw = iw * c, dh = ih * c, L = (S - dw) * px, T = (S - dh) * py, ox = S * px, oy = S * py;
       cx.drawImage(im, ox + (L - ox) * z, oy + (T - oy) * z, dw * z, dh * z);
-      bandTitle(cx, S, S, card.title, 72);
+      bandTitle(cx, S, S, card.title, 72, !!card.roster);
       return new Promise(function (ok) { cv.toBlob(ok, 'image/jpeg', 0.88); });
     }).then(function (blob) {
       if (!blob) return null;
@@ -222,9 +228,10 @@
         //   그래도 안 되면 '모임 공지'·'우리 영업장' 그림 — 카드 전달에선 '싸카' 그림 안 씀
         var ownImg = /^\/(img|pics)\//.test(card.image || '') ? 'https://sava.kr' + card.image : String(card.image || '').indexOf(location.origin + '/img/') === 0 || String(card.image || '').indexOf(location.origin + '/pics/') === 0 ? 'https://sava.kr' + card.image.slice(location.origin.length) : '';
         var hasPic = /^https:/.test(card.og || '') || /^https:/.test(card.image || '') || !!ownImg;
-        Promise.all([shortHere(), bandImage(card), hasPic || !window.SsakaTitleImg ? null : SsakaTitleImg({ title: card.title, subtitle: card.subtitle || '' })]).then(function (r) {
+        Promise.all([shortHere(), bandImage(card), hasPic || !window.SsakaTitleImg ? null : SsakaTitleImg({ title: card.title, subtitle: card.subtitle || '', rsvp: !!card.roster })]).then(function (r) {
           var u = r[0], im = r[1], tt = r[2], tpl = window.SsakaTplImg ? SsakaTplImg(card) : '';
           var o = { title: card.title, description: card.subtitle || '', url: u };
+          if (card.roster) o.buttonTitle = '🙋 참석하기'; // 604: 누르면 카드가 열림
           if (im) { o.imageUrl = im.url; o.imageWidth = im.w; o.imageHeight = im.h; }
           else if (/^https:/.test(card.og || '')) { o.imageUrl = card.og; if (card.ogb) { o.imageWidth = 800; o.imageHeight = 800; } } // 11-29: 맞춘 모양 그대로(og)
           else if (/^https:/.test(card.image || '')) o.imageUrl = card.image;

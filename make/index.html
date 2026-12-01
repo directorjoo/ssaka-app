@@ -4727,9 +4727,7 @@
   });
   function pickNew(id) {
     if (editCard) { setIndustry(id, true); afterUse(); return; }
-    var saved = industry === id ? v('title') : String((byType[id] || {}).title || '').trim();
-    if (saved) askNew(saved, function (fresh) { startUse(id, fresh); });
-    else startUse(id, true);
+    startUse(id, true); // 610: 이어 쓰기 묻지 않고 늘 새로
   }
   // 디자인을 정하면 → 그 카드에 필요한 질문만
   $('d2next').addEventListener('click', function () {
@@ -4739,6 +4737,8 @@
   });
   $('resumeBtn').addEventListener('click', function () { goStage(3, '#form .sec-h[data-sec="basic"]'); });
 
+  // 610 대표님 '모든 쓰던 카드 없애고 새로 시작': 만들기를 열면 쓰던 카드(초안)는 지우고 늘 빈 템플릿부터 — 이어 쓰기 없음 (보낸 카드 고치기 ?edit= 는 그대로)
+  if (!editCard) { try { localStorage.removeItem(DRAFT); localStorage.removeItem('sava-tplx'); } catch (e) {} }
   var hadDraft = false;
   try { hadDraft = !!localStorage.getItem(DRAFT); } catch (e) {}
   try { MkFun.hero(); } catch (e) {}

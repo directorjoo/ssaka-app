@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../css/brand.css?v=2">
   <link rel="stylesheet" href="../css/sk.css?v=125">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
-  <link rel="stylesheet" href="../css/sk-tpl.css?v=10">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=11">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
   <link rel="stylesheet" href="../css/steps.css?v=6">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -1292,7 +1292,7 @@
       <h2>미리보기 <small id="pvSmall" style="font-weight:600;font-size:12px;opacity:.7">· 글자를 누르면 바로 고쳐요</small></h2>
       <div class="pvdest" id="pvDest" hidden></div>
       <div class="pv-up">👆 <b><span id="pvUpName">영업장 정보</span>·사진·동영상 넣는 칸은 이 미리보기 위에 있어요.</b> 화면을 위로 올려 차례로 입력하세요. 다 쓰고 ✅ 완성을 누르면 다른 디자인과 비교해 볼 수 있어요.<button type="button" id="pvUpGo">✏️ 입력하러 가기</button></div>
-      <div class="tpl-hint" id="tplHint">👆 깜빡이는 점선 칸을 누르면 바로 쓸 수 있어요</div>
+      <div class="tpl-hint" id="tplHint">👆 깜빡이는 빨간 칸을 누르면 바로 쓸 수 있어요</div>
       <div class="phone"><iframe id="frame" title="카드 미리보기"></iframe></div>
       <div class="tpl-chips" id="tplChips" hidden>
         <span class="tc-hint">👆 카드의 사진·글을 누르면 바로 바뀌어요 · 아래는 더 넣을 것</span>
@@ -4625,7 +4625,7 @@
     try { if ($('goEdit').classList.contains('on')) editMode(false); } catch (e) {}
     var g = $('tplG'); g.textContent = '';
     $('tplH').textContent = tplKind === 'shop' ? '🏪 마음에 드는 카드를 고르세요' : '🥂 마음에 드는 카드를 고르세요';
-    $('tplP').textContent = tplKind === 'shop' ? '고르면 그 카드가 바로 내 카드가 돼요. 사진·가게 이름·메뉴·영업시간을 눌러서 바꾸세요. 점선을 누르면 작성이 시작돼요.' : '고르면 그 카드가 바로 내 카드가 돼요. 사진·모임 이름·일시·장소·회비를 눌러서 바꾸세요. 점선을 누르면 작성이 시작돼요.';
+    $('tplP').textContent = tplKind === 'shop' ? '고르면 그 카드가 바로 내 카드가 돼요. 사진·가게 이름·메뉴·영업시간을 눌러서 바꾸세요. 깜빡이는 빨간 칸을 누르면 작성이 시작돼요.' : '고르면 그 카드가 바로 내 카드가 돼요. 사진·모임 이름·일시·장소·회비를 눌러서 바꾸세요. 깜빡이는 빨간 칸을 누르면 작성이 시작돼요.';
     // 603: 모임 공지는 용도 칩 → 고른 용도의 10장 (칩 다시 누르면 그 용도로)
     var listNow = tplList(), useC = $('tplUseC');
     if (useC) useC.remove();
@@ -4676,7 +4676,7 @@
     setDesign(t.id);
     tplMode();
     setTimeout(function () { editMode(true); var pv = document.querySelector('.preview'); if (pv) pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80);
-    toast('✨ ' + t.name + ' 카드예요. 흐린 글은 예시 — 눌러서 ' + (tplKind === 'shop' ? '우리 영업장으로' : '내 모임으로') + ' 바꾸세요');
+    toast('✨ ' + t.name + ' 카드예요. 깜빡이는 빨간 칸은 예시 — 눌러서 ' + (tplKind === 'shop' ? '우리 영업장으로' : '내 모임으로') + ' 바꾸세요');
   }
   function tplMode() {
     tplShow.again = false;

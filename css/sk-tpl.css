@@ -554,8 +554,12 @@
 
 /* 12-01 대표님: 템플릿 예시 글(아직 안 바꾼 칸)은 만들기 미리보기에서 점선과 함께 계속 깜빡임 — 내 글로 바꾸면 멈춤. 받는 카드엔 없음(.sk-pe = 만들기 미리보기만) */
 @keyframes skExBlink { 0%, 100% { opacity: .9; } 50% { opacity: .22; } }
-.sk-pe .sk-ex { animation: skExBlink 1.4s ease-in-out infinite; outline: 2px dashed rgba(179, 19, 43, .8); outline-offset: 3px; border-radius: 6px; }
-.sk-pe .sk-photo.sk-ex { animation-name: skExBlinkPh; }
+/* 606 (12-01 대표님): 글씨가 한꺼번에 깜빡여 눈이 아프고 읽기 어려움 → 글씨는 또렷하게 그대로, 칸 둘레의 진한 빨간 실선만 깜빡임 */
+@keyframes skExLine { 0%, 100% { outline-color: #D0102B; } 50% { outline-color: rgba(208, 16, 43, .12); } }
+.sk-pe .sk-ex, .sk-pe .sk-photo.sk-ex { opacity: .92; animation: skExLine 1.6s ease-in-out infinite; outline: 3px solid #D0102B; outline-offset: 4px; border-radius: 6px; }
+.sk-pe .sk-photo.sk-ex { opacity: 1; outline-offset: -3px; }
+.sk-pe .sk-info:has(.sk-ex) { outline: none !important; } /* 일시·장소·회비는 줄마다 빨간 선 — 겉의 점선 상자와 겹치지 않게 */
+.sk-pe .sk-info .sk-ex { outline-offset: -2px; }
 @keyframes skExBlinkPh { 0%, 100% { opacity: .95; } 50% { opacity: .45; } }
 
 /* =========================================================

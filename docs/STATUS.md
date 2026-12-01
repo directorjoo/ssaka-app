@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-606 · sw sava-v566)
+마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-607 · sw sava-v567)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,6 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
+- 🔢 607(12-01 대표님): 공개 방식 이름 '인원만 공개' → '숫자만 공개' (세 칸 그대로 — 총무에게만 보이는 탭이라 셋 다 둠). roster.js MODES·만들기 #pubSeg·개인정보 안내
 - 🔴 606(12-01 대표님: 칸이 한꺼번에 깜빡여 눈 아프고 읽기 어려움 → '진한 빨간 실선' 고름): 템플릿 예시 칸(.sk-ex)은 글씨 안 깜빡이고 또렷하게(흐림 없앰), 칸 둘레 진한 빨간 실선 3px(#D0102B)만 1.6초로 깜빡. 일시·장소·회비는 줄마다 선(겉 점선 상자 없앰). 안내 글 '깜빡이는 빨간 칸을 누르면…'. 모임·영업장 템플릿 모두 (sk-tpl.css). 폰 확인 남음
 - 🙋 604(12-01 대표님 ㅇㅋ): 참석 받는 모임 카드(card.roster)는 카톡 말풍선 그림에서 제목 마지막 줄 옆에 '🙋 참석' 탭 모양(그림 — 따로 안 눌림, 어디를 눌러도 카드 열림). 사진 카드=흰 탭(make titleBand·card.js bandTitle), 사진 없는 제목 그림=금빛 탭(share.js titleImg). 자리가 모자라면 제목 줄 폭을 줄여 다시 나눔. 말풍선 아래 첫 단추 이름 '카드 열기' → '🙋 참석하기'(누르면 카드만 열림, 신청 창 안 띄움 — 대표님: 공지 전체가 보이면 됨). share.js SsakaRsvpPill. 폰 확인 남음 · ✅ 대표님 '여기까지 ㅇㅋ'(12-01, 603~605)
 - 🎨 603 올림(12-01 대표님 ㅇㅋ '올리셔'): 🥂 모임 공지 템플릿 용도별 10장 × 7용도 = 70장(있던 1~10은 용도에 나눠 넣고 새로 11~70). 고르기: 위에 용도 칩(송년·신년/동창회/산악회/골프/친목·향우회/정기 모임/워크숍·총회) → 그 용도 10장(번호는 용도 안 1~10). 템플릿 고르면 예시 글도 그 용도 예시로(아직 예시 그대로인 칸만, 내가 쓴 글은 그대로). 새 템플릿은 data-style tx + data-lay 10가지(formal·banner·date·ticket·poster·frame·paper·dark·notice·arch) — designs.js TPL_USES·TPL 11~70(lay·orn·hd·tx), 모양 sk-tpl.css 맨 아래, date는 render.js가 일시에서 월·일·요일·시각 크게(sk-dbig). 고르기 그림 img/tpl/meet-11~70.jpg(실제 카드 화면을 찍음). 만든 스크립트 docs/designs/meet70/(gen.py 시안·build.py 데이터·thumbs.js 그림·tx.css). 헤드리스: 고르기·칩·예시 바뀜·내 글 유지 확인, 예전 템플릿 1~10·영업장 1~6·meet-today-8·restaurant-today-1 화면 바뀌기 전과 같음(2·6은 나무 흔들림만). 폰 확인 남음 · 손글씨(나눔손글씨 펜) 제목은 폰에서 확인 · ✅ 대표님 '여기까지 ㅇㅋ'(12-01, 603~605)
@@ -132,7 +133,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.01-606 · sw sava-v566 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=23 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.01-607 · sw sava-v567 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

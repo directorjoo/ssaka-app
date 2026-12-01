@@ -1215,7 +1215,7 @@
             <div class="pubpick-h">👀 참석자 명단 보이기 <small>모임 연 분이 정해요 · 나중에 카드에서도 바꿀 수 있어요</small></div>
             <div class="pubseg" id="pubSeg" role="group" aria-label="참석자 명단 공개 방식">
               <button type="button" data-p="2" class="on" aria-pressed="true">🌐 모두 공개<small>단톡방 누구나 참석자·인원</small></button>
-              <button type="button" data-p="1" aria-pressed="false">🔢 인원만<small>숫자만, 이름은 나만</small></button>
+              <button type="button" data-p="1" aria-pressed="false">🔢 숫자만 공개<small>숫자만, 이름은 나만</small></button>
               <button type="button" data-p="0" aria-pressed="false">🔒 나만 보기<small>총무님께 문자도 가요</small></button>
             </div>
             <input type="hidden" id="rosterPub" value="2">
@@ -3939,7 +3939,7 @@
   });
   $('gisuOn').addEventListener('change', function () { update(); });
   // 참석자 명단 공개 방식 고르기
-  var PUBH = { 2: '단톡방에서 신청·고치기·취소하면 공지에 바로 보여요. 전화번호는 언제나 모임 연 분만 봐요.', 1: '참석·불참 인원만 모두에게 보이고, 이름은 모임 연 분만 봐요. 고치면 바로 반영돼요.', 0: '참석자는 모임 연 분만 봐요. 신청하면 총무님께 문자로도 알릴 수 있고, 못 가요·취소도 명단 통계에 자동 기록돼요.' };
+  var PUBH = { 2: '단톡방에서 신청·고치기·취소하면 공지에 바로 보여요. 전화번호는 언제나 모임 연 분만 봐요.', 1: '참석·불참 숫자만 모두에게 보이고, 이름은 모임 연 분만 봐요. 고치면 바로 반영돼요.', 0: '참석자는 모임 연 분만 봐요. 신청하면 총무님께 문자로도 알릴 수 있고, 못 가요·취소도 명단 통계에 자동 기록돼요.' };
   function setPub(p) { $('rosterPub').value = p; $('pubSeg').querySelectorAll('button').forEach(function (b) { var on = b.dataset.p === String(p); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); }); $('pubHint').textContent = PUBH[p]; }
   var pubTouched = false;
   $('pubSeg').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; pubTouched = true; setPub(b.dataset.p); update(); });

@@ -290,6 +290,20 @@
       titles.appendChild(sub);
     }
     hero.appendChild(titles);
+    // 603: 날짜 크게 모양(lay date) — 일시 칸에서 월·일·요일·시각을 읽어 제목 위에 크게 (못 읽으면 안 나옴)
+    if (design && design.lay === 'date') {
+      var dbm = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(String(card.subtitle || ''));
+      if (dbm && +dbm[1] >= 1 && +dbm[1] <= 12 && +dbm[2] >= 1 && +dbm[2] <= 31) {
+        var dbs = String(card.subtitle), MO3 = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+        var WK = { '일': 'SUN', '월': 'MON', '화': 'TUE', '수': 'WED', '목': 'THU', '금': 'FRI', '토': 'SAT' }, wk = /\(\s*([일월화수목금토])\s*\)|([일월화수목금토])요일/.exec(dbs.slice(dbm.index + dbm[0].length));
+        var hh = /(오전|오후|저녁|밤|낮|새벽|아침)?\s*(\d{1,2})\s*(?:시|[:：])\s*(\d{1,2})?/.exec(dbs.slice(dbm.index + dbm[0].length)), tms = '';
+        if (hh && +hh[2] <= 24) { var h0 = +hh[2], pm0 = h0 >= 12 ? true : hh[1] ? /오후|저녁|밤|낮/.test(hh[1]) : h0 <= 8; tms = (h0 % 12 || 12) + (hh[3] && +hh[3] ? ':' + ('0' + (+hh[3])).slice(-2) : '') + (pm0 ? 'PM' : 'AM'); }
+        var dbig = el('div', 'sk-dbig'); dbig.setAttribute('aria-hidden', 'true');
+        dbig.appendChild(el('span', 'sk-db-m', MO3[+dbm[1] - 1])); dbig.appendChild(el('span', 'sk-db-d', ('0' + (+dbm[2])).slice(-2)));
+        var wl = [wk ? WK[wk[1] || wk[2]] : '', tms].filter(Boolean).join(' · '); if (wl) dbig.appendChild(el('span', 'sk-db-w', wl));
+        titles.insertBefore(dbig, titles.firstChild);
+      }
+    }
     if (card.season && SEASON[card.season]) {
       var rib = el('div', 'sk-ribbon', SEASON[card.season]);
       titles.insertBefore(rib, titles.firstChild); // 제목 묶음 안 맨 위 — 사진 위에 제목이 겹치는 디자인에서도 글씨와 안 겹침

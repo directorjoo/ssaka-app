@@ -1,0 +1,163 @@
+
+/* =========================================================
+   603 (12-01 대표님 ㅇㅋ): 모임 공지 용도별 템플릿 11~70 (data-style="tx")
+   모양 10가지 data-lay: formal 초청장 · banner 사진 배너 · date 날짜 크게 · ticket 티켓 · poster 포스터
+                        frame 장식 테 · paper 종이·폴라로이드 · dark 어두운 바탕 · notice 공지문 · arch 아치
+   색은 --tx-bg/ink/acc/sub/paper/on, 장식 그림은 --orn, 머리말은 --hd (designs.js apply)
+   시안: docs/designs/meet70 · 이 규칙은 tx 카드에만 걸림
+   ========================================================= */
+.sk[data-style="tx"] { background: var(--tx-bg); color: var(--tx-ink); --accent: var(--tx-acc); --on-accent: var(--tx-on); }
+.sk[data-style="tx"] .sk-bg { display: none; }
+.sk[data-style="tx"] .sk-photo.sk-nophoto, .sk[data-style="tx"] .sk-photo.sk-phhold { display: none; }
+.sk[data-style="tx"] .sk-photo.sk-phhold > span, .sk[data-style="tx"] .sk-nophoto .sk-mono { display: none !important; }
+.sk[data-style="tx"] .sk-photo.sk-phhold::before, .sk[data-style="tx"] .sk-photo.sk-phhold::after, .sk[data-style="tx"] .sk-photo.sk-nophoto::before, .sk[data-style="tx"] .sk-photo.sk-nophoto::after { display: none !important; }
+.sk[data-style="tx"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { border-radius: 18px; overflow: hidden; }
+.sk[data-style="tx"] .sk-titles { position: relative; padding: 0; margin: 0; text-align: center; }
+.sk[data-style="tx"] .sk-titles::before { content: var(--hd); display: block; font: 700 11.5px/1.2 var(--f-body); letter-spacing: .32em; color: var(--tx-acc); margin: 0 0 12px; }
+.sk[data-style="tx"] .sk-titles:has(.sk-kick)::before { content: none; }
+.sk[data-style="tx"] .sk-kick { display: block; margin: 0 0 10px; font: 700 12.5px/1.3 var(--f-body); letter-spacing: .2em; color: var(--tx-acc); }
+.sk[data-style="tx"] .sk-kick::before, .sk[data-style="tx"] .sk-kick::after { content: none; }
+.sk[data-style="tx"] .sk-title { font-family: var(--f-title); color: var(--tx-ink); font-size: clamp(26px, 7.6vw, 31px); font-weight: 700; line-height: 1.28; letter-spacing: -.02em; text-shadow: none; word-break: keep-all; }
+.sk[data-style="tx"][style*="Nanum Pen"] .sk-title { font-size: clamp(36px, 10.5vw, 44px); font-weight: 400; line-height: 1.1; letter-spacing: 0; }
+.sk[data-style="tx"][style*="Black Han"] .sk-title { font-weight: 400; letter-spacing: -.01em; }
+.sk[data-style="tx"] .sk-body { text-align: center; }
+.sk[data-style="tx"] .sk-greet { margin: 14px 0 4px; padding: 0; }
+.sk[data-style="tx"] .sk-greet li { color: var(--tx-sub); font-size: 15px; line-height: 1.75; font-weight: 400; margin: 0; }
+/* 일시·장소·회비 — 기본은 [항목 | 내용] 줄 */
+.sk[data-style="tx"] .sk-info { background: none; border: 0; border-radius: 0; box-shadow: none; padding: 0; margin: 20px 0 6px; color: var(--tx-ink); }
+.sk[data-style="tx"] .sk-info-r { align-items: baseline; padding: 11px 2px; border: 0 !important; border-bottom: 1px solid color-mix(in srgb, var(--tx-ink) 15%, transparent) !important; background: none; }
+.sk[data-style="tx"] .sk-info-i { display: none; }
+.sk[data-style="tx"] .sk-info-t { flex-direction: row; align-items: baseline; justify-content: flex-start; gap: 14px; text-align: left; }
+.sk[data-style="tx"] .sk-info-t > b { flex: none; width: 3.4em; font-size: 11.5px; letter-spacing: .25em; color: var(--tx-acc); font-weight: 700; }
+.sk[data-style="tx"] .sk-info-t > small { display: none; }
+.sk[data-style="tx"] .sk-info-v { flex: 1; min-width: 0; text-align: left; font-size: 15.5px; font-weight: 500; color: var(--tx-ink); }
+.sk[data-style="tx"] .sk-info-adr .sk-info-v { font-size: 13.5px; font-weight: 400; color: var(--tx-sub); }
+.sk[data-style="tx"] .sk-info-maplink { color: var(--tx-acc); }
+.sk[data-style="tx"] .sk-info-cp { background: transparent; border: 1px solid var(--tx-acc); color: var(--tx-ink); }
+/* 참석 상자 */
+.sk[data-style="tx"] .sk-roster { background: none; border: 0; box-shadow: none; padding: 0; margin: 22px 0 0; color: var(--tx-ink); }
+.sk[data-style="tx"] .sk-ro-btns > button { min-height: 48px; border-radius: 12px; }
+.sk[data-style="tx"] .sk-ro-join { background: var(--tx-acc); color: var(--tx-on); border: 0; }
+.sk[data-style="tx"] .sk-ro-open { background: transparent; border: 1.5px solid var(--tx-acc); color: var(--tx-ink); }
+.sk[data-style="tx"] .sk-ro-open small { color: var(--tx-sub); }
+
+/* ---------- formal 초청장: 종이 + 두 줄 테, 문장 → 인사 → 이름 → ◆ → 일시·장소 문장 줄 → R·S·V·P ---------- */
+.sk[data-lay="formal"] { background: color-mix(in srgb, var(--tx-bg) 86%, var(--tx-acc)); }
+.sk[data-lay="formal"] .sk-main { position: relative; background: var(--tx-bg); padding: 42px 30px 30px; margin-top: 8px; display: flex; flex-direction: column; text-align: center; box-shadow: 0 22px 44px -26px rgba(0, 0, 0, .45), inset 0 0 0 12px var(--tx-bg), inset 0 0 0 13.2px var(--tx-acc), inset 0 0 0 16.5px var(--tx-bg), inset 0 0 0 17px var(--tx-acc); }
+.sk[data-lay="formal"] .sk-hero, .sk[data-lay="formal"] .sk-body { display: contents; }
+.sk[data-lay="formal"] .sk-photo { order: 0; }
+.sk[data-lay="formal"] .sk-greet { order: 1; margin: 0; }
+.sk[data-lay="formal"] .sk-titles { order: 2; margin-top: 16px; }
+.sk[data-lay="formal"] .sk-info { order: 3; }
+.sk[data-lay="formal"] .sk-ro-slot, .sk[data-lay="formal"] .sk-roster { order: 4; }
+.sk[data-lay="formal"] .sk-body > :not(.sk-greet):not(.sk-info):not(.sk-ro-slot):not(.sk-roster) { order: 5; }
+.sk[data-lay="formal"] .sk-photo.sk-nophoto, .sk[data-lay="formal"] .sk-photo.sk-phhold { display: block !important; width: 60px; height: 60px; aspect-ratio: auto !important; margin: 0 auto 18px; background: var(--orn) center / contain no-repeat !important; border: 0; box-shadow: none; border-radius: 0; }
+.sk[data-lay="formal"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin: 0 0 22px; border-radius: 2px; box-shadow: 0 0 0 1px var(--tx-acc), 0 0 0 4px var(--tx-bg), 0 0 0 4.6px var(--tx-acc); }
+.sk[data-lay="formal"] .sk-greet li { font-family: var(--f-title); font-size: 13.5px; line-height: 1.85; letter-spacing: .03em; }
+.sk[data-lay="formal"] .sk-titles::before { content: none; }
+.sk[data-lay="formal"] .sk-title { font-size: clamp(27px, 8vw, 32px); font-weight: 600; letter-spacing: .01em; }
+.sk[data-lay="formal"] .sk-titles::after { content: "◆"; display: block; margin: 16px 0 14px; font-size: 10px; color: var(--tx-acc); }
+.sk[data-lay="formal"] .sk-info, .sk[data-lay="frame"] .sk-info { margin: 0; }
+.sk[data-lay="formal"] .sk-info-r, .sk[data-lay="frame"] .sk-info-r { display: block; text-align: center; padding: 0; border: 0 !important; }
+.sk[data-lay="formal"] .sk-info-t, .sk[data-lay="frame"] .sk-info-t { display: inline; text-align: center; }
+.sk[data-lay="formal"] .sk-info-t > b, .sk[data-lay="frame"] .sk-info-t > b { display: none; }
+.sk[data-lay="formal"] .sk-info-pline, .sk[data-lay="frame"] .sk-info-pline { display: inline; }
+.sk[data-lay="formal"] .sk-info-pl .sk-info-v, .sk[data-lay="frame"] .sk-info-pl .sk-info-v { flex: none !important; }
+.sk[data-lay="formal"] .sk-info-v, .sk[data-lay="frame"] .sk-info-v { display: inline; font-size: 14.5px; font-weight: 400; line-height: 1.95; text-align: center; }
+.sk[data-lay="formal"] .sk-info-v { font-family: var(--f-title); }
+.sk[data-lay="formal"] .sk-info-r:not([data-k="일시"]):not(.sk-info-pl) .sk-info-v, .sk[data-lay="frame"] .sk-info-r:not([data-k="일시"]):not(.sk-info-pl) .sk-info-v { font-size: 13px; color: var(--tx-sub); line-height: 1.75; }
+.sk[data-lay="formal"] .sk-info-r:not([data-k="일시"]):not([data-k="장소"]):not([data-k="주소"]) .sk-info-t > b, .sk[data-lay="frame"] .sk-info-r:not([data-k="일시"]):not([data-k="장소"]):not([data-k="주소"]) .sk-info-t > b { display: inline; width: auto; margin-right: 6px; font-size: 11px; letter-spacing: .1em; }
+.sk[data-lay="formal"] .sk-info-maplink, .sk[data-lay="frame"] .sk-info-maplink { margin-left: 6px !important; font-size: 11.5px; }
+.sk[data-lay="formal"] .sk-info-cp, .sk[data-lay="frame"] .sk-info-cp { display: inline-block; padding: 0; margin-left: 6px; border: 0; background: none; font-size: 11.5px; text-decoration: underline; text-underline-offset: 3px; color: var(--tx-acc); }
+.sk[data-lay="formal"] .sk-roster::before { content: "R · S · V · P"; display: block; font: 500 10.5px var(--f-body); letter-spacing: .4em; color: var(--tx-acc); margin-bottom: 10px; }
+.sk[data-lay="formal"] .sk-ro-btns > button { border-radius: 2px !important; min-height: 42px; font-size: 14px; }
+.sk[data-lay="formal"] .sk-ro-join { background: var(--tx-ink); color: var(--tx-bg); }
+
+/* ---------- banner 사진 배너: 사진 위 꽉, 아래 둥글게 ---------- */
+.sk[data-lay="banner"] .sk-wrap { padding-top: 0; }
+.sk[data-lay="banner"] .sk-hero { margin: 0 -20px; text-align: center; }
+.sk[data-lay="banner"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { border-radius: 0 0 28px 28px; }
+.sk[data-lay="banner"] .sk-photo.sk-nophoto, .sk[data-lay="banner"] .sk-photo.sk-phhold { display: block !important; aspect-ratio: auto !important; height: 150px; border-radius: 0 0 28px 28px; background: color-mix(in srgb, var(--tx-acc) 12%, var(--tx-bg)) var(--orn) center / 110px no-repeat !important; }
+.sk[data-lay="banner"] .sk-titles { padding: 24px 26px 0; }
+.sk[data-lay="banner"] .sk-titles::after { content: ""; display: block; width: 84px; height: 6px; margin: 16px auto 0; border-top: 1px solid var(--tx-acc); border-bottom: 1px solid var(--tx-acc); }
+
+/* ---------- date 날짜 크게 ---------- */
+.sk[data-lay="date"] .sk-wrap { padding-top: 34px; }
+.sk[data-lay="date"] .sk-hero { display: flex; flex-direction: column; }
+.sk[data-lay="date"] .sk-titles { order: -1; }
+.sk[data-lay="date"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin-top: 20px; }
+.sk-dbig { display: none; }
+.sk[data-lay="date"] .sk-dbig { position: relative; z-index: 0; display: flex; flex-direction: column; align-items: center; margin: 0 0 16px; }
+.sk[data-lay="date"] .sk-dbig::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 230px; height: 230px; transform: translate(-50%, -50%); background: var(--orn) center / contain no-repeat; opacity: .22; }
+.sk[data-lay="date"] .sk-db-m { font: 700 15px/1 var(--f-body); letter-spacing: .45em; padding-left: .45em; color: var(--tx-acc); }
+.sk[data-lay="date"] .sk-db-d { font: 800 96px/.95 var(--f-title); color: var(--tx-acc); letter-spacing: -.02em; margin: 6px 0 4px; font-variant-numeric: lining-nums; }
+.sk[data-lay="date"][style*="Black Han"] .sk-db-d { font-weight: 400; }
+.sk[data-lay="date"] .sk-db-w { font: 600 12px/1 var(--f-body); letter-spacing: .3em; color: var(--tx-ink); }
+.sk[data-lay="date"] .sk-title { font-size: clamp(23px, 6.6vw, 27px); }
+
+/* ---------- ticket 티켓: 흰 표 + 점선 절취선 + ADMIT ONE ---------- */
+.sk[data-lay="ticket"] .sk-main { position: relative; background: var(--tx-paper); color: #1a1a1a; border-radius: 18px; padding: 22px 20px 18px; margin-top: 10px; box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .5); }
+.sk[data-lay="ticket"] .sk-titles, .sk[data-lay="ticket"] .sk-body { text-align: left; }
+.sk[data-lay="ticket"] .sk-titles::before { content: var(--hd) "\00a0\00a0·\00a0\00a0No. 0019"; letter-spacing: .2em; }
+.sk[data-lay="ticket"] .sk-greet li { text-align: left; }
+.sk[data-lay="ticket"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { border-radius: 12px; margin-bottom: 18px; }
+.sk[data-lay="ticket"] .sk-info { position: relative; padding-bottom: 18px; border-bottom: 2px dashed color-mix(in srgb, var(--tx-ink) 30%, transparent) !important; }
+.sk[data-lay="ticket"] .sk-info::before, .sk[data-lay="ticket"] .sk-info::after { content: ""; position: absolute; bottom: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--tx-bg); }
+.sk[data-lay="ticket"] .sk-info::before { left: -31px; }
+.sk[data-lay="ticket"] .sk-info::after { right: -31px; }
+.sk[data-lay="ticket"] .sk-roster::before { content: "ADMIT ONE"; display: block; height: 20px; margin-bottom: 4px; font: 700 10.5px/20px var(--f-body); letter-spacing: .35em; color: var(--tx-acc); background: repeating-linear-gradient(90deg, #222 0 2px, transparent 2px 4px, #222 4px 5px, transparent 5px 8px) right center / 92px 20px no-repeat; }
+
+/* ---------- poster 포스터: 위는 큰 색 블록(굵은 제목·장식), 아래는 흰 칸 ---------- */
+.sk[data-lay="poster"] { background: #ffffff; --on-bg: #1a1a1a !important; --sub-bg: #555555 !important; }
+.sk[data-lay="poster"] .sk-wrap { padding-top: 0; }
+.sk[data-lay="poster"] .sk-hero { display: flex; flex-direction: column; margin: 0 -20px; padding: 34px 24px 26px; min-height: 330px; background: var(--tx-bg); position: relative; overflow: hidden; }
+.sk[data-lay="poster"] .sk-hero::after { content: ""; position: absolute; right: 12px; bottom: 10px; width: 140px; height: 140px; background: var(--orn) center / contain no-repeat; pointer-events: none; }
+.sk[data-lay="poster"] .sk-titles { order: -1; text-align: left; position: relative; z-index: 1; }
+.sk[data-lay="poster"] .sk-title { font-size: clamp(31px, 9.2vw, 38px); line-height: 1.16; max-width: 92%; }
+.sk[data-lay="poster"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin: 20px 0 0; width: 62%; border-radius: 14px; position: relative; z-index: 1; }
+.sk[data-lay="poster"] .sk-body { --tx-ink: #1a1a1a; --tx-sub: #555555; --tx-acc: var(--tx-bg); --tx-on: #ffffff; padding-top: 4px; }
+.sk[data-lay="poster"] .sk-greet { margin-top: 20px; }
+
+/* ---------- frame 장식 테: 두 모서리에 그림, 가운데 문장 줄 ---------- */
+.sk[data-lay="frame"] .sk-main { position: relative; padding-top: 92px; }
+.sk[data-lay="frame"] .sk-main::before, .sk[data-lay="frame"] .sk-main::after { content: ""; position: absolute; z-index: 0; width: 150px; height: 150px; background: var(--orn) center / contain no-repeat; pointer-events: none; }
+.sk[data-lay="frame"] .sk-main::before { left: -26px; top: -20px; }
+.sk[data-lay="frame"] .sk-main::after { right: -26px; bottom: -20px; transform: rotate(180deg); opacity: .7; }
+.sk[data-lay="frame"] .sk-hero, .sk[data-lay="frame"] .sk-body { position: relative; z-index: 1; }
+.sk[data-lay="frame"] .sk-info { margin-top: 18px; }
+.sk[data-lay="frame"] .sk-roster { padding-bottom: 30px; }
+
+/* ---------- paper 종이: 점무늬 종이 + 테이프 + 흑백 폴라로이드 ---------- */
+.sk[data-lay="paper"] { background: radial-gradient(color-mix(in srgb, var(--tx-ink) 7%, transparent) 1px, transparent 1.2px) 0 0 / 7px 7px, var(--tx-bg); }
+.sk[data-lay="paper"] .sk-hero { padding-top: 14px; }
+.sk[data-lay="paper"] .sk-hero::before { content: ""; position: absolute; z-index: 3; top: 4px; left: 50%; width: 92px; height: 24px; margin-left: -46px; background: color-mix(in srgb, var(--tx-acc) 35%, #fff); opacity: .85; transform: rotate(-3deg); }
+.sk[data-lay="paper"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { width: 74%; margin: 6px auto 18px; border-radius: 2px; border: 10px solid #fff; border-bottom-width: 36px; transform: rotate(-2deg); box-shadow: 0 10px 22px -12px rgba(0, 0, 0, .55); filter: grayscale(1) contrast(1.05); }
+.sk[data-lay="paper"] .sk-main { position: relative; }
+.sk[data-lay="paper"] .sk-main::after { content: ""; position: absolute; right: -6px; top: 0; width: 70px; height: 70px; background: var(--orn) center / contain no-repeat; opacity: .85; pointer-events: none; }
+.sk[data-lay="paper"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) ~ .sk-titles { margin-top: 0; }
+.sk[data-lay="paper"] .sk-hero:has(.sk-nophoto, .sk-phhold) { padding-top: 46px; }
+.sk[data-lay="paper"] .sk-info { background: rgba(255, 255, 255, .5); padding: 2px 12px; border-radius: 6px; }
+
+/* ---------- dark 어두운 바탕: 위쪽에 장식 그림 ---------- */
+.sk[data-lay="dark"] .sk-wrap { position: relative; padding-top: 104px; }
+.sk[data-lay="dark"] .sk-wrap::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: 170px; background: var(--orn) center top / 100% 100% no-repeat; opacity: .55; pointer-events: none; }
+.sk[data-lay="dark"] .sk-titles::after { content: ""; display: block; width: 84px; height: 6px; margin: 16px auto 0; border-top: 1px solid var(--tx-acc); border-bottom: 1px solid var(--tx-acc); }
+.sk[data-lay="dark"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin-bottom: 20px; }
+
+/* ---------- notice 공지문: 색 띠 머리 + 번호 목록 ---------- */
+.sk[data-lay="notice"] .sk-wrap { padding-top: 0; }
+.sk[data-lay="notice"] .sk-main::before { content: var(--hd); display: block; margin: 0 -20px 20px; padding: 17px 64px 17px 20px; background: var(--tx-acc) var(--orn) right 18px center / 34px 34px no-repeat; color: #fff; font: 800 16px/1.2 var(--f-body); letter-spacing: .04em; }
+.sk[data-lay="notice"] .sk-titles, .sk[data-lay="notice"] .sk-body, .sk[data-lay="notice"] .sk-greet li { text-align: left; }
+.sk[data-lay="notice"] .sk-titles::before { content: none; }
+.sk[data-lay="notice"] .sk-info { counter-reset: txn; }
+.sk[data-lay="notice"] .sk-info-r { position: relative; counter-increment: txn; padding-left: 34px; }
+.sk[data-lay="notice"] .sk-info-r::before { content: counter(txn); position: absolute; left: 0; top: 10px; width: 23px; height: 23px; border-radius: 50%; background: var(--tx-acc); color: #fff; font: 700 12.5px/23px var(--f-body); text-align: center; }
+.sk[data-lay="notice"] .sk-info-adr { counter-increment: none; }
+.sk[data-lay="notice"] .sk-info-adr::before { content: none; }
+.sk[data-lay="notice"] .sk-info-t > b { width: 3em; letter-spacing: .1em; font-size: 13px; }
+.sk[data-lay="notice"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin-bottom: 18px; border-radius: 10px; }
+
+/* ---------- arch 아치: 위가 둥근 사진 칸 (사진 없으면 장식 그림) ---------- */
+.sk[data-lay="arch"] .sk-wrap { padding-top: 28px; }
+.sk[data-lay="arch"] .sk-photo:not(.sk-nophoto):not(.sk-phhold), .sk[data-lay="arch"] .sk-photo.sk-nophoto, .sk[data-lay="arch"] .sk-photo.sk-phhold { display: block !important; width: 66%; margin: 0 auto 20px; aspect-ratio: 4 / 5 !important; border-radius: 999px 999px 14px 14px; border: 4px solid #fff; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .45); overflow: hidden; }
+.sk[data-lay="arch"] .sk-photo.sk-nophoto, .sk[data-lay="arch"] .sk-photo.sk-phhold { background: color-mix(in srgb, var(--tx-acc) 16%, #fff) var(--orn) center / 70% no-repeat !important; }

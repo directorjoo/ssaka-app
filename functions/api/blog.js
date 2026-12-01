@@ -120,6 +120,59 @@ async function ask(env, key, system, content) {
   } catch (e) { return { err: json({ error: 'parse' }, 502) }; }
 }
 
+// ---------- 12-01 대표님: 참고할 글 붙여넣기 — 흐름·분위기만 참고, 문장은 새로 (네이버 유사문서 막기) ----------
+function cleanRefs(a) {
+  return (Array.isArray(a) ? a : []).map(x => String(x == null ? '' : x).replace(/[\u0000-\u0009\u000b-\u001f<>]/g, ' ').replace(/[ \t]+/g, ' ').trim().slice(0, 5000)).filter(x => x.length >= 30).slice(0, 3);
+}
+function refRules(refs) {
+  if (!refs.length) return '';
+  return `\n\n[참고 글 ${refs.length}편 — 사용자가 잘 썼다고 붙여 넣은 남의 블로그 글]
+- 가져올 것: 글의 순서와 흐름(도입·소개·경험·정보·마무리), 소제목 잡는 법, 말투와 분위기, 문단 길이, 손님이 궁금해하는 점, 자주 쓰는 검색 낱말.
+- 가져오지 말 것: 문장·표현을 그대로 또는 살짝 바꿔 옮기기(네이버 유사문서로 검색에서 빠짐), 참고 글의 가게 이름·가격·주소·전화·사람 이름·경력·후기 같은 사실.
+- 우리 가게(학원) 사실은 [사실]·[설문 답]에 있는 것만 쓴다. 참고 글에만 있는 사실은 우리 것처럼 쓰지 않는다.
+- 문장은 모두 새로 쓴다. 참고 글과 같은 문장이 8글자 넘게 이어지지 않게 한다.`;
+}
+function refText(refs) { return refs.length ? '\n\n' + refs.map((r, i) => '[참고 글 ' + (i + 1) + ' — 흐름만 참고, 문장 베끼지 않기]\n' + r).join('\n\n') : ''; }
+// 참고 글과 겹치는 문장 찾기: 띄어쓰기·문장부호 빼고 14글자 이상 같은 곳이 있으면 겹침
+const NORM = s => String(s || '').replace(/[\s.,!?·~"'“”‘’()\[\]…:;-]/g, '');
+function overlapIdx(post, refs) {
+  if (!refs.length) return [];
+  const R = refs.map(NORM).join('|'), K = 14, set = new Set();
+  for (let i = 0; i + K <= R.length; i++) set.add(R.slice(i, i + K));
+  const hit = [];
+  post.blocks.forEach((b, i) => {
+    const t = NORM(b.text || (b.lines || []).join(''));
+    for (let j = 0; j + K <= t.length; j++) if (set.has(t.slice(j, j + K))) { hit.push(i); break; }
+  });
+  return hit;
+}
+const REWRITE_RULES = `너는 한국어 블로그 문장 다듬이다. 받은 글 조각마다 뜻과 사실(숫자·이름·상호)은 그대로 두고, 표현과 문장 짜임을 완전히 새로 바꿔 쓴다. 길이는 비슷하게. 별표(*)·마크다운 금지. 존댓말 유지.
+답은 JSON 하나만, 코드블록 없이: {"items":[{"k":"받은 k 그대로","text":"새로 쓴 글"}]}`;
+async function rewriteOverlaps(env, key, post, refs) {
+  const idx = overlapIdx(post, refs);
+  if (!idx.length) return 0;
+  const items = idx.map(i => { const b = post.blocks[i]; return { k: String(i), text: b.lines ? b.lines.join('\n') : b.text }; });
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
+      body: JSON.stringify({ model: env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 3000, system: REWRITE_RULES, messages: [{ role: 'user', content: JSON.stringify({ items }) }] })
+    });
+    if (!r.ok) return 0;
+    const out = await r.json();
+    const raw = (out.content || []).filter(x => x.type === 'text').map(x => x.text).join('').trim();
+    const o = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1));
+    let n = 0;
+    (Array.isArray(o.items) ? o.items : []).forEach(x => {
+      const b = post.blocks[+x.k], t = String(x.text || '').replace(/\*/g, '').trim();
+      if (!b || !t) return;
+      if (b.lines) b.lines = t.split('\n').map(l => clean(l, 200)).filter(Boolean).slice(0, 8); else b.text = clean(t, 1200);
+      n++;
+    });
+    return n;
+  } catch (e) { return 0; }
+}
+
 // 남용 막기: 하루 횟수 (D1 있으면)
 async function overLimit(db, keys) {
   const day = kstDay();
@@ -154,9 +207,11 @@ async function survey(b, request, env, key) {
   const nImg = Math.max(2, Math.min(6, b.images | 0 || 4));
   const end = b.hasCard ? '\n마지막 문단에 \'예약·길찾기·전화는 아래 싸바카드에서 한 번에 할 수 있어요.\'라고 쓴다(링크는 프로그램이 붙임).' : '';
   const who = ['대표님', '원장님', '선생님', '감독님', '배우님'].includes(b.survey && b.survey.who) ? b.survey.who : '대표님';
-  const x = await ask(env, key, (SURVEY_RULES + '\n\n[이번 글 형]\n' + type + '형 ' + TYPE_RULES[type] + end).replace(/\{님\}/g, who), `사진 개수 N=${nImg}\n\n${sv.text}`);
+  const refs = cleanRefs(b.refs);
+  const x = await ask(env, key, (SURVEY_RULES + '\n\n[이번 글 형]\n' + type + '형 ' + TYPE_RULES[type] + end + refRules(refs)).replace(/\{님\}/g, who), `사진 개수 N=${nImg}\n\n${sv.text}` + refText(refs));
   if (x.err) { if (lim) await refund(env.DB, lim); return x.err; }
   x.post.type = type;
+  if (refs.length) x.post.refFix = await rewriteOverlaps(env, key, x.post, refs);
   return json(x.post);
 }
 
@@ -217,9 +272,11 @@ async function quick(b, request, env, key) {
     '강점:\n' + strengths.map(x => '- ' + x).join('\n'), q.note ? '그 밖에 꼭 넣을 것: ' + clean(q.note, 600) : '', q.phone ? '전화: ' + clean(q.phone, 20) : ''].filter(Boolean).join('\n');
   const end = b.hasCard ? '\n마지막 문단에 \'예약·길찾기·전화는 아래 싸바카드에서 한 번에 할 수 있어요.\'라고 쓴다(링크는 프로그램이 붙임).' : '';
   const sys = (QUICK_RULES + '\n\n' + patternText(clean(q.indId, 20)) + '\n\n[이번 글 틀]\n' + QUICK_TYPES[type] + end).replace(/\{님\}/g, who);
-  const x = await ask(env, key, sys, `사진 개수 N=${nImg}\n\n[사실]\n${facts}`);
+  const refs = cleanRefs(b.refs);
+  const x = await ask(env, key, sys + refRules(refs), `사진 개수 N=${nImg}\n\n[사실]\n${facts}` + refText(refs));
   if (x.err) { if (lim) await refund(env.DB, lim); return x.err; }
   x.post.type = 100 + type;
+  if (refs.length) x.post.refFix = await rewriteOverlaps(env, key, x.post, refs);
   return json(x.post);
 }
 

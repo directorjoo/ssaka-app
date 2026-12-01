@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#B3132B">
+  <title>블로그 글 미리보기 · 싸바</title>
+  <meta property="og:title" content="📝 블로그 글 미리보기 · 싸바">
+  <meta property="og:description" content="블로그에 올리기 전에 먼저 읽어 보는 글이에요.">
+  <meta property="og:image" content="https://sava.kr/img/ssaka-share.png">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../css/brand.css">
+  <style>
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FBF7F1; color: #222; font-family: var(--font, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif); -webkit-text-size-adjust: 100%; }
+    .w { max-width: 680px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom)); }
+    .tag { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #FFE8EB; color: #8E0A1C; font-size: 13.5px; font-weight: 800; }
+    .paper { margin-top: 10px; padding: 20px 18px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px -20px rgba(0,0,0,.35); }
+    .paper h1 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 2px solid #eee; font-size: 23px; font-weight: 800; line-height: 1.38; word-break: keep-all; }
+    .paper .body { font-size: 16px; line-height: 1.8; word-break: keep-all; }
+    .paper .body img { border-radius: 12px; }
+    .paper .body a { word-break: break-all; }
+    .own { position: sticky; bottom: calc(78px + env(safe-area-inset-bottom)); margin-top: 14px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.97); border: 1.5px solid #EFE6D6; box-shadow: 0 10px 28px -16px rgba(0,0,0,.45); }
+    .own p { margin: 0 0 8px; font-size: 14px; font-weight: 700; color: #6b5d55; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .btn { display: grid; place-items: center; width: 100%; min-height: 54px; border-radius: 14px; border: 0; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.25; }
+    .row .btn { font-size: 15px; letter-spacing: -.02em; word-break: keep-all; padding: 4px 6px; }
+    .btn.red { background: #B3132B; color: #fff; } .btn.bl { background: #03C75A; color: #fff; } .btn.gh { background: #f0ece6; color: #222; min-height: 42px; font-size: 14px; margin-top: 8px; }
+    .msg { margin-top: 40px; text-align: center; font-size: 17px; color: #6b5d55; line-height: 1.6; }
+    .foot { display: block; margin: 18px auto 0; text-align: center; font-size: 14px; font-weight: 800; color: #8E0A1C; text-decoration: none; }
+    .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 11px 16px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 14px; font-weight: 700; z-index: 9; max-width: 90vw; text-align: center; }
+  </style>
+</head>
+<body>
+<div class="w">
+  <span class="tag">📝 블로그 올리기 전 미리보기</span>
+  <div class="msg" id="msg">글을 불러오는 중…</div>
+  <article class="paper" id="paper" hidden><h1 id="ttl"></h1><div class="body" id="body"></div></article>
+  <div class="own" id="own" hidden>
+    <p>✍️ 내가 쓴 글이에요 — 고칠 곳이 있으면 고치고, 다 됐으면 블로그로 보내세요.</p>
+    <div class="row"><a class="btn red" id="edit" href="#">✏️ 고치기</a><button type="button" class="btn bl" id="toBlog">📝 블로그에 바로 보내기</button></div>
+    <button type="button" class="btn gh" id="ttlCopy">제목 복사</button>
+    <a class="btn gh" id="goNaver" href="https://blog.naver.com/GoBlogWrite.naver" target="_blank" rel="noopener" hidden style="background:#E6F8EE;color:#03733A;border:2px solid #03C75A">✅ 본문 복사됨 — 👉 네이버 블로그 열기</a>
+  </div>
+  <a class="foot" href="/survey/">🍒 싸바 블로그 쓰기로 만든 글이에요 ›</a>
+</div>
+<script src="../js/blogedit.js?v=3"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  function toast(t) { var d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(function () { d.remove(); }, 2400); }
+  function copyText(t, msg) {
+    var ok = function () { toast(msg); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, function () { prompt('복사하세요', t); });
+    else { var ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); ok(); } catch (e) { prompt('복사하세요', t); } ta.remove(); }
+  }
+  var id = (new URLSearchParams(location.search).get('id') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 16);
+  if (!id) { $('msg').textContent = '주소가 맞지 않아요.'; return; }
+  fetch('/api/bview/' + id, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j || !j.post) throw 0;
+    var p = SavaBlog.normalize(j.post), link = j.post.link || '';
+    document.title = (p.title || '블로그 글') + ' · 미리보기';
+    $('ttl').textContent = p.title || '';
+    $('body').innerHTML = SavaBlog.toHtml(p, link);
+    $('msg').hidden = true; $('paper').hidden = false;
+    // 쓴 사람만: 고치기 · 블로그에 바로 보내기 (이 폰에서 보냈거나, 같은 로그인으로 그 글을 가진 경우)
+    var mine = null; try { mine = (JSON.parse(localStorage.getItem('sava-bv-own') || '{}'))[id]; } catch (e) {}
+    function showOwn(ind, n) {
+      $('edit').href = '/survey/?ind=' + encodeURIComponent(ind || j.ind || '') + '#p=' + (n || j.n);
+      $('own').hidden = false;
+      $('toBlog').onclick = function () {
+        var open = function () { $('goNaver').hidden = false; var w = null; try { w = window.open($('goNaver').href, '_blank'); } catch (e) {} };
+        SavaBlog.copyRich(SavaBlog.toHtml(p, link), SavaBlog.toText(p, link)).then(function () { toast('본문을 복사했어요 — 블로그 본문에 붙여넣으세요'); open(); }, function () { copyText(SavaBlog.toText(p, link), '본문을 복사했어요 — 블로그 본문에 붙여넣으세요'); open(); });
+      };
+      $('ttlCopy').onclick = function () { copyText(p.title || '', '제목을 복사했어요'); };
+    }
+    if (mine) showOwn(mine.ind, mine.n);
+    else if (j.ind) fetch('/api/posts?ind=' + encodeURIComponent(j.ind), { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (o) {
+      var ps = (o && o.posts) || {};
+      if (Object.keys(ps).some(function (k) { return ps[k] && ps[k].share && ps[k].share.id === id; })) showOwn(j.ind, j.n);
+    }).catch(function () {});
+  }).catch(function () { $('msg').textContent = '글을 찾지 못했어요. 지워졌거나 주소가 틀렸어요.'; });
+})();
+</script>
+<script src="/js/home.js?v=18" defer data-shift=".own"></script>
+</body>
+</html>

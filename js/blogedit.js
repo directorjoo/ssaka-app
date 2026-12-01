@@ -296,5 +296,5 @@
     paint(); keep();
     return api;
   }
-  global.SavaBlog = { editor: editor, normalize: normalize, toText: toText, toHtml: toHtml };
+  global.SavaBlog = { editor: editor, normalize: normalize, toText: toText, toHtml: toHtml, copyRich: copyRich };
 })(window);

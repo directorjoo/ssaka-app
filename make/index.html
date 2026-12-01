@@ -820,6 +820,8 @@
   .tpl-use::-webkit-scrollbar { display: none; }
   .tpl-use button { flex: none; padding: 10px 14px; border-radius: 999px; border: 1.5px solid #E3C2BA; background: #fff; color: #3a2a24; font: inherit; font-size: 15px; font-weight: 800; white-space: nowrap; cursor: pointer; }
   .tpl-use button[aria-pressed="true"] { background: #B3132B; border-color: #B3132B; color: #fff; }
+  .tpl-old[hidden], .tpl-chips button[hidden] { display: none !important; }
+  .tpl-chips button small { font-size: 12px; font-weight: 600; color: #8a7a72; margin-left: 4px; }
   .tpl-old { display: block; width: 100%; margin: 18px 0 4px; padding: 13px; border: 1.5px dashed #E3C2BA; border-radius: 14px; background: #FFFCF8; color: #6b5a52; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .tpl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
   .tpl-chips button { padding: 10px 14px; border-radius: 999px; border: 1.5px solid #E3C2BA; background: #fff; color: #3a2a24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
@@ -879,7 +881,7 @@
         <h3 id="tplH">🥂 마음에 드는 카드를 고르세요</h3>
         <p id="tplP">고르면 그 카드가 바로 내 카드가 돼요. 사진·모임 이름·일시·장소·회비를 눌러서 바꾸세요.</p>
         <div class="tpl-g" id="tplG"></div>
-        <button type="button" class="tpl-old" id="tplOld">✍️ 예전처럼 질문지로 차례차례 쓰기</button>
+        <button type="button" class="tpl-old" id="tplOld" hidden>✍️ 예전처럼 질문지로 차례차례 쓰기</button><!-- 608 감춤 -->
       </section>
       <div id="d2home">
       <div class="tp" data-tab="design2">
@@ -1306,8 +1308,10 @@
         <button type="button" data-tc="snews" data-tk="shop">📣 오늘의 소식</button>
         <button type="button" data-tc="sresv" data-tk="shop">📅 예약 받기</button>
         <button type="button" data-tc="slink" data-tk="shop">🔗 네이버 플레이스</button>
+        <button type="button" data-tc="more" data-tk="meet">➕ 더 넣기 <small>기수·탑승지·정원·마감·일정표·사진첩·동영상</small></button>
+        <button type="button" data-tc="smore" data-tk="shop">➕ 더 넣기 <small>동영상·당근·카톡채널·인스타·복사 단추</small></button>
         <button type="button" data-tc="tpl">🎨 다른 카드 모양</button>
-        <button type="button" data-tc="form">✍️ 질문지로 자세히</button>
+        <button type="button" data-tc="form" hidden>✍️ 질문지로 자세히</button><!-- 608 대표님: 질문지는 감춤 (코드는 남겨 둠) -->
       </div>
       <button type="button" class="pv-pre" id="pvPreGo" hidden>💬 카톡에서 이미 받은 참석자 명단 붙여넣기<small id="pvPreN">카톡 공지로 먼저 받은 분을 이 카드 명단 맨 앞에 넣어요</small></button>
       <div class="snspv" id="snsPv" hidden><img id="snsPvImg" alt="올릴 사진 미리보기"><span class="snsld" id="snsPvLd"></span></div>
@@ -3233,11 +3237,14 @@
     smenu: function () { return $('sqMenuFs') || $('menu').closest('fieldset'); },
     snews: function () { return $('body').closest('fieldset'); },
     sresv: function () { return $('resvFs'); },
-    slink: function () { return document.querySelector('fieldset[data-part="links"]'); }
+    slink: function () { return document.querySelector('fieldset[data-part="links"]'); },
+    // 608 대표님: 질문지를 감추고 질문지에만 있던 칸은 '➕ 더 넣기' 시트로
+    more: function () { var m = $('meetMore'); if (m) m.open = true; return m; },
+    smore: function () { try { shopMoreSet(true); } catch (e) {} var a = [].slice.call(document.querySelectorAll('#form [data-lite]')).filter(function (n) { return !n.parentNode.closest('[data-lite]'); }); return a.length ? a : null; }
   };
   var PE_T = { zoom: '🔍 사진 키우기·줄이기 · 끌어서 위치 맞추기', photo: '📷 사진 바꾸기·더 넣기', fs: '🔠 글씨 크기', pre: '🙋 이미 참석한 분 넣기',
     notice: '📋 카톡 공지 글 붙여넣기', fee: '💰 회비 · 회비 계좌', roster: '🙋 참석·불참 받기 · 카톡 명단', bring: '🎒 준비물 · 📢 특별당부', contact: '📞 모임 연 분 (회장·총무)',
-    smenu: '🍽️ 대표 메뉴·가격 · 📷 메뉴판 사진으로 채우기', snews: '📣 오늘의 소식·이벤트', sresv: '📅 예약 받기', slink: '🔗 네이버 플레이스 · 다른 곳 주소' };
+    smenu: '🍽️ 대표 메뉴·가격 · 📷 메뉴판 사진으로 채우기', snews: '📣 오늘의 소식·이벤트', sresv: '📅 예약 받기', slink: '🔗 네이버 플레이스 · 다른 곳 주소', more: '➕ 더 넣기', smore: '➕ 더 넣기' };
   var peHome = null, peNode = null;
   function peBarShow(on) {
     if (!on) peClose();
@@ -3253,15 +3260,16 @@
     if (k === 'pre' && !$('rosterOn').checked) { $('rosterOn').checked = true; $('rosterBox').hidden = false; $('rosterOn').dispatchEvent(new Event('change', { bubbles: true })); }
     var n = PE_SRC[k] && PE_SRC[k]();
     if (!n) { toast(k === 'zoom' ? '먼저 📷 사진을 넣어 주세요' : '이 카드에는 없는 칸이에요'); return; }
-    peHome = document.createComment('pe'); n.parentNode.insertBefore(peHome, n); peNode = n;
-    $('peSheetBody').appendChild(n);
+    var ns = Array.isArray(n) ? n : [n];
+    peHome = ns.map(function (x) { var c = document.createComment('pe'); x.parentNode.insertBefore(c, x); return c; }); peNode = ns;
+    ns.forEach(function (x) { $('peSheetBody').appendChild(x); });
     $('peSheetT').textContent = PE_T[k];
     $('peSheet').hidden = false; $('peBar').hidden = true;
     if (k === 'zoom') { try { showThumb($('image').value); } catch (e) {} }
     if (k === 'pre') setTimeout(function () { try { $('pre').focus(); } catch (e) {} }, 200);
   }
   function peClose() {
-    if (peNode && peHome && peHome.parentNode) { peHome.parentNode.insertBefore(peNode, peHome); peHome.remove(); }
+    if (peNode && peHome) { [].concat(peNode).forEach(function (x, i) { var h = [].concat(peHome)[i]; if (h && h.parentNode) { h.parentNode.insertBefore(x, h); h.remove(); } }); }
     peNode = peHome = null;
     $('peSheet').hidden = true;
     if ($('goEdit').classList.contains('on')) $('peBar').hidden = !!destSns();
@@ -4785,6 +4793,13 @@
     // 다른 종류 초안(예: 영업장 카드)은 지우지 않고 그 종류 자리에 보관 — 나중에 그 카드를 고르면 '이어 쓰기'로 물어봄
     if (hadDraft && draftInd !== qInd && v('title')) { var keepD = {}; FIELDS.forEach(function (f) { if ($(f) && KEEP_ALL.indexOf(f) < 0) keepD[f] = $(f).value; }); byType[draftInd] = keepD; }
     if (qt) { afterUse(); askNew(qt, function (f) { startUse(qInd, f); }); } else startUse(qInd, true);
+  }
+  else if (editCard && /^(meet|shop)-tpl-/.test(editCard.design || '') && D.get(editCard.design)) {
+    // 608 대표님: 질문지 감춤 — 템플릿 카드를 고칠 때도 템플릿에 바로 고치기 (영업장 템플릿은 업종이 없어 모양이 바뀌던 것도 되살림)
+    tplKind = /^shop-/.test(editCard.design) ? 'shop' : 'meet'; TPLX = {};
+    if (tplKind === 'shop' && dest !== 'kakao') { try { setDest('kakao'); } catch (e) {} }
+    setDesign(editCard.design); tplMode(); update();
+    setTimeout(function () { try { editMode(true); } catch (e) {} var pv = document.querySelector('.preview'); if (pv) pv.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 120);
   }
   else goStage(3);
   if (jump) setTimeout(function () { jump.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);

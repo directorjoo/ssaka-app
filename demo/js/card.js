@@ -529,7 +529,7 @@
               var lines = val.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
               pristine.body = lines;
               var tmp = SsakaRender.build(Object.assign({}, card, { body: lines }), design, ctx);
-              var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list') || el2('ul', 'sk-list');
+              var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list:not(.sk-greet)') || el2('ul', 'sk-list');
               keepSlot(slot, nl); ul.replaceWith(nl);
               PE('bodyAll', -1, 'all', lines.join('\n'));
             } });
@@ -706,7 +706,7 @@
     function push() { var x = snapE(); if (HIST[HIST.length - 1] !== x) HIST.push(x); bUn.disabled = HIST.length < 2; }
     function redrawList() {
       var tmp = SsakaRender.build(Object.assign({}, card, { body: lines.concat(addr) }), design, ctx);
-      var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list') || h('ul', { class: 'sk-list' }), ol = root.querySelector('.sk-body') || root.querySelector('.sk-list');
+      var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list:not(.sk-greet)') || h('ul', { class: 'sk-list' }), ol = root.querySelector('.sk-body') || root.querySelector('.sk-list:not(.sk-greet)');
       if (ol) { keepSlot(ol.querySelector('.sk-ro-slot'), nl); ol.replaceWith(nl); }
     }
     // ---------- 사진·전화·주소도 이 화면에서 한 번에 (입력칸으로 갈 필요 없음) ----------
@@ -993,7 +993,7 @@
       e.addEventListener('blur', push);
     });
     // 내용: 누르면 줄 단위로 고치는 칸으로 바뀜
-    function list() { return root.querySelector('.sk-body') || root.querySelector('.sk-list'); }
+    function list() { return root.querySelector('.sk-body') || root.querySelector('.sk-list:not(.sk-greet)'); }
     function openBody(ev) {
       var ul = list(); if (!ul || ev && !ul.contains(ev.target)) return;
       if (ev && ev.target.closest && ev.target.closest('.sk-ro-slot, .sk-actions')) return; // 참석·길찾기 단추는 그대로 눌리게
@@ -1007,7 +1007,7 @@
       ta.addEventListener('blur', function () {
         lines = ta.value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
         var tmp = SsakaRender.build(Object.assign({}, card, { body: lines.concat(addr) }), design, ctx);
-        var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list') || h('ul', { class: 'sk-list' });
+        var nl = tmp.querySelector('.sk-body') || tmp.querySelector('.sk-list:not(.sk-greet)') || h('ul', { class: 'sk-list' });
         keepSlot(slotKeep, nl); ta.replaceWith(nl);
         tip.style.opacity = '0';
         push();

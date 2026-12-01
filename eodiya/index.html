@@ -68,6 +68,18 @@
     .pbtn.on { border-color: var(--ssaka); color: var(--ssaka-deep); background: var(--ssaka-soft); }
     .note { font-size: 12.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
     .mapw { position: relative; margin-top: 10px; }
+    /* 12-01 대표님 ㅇㅋ: 지도 핀 위에 보낸 사람 동그라미 · 거리·시간 · 큼직한 이모지 줄 */
+    .pinme { position: absolute; left: 50%; top: 50%; z-index: 2; transform: translate(-50%, calc(-100% - 46px)); pointer-events: none; display: flex; flex-direction: column; align-items: center; }
+    .pinme b { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; background: #B3132B; color: #fff; font-size: 24px; font-weight: 900; border: 3px solid #fff; box-shadow: 0 3px 10px rgba(0,0,0,.3); }
+    .pinme i { font-style: normal; margin-top: 3px; padding: 2px 9px; border-radius: 999px; background: #fff; color: #1a1a1a; font-size: 13px; font-weight: 800; box-shadow: 0 1px 5px rgba(0,0,0,.2); white-space: nowrap; }
+    .mapw.fs .pinme { transform: translate(-50%, calc(-100% - 46px)); }
+    .distb { display: block; width: 100%; min-height: 54px; margin-top: 10px; border: 2px solid #B3132B; border-radius: 16px; background: #fff; color: #B3132B; font: inherit; font-size: 17px; font-weight: 900; cursor: pointer; }
+    .distr { margin-top: 8px; padding: 12px 14px; border-radius: 14px; background: #FFF1F3; color: #1a1a1a; font-size: 17px; font-weight: 800; line-height: 1.5; text-align: center; }
+    .distr small { display: block; font-size: 13px; font-weight: 600; color: #555; }
+    .emorow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: -2px 0 10px; }
+    .emorow button, .pbig .emorow button { min-height: 46px; font-weight: 400; border: 1.5px solid #ddd; border-radius: 12px; background: #fff; font-size: 24px; line-height: 1; cursor: pointer; padding: 0; }
+    .emorow button:active { transform: scale(.92); background: #FFF1F3; }
+    .arrive { display: block; width: 100%; min-height: 60px; border: 0; border-radius: 20px; background: #12924a; color: #fff; font: inherit; font-size: 20px; font-weight: 900; cursor: pointer; }
     .mapw .map { height: min(62vh, 500px); min-height: 320px; margin-top: 0; }
     .mapw .fsb { position: absolute; right: 10px; bottom: 10px; z-index: 2; min-height: 40px; padding: 0 13px; border: 0; border-radius: 999px; background: rgba(255,255,255,.96); color: #1a1a1a; font: inherit; font-size: 14px; font-weight: 800; box-shadow: 0 2px 10px rgba(0,0,0,.2); cursor: pointer; }
     .mapw.fs { position: fixed; inset: 0; z-index: 9995; margin: 0; background: #fff; }
@@ -771,6 +783,7 @@
         </div>
         <div id="sfGo" hidden>
           <button type="button" class="big red" id="sfSend" style="width:100%;display:block">🛡️ <span id="sfWho1"></span>에게 내 위치 보내기</button>
+          <button type="button" class="arrive" id="sfHome" style="margin-top:8px">🏠 <span id="sfWho3"></span>에게 잘 도착했다고 알리기</button>
           <a class="pbtn" id="sfCall" style="margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:inherit">📞 <span id="sfWho2"></span>에게 전화</a>
           <button type="button" id="sfEdit" style="margin-top:6px;background:none;border:0;color:#666;font-size:15px;text-decoration:underline;cursor:pointer">✏️ 보호자 바꾸기</button>
         </div>
@@ -905,8 +918,11 @@
       <a class="big ghost" id="cKakaoMap">카카오맵<small>길찾기</small></a>
       <a class="big ghost" id="cGoogle">구글맵<small>길찾기</small></a>
     </div>
+    <button type="button" class="distb" id="cDist" hidden>📏 나에게서 얼마나 걸려?</button>
+    <div class="distr" id="cDistR" hidden></div>
     <div class="sec-t">한 번에 답장하기</div>
     <div class="rta rmemo" style="margin-top:14px"><label for="cMemo">✍️ 하고 싶은 말 <small>안 써도 돼요 · 아래 단추와 같이 가요</small></label><textarea id="cMemo" rows="2" maxlength="200" placeholder="예: 주차하고 바로 갈게"></textarea></div>
+    <div class="emorow" data-for="cMemo"></div>
     <div class="replies">
       <button type="button" class="reply" data-r="지금 가는 중! 🏃">🏃 가는 중!</button>
       <button type="button" class="reply" data-r="10분 뒤 도착해요">⏱ 10분 뒤</button>
@@ -945,6 +961,7 @@
     <div class="rbox" id="reBox" style="text-align:left">
       <div class="rtitle">💬 이어서 답장하기</div>
       <div class="rechips" id="reChips"></div>
+      <div class="emorow" data-for="reText2"></div>
       <div class="rta"><textarea id="reText2" maxlength="100" rows="1" placeholder="이어서 할 말을 쓰거나 위 말을 눌러요"></textarea></div>
       <button type="button" class="big red" id="reSend" style="margin-top:4px;width:100%;display:block">💬 답장 보내기</button>
     </div>
@@ -965,13 +982,17 @@
       <a class="big ghost" id="pKakaoMap">카카오맵<small>길찾기</small></a>
       <a class="big ghost" id="pGoogle">구글맵<small>길찾기</small></a>
     </div>
+    <button type="button" class="distb" id="pDist" hidden>📏 나에게서 얼마나 걸려?</button>
+    <div class="distr" id="pDistR" hidden></div>
     <div class="pbig">
       <div class="rta rmemo"><label for="pMemo">✍️ 하고 싶은 말 <small>안 써도 돼요 · 아래 단추와 같이 가요</small></label><textarea id="pMemo" rows="2" maxlength="200" placeholder="예: 7시까지 갈게! 뭐 먹을까?"></textarea></div>
+      <div class="emorow" data-for="pMemo"></div>
       <button type="button" class="yes" data-r="좋아! 갈게 🍒">🍒 좋아! 갈게</button>
       <div class="row2">
         <button type="button" class="no" data-r="조금 늦게 갈게 ⏰">⏰ 조금 늦게</button>
         <button type="button" class="no" data-r="오늘은 못 가, 다음에 놀자 🙏">🙏 다음에</button>
       </div>
+      <button type="button" class="arrive" data-r="도착했어! 어디 있어? 🏁">🏁 도착했어!</button>
     </div>
     <a class="mk" href="./#play">나도 <b>친구야 놀자!</b> 보내기</a>
   </section>
@@ -1308,7 +1329,7 @@
       var ok = S && S.phone;
       $('sfSet').hidden = !!ok; $('sfGo').hidden = !ok;
       if (ok) {
-        $('sfWho1').textContent = S.name || '보호자'; $('sfWho2').textContent = S.name || '보호자';
+        $('sfWho1').textContent = S.name || '보호자'; $('sfWho2').textContent = S.name || '보호자'; $('sfWho3').textContent = S.name || '보호자';
         $('sfCall').href = 'tel:' + String(S.phone).replace(/[^\d+]/g, '');
       } else if (S) { $('sfName').value = S.name || ''; $('sfPhone').value = S.phone || ''; }
     }
@@ -1327,6 +1348,11 @@
         var link = 'https://map.naver.com/p/directions/-/' + p.lng + ',' + p.lat + ',' + encodeURIComponent('지금 여기') + '/-/transit';
         location.href = sms(S.phone, '🛡️ 나 지금 여기야!\n' + link);
       }, function (e) { toast((e && e.message) || GPS_HELP, 7000); });
+    });
+    // 12-01 대표님 ㅇㅋ: 위치 없이 '잘 도착했어요' 한 번에 문자로
+    $('sfHome').addEventListener('click', function () {
+      if (!S || !S.phone) return;
+      location.href = sms(S.phone, '🏠 잘 도착했어요! 걱정 마세요 🍒');
     });
     show();
   })();
@@ -1364,6 +1390,46 @@
     document.body.style.overflow = on ? 'hidden' : '';
   });
   function hasXY(p) { return p && isFinite(parseFloat(p.lat)) && isFinite(parseFloat(p.lng)); }
+  // 12-01 대표님 ㅇㅋ: 지도 핀 위에 보낸 사람 이름 첫 글자 동그라미 (사진은 아직 받는 곳이 없어 글자로)
+  function pinMe(k, name, tag) {
+    var w = $(k + 'MapW'); if (!w || w.querySelector('.pinme')) return;
+    var n = String(name || '').trim(), d = document.createElement('div'); d.className = 'pinme';
+    var b = document.createElement('b'); b.textContent = n ? Array.from(n)[0] : '🍒';
+    var i = document.createElement('i'); i.textContent = tag || (n ? n : '여기');
+    d.appendChild(b); d.appendChild(i); w.appendChild(d);
+  }
+  // 12-01 대표님 ㅇㅋ: 누르면 내 위치에서 대략 거리·걸어서·차로 시간 (위치는 이 폰 안에서만 계산, 어디에도 안 보냄)
+  function distBtn(k, lat, lng) {
+    var b = $(k + 'Dist'), r = $(k + 'DistR'); if (!b) return;
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      b.textContent = '📍 내 위치 확인하는 중…';
+      getPos().then(function (me) {
+        var R = 6371, rad = Math.PI / 180, la1 = me.lat * rad, la2 = parseFloat(lat) * rad;
+        var dl = la2 - la1, dg = (parseFloat(lng) - me.lng) * rad;
+        var a = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(la1) * Math.cos(la2) * Math.sin(dg / 2) * Math.sin(dg / 2);
+        var km = 2 * R * Math.asin(Math.sqrt(a));
+        var walk = Math.max(1, Math.round(km * 1.3 / 4.5 * 60)), car = Math.max(1, Math.round(km * 1.4 / 25 * 60 + 3));
+        function hm(m) { return m >= 60 ? Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + (m % 60) + '분' : '') : m + '분'; }
+        var dTxt = km < 1 ? Math.round(km * 1000) + 'm' : (km < 10 ? km.toFixed(1) : Math.round(km)) + 'km';
+        r.hidden = false;
+        r.innerHTML = '';
+        var t = document.createElement('div');
+        t.textContent = km < 0.05 ? '🎉 거의 다 왔어요! 바로 근처예요' : '📏 여기서 ' + dTxt + (km <= 3 ? ' · 🚶 걸어서 약 ' + hm(walk) : '') + ' · 🚗 차로 약 ' + hm(car);
+        var sm = document.createElement('small'); sm.textContent = '대략 계산이에요 · 정확한 길은 위 네이버지도 길찾기로';
+        r.appendChild(t); r.appendChild(sm);
+        b.textContent = '📏 다시 재기';
+      }, function (e) { b.textContent = '📏 나에게서 얼마나 걸려?'; toast((e && e.message) || GPS_HELP, 7000); });
+    });
+  }
+  // 12-01 대표님 ㅇㅋ: 답장 칸 위 큼직한 이모지 한 줄 — 누르면 글칸 끝에 붙음
+  document.querySelectorAll('.emorow').forEach(function (row) {
+    ['👍', '😊', '😂', '❤️', '🙏', '🍒', '🏃', '🍻'].forEach(function (em) {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = em; b.setAttribute('aria-label', em + ' 넣기');
+      b.addEventListener('click', function () { var pv = row.previousElementSibling, ta = (pv && pv.querySelector('textarea')) || $(row.getAttribute('data-for')); if (!ta) return; var v = ta.value; if (v.length + em.length > (+ta.maxLength || 200)) return; ta.value = v + (v && !/\s$/.test(v) ? ' ' : '') + em; ta.dispatchEvent(new Event('input')); });
+      row.appendChild(b);
+    });
+  });
   function clockText(ts) {
     var d = new Date(ts), h = d.getHours(), m = d.getMinutes();
     return (h < 12 ? '오전 ' : '오후 ') + ((h % 12) || 12) + ':' + (m < 10 ? '0' : '') + m;
@@ -1609,7 +1675,7 @@
         $('pNav').hidden = false;
         var pn = pp.name || '모이는 곳';
         if (hasXY(pp)) {
-          showMap('p', pp.lat, pp.lng);
+          showMap('p', pp.lat, pp.lng); pinMe('p', card.from, pp.name ? '' : '여기서 놀자'); distBtn('p', pp.lat, pp.lng);
           $('pGoogle').href = gdir(pp.lat, pp.lng);
           $('pKakaoMap').href = 'https://map.kakao.com/link/to/' + encodeURIComponent(pn) + ',' + pp.lat + ',' + pp.lng;
           $('pNaver').href = 'https://map.naver.com/p/directions/-/' + pp.lng + ',' + pp.lat + ',' + encodeURIComponent(pn) + '/-/transit';
@@ -1620,8 +1686,9 @@
         }
       }
       document.querySelectorAll('#viewPlay .pbig button').forEach(function (b) {
+        if (b.closest('.emorow')) return;
         b.addEventListener('click', function () {
-          var yes = b.classList.contains('yes');
+          var yes = b.classList.contains('yes') || b.classList.contains('arrive');
           var pm = ($('pMemo').value || '').trim();
           reply({ re: b.dataset.r, memo: pm, act: card.act || '', title: b.dataset.r, desc: pm ? '💬 ' + pm : '친구야 놀자! ' + (card.act || '') + ' 답장', img: yes ? 'eodiya-ok.png?v=4' : 'eodiya-reply.png?v=4', btn: '답장 보기' });
         });
@@ -1659,7 +1726,7 @@
       if (card.memo) { $('cMemo').hidden = false; $('cMemo').textContent = '💬 ' + card.memo; }
       var name = p.name || '약속 장소';
       if (hasXY(p)) {
-        showMap('c', p.lat, p.lng);
+        showMap('c', p.lat, p.lng); pinMe('c', card.from, card.here ? '지금 여기' : '여기서 만나'); distBtn('c', p.lat, p.lng);
         $('cGoogle').href = gdir(p.lat, p.lng);
         $('cKakaoMap').href = 'https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + p.lat + ',' + p.lng;
         $('cNaver').href = 'https://map.naver.com/p/directions/-/' + p.lng + ',' + p.lat + ',' + encodeURIComponent(name) + '/-/transit';
@@ -1671,7 +1738,7 @@
       }
       if (card.here) document.querySelector('#viewCome .sec-t').textContent = '찾아가면서 답장하기';
       document.querySelectorAll('.reply').forEach(function (b) {
-        b.addEventListener('click', function () { var cm = ($('cMemo') ? $('cMemo').value : '').trim(); reply({ re: b.dataset.r, memo: cm, title: b.dataset.r, desc: cm ? '💬 ' + cm : '', img: 'eodiya-reply2.png?v=1', btn: '답장 보기' }); });
+        b.addEventListener('click', function () { var cmt = document.querySelector('#viewCome textarea#cMemo'), cm = (cmt ? cmt.value : '').trim(); /* 12-01: 같은 id의 메모 칸(div)이 먼저 잡혀 하고 싶은 말이 빠지던 것 */ reply({ re: b.dataset.r, memo: cm, title: b.dataset.r, desc: cm ? '💬 ' + cm : '', img: 'eodiya-reply2.png?v=1', btn: '답장 보기' }); });
       });
       playSound(card.sound || 'here');
     } else {

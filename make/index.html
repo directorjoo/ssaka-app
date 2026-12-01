@@ -1485,7 +1485,7 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=106"></script>
+<script src="../js/designs.js?v=107"></script>
 <script src="../js/mkfun.js?v=2"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
@@ -4622,7 +4622,7 @@
       if (/^shop-tpl-/.test(design)) { try { TPLX = JSON.parse(localStorage.getItem('sava-tplx') || 'null'); } catch (e) { TPLX = null; } tplMode(); update(); return; }
     }
     // 609 대표님 '모든 카드는 템플릿대로': SNS 사진용 · 인사 · 소식 · 프로필도 템플릿부터
-    var kk = !editCard && D.TPLS ? (destSns() && ind.type !== 'club' && ind.type !== 'safe' ? 'sns' : id === 'news' ? 'news' : ind.type === 'greet' ? 'greet' : ind.type === 'profile' ? 'profile' : '') : '';
+    var kk = !editCard && D.TPLS ? (destSns() && ind.type === 'shop' ? 'sns' : id === 'news' ? 'news' : ind.type === 'greet' ? 'greet' : ind.type === 'profile' ? 'profile' : '') : '';
     if (kk && D.TPLS[kk]) {
       tplKind = kk;
       if (fresh) { update(); tplShow(); return; }
@@ -4696,6 +4696,12 @@
       // 처음 고를 때: 예시 글을 칸에 넣어 둠 (흐리게 보이고, 누르면 바로 바꿔 씀)
       TPLX = {};
       Object.keys(EXV).forEach(function (f) { if (EXV[f] && !v(f)) { $(f).value = EXV[f]; TPLX[f] = EXV[f]; } });
+    }
+    // 613 대표님 '전화번호가 왜 반영이 안 되지': 인사·소식·프로필의 '내 연락처' 예시(010-0000-0000)는 저장해 둔 내 번호로
+    if (tplKind === 'greet' || tplKind === 'news' || tplKind === 'profile') {
+      var me0 = getMe() || {};
+      if (me0.phone && /연락처|전화/.test(v('copyLabel')) && TPLX.copyValue && $('copyValue').value === TPLX.copyValue) { $('copyValue').value = me0.phone; delete TPLX.copyValue; }
+      ['name', 'phone'].forEach(function (f) { if (me0[f] && $(f) && (!v(f) || (TPLX[f] && $(f).value === TPLX[f]))) { $(f).value = me0[f]; delete TPLX[f]; } });
     }
     if (tplKind === 'shop' || (tplKind === 'sns' && type === 'shop')) { try { sqName(); } catch (e) {} }
     // 사진은 아직 예시면 그 템플릿 예시 사진으로 바꿈 (내 사진을 넣었으면 그대로)

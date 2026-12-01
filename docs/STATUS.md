@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-12-01 (지금 sava.kr 버전 2026.12.01-612 · sw sava-v572)
+마지막 갱신: 2026-12-01 (지금 sava.kr 버전 2026.12.01-613 · sw sava-v573)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,6 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
+- 🐛 613(12-01 21:45 대표님 '새해 인사카드가 영업장카드로 고정, 첫눈 오는 날·SALE 빼고, 전화번호 반영 안 됨'): 원인 — 올릴 곳이 SNS로 남아 있으면 인사·소식·프로필도 영업장용 SNS 사진 템플릿(SALE·오늘의 메뉴)으로 감 → SNS 사진 템플릿은 영업장만(make startUse kk), 인사·소식·프로필은 늘 제 템플릿 · 인사 업종 기본 시즌 'snow'(첫눈 오는 날) 없앰(designs.js greeting season '') · 템플릿 고를 때 '내 연락처' 예시 010-0000-0000·이름·전화는 저장해 둔 내 정보로(tplUse, ssaka-me-v1). 헤드리스: SNS·카톡 × 인사·소식·배우·음식점 확인. 폰 확인 남음
 - ✍️ 612(12-01 대표님 '모두 ㅇㅋ'): 싸바 블로그 쓰기(survey/) — ① [📎 참고할 글 붙여넣기] 칸(1번 업종 아래, 3개·5,000자, 이 폰에만 localStorage sava-blog-refs) → 빠르게·설문 둘 다 body.refs로 보냄, functions/api/blog.js refRules·refText(흐름만 참고·문장 새로) + 다 쓴 뒤 14글자 겹침 검사 rewriteOverlaps(겹친 칸만 다시 씀, refFix 개수 알림) ② 글마다 큰 탭 [📝 블로그에 바로 보내기](본문 서식 복사 → 네이버 블로그 글쓰기, 막히면 초록 '네이버 블로그 열기' 단추) · [💬 카톡으로 보내기](미리보기 /bv/?id= 저장 functions/api/bview, 말풍선 '글 보기') · 제목 복사는 위 작은 단추 · 맞춤법·되돌리기·다시 쓰기 한 줄. 보낸 뒤 고치면 2초 뒤 미리보기 자동 갱신(posts[n].share). 미리보기: 쓴 사람(이 폰 sava-bv-own 또는 같은 로그인)만 [✏️ 고치기](/survey/?ind=…#p=번호)·[📝 블로그에 바로 보내기]·제목 복사, 남은 보기만. ③ 고침: 저장된 글이 다시 열 때 안 보이던 것(blogedit.js가 본문 스크립트보다 늦게 실림) → 앞으로 옮김. 헤드리스(wrangler 로컬): 탭·복사·미리보기 저장·자동 갱신·남이 열기·#p= 이동·참고 글 전송 확인. AI 실제 글(참고 반영·겹침 다시 쓰기)은 폰에서 확인 남음
 - 🐛 611(12-01 20:00 대표님 '내용 칸에 입력했는데 두 칸이 같이 복사'): 영업장 등 카드 미리보기에서 '내용(한 줄에 하나)'을 고치면 새 내용 대신 인사말 칸을 복사해 넣던 것 — 원인: 새로 그린 카드에서 .sk-list 첫 번째(인사말 ul.sk-greet)를 집음 → .sk-list:not(.sk-greet)로 (demo/js/card.js 4곳, v=119). 헤드리스: 영업장 카톡 1·8번·SNS 피드 — 인사말 그대로, 내용만 바뀜, 만들기 칸에도 들어감. 폰 확인 남음
 - 📝 다음(대표님 19:37 지시, 실행 계획 보여 드림·ㅇㅋ 대기): 새 템플릿=늘 새로 / 만들다 만 카드 하나만 [이어 하기](템플릿 편집으로) · 모든 용도·업종 템플릿(카톡채널·예전 카드 수정 포함) · 질문지 칸은 모두 ➕ 더 넣기로 대조 · 질문지 화면 전부 숨김
@@ -139,7 +140,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.01-612 · sw sava-v572 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.01-613 · sw sava-v573 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

@@ -162,9 +162,9 @@
         myLine.appendChild(el('b', '', mine.n + '님, ' + (going ? '참석이 등록되었어요 🙌' : mine.a === 'n' ? '불참으로 알렸어요' : '아직 몰라요로 알렸어요')));
         myLine.appendChild(el('small', '', going ? line(mine, 0).replace(/^\d+\./, '') + (mine.w ? ' · 💬 ' + mine.w : '') : (mine.w ? '💬 ' + mine.w : '')));
         if (st.dl && !st.closed) { var d2 = new Date(st.dl); myLine.appendChild(el('small', '', (d2.getMonth() + 1) + '월 ' + d2.getDate() + '일 ' + d2.getHours() + ':' + ('0' + d2.getMinutes()).slice(-2) + '까지 바꿀 수 있어요')); }
-        if (!st.closed) {
-          var sw2 = el('button', 'sk-ro-swap', going ? '🙅 불참으로 바꿀게요' : '🙋 참석으로 바꿀게요'); sw2.type = 'button';
-          sw2.addEventListener('click', function () { if (going) { if (confirm('불참으로 바꿀까요?')) send({ op: 'del' }).then(function () { doneMsg('불참으로 바꿨어요'); tellBoss(mine.n, '이번에는 참석이 어려워요 🙏'); }).catch(errT); } else openSheet('y'); });
+        if (!st.closed && !going) { // 12-01 대표님: 참석한 분 내 줄의 [🙅 불참으로 바꿀게요] 탭은 뺌 (취소는 ✏️ 내 신청 고치기 → 이번엔 못 가요)
+          var sw2 = el('button', 'sk-ro-swap', '🙋 참석으로 바꿀게요'); sw2.type = 'button';
+          sw2.addEventListener('click', function () { openSheet('y'); });
           myLine.appendChild(sw2);
         }
       }

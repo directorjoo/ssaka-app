@@ -302,6 +302,10 @@
         dbig.appendChild(el('span', 'sk-db-m', MO3[+dbm[1] - 1])); dbig.appendChild(el('span', 'sk-db-d', ('0' + (+dbm[2])).slice(-2)));
         var wl = [wk ? WK[wk[1] || wk[2]] : '', tms].filter(Boolean).join(' · '); if (wl) dbig.appendChild(el('span', 'sk-db-w', wl));
         titles.insertBefore(dbig, titles.firstChild);
+      } else if (design.dm && design.dm[1]) { // 609: 날짜가 없는 카드(인사·상담 등)는 템플릿에 정해 둔 큰 글씨 (예: JAN 01 2026)
+        var dbx = el('div', 'sk-dbig'); dbx.setAttribute('aria-hidden', 'true');
+        if (design.dm[0]) dbx.appendChild(el('span', 'sk-db-m', design.dm[0])); dbx.appendChild(el('span', 'sk-db-d', design.dm[1])); if (design.dm[2]) dbx.appendChild(el('span', 'sk-db-w', design.dm[2]));
+        titles.insertBefore(dbx, titles.firstChild);
       }
     }
     if (card.season && SEASON[card.season]) {
@@ -689,7 +693,9 @@
       var EXS = card.shopq
         // 11-29 영업장 템플릿: 영업시간·전화·주소·메뉴·소식
         ? { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="영업시간"]', phone: '.sk-info-r[data-k="전화"]', place: '.sk-info-r[data-k="주소"]', menu: '.sk-menu', body: '.sk-main > ul.sk-list:not(.sk-greet)' }
-        : { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="일시"]', place: '.sk-info-r[data-k="장소"]', mFee: '.sk-info-r[data-k="회비"]' };
+        : card.meet ? { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="일시"]', place: '.sk-info-r[data-k="장소"]', mFee: '.sk-info-r[data-k="회비"]' }
+        // 609 인사·소식·프로필 템플릿: 제목·한 줄 소개·인사말·내용·사진·함께 보낼 것
+        : { title: '.sk-title', subtitle: '.sk-sub', greet: '.sk-greet', body: '.sk-main ul.sk-list:not(.sk-greet)', image: '.sk-photo', copyValue: '.sk-copybox' };
       card.exk.forEach(function (k) { if (EXS[k]) Array.prototype.forEach.call(root.querySelectorAll(EXS[k]), function (n) { n.classList.add('sk-ex'); }); });
     }
     return root;

@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-608 · sw sava-v568)
+마지막 갱신: 2026-11-30 (지금 sava.kr 버전 2026.12.01-609 · sw sava-v569)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,7 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
-- 🎨 609 시안(12-01, 608 2단계): 인사 10 · 소식 10 · 프로필(배우·감독·강사·보험·영업) 10 · 영업장 카톡 +4(7~10: 에너지 블랙·안내문·펜션 아치·식당 티켓) · 영업장 SNS 사진용 10(4:5, 스토리·당근·전단은 늘려 씀) — docs/designs/cards2/ (index.html·png·표, gen2.py). 모양은 모임 tx 10가지 그대로, 칸만 카드 종류별. 대표님 ㅇㅋ 기다림 — 사이트 안 바꿈
+- 🎨 609 올림(12-01 대표님 '일단 모두 올려'): 템플릿 — 💌 인사 10(greet-tpl) · 📰 소식 10(news-tpl) · 🎬 프로필 10(prof-tpl, 배우·감독·강사·보험·자동차·중고차·영업·과외 같이) · 🏪 영업장 카톡 +4(shop-tpl-7~10) · 📱 SNS 사진용 10(sns-tpl, 영업장 등 SNS에 올리기를 고르면). 모두 tx 모양(designs.js GREET_TPL·NEWS_TPL·PROF_TPL·SHOP_TPL_MORE·SNS_TPL·TPLS, regTpl). 만들기: 업종 고르면 템플릿부터(startUse kk) → 고르면 그 업종 예시 글(kindEx) → 빨간 칸 바로 쓰기, 질문지 칸은 [➕ 더 넣기](PE_SRC.all = 그 카드 질문지에 보이던 칸 모두). SNS 사진용은 카드에 바로 쓰고 아래에 올릴 사진(body.dest-sns.tpl-mode .phone 보임), 사진은 export.js LAYS.tx(모양 10가지 캔버스, 스토리 등 긴 크기는 가운데로). 날짜 없는 카드는 템플릿 큰 글씨(dm, render.js). 예시 칸 표시: 인사·소식·프로필도(render.js EXS). 고르기 그림 img/tpl/greet·news·prof·shop7~10·sns. 스크립트 docs/designs/cards2/. 헤드리스: 5가지 흐름·더 넣기 시트·SNS 피드·스토리 그림, 모임·영업장 회귀 이상 없음. 폰 확인 남음
 - ✍️ 608(12-01 대표님 '모든 카드는 템플릿대로, 질문지는 감추기 — 질문지 내용은 빠지면 안 됨'): 1단계 — 모임·영업장(카톡)에서 [✍️ 예전처럼 질문지로]·[✍️ 질문지로 자세히] 감춤(코드는 남김, hidden). 질문지에만 있던 칸은 카드 아래 칩 [➕ 더 넣기] 시트로(모임: 맨 위 한마디·기수·탑승지·정원·마감·일정표·사진첩·동영상·그 밖에·움직임·시즌·소리 = #meetMore / 영업장: 동영상·당근·카톡채널·인스타·복사 단추·움직임·시즌·소리 = [data-lite] 칸들, peOpen이 여러 칸 한 번에). 템플릿 카드 ✏️ 고치기(make/?edit=)도 질문지 대신 템플릿 편집 화면 — 영업장 템플릿 카드는 고칠 때 모양이 바뀌던 것도 고침. 헤드리스: 칩마다 시트에 질문지 칸 모두 나옴 확인. 2단계(다음): 인사·소식·프로필 10장씩 + 영업장 4장 + SNS 사진용 템플릿 시안 → ㅇㅋ → 올림
 - 🔢 607(12-01 대표님): 공개 방식 이름 '인원만 공개' → '숫자만 공개' (세 칸 그대로 — 총무에게만 보이는 탭이라 셋 다 둠). roster.js MODES·만들기 #pubSeg·개인정보 안내
 - 🔴 606(12-01 대표님: 칸이 한꺼번에 깜빡여 눈 아프고 읽기 어려움 → '진한 빨간 실선' 고름): 템플릿 예시 칸(.sk-ex)은 글씨 안 깜빡이고 또렷하게(흐림 없앰), 칸 둘레 진한 빨간 실선 3px(#D0102B)만 1.6초로 깜빡. 일시·장소·회비는 줄마다 선(겉 점선 상자 없앰). 안내 글 '깜빡이는 빨간 칸을 누르면…'. 모임·영업장 템플릿 모두 (sk-tpl.css). 폰 확인 남음
@@ -135,7 +135,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.01-608 · sw sava-v568 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.01-609 · sw sava-v569 · js/render.js v=112 · demo/js/card.js v=117 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

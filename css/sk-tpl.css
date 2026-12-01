@@ -725,3 +725,11 @@
 .sk[data-lay="arch"] .sk-wrap { padding-top: 28px; }
 .sk[data-lay="arch"] .sk-photo:not(.sk-nophoto):not(.sk-phhold), .sk[data-lay="arch"] .sk-photo.sk-nophoto, .sk[data-lay="arch"] .sk-photo.sk-phhold { display: block !important; width: 66%; margin: 0 auto 20px; aspect-ratio: 4 / 5 !important; border-radius: 999px 999px 14px 14px; border: 4px solid #fff; box-shadow: 0 12px 26px -16px rgba(0, 0, 0, .45); overflow: hidden; }
 .sk[data-lay="arch"] .sk-photo.sk-nophoto, .sk[data-lay="arch"] .sk-photo.sk-phhold { background: color-mix(in srgb, var(--tx-acc) 16%, #fff) var(--orn) center / 70% no-repeat !important; }
+
+/* 609: 인사·소식·프로필·영업장 7~10도 tx 모양 — 부제·본문 줄·항목 이름 길이 */
+.sk[data-style="tx"] .sk-sub { color: var(--tx-sub); font-size: 15px; font-weight: 500; margin: 8px 0 0; text-shadow: none; }
+.sk[data-style="tx"] .sk-list li { color: var(--tx-ink); }
+.sk[data-style="tx"] .sk-info-t > b { width: auto; min-width: 3.4em; max-width: 6.5em; word-break: keep-all; line-height: 1.35; letter-spacing: .12em; }
+.sk[data-lay="poster"] .sk-hero .sk-sub { color: var(--tx-sub); }
+.sk[data-lay="poster"] .sk-main > :not(.sk-hero) { --tx-ink: #1a1a1a; --tx-sub: #555555; --tx-acc: var(--tx-bg); --tx-on: #ffffff; }
+.sk[data-lay="poster"] .sk-main > :not(.sk-hero) .sk-greet li { color: #555555; }

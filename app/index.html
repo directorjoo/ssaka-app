@@ -963,6 +963,7 @@
   function howSheet(id) {
     var ind = D.industry(id); if (!ind) return;
     if (!isOpen(id)) return soon(ind.label);
+    location.href = '../make/?ind=' + id; return; // 615 질문지 감춤: '디자인 먼저·사진 한 장으로' 창 없이 바로 템플릿부터 (아래 창 코드는 남겨 둠)
     var w = el('div', 'inst'); w.setAttribute('role', 'dialog'); w.setAttribute('aria-modal', 'true'); w.setAttribute('aria-label', '어떻게 만들까요');
     var b = el('div', 'inst-box');
     b.appendChild(el('h2', '', ind.emoji + ' ' + ind.label + ' 카드'));

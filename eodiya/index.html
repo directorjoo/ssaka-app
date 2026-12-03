@@ -224,6 +224,9 @@
     .tnum { margin: 4px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .02em; color: #1a1a1a; }
     .tsaved { margin: 14px 4px 0; font-size: 15px; line-height: 1.5; color: #4A6A40; font-weight: 700; word-break: keep-all; }
     .pbig { display: grid; gap: 10px; margin-top: 18px; }
+    /* 12-04: 큰 제목 바로 아래 — 지도 밑 답 칸으로 바로 내려가기 */
+    .jumpre { display: table; margin: 6px auto 12px; padding: 9px 18px; border-radius: 999px; background: var(--ssaka); color: #fff; font-size: 16px; font-weight: 900; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(179,19,43,.8); }
+    #viewCome .jumpre { margin-left: 0; }
     .pbig button { min-height: 66px; border-radius: 20px; font-size: 21px; font-weight: 900; cursor: pointer; }
     .pbig .yes { border: 0; background: var(--ssaka); color: #fff; box-shadow: 0 14px 30px -16px rgba(179,19,43,.9); }
     .pbig .no { border: 1.5px solid var(--line); background: #fff; }
@@ -909,6 +912,7 @@
   <section id="viewCome" hidden>
     <div class="who" id="cWho"></div>
     <h1 class="q">여기로 와!</h1>
+    <a class="jumpre" href="#" data-to="#viewCome .sec-t">💬 답장하기 ↓</a>
     <p class="place" id="cPlace"></p>
     <div class="when" id="cWhen" hidden></div>
     <div class="memo" id="cMemo" hidden></div>
@@ -924,7 +928,11 @@
     <div class="rta rmemo" style="margin-top:14px"><label for="cMemo">✍️ 하고 싶은 말 <small>안 써도 돼요 · 아래 단추와 같이 가요</small></label><textarea id="cMemo" rows="2" maxlength="200" placeholder="예: 주차하고 바로 갈게"></textarea></div>
     <div class="emorow" data-for="cMemo"></div>
     <div class="replies">
-      <button type="button" class="reply" data-r="지금 가는 중! 🏃">🏃 가는 중!</button>
+      <button type="button" class="reply" data-r="알았어! 👌">👌 알았어!</button>
+      <button type="button" class="reply" data-r="기다릴게 ⏳">⏳ 기다릴게</button>
+      <button type="button" class="reply" data-r="내가 갈게! 🏃">🏃 내가 갈게</button>
+      <button type="button" class="reply" data-r="지금은 못 가, 미안해 🙏">🙏 지금은 못 가</button>
+      <button type="button" class="reply" data-r="지금 가는 중! 🏃">🚶 가는 중!</button>
       <button type="button" class="reply" data-r="10분 뒤 도착해요">⏱ 10분 뒤</button>
       <button type="button" class="reply" data-r="도착했어! 어디 있어?">✅ 도착!</button>
       <button type="button" class="reply" data-r="조금 늦어요, 미안해요 🙏">🙏 조금 늦어</button>
@@ -941,6 +949,7 @@
     <div class="pbig">
       <a class="yes" id="tCall" href="#">📞 전화 걸기</a>
       <a class="no" id="tSave" href="#">📒 폰 연락처에 저장</a>
+      <button type="button" class="no" id="tThanks">💬 고마워! 저장했어</button>
     </div>
     <p class="tsaved">✅ 싸바 연락처에도 저장했어요 — 어디야 받는 화면의 ‘📒 번호 찾아 전화’에서 찾을 수 있어요</p>
     <a class="mk" href="./#tel">나도 <b>내 번호</b> 주기</a>
@@ -962,7 +971,7 @@
       <div class="rtitle">💬 이어서 답장하기</div>
       <div class="rechips" id="reChips"></div>
       <div class="emorow" data-for="reText2"></div>
-      <div class="rta"><textarea id="reText2" maxlength="100" rows="1" placeholder="이어서 할 말을 쓰거나 위 말을 눌러요"></textarea></div>
+      <div class="rta"><textarea id="reText2" maxlength="100" rows="1" placeholder="말을 누르면 바로 보내져요 · 직접 써도 돼요"></textarea></div>
       <button type="button" class="big red" id="reSend" style="margin-top:4px;width:100%;display:block">💬 답장 보내기</button>
     </div>
     <a class="mk" href="./#play">나도 <b>친구야 놀자!</b> 보내기</a>
@@ -973,6 +982,7 @@
     <img src="../img/cherry-dance-anim.svg" alt="" width="250" height="221" style="display:block;margin:-10px auto -8px">
     <div class="who" id="pWho" style="text-align:center"></div>
     <h1 class="q" style="text-align:center">친구야 놀자!</h1>
+    <a class="jumpre" href="#" data-to="#viewPlay .pbig">💬 답장하기 ↓</a>
     <p class="pact" id="pAct" style="text-align:center"></p>
     <div class="when" id="pWhen" hidden></div>
     <p class="place" id="pPlace" hidden style="margin-top:10px"></p>
@@ -988,6 +998,10 @@
       <div class="rta rmemo"><label for="pMemo">✍️ 하고 싶은 말 <small>안 써도 돼요 · 아래 단추와 같이 가요</small></label><textarea id="pMemo" rows="2" maxlength="200" placeholder="예: 7시까지 갈게! 뭐 먹을까?"></textarea></div>
       <div class="emorow" data-for="pMemo"></div>
       <button type="button" class="yes" data-r="좋아! 갈게 🍒">🍒 좋아! 갈게</button>
+      <div class="row2">
+        <button type="button" class="no okr" data-r="알았어! 👌">👌 알았어!</button>
+        <button type="button" class="no okr" data-r="기다릴게 ⏳">⏳ 기다릴게</button>
+      </div>
       <div class="row2">
         <button type="button" class="no" data-r="조금 늦게 갈게 ⏰">⏰ 조금 늦게</button>
         <button type="button" class="no" data-r="오늘은 못 가, 다음에 놀자 🙏">🙏 다음에</button>
@@ -1577,7 +1591,7 @@
     function nameBox(before) {
       if (!before || $('rName')) return;
       var w = document.createElement('div'); w.className = 'rname';
-      w.innerHTML = '<label for="rName">✏️ 먼저 내 이름을 적어 주세요<span>누가 답했는지 알 수 있어요 · 한 번 쓰면 기억해요</span></label><input type="text" id="rName" maxlength="12" placeholder="예: 홍길동">' +
+      w.innerHTML = '<label for="rName">✏️ 내 이름 <em>(안 써도 돼요)</em><span>적으면 누가 답했는지 알 수 있어요 · 한 번 쓰면 기억해요</span></label><input type="text" id="rName" maxlength="12" placeholder="예: 홍길동">' +
         '<label for="rTel" class="rtel-l">📞 내 전화번호 <em>(선택)</em><span>넣으면 받는 분이 한 번에 전화할 수 있어요</span></label>' +
         '<div class="rtel"><input type="tel" id="rTel" maxlength="16" inputmode="tel" autocomplete="tel" placeholder="010-1234-5678"><button type="button" id="rTelPick" hidden>📒 연락처</button></div>';
       before.parentNode.insertBefore(w, before);
@@ -1597,7 +1611,7 @@
     ['viewAsk', 'viewCome', 'viewPlay', 'viewRe', 'viewTel'].forEach(function (id) { var v = $(id); if (!v) return; var t = document.createElement('a'); t.className = 'sv-wtab'; t.href = '/?story=1'; t.innerHTML = '<b>🍒</b>싸바가 뭐지?'; v.appendChild(t); });
     function reply(o) {
       var name = myName();
-      if (!name && $('rName')) { toast('✏️ 누가 답했는지 알 수 있게 맨 위에 이름을 먼저 적어 주세요'); $('rName').scrollIntoView({ block: 'center', behavior: 'smooth' }); setTimeout(function () { $('rName').focus(); }, 350); return; }
+      /* 12-04 대표님: 받는 사람은 이름을 안 적어도 바로 카톡 보내기 — 이름이 없으면 말만 나가요 */
       var title = o.mi ? (name ? name + '님 답장이 왔어요' : '답장이 왔어요') : o.title === '여기야!' ? (name ? name + '님이 여기 있대요' : '여기야!') : (name ? name + ': ' : '') + o.title;
       if (o.mi) { o.img = o.mi.url; o.w = o.mi.w; o.h = o.mi.h; }
       var rt = myTelR();
@@ -1614,6 +1628,7 @@
         buttonTitle: o.btn || '열어 보기', installTitle: '싸바 설치하기', noButtons: wide || o.nb, installUrl: BASE + '?install=1' });
     }
 
+    document.querySelectorAll('.jumpre').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); var t = document.querySelector(a.dataset.to); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); }); });
     if (card.m === 'tel') {
       $('viewTel').hidden = false;
       var tt = String(card.tel || '').replace(/[^\d+]/g, ''), tn = card.from || '친구';
@@ -1630,6 +1645,8 @@
         document.body.appendChild(a); a.click(); setTimeout(function () { a.remove(); }, 500);
         toast('열린 창에서 ‘연락처 추가’를 눌러 주세요 (카톡 안이면 오른쪽 위 ⋮ → 다른 브라우저로 열기)');
       });
+      nameBox($('tThanks'));
+      $('tThanks').addEventListener('click', function () { reply({ re: '고마워! 번호 저장했어 📒', title: '고마워! 번호 저장했어 📒', desc: '', img: 'eodiya-ok.png?v=4', btn: '💬 답장 보기' }); });
       playSound('hi');
     } else if (card.m === 're') {
       $('viewRe').hidden = false;
@@ -1645,13 +1662,16 @@
       if (card.p) { $('rePrev').hidden = false; $('rePrev').textContent = '내가 보낸 말: ' + card.p; }
       // 11-25 대표님: 질문→답→또 답으로 계속 이어지게 — 답장 받은 화면에서 바로 또 답장
       nameBox($('reBox'));
-      var RE2 = ['좋아! 👍', '알았어~', '고마워! 😊', '그래, 그때 보자', '지금 가는 중! 🏃', '전화할게 📞', 'ㅋㅋㅋ 😆', '잘 지내, 또 연락하자 🍒'];
-      RE2.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.addEventListener('click', function () { var ta = $('reText2'); ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t; b.setAttribute('aria-pressed', 'true'); }); $('reChips').appendChild(b); });
-      $('reSend').addEventListener('click', function () {
+      var RE2 = ['좋아! 👍', '알았어~', '기다릴게 ⏳', '고마워! 😊', '그래, 그때 보자', '지금 가는 중! 🏃', '전화할게 📞', 'ㅋㅋㅋ 😆', '잘 지내, 또 연락하자 🍒'];
+      /* 12-04 대표님: 다른 받는 화면처럼 말을 누르면 바로 카톡 보내기 (글칸에 써 둔 말이 있으면 앞에 붙여 같이) */
+      RE2.forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = t; b.addEventListener('click', function () { var ta = $('reText2'); ta.value = (ta.value.trim() ? ta.value.trim() + ' ' : '') + t; b.setAttribute('aria-pressed', 'true'); sendRe(); }); $('reChips').appendChild(b); });
+      $('reSend').addEventListener('click', sendRe);
+      function sendRe() {
         var t = ($('reText2').value || '').trim().slice(0, 100); if (!t) { toast('할 말을 쓰거나 위 말을 눌러 주세요'); $('reText2').focus(); return; }
+        $('reText2').value = ''; /* 보낸 말은 비워서 다음 답에 겹치지 않게 */
         if (card.phone) { reply({ title: t, desc: '', img: 'eodiya-reply2.png?v=1', btn: '💬 답장 보기' }); return; }
         withMsgImg(t, { kind: 'reply' }, function (mi) { reply({ title: t, desc: '', img: 'eodiya-reply2.png?v=1', btn: '💬 답장 보기', mi: mi }); });
-      });
+      }
       if (window.SavaMsgImg) $('reText2').addEventListener('change', function () { var t = $('reText2').value.trim(); if (t) SavaMsgImg.soon(t, { kind: 'reply' }); });
       playSound('play');
     } else if (card.m === 'play') {
@@ -1688,7 +1708,7 @@
       document.querySelectorAll('#viewPlay .pbig button').forEach(function (b) {
         if (b.closest('.emorow')) return;
         b.addEventListener('click', function () {
-          var yes = b.classList.contains('yes') || b.classList.contains('arrive');
+          var yes = b.classList.contains('yes') || b.classList.contains('arrive') || b.classList.contains('okr');
           var pm = ($('pMemo').value || '').trim();
           reply({ re: b.dataset.r, memo: pm, act: card.act || '', title: b.dataset.r, desc: pm ? '💬 ' + pm : '친구야 놀자! ' + (card.act || '') + ' 답장', img: yes ? 'eodiya-ok.png?v=4' : 'eodiya-reply.png?v=4', btn: '답장 보기' });
         });
@@ -1736,7 +1756,7 @@
         $('cNaver').href = 'https://map.naver.com/p/search/' + encodeURIComponent(q);
         $('cGoogle').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
       }
-      if (card.here) document.querySelector('#viewCome .sec-t').textContent = '찾아가면서 답장하기';
+      /* 12-04: '알았어·기다릴게'도 있으니 여기야도 '한 번에 답장하기' 그대로 */
       document.querySelectorAll('.reply').forEach(function (b) {
         b.addEventListener('click', function () { var cmt = document.querySelector('#viewCome textarea#cMemo'), cm = (cmt ? cmt.value : '').trim(); /* 12-01: 같은 id의 메모 칸(div)이 먼저 잡혀 하고 싶은 말이 빠지던 것 */ reply({ re: b.dataset.r, memo: cm, title: b.dataset.r, desc: cm ? '💬 ' + cm : '', img: 'eodiya-reply2.png?v=1', btn: '답장 보기' }); });
       });

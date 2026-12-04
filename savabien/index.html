@@ -72,6 +72,18 @@
     .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 0 0 20px; padding: 5px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1.5px #E7CF8F; }
     .tabs button { padding: 12px 2px; border: 0; border-radius: 999px; background: transparent; color: #8A6A2A; font: inherit; font-size: 15px; white-space: nowrap; font-weight: 900; cursor: pointer; }
     .tabs button[aria-selected="true"] { background: linear-gradient(135deg, #D0233F, #B3132B); color: #fff; box-shadow: 0 6px 14px -8px rgba(140,15,35,.9); }
+    /* 12-05 대표님: 싸바알림처럼 색이 다른 큰 단추 셋 (명인=체리 · 세계=라파예트 금빛 · 한국=오방 청) */
+    .tabs { gap: 9px; padding: 0; border-radius: 0; background: none; box-shadow: none; margin: 0 0 22px; }
+    .tabs button { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 110px; padding: 10px 2px; border-radius: 18px; color: #fff;
+      border: 1.5px solid rgba(255,255,255,.25); box-shadow: 0 6px 16px rgba(80,40,10,.25); opacity: .82; transition: transform .15s, opacity .15s; }
+    .tabs button i { font-style: normal; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; font-size: 27px; background: rgba(255,255,255,.2); box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+    .tabs button b { font-size: 16px; font-weight: 900; letter-spacing: -0.03em; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
+    .tabs .t-mi { background: linear-gradient(155deg, #F0526A 0%, #C8182F 50%, #7E0C1E 100%); }
+    .tabs .t-world { background: linear-gradient(155deg, #E9C46A 0%, #C3923A 50%, #8A5E1C 100%); }
+    .tabs .t-korea { background: linear-gradient(155deg, #4F7FD0 0%, #24479A 50%, #142A66 100%); }
+    .tabs button[aria-selected="true"] { opacity: 1; transform: translateY(-3px); border: 2.5px solid #E8C470; box-shadow: 0 0 0 3px rgba(232,196,112,.3), 0 10px 20px rgba(80,40,10,.35); }
+    .tabs button[aria-selected="true"]::after { content: ''; position: absolute; left: 50%; bottom: -12px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: #C9A04E; }
+    .tabs button:active { transform: scale(.97); }
     .cats { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; margin: 0 -16px 14px; padding: 10px 16px; overflow-x: auto; background: #FBF4E2; scrollbar-width: none; }
     .cats::-webkit-scrollbar { display: none; }
     .cats a { flex: none; padding: 8px 14px; border-radius: 999px; background: #fff; color: #7A5410; font-size: 15px; font-weight: 800; text-decoration: none; box-shadow: inset 0 0 0 1.5px #E7CF8F; }
@@ -97,9 +109,9 @@
 <main class="w">
   <div id="appInst"></div><style>#appInst:empty{display:none}#appInst .si-chip{margin:0 0 16px;border-color:#E7CF8F;background:#FFFCF4}</style>
   <div class="tabs" role="tablist">
-    <button type="button" role="tab" data-t="mi" aria-selected="true">👑 명인 작품</button>
-    <button type="button" role="tab" data-t="world" aria-selected="false">🌍 세계 명품</button>
-    <button type="button" role="tab" data-t="korea" aria-selected="false">🇰🇷 한국 브랜드</button>
+    <button type="button" role="tab" data-t="mi" aria-selected="true" class="t-mi"><i aria-hidden="true">👑</i><b>명인 작품</b></button>
+    <button type="button" role="tab" data-t="world" aria-selected="false" class="t-world"><i aria-hidden="true">🌍</i><b>세계 명품</b></button>
+    <button type="button" role="tab" data-t="korea" aria-selected="false" class="t-korea"><i aria-hidden="true">🇰🇷</i><b>한국 브랜드</b></button>
   </div>
   <section id="tab-mi">
   <div class="sec"><b>명인 열 분의 작품</b><span>농림축산식품부 지정</span></div>

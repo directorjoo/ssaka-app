@@ -477,9 +477,9 @@
     .al-all > summary::after { content: ' ▾'; }
     .al-all[open] > summary::after { content: ' ▴'; }
     .al-all[open] > summary { margin-bottom: 12px; }
-    /* 싸바알림 안의 [카드 만들기 | 블로그 쓰기] 탭 */
-    .al-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 18px 16px; padding: 4px; border-radius: 999px; background: #ECE7E1; }
-    .al-seg button { min-height: 48px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 17px; font-weight: 700; color: #6b625a; cursor: pointer; }
+    /* 싸바알림 안의 [카드 만들기 | 블로그 쓰기 | 쇼츠 영상] 탭 */
+    .al-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 6px 18px 16px; padding: 4px; border-radius: 999px; background: #ECE7E1; }
+    .al-seg button { min-height: 48px; padding: 0 4px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; white-space: nowrap; letter-spacing: -.02em; font-weight: 700; color: #6b625a; cursor: pointer; }
     .al-seg button[aria-selected="true"] { background: #fff; color: #B3132B; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
     /* ===== 홈 바탕: 13번 와인 바닥 (롯데 홈처럼 진한 와인 위에 카드, 2026-11-21) ===== */
     html.home-wine, html.home-wine body { background: linear-gradient(180deg, #7B2D29 0%, #903733 25%, #9D4845 55%, #AF5C58 85%, #AC5B58 100%) fixed; }
@@ -774,7 +774,7 @@
 (function () {
   var D = window.SsakaDesigns, S = window.SsakaStore;
   var $ = function (id) { return document.getElementById(id); };
-  var TITLES = { home: '홈', alim: '싸바알림', blog: '싸바알림', inbox: '받은 카드', resv: '예약', more: '더보기' };
+  var TITLES = { home: '홈', alim: '싸바알림', blog: '싸바알림', shorts: '싸바알림', inbox: '받은 카드', resv: '예약', more: '더보기' };
   var DAYS = ['일', '월', '화', '수', '목', '금', '토'];
 
   function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('show'); clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove('show'); }, 2000); }
@@ -993,12 +993,17 @@
   function renderAlim() {
     var v = $('v-alim'); v.innerHTML = '';
     var seg = el('div', 'al-seg'); seg.setAttribute('role', 'tablist');
-    [['card', '카드 만들기'], ['blog', '블로그 쓰기']].forEach(function (t) {
+    [['card', '카드 만들기'], ['blog', '블로그 쓰기'], ['shorts', '쇼츠 영상']].forEach(function (t) {
       var b = el('button', '', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', alimTab === t[0] ? 'true' : 'false');
       b.addEventListener('click', function () { alimTab = t[0]; renderAlim(); });
       seg.appendChild(b);
     });
     v.appendChild(seg);
+    if (alimTab === 'shorts') {
+      v.appendChild(ncard({ pal: 11, href: '../shorts/', label: '쇼핑 쇼츠 만들기', art: '🛍️', em: '상품 링크나 사진만 넣으면', title: '쇼핑 쇼츠 자동 만들기', desc: 'AI가 대본을 쓰고 목소리로 읽어 유튜브 쇼츠·릴스용 세로 영상을 만들어요. 휴대폰에서 바로.', icon: '🛍️', name: '쇼츠 영상', sub: '네이버 스마트스토어 · 쿠팡 · 내 사진', btn: '영상 만들러 가기' }));
+      v.appendChild(promoLink());
+      return;
+    }
     if (alimTab === 'blog') {
       v.appendChild(ncard({ pal: 6, href: '../survey/', label: '블로그 쓰기', photo: '../img/library-blog.jpg', em: '상호와 키워드만 넣으면', title: '블로그 쓰기', desc: '업종 인기 블로그를 참고해 글 여러 편을 써 드려요. 마음에 드는 글을 고르세요.', icon: '✍️', name: '블로그 쓰기', sub: '네이버 · 구글 블로그', btn: '글 쓰러 가기' }));
       v.appendChild(promoLink());
@@ -1590,13 +1595,13 @@
     if (!n && dot) dot.remove();
   }
   function show(name) {
-    document.querySelectorAll('.view').forEach(function (x) { x.hidden = x.id !== 'v-' + (name === 'blog' ? 'alim' : name); });
+    document.querySelectorAll('.view').forEach(function (x) { x.hidden = x.id !== 'v-' + (name === 'blog' || name === 'shorts' ? 'alim' : name); });
     // 홈 와인 바탕(13번)은 대표님이 '체리색 바탕은 아니네' 해서 꺼 둠 (11-21) — CSS html.home-wine 는 남겨 둠
     document.documentElement.classList.remove('home-wine');
     document.documentElement.classList.toggle('home-apricot', name === 'home');
-    document.querySelectorAll('.tab[data-v]').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.v === (name === 'inbox' || name === 'resv' ? 'more' : name === 'blog' ? 'alim' : name) ? 'true' : 'false'); });
+    document.querySelectorAll('.tab[data-v]').forEach(function (t) { t.setAttribute('aria-selected', t.dataset.v === (name === 'inbox' || name === 'resv' ? 'more' : name === 'blog' || name === 'shorts' ? 'alim' : name) ? 'true' : 'false'); });
     document.querySelector('.top h1').textContent = TITLES[name];
-    ({ home: renderHome, alim: renderAlim, blog: function () { alimTab = 'blog'; renderAlim(); }, inbox: renderInbox, resv: renderResv, more: renderMore })[name]();
+    ({ home: renderHome, alim: renderAlim, blog: function () { alimTab = 'blog'; renderAlim(); }, shorts: function () { alimTab = 'shorts'; renderAlim(); }, inbox: renderInbox, resv: renderResv, more: renderMore })[name]();
     try { history.replaceState(null, '', name === 'home' ? location.pathname + (HOME_V2 ? '' : '?v1') : (HOME_V2 ? '' : '?v1') + '#' + name); } catch (e) {}
     window.scrollTo(0, 0);
   }

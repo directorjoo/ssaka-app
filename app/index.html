@@ -477,7 +477,7 @@
     .al-all > summary::after { content: ' ▾'; }
     .al-all[open] > summary::after { content: ' ▴'; }
     .al-all[open] > summary { margin-bottom: 12px; }
-    /* 싸바알림 안의 [카드 만들기 | 블로그 쓰기 | 쇼츠 영상] 탭 */
+    /* 싸바알림 안의 [카드 만들기 | 블로그 쓰기 | 쇼츠 만들기] 탭 */
     .al-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 6px 18px 16px; padding: 4px; border-radius: 999px; background: #ECE7E1; }
     .al-seg button { min-height: 48px; padding: 0 4px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; white-space: nowrap; letter-spacing: -.02em; font-weight: 700; color: #6b625a; cursor: pointer; }
     .al-seg button[aria-selected="true"] { background: #fff; color: #B3132B; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
@@ -993,7 +993,7 @@
   function renderAlim() {
     var v = $('v-alim'); v.innerHTML = '';
     var seg = el('div', 'al-seg'); seg.setAttribute('role', 'tablist');
-    [['card', '카드 만들기'], ['blog', '블로그 쓰기'], ['shorts', '쇼츠 영상']].forEach(function (t) {
+    [['card', '카드 만들기'], ['blog', '블로그 쓰기'], ['shorts', '쇼츠 만들기']].forEach(function (t) {
       var b = el('button', '', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', alimTab === t[0] ? 'true' : 'false');
       b.addEventListener('click', function () { alimTab = t[0]; renderAlim(); });
       seg.appendChild(b);

@@ -104,10 +104,11 @@ async function img(request) {
 }
 
 // ---------- 대본 ----------
-const RULES = `너는 유튜브 쇼츠·인스타 릴스용 쇼핑 영상 내레이션 작가다. 상품 정보로 20~30초짜리 대본을 쓴다.
-- 5~7문장. 한 문장은 25자 안쪽, 소리 내어 읽기 좋은 짧은 말투(해요체).
+const LEN = { 15: '4~5', 30: '7~9', 45: '10~12', 60: '13~16' };
+const rules = sec => `너는 유튜브 쇼츠·인스타 릴스용 쇼핑 영상 내레이션 작가다. 상품 정보로 ${sec}초짜리 대본을 쓴다.
+- ${LEN[sec]}문장. 한 문장은 25자 안쪽, 소리 내어 읽기 좋은 짧은 말투(해요체). 한 문장이 영상 한 장면이 된다.
 - 첫 문장은 스크롤을 멈추게 하는 공감 한마디나 질문.
-- 가운데는 이 상품이 덜어 주는 불편과 장점 2~3개. 주어진 정보에 없는 성능·수치·효능·후기·인기 순위는 절대 지어내지 않는다.
+- 가운데는 이 상품이 덜어 주는 불편, 쓰는 장면, 장점을 길이에 맞게 풀어 쓴다(같은 말 되풀이 금지). 주어진 정보에 없는 성능·수치·효능·후기·인기 순위는 절대 지어내지 않는다.
 - 가격을 알면 한 번 말한다(숫자는 '19,900원'처럼).
 - 마지막 문장은 '고정 댓글 링크에서 확인하세요' 같은 행동 유도.
 - 과장·단정 표현(최고, 1위, 무조건, 완치, 100%) 금지. 이모티콘·별표·따옴표 금지.
@@ -116,6 +117,7 @@ async function script(request, env) {
   const key = env.BLOG_AI_KEY || env.ANTHROPIC_API_KEY;
   if (!key) return json({ error: 'nokey' }, 503);
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad' }, 400); }
+  const sec = [15, 30, 45, 60].indexOf(+b.sec) >= 0 ? +b.sec : 30;
   const name = clean(b.name, 100), price = clean(b.price, 20).replace(/[^\d]/g, ''), desc = clean(b.desc, 400);
   if (name.length < 2) return json({ error: 'short' }, 400);
   const lim = await overLimit(env, request, 'shs', b.dev, [+(env.SHORTS_DAILY_CAP || 1500), 60, 30]);
@@ -123,14 +125,14 @@ async function script(request, env) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
-    body: JSON.stringify({ model: env.SHORTS_MODEL || env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 700, system: RULES,
+    body: JSON.stringify({ model: env.SHORTS_MODEL || env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 1400, system: rules(sec),
       messages: [{ role: 'user', content: '상품명: ' + name + '\n가격: ' + (price ? (+price).toLocaleString('ko-KR') + '원' : '모름') + '\n설명·특징: ' + (desc || '없음') }] })
   });
   if (!r.ok) return json({ error: 'ai', status: r.status }, 502);
   const j = await r.json();
   const txt = ((j.content || []).map(c => c.text || '').join('')).trim();
   let o; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch (e) { return json({ error: 'parse' }, 502); }
-  const lines = (Array.isArray(o.lines) ? o.lines : []).map(x => clean(x, 60).replace(/[*"“”]/g, '')).filter(Boolean).slice(0, 8);
+  const lines = (Array.isArray(o.lines) ? o.lines : []).map(x => clean(x, 60).replace(/[*"“”]/g, '')).filter(Boolean).slice(0, 18);
   if (lines.length < 3) return json({ error: 'empty' }, 502);
   return json({ lines });
 }

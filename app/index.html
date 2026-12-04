@@ -478,8 +478,8 @@
     .al-all[open] > summary::after { content: ' ▴'; }
     .al-all[open] > summary { margin-bottom: 12px; }
     /* 싸바알림 안의 [카드 만들기 | 블로그 쓰기] 탭 */
-    .al-seg { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 6px 18px 16px; padding: 4px; border-radius: 999px; background: #ECE7E1; }
-    .al-seg button { min-height: 48px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 17px; font-weight: 700; color: #6b625a; cursor: pointer; }
+    .al-seg { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; margin: 6px 18px 16px; padding: 4px; border-radius: 999px; background: #ECE7E1; }
+    .al-seg button { min-height: 48px; border: 0; border-radius: 999px; background: none; font: inherit; font-size: 16px; font-weight: 700; color: #6b625a; white-space: nowrap; letter-spacing: -.3px; cursor: pointer; }
     .al-seg button[aria-selected="true"] { background: #fff; color: #B3132B; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
     /* ===== 홈 바탕: 13번 와인 바닥 (롯데 홈처럼 진한 와인 위에 카드, 2026-11-21) ===== */
     html.home-wine, html.home-wine body { background: linear-gradient(180deg, #7B2D29 0%, #903733 25%, #9D4845 55%, #AF5C58 85%, #AC5B58 100%) fixed; }
@@ -993,12 +993,16 @@
   function renderAlim() {
     var v = $('v-alim'); v.innerHTML = '';
     var seg = el('div', 'al-seg'); seg.setAttribute('role', 'tablist');
-    [['card', '카드 만들기'], ['blog', '블로그 쓰기']].forEach(function (t) {
+    [['card', '카드 만들기'], ['blog', '블로그 쓰기'], ['reel', '숏츠 만들기']].forEach(function (t) {
       var b = el('button', '', t[1]); b.type = 'button'; b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', alimTab === t[0] ? 'true' : 'false');
       b.addEventListener('click', function () { alimTab = t[0]; renderAlim(); });
       seg.appendChild(b);
     });
     v.appendChild(seg);
+    if (alimTab === 'reel') {
+      v.appendChild(ncard({ pal: 6, href: '../reel/', label: '숏츠 만들기', art: '🎬', em: '사진 몇 장이면', title: '숏츠 만들기', desc: '15초 숏츠를 만들어요. 나레이션 대본과 자막까지 넣어 드려요.', icon: '🎬', name: '숏츠 만들기', sub: '유튜브 숏츠 · 릴스 · 틱톡', btn: '숏츠 만들러 가기' }));
+      return;
+    }
     if (alimTab === 'blog') {
       v.appendChild(ncard({ pal: 6, href: '../survey/', label: '블로그 쓰기', photo: '../img/library-blog.jpg', em: '상호와 키워드만 넣으면', title: '블로그 쓰기', desc: '업종 인기 블로그를 참고해 글 여러 편을 써 드려요. 마음에 드는 글을 고르세요.', icon: '✍️', name: '블로그 쓰기', sub: '네이버 · 구글 블로그', btn: '글 쓰러 가기' }));
       v.appendChild(promoLink());

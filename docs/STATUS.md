@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-12-04 (지금 sava.kr 버전 2026.12.04-617 · sw sava-v575)
+마지막 갱신: 2026-12-05 (지금 sava.kr 버전 2026.12.05-618 · sw sava-v576)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,6 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
+- 🎬 618(12-05 대표님 ㅇㅋ): ① 싸바카드 첫 화면(make/) 머리 아래 큰 단추 셋 [💌 카드 만들기(아래 1. 용도 고르기로 내려감)][✍️ 블로그 쓰기 → /survey/][🎬 숏츠 자동생성 → /reel/] — 용도 고른 뒤·템플릿 편집·완성 화면에선 숨김(.mk-3). 아래 작은 '카드 말고 블로그 글…' 줄은 그대로 둠(뺄지 여쭘) ② 숏츠(reel/) '📝 15초 나레이션' 칸: [📝 15초 대본 만들기](functions/api/reel/script.js, 하이쿠, 가짜 손님 후기·없는 정보 금지, 기기 하루 30번) → 대본 고치기 → 영상 아래 자막(글자 수만큼 시간 나눔, 첫 장면 제목·사진 글은 자막 위로 올림) ③ 🎙️ 성우 목소리 칩(여 차분 nara·여 밝게 nyejin·남 차분 nminsang·남 밝게 njinho) — functions/api/reel/tts.js 네이버 클로바 보이스, Cloudflare CLOVA_ID·CLOVA_SECRET 넣으면 켜짐(없으면 '준비 중' 안내, 칩 안 눌림). 목소리 있으면 음악 0.32로 줄이고 목소리 끝까지 마지막 장면 늘림, 영상 파일에 같이 녹음. 헤드리스(390·360): 단추 셋·내려가기·모임 고르면 숨김, 대본·자막·목소리(시험 소리)·녹화 완료, 어디야·블로그 오류 없음. 폰 확인·클로바 보이스 신청 남음
 - 💬 616(12-04 대표님 '받는 사람 입장 점검하고 실행'): 어디야 받는 화면(eodiya) — ① 이름 안 적어도 답 단추 누르면 바로 카톡(이름 칸 '(안 써도 돼요)', 이름 있으면 '이름: 말') ② 여기야·여기서 만나 답 앞에 [👌 알았어!][⏳ 기다릴게][🏃 내가 갈게][🙏 지금은 못 가] (가는 중은 🚶) ③ 놀자에 [👌 알았어!][⏳ 기다릴게] ④ 답장 받은 화면 말 누르면 바로 보내기(+기다릴게, 보낸 뒤 글칸 비움) ⑤ 번호 받은 화면 [💬 고마워! 저장했어] ⑥ 여기야·놀자 큰 제목 아래 [💬 답장하기 ↓] — 대표님 폰 확인 대기
 - 🧰 617(12-04 대표님 '12-03 ㅇㅋ' → ①~⑦ 올림): 템플릿 편집 중 ① 아래 띠 한 줄 [📷 사진][🔍 크기][🙋 참석자(영업장은 🔠 글씨)][↩ 되돌리기][✅ 완성] — 필수/완성 띠(#bar)·이전/홈 띠(.sava-dock) 숨김(body.tpl-mode.pe-on), 마지막 단추가 곧 완성(고치는 중엔 👀 미리보기) ② 폰(<860px)에선 미리보기 틀을 카드 길이만큼(make pvFit: body.pv-tall, --pvH) — 카드 안 따로 넘김 없음, 틀 안 큰 글쓰기 창·시트는 지금 보이는 자리(--pvt·--pvh, card.js placeBig은 pv-tall-in이면 화면 안 움직임), 카드 100vh 바닥은 틀 안에서만 0 ③ '✓ 끝'·'✓ 수정 끝'·'✓ 다 고쳤어요' → '✓ 됐어요' ④ 미리보기 아래 [카톡으로 보내기][링크 복사][새 창에서 열어보기]는 완성(openDone, body.made) 뒤에만 ⑤ '필수 1/3' → '남은 칸: 모임 연 분 이름 · 전화' ⑥ 편집 중 가A·⚙️ 숨김 ⑦ 아무것도 안 골랐으면 배우 카드 예시(mkFun)·응원 띠(mkCheer) 안 보임. 헤드리스(390·360): 모임 템플릿 큰 창 고치기·↩·완성→모임 연 분 시트→미리보기→수정하기→완성 화면, 영업장·인사 템플릿 틀 길이, 받는 카드 /c/ 열림·카톡으로 전달하기 단추, 어디야 열림 — 오류 없음. 폰 확인 남음
 - ❓ 12-03 여쭘 남음: ⑧ '어디에 쓸까요'(11-20 올릴 곳 먼저)를 뒤로 돌려 [모임 공지]·[영업장]이 첫 화면에 보이게? ⑨ 모임 연 분 전화번호 필수→선택?
@@ -141,11 +142,11 @@
 - Cloudflare 프로젝트 ssaka-app → 설정 → 변수 및 비밀 (넣은 뒤 다시 배포). 키 입력은 대표님, 진행 안내는 Claude
 - ✅ 네이버 키(12-01 19:12): 네이버 클라우드 가입 성공 → NAVER API HUB 이용 신청 → Application 'sava'(지역·뉴스·블로그 검색, 하루 25,000회) → Cloudflare NAVER_ID·NAVER_SECRET 넣고 다시 배포. 확인: /api/place 압구정 순천만·족집게어학원 from naver, /api/letter?check=1 '키 있음 — 네이버 기사 먼저'. 인증 정보는 네이버 클라우드 콘솔 → Application Services → NAVER API HUB → Application → sava → [인증 정보]
 - 있음: ADMIN_KEY, ANTHROPIC_API_KEY, BLOG_AI_KEY, COUPON_PIN, DATA_API_KEY, NAVER_ID·NAVER_SECRET, SAVA_ADMIN_UID=1
-- 없음: YOUTUBE_API_KEY, KOBIS_KEY, KAMIS_KEY·KAMIS_ID, TOUR_API_KEY·BIZINFO_API_KEY, KAKAO_REST_KEY, PHONE_KEY·KAKAO_ADMIN_KEY
+- 없음: CLOVA_ID·CLOVA_SECRET(숏츠 성우 목소리, 618), YOUTUBE_API_KEY, KOBIS_KEY, KAMIS_KEY·KAMIS_ID, TOUR_API_KEY·BIZINFO_API_KEY, KAKAO_REST_KEY, PHONE_KEY·KAKAO_ADMIN_KEY
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.04-617 · sw sava-v575 · js/render.js v=112 · demo/js/card.js v=120 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.05-618 · sw sava-v576 · js/render.js v=112 · demo/js/card.js v=120 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

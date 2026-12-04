@@ -499,6 +499,16 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .mwrite { display: inline-flex; align-items: center; gap: 4px; margin-top: 10px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #E7EFFB; color: #1B3F7A; font-size: 15px; text-decoration: none; font-weight: 700; }
   .mwrite b { font-weight: 900; }
+  .mk-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: -6px 0 14px; }
+  .m3 { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-height: 104px; padding: 12px 4px 10px; border: 2px solid #EFE0D6; border-radius: 20px; background: linear-gradient(180deg, #FFFFFF 0%, #FFF7F2 100%); color: #1A1A1A; font-family: inherit; text-decoration: none; text-align: center; cursor: pointer; box-shadow: 0 8px 18px -14px rgba(90,30,20,.6); }
+  .m3 span { font-size: 30px; line-height: 1.1; }
+  .m3 b { font-size: 16px; font-weight: 900; letter-spacing: -.03em; line-height: 1.25; word-break: keep-all; }
+  .m3 small { font-size: 13px; font-weight: 700; color: #6B5A52; line-height: 1.3; word-break: keep-all; }
+  .m3-card { border-color: #B3132B; background: linear-gradient(180deg, #FFF1F3 0%, #FCE3E7 100%); }
+  .m3-card b { color: #B3132B; }
+  .m3-blog { background: linear-gradient(180deg, #F3F7FD 0%, #E3ECFA 100%); border-color: #C9D8F0; }
+  .m3-reel { background: linear-gradient(180deg, #FFFBEA 0%, #FDF0C4 100%); border-color: #EBD9A0; }
+  .mk-s2 .mk-3, .mk-s3 .mk-3, body.tpl-mode .mk-3, body.made .mk-3 { display: none; }
   #mWrite { margin: 12px 0 0; background: none; color: #555; padding: 0 4px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
   .mk-s2 #mWrite, .mk-s3 #mWrite { display: none; }
   #tidyBox:not([hidden]) { display: flex; }
@@ -870,6 +880,12 @@
       <ol class="mk-flow"><li><b>1</b>용도</li><li><b>2</b>디자인 보며 쓰기</li><li><b>3</b>완성</li></ol>
       <img class="mk-dance" src="../img/cherry-dance-anim.svg" alt="">
     </section>
+    <!-- 12-05 대표님: 싸바카드 첫 화면 큰 단추 셋 — 카드 만들기 · 블로그 쓰기 · 숏츠 자동생성 -->
+    <nav class="mk-3" id="mk3" aria-label="무엇을 만들까요">
+      <button type="button" class="m3 m3-card" id="m3Card"><span>💌</span><b>카드 만들기</b><small>모임 공지·영업장</small></button>
+      <a class="m3 m3-blog" href="../survey/"><span>✍️</span><b>블로그 쓰기</b><small>AI가 글을 써요</small></a>
+      <a class="m3 m3-reel" href="../reel/"><span>🎬</span><b>숏츠 자동생성</b><small>사진·자막·목소리</small></a>
+    </nav>
     <div id="appInst"></div><style>#appInst:empty{display:none}#appInst .si-chip{margin:12px 0;border-color:#F2C2CA;background:#FFFCF8}</style>
   </header>
 
@@ -4278,6 +4294,7 @@
   }
   ['packHead', 'packLine'].forEach(function (id) { $(id).addEventListener('input', function () { clearTimeout(packT); packT = setTimeout(function () { var cc = current(); if (cc) makePack(cc); }, 500); }); });
   // 🎬 릴스 영상: 카드 내용(상호·소개·메뉴·전화·주소·사진)을 그대로 넘겨 /reel 에서 세로 영상으로
+  $('m3Card').addEventListener('click', function () { var d = $('d1step'); if (d) d.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); // 12-05: 아래 고르기로
   $('reel2').addEventListener('click', function () {
     var c = current(); if (!c) return; var k = c.card || {}, ct = k.contact || {};
     var imgs = [k.image].concat(k.gallery || []).filter(function (u, i, a) { return u && /^(https?:\/\/|\/)/.test(u) && a.indexOf(u) === i; }).slice(0, 10);

@@ -48,6 +48,14 @@
     .ai-box { background: linear-gradient(135deg, #FFF6D6, #fff); box-shadow: inset 0 0 0 2px #FFD400; }
     .ai-box .st { margin-top: 8px; font-size: 15px; font-weight: 800; color: #6a4a00; }
     .ex { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: #FBE9EC; color: #8E0A1C; font-size: 14.5px; font-weight: 700; line-height: 1.5; }
+    .sendrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+    .sbtn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 92px; border: 0; border-radius: 18px; font: 900 17px var(--font); letter-spacing: -0.03em; cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,.16); }
+    .sbtn i { font-style: normal; font-size: 30px; }
+    .sbtn.kk { background: #FEE500; color: #3A1D1D; }
+    .sbtn.ph { background: linear-gradient(155deg, #F0526A, #B3132B 55%, #7E0C1E); color: #fff; }
+    .sbtn:active { transform: scale(.97); }
+    .hint { margin: 10px 0 0; padding: 10px 12px; border-radius: 14px; background: #FFF6D6; color: #5a3d00; font-size: 15px; font-weight: 800; line-height: 1.5; text-align: center; word-break: keep-all; }
+    .dl-sm { color: var(--ink-2); font-size: 14px; font-weight: 700; text-decoration: underline; }
     .done video { display: block; width: min(100%, 300px); margin: 10px auto 0; border-radius: 18px; background: #000; aspect-ratio: 9 / 16; }
   </style>
 </head>
@@ -67,10 +75,13 @@
   <div class="box done" id="done" hidden>
     <h2 style="margin-top:4px">🎉 영상이 완성됐어요!</h2>
     <video id="out" controls playsinline></video>
-    <div class="row">
-      <button type="button" class="btn" id="save">📥 저장·공유하기</button>
-      <a class="btn ghost" id="dl" download="sava-reels.mp4">파일로 받기</a>
+    <!-- 12-05 대표님: 완성 화면에 [카톡으로 보내기][내 사진첩에 저장] 두 단추 -->
+    <div class="sendrow">
+      <button type="button" class="sbtn kk" id="toKakao"><i aria-hidden="true">💬</i>카톡으로 보내기</button>
+      <button type="button" class="sbtn ph" id="toPhotos"><i aria-hidden="true">📷</i>내 사진첩에 저장</button>
     </div>
+    <p class="hint" id="sendHint" hidden></p>
+    <p style="text-align:center;margin:8px 0 0"><a class="dl-sm" id="dl" download="sava-reels.mp4">파일로 받기</a></p>
     <p class="note">인스타그램 → ＋ → 릴스, 유튜브 → ＋ → Shorts에서 방금 저장한 영상을 고르면 돼요.</p>
   </div>
 
@@ -544,14 +555,26 @@
     var name = ($('title').value || 'sava').replace(/[\\/:*?"<>|\s]+/g, '_') + '_릴스.' + (mp4 ? 'mp4' : 'webm');
     outFile = new File([blob], name, { type: blob.type });
     var u = URL.createObjectURL(blob); $('out').src = u; $('dl').href = u; $('dl').download = name;
-    $('done').hidden = false; $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    hint(''); $('done').hidden = false; $('done').scrollIntoView({ behavior: 'smooth', block: 'start' });
     try { if (window.SavaCherry) SavaCherry.rain({ text: '🎬 릴스 영상 완성!' }); } catch (e) {}
     drawStill();
   }
-  $('save').addEventListener('click', function () {
+  // 12-05: 영상 파일은 카톡 링크(말풍선)로는 못 보내서, 폰의 공유 창으로 카카오톡·사진첩에 바로 넘김
+  var IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  function hint(t) { var h = $('sendHint'); h.textContent = t; h.hidden = !t; }
+  function canFiles() { try { return !!(outFile && navigator.canShare && navigator.canShare({ files: [outFile] })); } catch (e) { return false; } }
+  function shareFile() { return navigator.share({ files: [outFile], title: $('title').value || '싸바 숏츠' }).catch(function () {}); }
+  $('toKakao').addEventListener('click', function () {
     if (!outFile) return;
-    if (navigator.canShare && navigator.canShare({ files: [outFile] })) navigator.share({ files: [outFile], title: $('title').value || '싸바 릴스' }).catch(function () {});
-    else $('dl').click();
+    if (canFiles()) { hint('👇 뜨는 창에서 노란 [카카오톡]을 고르고, 보낼 대화방을 누르세요'); shareFile(); return; }
+    hint('이 화면에선 카톡으로 바로 못 넘겨요. 영상을 받아 둘게요 → 카톡 대화방 ＋ → 앨범에서 이 영상을 골라 보내 주세요');
+    $('dl').click();
+  });
+  $('toPhotos').addEventListener('click', function () {
+    if (!outFile) return;
+    if (IOS && canFiles()) { hint('👇 뜨는 창에서 [비디오 저장]을 누르면 사진첩에 들어가요'); shareFile(); return; }
+    hint('📥 영상을 받았어요. 갤러리(사진첩)나 \'다운로드\' 폴더에서 찾을 수 있어요');
+    $('dl').click();
   });
 
   // ---------- 🤖 클링으로 사진 움직이기 ----------

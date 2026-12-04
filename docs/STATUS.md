@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 작업이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다.
 > 지난 작업 기록(번호별 원인·고침·헤드리스 결과)은 docs/STATUS-기록.md 와 git 커밋에 있음 — 필요할 때만 검색해서 봄.
 
-마지막 갱신: 2026-12-05 (지금 sava.kr 버전 2026.12.05-621 · sw sava-v579)
+마지막 갱신: 2026-12-05 (지금 sava.kr 버전 2026.12.05-622 · sw sava-v580)
 
 ## 🤝 대표님과의 약속 (모든 방에서 맨 먼저 지킬 것)
 1. 대표님이 ㅇㅋ 한 것만 실행. 내 판단으로 더 고치거나 미리 손대지 않음
@@ -18,6 +18,7 @@
 - 예시·안내 글에 대표님 실명 절대 쓰지 않음. 실제 가게 예시: 압구정 순천만·족집게어학원·비온비 성수점, 모임 예시: 싸바중고 동창회 / 재경싸바중·고 동문산악회 (12-01 대표님: 예시에 '순천중고' 쓰지 않음, 605), 나머지는 "싸바"
 
 ## ⏳ 대표님 답 기다리는 것
+- 📤 622(12-05 대표님): 숏츠(reel/) 완성 화면 [📥 저장·공유하기] 대신 큰 단추 둘 [💬 카톡으로 보내기](노랑) [📷 내 사진첩에 저장](체리) — 영상 파일은 카톡 말풍선 링크로 못 보내서 폰 공유 창(navigator.share files)으로 넘김: 카톡은 '[카카오톡]을 고르세요', 아이폰 사진첩은 '[비디오 저장]을 누르세요' 안내 줄(#sendHint). 공유 창이 안 되는 곳(카톡 안 브라우저·안드로이드 사진첩)은 파일 받기 + 안내. '파일로 받기'는 아래 작은 밑줄. 헤드리스: 사진 2장 녹화 완료·두 단추 받기·안내 확인. 폰 확인 남음
 - 👑 621(12-05 대표님 '싸바알림처럼 키워줘'): 싸바비앙(savabien/) 탭 셋을 색이 다른 큰 단추(높이 110, 아이콘 동그라미+흰 글씨)로 — 👑 명인 작품=체리 · 🌍 세계 명품=라파예트 금빛 · 🇰🇷 한국 브랜드=오방 청. 고른 단추는 금테·살짝 뜸·아래 금빛 ▼, 안 고른 건 조금 옅게(.82). 탭 바꾸기 그대로. 폰 확인 남음
 - 🎙️ 숏츠 나레이션 목소리: 코드 준비 끝, 대표님이 클로바 보이스 키(CLOVA_ID·CLOVA_SECRET) 넣으면 켜짐 — 안내 드림(12-05), 넣으시면 네 목소리 확인
 - 🎨 620(12-05 대표님 '모두 실행'): 싸바알림(app/ #alim) — 맨 위 진한 체리 띠(.al-hero, '무엇이든 1분이면 완성!') 안에 큰 단추 셋 💌 카드 만들기(체리, 지금 화면=금테)·✍️ 블로그 쓰기(도서관 사진 → 바로 /survey/)·🎬 숏츠 만들기(남색 → 바로 /reel/) — 한 단계(안내 칸) 뺌, 찾기 칸은 띠 안. 칸 제목 19px 굵게+금빛 줄, 이어서 만들기 사진 크게(132×176, 제목 사진 위), 무엇을 만들까요 흰 판 그림자·아이콘 58. 모두 #v-alim 안에서만. 홈 싸바카드 칸 미색(레몬 안개) → 앤틱 골드(#A8783A~#C29455~#8A6230, 글씨 진한 갈색). 예전 탭(.al-seg) CSS·blog 칸 코드는 남김(#blog 길). 폰 확인 남음
@@ -149,7 +150,7 @@
 - 설정의 관리자 칸은 SAVA_ADMIN_UID와 대표님 회원번호가 같아야 보임
 
 ## 6. 코드 지도 (올릴 때 버전 올리기)
-- 지금: 버전 2026.12.05-621 · sw sava-v579 · js/render.js v=112 · demo/js/card.js v=120 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
+- 지금: 버전 2026.12.05-622 · sw sava-v580 · js/render.js v=112 · demo/js/card.js v=120 · js/share.js v=21(make·c·demo) · css/sk.css v=125 · css/sk-tpl.css v=9 · css/sk-tpl.css v=8 · js/designs.js v=103 · js/roster.js v=25 (아래 옛 숫자보다 이것 먼저) · · js/export.js v=97 · js/notice.js v=10 · js/render.js v=109 · demo/js/card.js v=113 · css/sk-tpl.css v=2 · css/sk.css v=117 · css/sk-world.css v=14 · js/roster.js v=21 · js/dues.js v=4 · js/designs.js v=100 · js/indfind.js v=3 · js/voice.js v11
 - make/index.html: meetOrder()(모임 공지 질문지, body.meet-q) · sqOrder()(영업장 카톡 질문지, body.shop-kq) · shopQ()/SQ_DEST(올릴 곳별 질문) · pickNew()/startUse()/clearForNew()(새로 만들기) · SavaPreviewEdit(미리보기 고치기·빼기)
 - 예전 업종(club·alumni·party·event)은 legacy — 고르기에선 빠지고, 이미 보낸 카드가 열리도록 코드는 남겨 둠(지우지 말 것)
 - 업종 색은 app/index.html .ibox.g-… 와 make/index.html .ind-box.g-… 둘 다 같은 값으로

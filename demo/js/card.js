@@ -378,6 +378,13 @@
               return b;
             };
             hb = headBottom();
+            // 617 12-03 ②: 틀이 카드 길이만큼이면(만들기 pv-tall) 화면을 움직이지 않고 지금 보이는 자리에 창을 띄움 (--pvt·--pvh는 만들기가 넣어 줌)
+            if (document.documentElement.classList.contains('pv-tall-in')) {
+              if (P.pvVis) P.pvVis();
+              var vt = Math.max(fe.getBoundingClientRect().top, 0);
+              wrap.style.paddingTop = (10 + Math.max(0, hb + 8 - vt)) + 'px';
+              return;
+            }
             var top = fe.getBoundingClientRect().top;
             if (Math.abs(top - (hb + 8)) > 2) P.scrollBy(0, top - (hb + 8));
             var t2 = fe.getBoundingClientRect().top, pad = Math.max(0, (headBottom() + 8) - t2);
@@ -403,7 +410,7 @@
           if (o.ex) { ta.value = ''; ta.placeholder = '예시) ' + o.value; } else ta.value = o.value;
           var tip = el2('div', 'sk-big-tip'); tip.textContent = o.ex ? '예시 글이에요. 그대로 쓰시면 내 글로 바뀌어요.' : (o.multi ? '줄을 바꾸려면 엔터 · 다 쓰면 아래 ✓' : '다 쓰면 아래 ✓ (비우면 그 줄을 빼요)');
           var bts = el2('div', 'sk-big-bts');
-          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 다 고쳤어요' });
+          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 됐어요' });
           bts.appendChild(no); bts.appendChild(ok);
           box.appendChild(hd); box.appendChild(ta); box.appendChild(tip); box.appendChild(bts); wrap.appendChild(box);
           var fit = function () { ta.style.height = 'auto'; ta.style.height = Math.max(ta.scrollHeight + 4, o.multi ? 140 : 96) + 'px'; };
@@ -439,7 +446,7 @@
           });
           var tip = el2('div', 'sk-big-tip'); tip.textContent = '흐린 글은 예시예요 · 엔터 = 다음 칸 · 비우면 그 줄을 빼요'; box.appendChild(tip);
           var bts = el2('div', 'sk-big-bts');
-          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 다 고쳤어요' });
+          var no = h('button', { type: 'button', class: 'sk-big-no', text: '취소' }), ok = h('button', { type: 'button', class: 'sk-big-ok', text: '✓ 됐어요' });
           bts.appendChild(no); bts.appendChild(ok); box.appendChild(bts); wrap.appendChild(box);
           var shut = function () { wrap.remove(); };
           var finish = function () {

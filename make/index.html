@@ -833,6 +833,24 @@
   body.tpl-mode .tpl-hint { display: block; }
   body.dest-sns.tpl-mode .preview .phone { display: block !important; } /* 609: SNS 사진용 템플릿 — 카드에 바로 쓰고, 아래에 올릴 사진 */
   body.tpl-mode .preview .pv-up, body.tpl-mode #pvPreGo, body.tpl-mode #exFillBox { display: none !important; }
+  /* 617 대표님 12-03 만들기 점검 ①~⑦ */
+  body:not(.made) .preview > .done { display: none !important; } /* ④ 완성 전엔 보내기·새 창 단추 없음 */
+  body.pe-on .sava-lang, body.pe-on .sava-set { display: none !important; } /* ⑥ 편집 중 가A·⚙️가 안내 줄·큰 창 ＋를 가리지 않게 */
+  body.tpl-mode.pe-on #bar, body.tpl-mode.pe-on .sava-dock, body.tpl-mode.pe-on .sava-dock-sp { display: none !important; } /* ① 띠 한 줄 */
+  body.tpl-mode.pe-on { padding-bottom: calc(88px + env(safe-area-inset-bottom)) !important; }
+  body.tpl-mode .pe-bar { bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; gap: 5px; padding: 5px; }
+  body.tpl-mode .pe-bar[hidden] { display: none; }
+  body.tpl-mode .pe-bar button { flex: 1 1 0; padding: 12px 2px; font-size: 14.5px; letter-spacing: -.03em; text-overflow: clip; }
+  body.tpl-mode .pe-bar button[hidden] { display: none; }
+  body.tpl-mode .pe-bar .pe-undo { flex: 0 0 40px; font-size: 20px; }
+  .pe-bar .pe-undo:disabled { opacity: .45; }
+  body.tpl-mode .pe-bar button.done { flex: 1.25 1 0; background: #8E0A1C; font-size: 16px; }
+  .pe-bar button.done { margin-top: 0; display: block; } /* 예전부터 .done(보내기 칸) 여백이 붙어 한 칸 아래로 처지던 것 */
+  .pe-bar button.done.ready { animation: pop .35s ease; }
+  .prog b { overflow: hidden; text-overflow: ellipsis; }
+  /* ② 카드 길이만큼 틀 — 화면 하나로만 넘김 (make pvFit) */
+  body.pv-tall .preview .phone { height: auto; max-height: none; }
+  body.pv-tall .preview .phone iframe { height: var(--pvH, 620px); }
 </style>
 <script src="/js/launch.js?v=3"></script>
 </head>
@@ -1333,7 +1351,8 @@
   <button type="button" data-pe="fs">🔠 글씨</button>
   <button type="button" data-pe="pre" id="pePreBtn">🙋 참석자</button>
   <button type="button" id="peUnhide" hidden>↺ 되살리기</button>
-  <button type="button" class="done" id="peDone">✓ 끝</button>
+  <button type="button" class="pe-undo" id="peUndo" disabled aria-label="방금 고친 것 되돌리기">↩</button><!-- 617 12-03 ①: 띠 한 줄 — 되돌리기는 작은 ↩ -->
+  <button type="button" class="done" id="peDone">✓ 됐어요</button>
 </div>
 <div class="pe-sheet" id="peSheet" hidden><div class="pe-h"><b id="peSheetT"></b><button type="button" id="peSheetOk">✓ 됐어요</button></div><div id="peSheetBody"></div></div>
 <div class="bar" id="bar">
@@ -2743,6 +2762,54 @@
     }, 300);
   }
 
+  // ---------- 617 대표님 12-03 ②: 템플릿 편집 중엔 미리보기 틀을 카드 길이만큼 (카드가 틀 안에서 따로 넘어가지 않게) ----------
+  (function () {
+    var fr = $('frame'), last = 0, ro = null;
+    var CSS = 'html.pv-tall-in,html.pv-tall-in body{overflow:hidden!important}' +
+      'html.pv-tall-in body,html.pv-tall-in body>*,html.pv-tall-in .sk{min-height:0!important}' + // 100vh 바닥이 틀 길이를 붙잡지 않게
+      'html.pv-tall-in .sk-big,html.pv-tall-in .sk-sheet,html.pv-tall-in .sk-snssheet,html.pv-tall-in .sk-al-view,html.pv-tall-in .sk-al-sheet,html.pv-tall-in .sk-viewer{top:var(--pvt,0px)!important;bottom:auto!important;height:var(--pvh,100vh)!important}' +
+      'html.pv-tall-in .sk-big-ta{max-height:calc(var(--pvh,100vh)*.36)!important}' +
+      'html.pv-tall-in .sk-sheet-box,html.pv-tall-in .sk-snssheet .box{max-height:calc(var(--pvh,100vh)*.92)!important}' +
+      'html.pv-tall-in .sk-viewer img,html.pv-tall-in .sk-al-view img{max-height:calc(var(--pvh,100vh)*.86)!important}';
+    function tall() { return innerWidth < 860 && document.body.classList.contains('tpl-mode') && !destSns() && !$('frame').closest('[hidden]'); } // 폰만 (넓은 화면은 옆에 붙은 미리보기 그대로)
+    function doc() { try { return fr.contentDocument; } catch (e) { return null; } }
+    function cardH(d) {
+      var w = d.defaultView, b = d.body, m = 0; if (!b || !w) return 0;
+      Array.prototype.forEach.call(b.children, function (e) {
+        var cs = w.getComputedStyle(e); if (cs.position === 'fixed' || cs.position === 'absolute' || cs.display === 'none') return;
+        var r = e.getBoundingClientRect(); if (r.height) m = Math.max(m, r.bottom + w.scrollY + (parseFloat(cs.marginBottom) || 0));
+      });
+      return Math.ceil(m + (parseFloat(w.getComputedStyle(b).paddingBottom) || 0));
+    }
+    function vis() { // 큰 글쓰기 창·시트가 지금 화면에 보이는 자리에 뜨게
+      var d = doc(); if (!d || !d.documentElement || !document.body.classList.contains('pv-tall')) return;
+      var r = fr.getBoundingClientRect(), H = innerHeight, pb = $('peBar'), bb = pb && !pb.hidden ? pb.getBoundingClientRect().top - 6 : H;
+      var top = Math.max(r.top, 0), bot = Math.min(r.bottom, bb, H);
+      d.documentElement.style.setProperty('--pvt', Math.max(0, top - r.top) + 'px');
+      d.documentElement.style.setProperty('--pvh', Math.max(260, bot - top) + 'px');
+    }
+    function fit() {
+      var on = tall(), d = doc();
+      document.body.classList.toggle('pv-tall', on);
+      if (d && d.documentElement) {
+        d.documentElement.classList.toggle('pv-tall-in', on);
+        if (on && !d.getElementById('pvTallCss')) { var st = d.createElement('style'); st.id = 'pvTallCss'; st.textContent = CSS; (d.head || d.documentElement).appendChild(st); }
+      }
+      if (!on || !d || !d.body) return;
+      var h = cardH(d);
+      if (h > 200 && Math.abs(h - last) > 1) { last = h; document.body.style.setProperty('--pvH', h + 'px'); }
+      vis();
+    }
+    fr.addEventListener('load', function () {
+      try { if (ro) ro.disconnect(); var d = doc(), W = d && d.defaultView; if (W && W.ResizeObserver) { ro = new W.ResizeObserver(fit); Array.prototype.forEach.call(d.body.children, function (e) { ro.observe(e); }); } } catch (e) {}
+      fit(); [150, 500, 1200, 2500].forEach(function (t) { setTimeout(fit, t); });
+    });
+    addEventListener('scroll', vis, { passive: true });
+    addEventListener('resize', fit);
+    try { new MutationObserver(fit).observe(document.body, { attributes: true, attributeFilter: ['class'] }); } catch (e) {}
+    window.pvVis = vis;
+  })();
+
   // ---------- 이전으로 (실수했을 때 한 단계씩 되돌리기) ----------
   var HIST = [], restoring = false;
   function snap() { var d = { industry: industry, design: design }; FIELDS.forEach(function (f) { if ($(f)) d[f] = $(f).value; }); return JSON.stringify(d); }
@@ -2781,7 +2848,9 @@
   function missingFields() { REQUIRED = type === 'greet' ? ['title', 'name'] : REQUIRED_ALL; return REQUIRED.filter(function (f) { return !v(f); }); }
   function refreshProgress() {
     var miss = missingFields(), done = REQUIRED.length - miss.length;
-    $('progText').textContent = miss.length ? '필수 ' + done + '/' + REQUIRED.length + ' 채움' : '준비 완료!';
+    // 617 12-03 ⑤: '필수 1/3' 대신 남은 칸 이름
+    var RQN = { title: industry === 'meet' ? '모임 이름' : type === 'shop' ? '영업장 이름' : '제목', name: industry === 'meet' ? '모임 연 분 이름' : '보내는 사람 이름', phone: '전화' };
+    $('progText').textContent = miss.length ? '남은 칸: ' + miss.map(function (f) { return RQN[f] || f; }).join(' · ') : '준비 완료!';
     $('progFill').style.width = (done / REQUIRED.length * 100) + '%';
     var btn = $('finish'), was = btn.classList.contains('ready');
     btn.classList.toggle('ready', !miss.length);
@@ -2819,7 +2888,7 @@
     var w = inApp ? null : window.open('about:blank', '_blank');
     ensureShort(c).then(function (u) { u = u || c.url; if (w) w.location.href = u; else location.href = u; });
   });
-  function openDone() { try { if (window.SavaCherry) SavaCherry.rain({ text: '🎉 카드 만들기 성공!' }); } catch (e) {} try { var c0 = current(); if (c0) shareImage(c0.card); } catch (e) {} 
+  function openDone() { document.body.classList.add('made'); /* 617 12-03 ④: 보내기 단추는 완성 뒤에만 */ try { if (window.SavaCherry) SavaCherry.rain({ text: '🎉 카드 만들기 성공!' }); } catch (e) {} try { var c0 = current(); if (c0) shareImage(c0.card); } catch (e) {} 
     var c = current(); if (!c) return;
     ensureShort(c).then(function (u) { $('open2').href = u; });
     // 비공개 명단: 주최자에게 따로 보낼 '명단 보기' 링크 (명단을 비공개로 잠금)
@@ -3203,6 +3272,7 @@
   function setFixing(on) {
     fixing = on;
     $('finish').textContent = on ? '👀 고친 것 미리보기' : '✅ 완성';
+    try { peSync(); } catch (e) {}
   }
   // 11-26 대표님: 미리보기·완성 화면의 [✏️ 수정하기] → 카드 미리보기에서 글자·사진을 바로 눌러 고치기
   function fixNow() {
@@ -3212,7 +3282,7 @@
     if (destSns()) { var h = document.querySelector('#form .sec-h[data-sec="basic"]'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('입력 칸에서 고치면 사진에 바로 들어가요. 다 고치면 [👀 고친 것 미리보기]'); return; }
     editMode(true);
     document.querySelector('.preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    toast('카드에서 고칠 글자·사진을 바로 누르세요. 다 고치면 [✓ 수정 끝]');
+    toast(document.body.classList.contains('tpl-mode') ? '카드에서 고칠 글자·사진을 바로 누르세요. 다 고치면 [👀 미리보기]' : '카드에서 고칠 글자·사진을 바로 누르세요. 다 고치면 [✓ 됐어요]');
   }
   $('pvFix').addEventListener('click', fixNow);
   $('doneFix').addEventListener('click', fixNow);
@@ -3221,7 +3291,7 @@
   // ---------- ✏️ 수정하기: 미리보기 카드에서 바로 고치는 모드 ----------
   function editMode(on) {
     $('goEdit').classList.toggle('on', on);
-    $('goEdit').textContent = on ? '✓ 수정 끝' : '✏️ 수정';
+    $('goEdit').textContent = on ? '✓ 됐어요' : '✏️ 수정'; // 617 ③
     peBarShow(on);
     try { var w = $('frame').contentWindow; if (w && w.SavaPreviewMode) w.SavaPreviewMode(on); } catch (e) {}
   }
@@ -3264,6 +3334,8 @@
   function peBarShow(on) {
     if (!on) peClose();
     $('peBar').hidden = !on || !!destSns();
+    document.body.classList.toggle('pe-on', !$('peBar').hidden); // 617 ①·⑥: 편집 중엔 아래 띠 한 줄 · 가A·⚙️ 숨김
+    try { peSync(); } catch (e) {}
     var pre = PE_SRC.pre();
     $('peZoomBtn').hidden = !$('image').value;
     $('peUnhide').hidden = !v('hideList');
@@ -3343,7 +3415,16 @@
     peOpen('pre');
   });
   $('peSheetOk').addEventListener('click', function () { peClose(); keepPv = false; update(); toast('✏️ 고쳤어요'); });
-  $('peDone').addEventListener('click', function () { $('goEdit').click(); });
+  // 617 12-03 ①: 템플릿 편집 중엔 아래 띠가 한 줄 — 마지막 단추가 곧 ✅ 완성
+  $('peDone').addEventListener('click', function () { if (document.body.classList.contains('tpl-mode')) { $('finish').click(); return; } $('goEdit').click(); });
+  $('peUndo').addEventListener('click', function () { $('undo').click(); });
+  function peSync() {
+    var tm = document.body.classList.contains('tpl-mode');
+    $('peDone').textContent = tm ? (fixing ? '👀 미리보기' : '✅ 완성') : '✓ 됐어요';
+    $('peDone').classList.toggle('ready', tm && $('finish').classList.contains('ready'));
+    $('peUndo').hidden = !tm; $('peUndo').disabled = $('undo').disabled;
+  }
+  try { new MutationObserver(peSync).observe($('undo'), { attributes: true, attributeFilter: ['disabled'] }); new MutationObserver(peSync).observe($('finish'), { attributes: true, childList: true, attributeFilter: ['class'] }); } catch (e) {}
   // 제목·한 줄 소개 칸: 줄바꿈 넣으면 칸 높이가 따라 늘어남
   ['title', 'subtitle'].forEach(function (id) { var t = $(id), fit = function () { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; }; t.addEventListener('input', fit); setTimeout(fit, 300); });
   window.SavaEditOn = function () { return $('goEdit').classList.contains('on'); };
@@ -4858,6 +4939,8 @@
     var dt = v('title');
     try { var R1 = JSON.parse(localStorage.getItem(RESUME) || 'null'), rt = R1 && R1.d && resumeTitle(R1.d, R1.x); if (rt) { $('resumeBtn').hidden = false; $('resumeBtn').textContent = '✏️ 만들다 만 카드 이어 하기 — ' + rt; } } catch (e) {}
     if (!hadDraft) document.querySelectorAll('.inds button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    // 617 12-03 ⑦: 아무것도 안 골랐으면 업종 이야기(배우 카드 예시)·응원 띠를 안 보임 — 고르면 MkFun.show가 다시 보임
+    if (!hadDraft) { var mf0 = $('mkFun'), mc0 = $('mkCheer'); if (mf0) mf0.hidden = true; if (mc0) mc0.hidden = true; }
   } else if (qInd && !editCard && !jump && D.industry(qInd) && (!D.isOpen || D.isOpen(qInd))) {
     // 11-27: 바로가기(?ind=)로 들어와도 새 카드는 빈 칸에서 — 같은 종류를 쓰다 만 게 있으면 물어봄
     var qt = hadDraft && draftInd === qInd ? v('title') : '';

@@ -29,7 +29,7 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=2">
-  <link rel="stylesheet" href="../css/sk.css?v=125">
+  <link rel="stylesheet" href="../css/sk.css?v=126">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
   <link rel="stylesheet" href="../css/sk-tpl.css?v=12">
   <link rel="stylesheet" href="../css/cherry.css?v=2">
@@ -1520,16 +1520,16 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=107"></script>
+<script src="../js/designs.js?v=108"></script>
 <script src="../js/mkfun.js?v=2"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
-<script src="../js/render.js?v=114"></script>
+<script src="../js/render.js?v=115"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
-<script src="../js/share.js?v=22"></script>
+<script src="../js/share.js?v=23"></script>
 <script src="../js/export.js?v=98"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
@@ -2683,13 +2683,14 @@
       card.roster.pub = +$('rosterPub').value || 0;
       var capV = Math.max(0, Math.min(5000, parseInt($('rCap').value, 10) || 0)); if (capV) card.roster.cap = capV;
       var dlV = $('rDl').value ? new Date($('rDl').value).getTime() : 0; if (dlV > 0) card.roster.dl = dlV;
+      if (joinMode) { card.roster.j = 1; card.roster.pub = 0; card.roster.g = 0; card.roster.st = []; } // 12-09 가입 신청 카드: 늘 🔒 나만 보기
       if (card.roster.pub === 0) card.roster.priv = 1;
       var kk = 'sava-roster-key-' + rmap[rt];
       try { if (!localStorage.getItem(kk) && !isEmpty) { var ka = 'abcdefghjkmnpqrstuvwxyz23456789', kb = crypto.getRandomValues(new Uint8Array(20)), ks = ''; for (var ki = 0; ki < 20; ki++) ks += ka[kb[ki] % ka.length]; localStorage.setItem(kk, ks); } } catch (e) {}
       // 11-29 대표님(명단 붙였는데 카드엔 0명): 명단 칸이 어디에 있든(가려진 자리·고치기 창) 적힌 글을 그대로 읽고,
       //   명단 칸이 비었으면 맨 위 '공지 글 붙여넣기' 칸에 붙여만 두고 [채우기]를 안 누른 명단도 읽음
       var preRaw = preText0();
-      if (preRaw && window.SsakaNotice) card.roster.pre = SsakaNotice.preParse(preRaw).map(function (x) { return { n: x.n, g: x.g || undefined, s: x.s || undefined, p: x.p || undefined, fam: x.fam || undefined }; });
+      if (preRaw && window.SsakaNotice && !joinMode) card.roster.pre = SsakaNotice.preParse(preRaw).map(function (x) { return { n: x.n, g: x.g || undefined, s: x.s || undefined, p: x.p || undefined, fam: x.fam || undefined }; });
     }
     // 모임 회비 (11-23): card.dues = {amt, memo, acct, pay} — 입금 체크는 참석 명단 줄에 (미납 알림 없음)
     if (type === 'club' && $('duesOn').checked && (FORM.hide || []).indexOf('dues') < 0) {
@@ -3469,7 +3470,7 @@
       var u = r[0], im = r[1]; btn.disabled = false;
       if (!u) return;
       var o = { title: c.card.title, description: c.card.subtitle || '눌러서 카드를 열어보세요', url: u };
-      if (c.card.roster) o.buttonTitle = '🙋 참석하기'; // 604: 누르면 카드가 열림 (신청 창은 안 띄움)
+      if (c.card.roster) o.buttonTitle = c.card.roster.j ? '✍️ 가입 신청하기' : '🙋 참석하기'; // 604: 누르면 카드가 열림 (신청 창은 안 띄움)
       var ogU = /^https:/.test(c.card.og || '') ? c.card.og : (v('image') && OG.url && OG.key === ogKey() ? OG.url : '');
       if (im) { o.imageUrl = im.url; o.imageWidth = im.w; o.imageHeight = im.h; }
       else if (ogU) { o.imageUrl = ogU; o.imageWidth = 800; o.imageHeight = 800; }
@@ -3680,8 +3681,8 @@
       titleOnlyImg(ttCard()).then(function (u) { if (u && ttKey() === k) TT = { key: k, url: u }; });
     }, 1200);
   }
-  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') + '|' + v('title') + (rsvpOn() ? '|r' : '') : ''; }
-  function rsvpOn() { var r = $('rosterOn'); return !!(r && r.checked && type === 'club'); } // 604: 참석 받는 모임 카드
+  function ogKey() { var u = v('image'); return u ? u + '|' + [IP.z, Math.round(IP.x), Math.round(IP.y), IP.f ? 1 : 0].join(',') + '|' + v('title') + (rsvpOn() ? '|r' + (joinMode ? 'j' : '') : '') : ''; }
+  function rsvpOn() { var r = $('rosterOn'), on = !!(r && r.checked && type === 'club'); try { if (window.SsakaRsvpLabel) SsakaRsvpLabel(on && joinMode ? '✍️ 가입' : ''); } catch (e) {} return on; } // 604: 참석 받는 모임 카드 (12-09 가입 카드는 '✍️ 가입')
   // 11-29 대표님 A안: 카톡 말풍선 그림 아래쪽을 어둡게 번지게 하고 흰 큰 제목(두 줄까지)
   function titleBand(cx, X, W, B, title, fs, rsvp) {
     title = String(title || '').replace(/\s+/g, ' ').trim(); if (!title) return;
@@ -4545,6 +4546,7 @@
       set('stops', (c.roster.st || []).join('\n')); $('gisuOn').checked = !!c.roster.g;
       if (c.roster.pre && window.SsakaNotice && SsakaNotice.preText) set('pre', SsakaNotice.preText(c.roster.pre));
       setPub(c.roster.pub != null ? c.roster.pub : (c.roster.priv ? 0 : 2)); pubTouched = true;
+      joinMode = !!c.roster.j; if (joinMode) tplUseK = 'jn'; // 12-09 가입 신청 카드 고치기
       $('rCap').value = c.roster.cap || '';
       if (c.roster.dl) { var dl0 = new Date(c.roster.dl - new Date().getTimezoneOffset() * 6e4); $('rDl').value = dl0.toISOString().slice(0, 16); }
     }
@@ -4711,7 +4713,7 @@
     var ind = D.industry(id) || {};
     tplOff();
     if (ind.type === 'club' && dest !== 'kakao') setDest('kakao');
-    if (fresh) pubTouched = false;
+    if (fresh) { pubTouched = false; joinMode = false; }
     if (industry !== id || type !== ind.type) setIndustry(id, true); else applyIndustry(ind);
     if (fresh) { clearForNew(); applyIndustry(ind); }
     // 11-29 대표님: 모임 공지는 템플릿 6가지부터 (이어 쓰기는 템플릿 카드였으면 템플릿 편집 화면으로)
@@ -4739,6 +4741,17 @@
   // ---------- 11-29 대표님: 모임 공지 템플릿 6가지 (캔바처럼 고르면 그 카드가 바로 편집 화면) ----------
   var TPLX = null; // 아직 예시 그대로인지 보려고 넣어 둔 예시 값 { 칸: 값 }
   var tplKind = 'meet'; // 'meet' 모임 공지 · 'shop' 영업장 홍보카드
+  // 12-09 대표님(시학회): 📝 회원 모집·가입 용도로 템플릿을 고르면 가입 신청 카드 — 참석 받기 켬(🔒 나만 보기)·회비 입금 체크 켬, 받는 카드엔 [✍️ 가입 신청하기]
+  var joinMode = false;
+  function setJoin(on) {
+    on = !!on; if (on === joinMode) return; joinMode = on;
+    if (on) {
+      if (!$('rosterOn').checked) { $('rosterOn').checked = true; $('rosterOn').dispatchEvent(new Event('change', { bubbles: true })); }
+      if (!$('duesOn').checked) { $('duesOn').checked = true; $('duesOn').dispatchEvent(new Event('change', { bubbles: true })); }
+      $('gisuOn').checked = false; setPub(0); pubTouched = true;
+    } else setPub(2);
+    try { update(); } catch (e) {}
+  }
   var tplUseK = ''; // 603: 고른 용도 (ye 송년·신년 · al 동창회 · mt 산악회 · gf 골프 · fr 친목 · rg 정기 · ws 워크숍)
   function tplList() { return (D.TPLS && D.TPLS[tplKind]) || (tplKind === 'shop' ? (D.SHOP_TPL || []) : D.TPL); } // 609: greet·news·profile·sns 도
   // 609: 인사·소식·프로필 예시 글 — 그 업종 예시(ex) 가운데 만들기 칸에 있는 것만
@@ -4764,7 +4777,7 @@
     var listNow = tplList(), useC = $('tplUseC');
     if (useC) useC.remove();
     if (tplKind === 'meet' && D.TPL_USES) {
-      var cur = D.get(design); if (!keepUse && cur && cur.use) tplUseK = cur.use;
+      var cur = D.get(design); if (!keepUse) { if (joinMode) tplUseK = 'jn'; else if (cur && cur.use) tplUseK = cur.use; }
       if (!tplUseK) { try { tplUseK = localStorage.getItem('sava-tpluse') || ''; } catch (e) {} }
       var U = D.TPL_USES.filter(function (u) { return u.k === tplUseK; })[0] || D.TPL_USES[0]; tplUseK = U.k;
       useC = document.createElement('div'); useC.id = 'tplUseC'; useC.className = 'tpl-use';
@@ -4792,12 +4805,14 @@
     var ex = (D.industry('meet') || {}).ex || {};
     var EXV = tplKind === 'shop' || (tplKind === 'sns' && type === 'shop') ? shopEx(industry) : tplKind !== 'meet' ? kindEx(industry) : { title: ex.title || '모임 이름', greet: ex.greet || '', subtitle: ex.subtitle || '', place: ex.place || '', mFee: ex.mFee || '' };
     // 603: 용도별 예시 글 (아직 예시 그대로인 칸만 새 용도 예시로 바꿈 — 내가 쓴 글은 그대로)
-    var UX = tplKind === 'meet' && D.TPL_USES && D.TPL_USES.filter(function (u) { return u.list.indexOf(n) >= 0; })[0];
+    // 12-09: 같은 템플릿이 여러 용도에 있으면(📝 회원 모집·가입) 지금 고른 용도를 먼저
+    var UX = tplKind === 'meet' && D.TPL_USES && (D.TPL_USES.filter(function (u) { return u.k === tplUseK && u.list.indexOf(n) >= 0; })[0] || D.TPL_USES.filter(function (u) { return u.list.indexOf(n) >= 0; })[0]);
+    if (tplKind === 'meet') setJoin(!!(UX && UX.k === 'jn'));
     if (UX) {
       tplUseK = UX.k; try { localStorage.setItem('sava-tpluse', UX.k); } catch (e) {}
       Object.keys(UX.ex).forEach(function (f) { EXV[f] = UX.ex[f]; if (TPLX && TPLX[f] && $(f).value === TPLX[f]) { $(f).value = UX.ex[f]; TPLX[f] = UX.ex[f]; } });
     }
-    if (t.exGreet && tplKind !== 'shop') { EXV.greet = t.exGreet; if (TPLX && TPLX.greet && $('greet').value === TPLX.greet) { $('greet').value = t.exGreet; TPLX.greet = t.exGreet; } } // 11-30 왕실 초청장: 정중한 초대 문장 예시
+    if (t.exGreet && tplKind !== 'shop' && !joinMode) { EXV.greet = t.exGreet; if (TPLX && TPLX.greet && $('greet').value === TPLX.greet) { $('greet').value = t.exGreet; TPLX.greet = t.exGreet; } } // 11-30 왕실 초청장: 정중한 초대 문장 예시
     if (!TPLX) {
       // 처음 고를 때: 예시 글을 칸에 넣어 둠 (흐리게 보이고, 누르면 바로 바꿔 씀)
       TPLX = {};

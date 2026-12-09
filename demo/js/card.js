@@ -231,7 +231,7 @@
         Promise.all([shortHere(), bandImage(card), hasPic || !window.SsakaTitleImg ? null : SsakaTitleImg({ title: card.title, subtitle: card.subtitle || '', rsvp: !!card.roster })]).then(function (r) {
           var u = r[0], im = r[1], tt = r[2], tpl = window.SsakaTplImg ? SsakaTplImg(card) : '';
           var o = { title: card.title, description: card.subtitle || '', url: u };
-          if (card.roster) o.buttonTitle = '🙋 참석하기'; // 604: 누르면 카드가 열림
+          if (card.roster) o.buttonTitle = card.roster.j ? '✍️ 가입 신청하기' : '🙋 참석하기'; // 604: 누르면 카드가 열림
           if (im) { o.imageUrl = im.url; o.imageWidth = im.w; o.imageHeight = im.h; }
           else if (/^https:/.test(card.og || '')) { o.imageUrl = card.og; if (card.ogb) { o.imageWidth = 800; o.imageHeight = 800; } } // 11-29: 맞춘 모양 그대로(og)
           else if (/^https:/.test(card.image || '')) o.imageUrl = card.image;
@@ -265,6 +265,7 @@
 
     var root = SsakaRender.build(card, design, ctx);
     // 산악회·동문회 공지: 참석 명단 (신청·번호 자동·카톡용 복사)
+    if (card.roster && card.roster.j && window.SsakaRsvpLabel) SsakaRsvpLabel('✍️ 가입'); // 12-09 가입 신청 카드: 말풍선 그림 탭 '✍️ 가입'
     if (card.roster && window.SsakaRoster) { try { SsakaRoster.mount(card, root, toast); } catch (e) {} }
     // 모임 회비 (11-23): 계좌·카카오페이 + 입금 체크(모임 연 분만 봄, 미납 알림 없음)
     if (card.dues && window.SsakaDues) { try { SsakaDues.mount(card, root, toast); } catch (e) {} }

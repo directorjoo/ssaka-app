@@ -412,6 +412,8 @@
       // 11-27 대표님: '📍 언제 · 어디서' 제목은 뺌 — 일시·장소·회비 항목만으로 충분
       var IC = { '일시': '🗓', '날짜': '🗓', '시간': '⏰', '장소': '📍', '뒷풀이': '🍻', '주소': '🏠', '집결': '🚩', '오시는 길': '🚇', '준비물': '🎒', '회비': '💰', '문의': '📞', '드레스코드': '👔', '특별당부': '📢', '계좌': '🏦' };
       rows.forEach(function (r) {
+        // 12-09 가입 신청 카드: '회비 10만 원 (1년 구독료·문집 발간비 포함)' → 괄호 안은 바로 아래 작은 줄
+        if (card.roster && card.roster.j && r.k === '회비' && !r.sub) { var fm2 = /^(.*?)\s*[(（]\s*(.+?)\s*[)）]\s*$/.exec(String(r.v)); if (fm2 && fm2[1]) r = { k: r.k, v: fm2[1], sub: fm2[2], own: r.own, fsub: 1 }; }
         var row = el('div', 'sk-info-r'); row.dataset.k = r.k; if (r.own) row.dataset.own = '1';
         row.appendChild(el('span', 'sk-info-i', IC[r.k] || '•'));
         var tx = el('div', 'sk-info-t');
@@ -437,6 +439,7 @@
             var atx = el('div', 'sk-info-t'); atx.appendChild(el('b', '', '주소')); atx.appendChild(el('span', 'sk-info-v', adt)); adRow.appendChild(atx);
           }
         } else if (r.sub || plAddr) tx.appendChild(el('small', plAddr ? 'sk-info-addr' : '', r.sub || plAddr));
+        if (r.fsub) { var fsm = tx.querySelector('small'); if (fsm) fsm.className = 'sk-info-fsub'; } // 12-09 가입 카드 회비 포함 내역: 늘 아래 작은 줄
         row.appendChild(tx);
         if (adRow) { info.appendChild(row); info.appendChild(adRow); return; }
         // 11-27 모임 공지: 회비 계좌는 회비 바로 아래, 누르면 복사

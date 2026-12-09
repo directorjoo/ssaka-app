@@ -34,7 +34,8 @@
     toast = toast || function (m) { try { alert(m); } catch (e) {} };
     var hk = '', isOwner = false, pub = R.pub != null ? R.pub | 0 : (R.priv ? 0 : 2), st = { count: 0, people: 0, no: 0, maybe: 0, cap: R.cap || 0, dl: R.dl || 0 };
     try { var qk = new URLSearchParams(location.search).get('rk'); if (qk && /^[a-z0-9]{16,32}$/.test(qk)) localStorage.setItem('sava-roster-key-' + R.id, qk); hk = localStorage.getItem('sava-roster-key-' + R.id) || ''; } catch (e) {}
-    var tok = tokOf(R.id), stops = (R.st || []).filter(Boolean).slice(0, 8), list = [], live = window.self === window.top;
+    var J = !!R.j; // 12-09 대표님(시학회): 가입 신청 카드 — 성명·주소·연락처·이메일·추천인, 명단은 모임 연 분만
+    var tok = tokOf(R.id), stops = J ? [] : (R.st || []).filter(Boolean).slice(0, 8), list = [], live = window.self === window.top;
     // 카톡방에서 이미 받은 명단(총무가 붙여넣은 것)을 앞에 두고, 싸바로 신청한 사람을 뒤에 이어 붙임
     var pre = (R.pre || []).slice(0, 200).map(function (x) { return { n: x.n, g: x.g, s: x.s, p: x.p, fam: x.fam, pre: 1, a: 'y' }; });
     function seeAll() { return isOwner || pub === 2; }
@@ -63,12 +64,21 @@
     var lsh = el('div', 'sk-sheet sk-ro-sheet'), lbx = el('div', 'sk-sheet-box'), lhd = el('div', 'sk-sheet-head'), lx = el('button', 'sk-x', '닫기'); lx.type = 'button';
     var olT = el('strong', 'sk-ro-ttl', ''); lhd.appendChild(olT); lhd.appendChild(lx); lbx.appendChild(lhd);
     var ol = el('ol', 'sk-ro-list'); lbx.appendChild(ol);
+    // 가입 카드: 모임 연 분 — 엑셀에 붙여 넣기 좋게 한 줄에 한 명 (칸은 탭으로 나눔)
+    var jcopy = el('button', 'sk-ro-copy', '📋 명단 복사 (엑셀에 붙여 넣기)'); jcopy.type = 'button'; jcopy.style.display = 'none'; if (J) lbx.appendChild(jcopy);
+    jcopy.addEventListener('click', function () {
+      var D = { 1: '입금했어요', 2: '입금 확인' };
+      var t = ['번호\t성명\t주소\t연락처\t이메일\t추천인\t입금'].concat(yes().map(function (x, i) { return [i + 1, x.n, x.adr || '', x.ph || '', x.em || '', x.rc || '', D[x.d] || ''].join('\t'); })).join('\n');
+      var done = function () { toast('복사했어요. 엑셀·구글 시트에 붙여 넣으세요'); };
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, function () { prompt('복사하세요', t); }); else prompt('복사하세요', t);
+    });
     lsh.appendChild(lbx);
     setTimeout(function () { lbx.appendChild(nos); }, 0); // 불참·미정도 명단 화면 안에 (단추·고치기 그대로)
     function lshut() { if (lsh.parentNode) lsh.parentNode.removeChild(lsh); }
     lx.addEventListener('click', lshut); lsh.addEventListener('click', function (ev) { if (ev.target === lsh) lshut(); });
     // 11-29 23:44 대표님: 만들기 미리보기에서 작성자가 [참석자 명단]을 누르면 → '이미 참석한 분 이름을 복사해 붙여넣으세요' 창이 바로 뜸
     var mkPE = null; try { mkPE = window.self !== window.top && window.parent.SavaPreviewEdit; } catch (e) {}
+    if (J) mkPE = null; // 가입 카드는 카톡 명단 붙여넣기 없음
     if (mkPE) openL.appendChild(el('small', '', '👆 눌러서 명단 넣기'));
     openL.addEventListener('click', function (ev) {
       if (mkPE) { ev.preventDefault(); ev.stopPropagation(); mkPE('pe', -1, 'pre', ''); return; }
@@ -76,7 +86,7 @@
     });
     var nos = el('div', 'sk-ro-nos'); box.appendChild(nos);
     var btns = el('div', 'sk-ro-btns');
-    var join = el('button', 'sk-ro-join', '🙋 참석할게요'); join.type = 'button'; btns.appendChild(join);
+    var join = el('button', 'sk-ro-join', J ? '✍️ 가입 신청하기' : '🙋 참석할게요'); join.type = 'button'; btns.appendChild(join);
     var nogo = el('button', 'sk-ro-no', '🙅 못 가요'); nogo.type = 'button'; // 11-29 23:39 대표님: [못 가요] 단추는 뺌 (참석한 분은 내 줄의 '불참으로 바꿀게요'로 취소)
     box.appendChild(btns);
     box.appendChild(openL); // 11-27 대표님: 참석·불참 단추 다음에 '📋 참석자 명단 보기' 탭
@@ -152,23 +162,24 @@
       bar.style.display = cap && showStat ? '' : 'none';
       barIn.style.width = cap ? Math.min(100, Math.round(nP / cap * 100)) + '%' : '0';
       bar.classList.toggle('full', !!full);
-      mode.style.display = isOwner ? '' : 'none';
+      mode.style.display = isOwner && !J ? '' : 'none'; // 가입 카드는 늘 🔒 나만 보기 (주소·이메일)
       mode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.p === pub); b.setAttribute('aria-pressed', +b.dataset.p === pub ? 'true' : 'false'); });
       myLine.hidden = !mine || isOwner;
       var going = mine && mine.a !== 'n' && mine.a !== 'm';
       myLine.innerHTML = '';
       if (mine) {
         myLine.className = 'sk-ro-mine ' + (going ? 'y' : mine.a === 'n' ? 'n' : 'm');
-        myLine.appendChild(el('b', '', mine.n + '님, ' + (going ? '참석이 등록되었어요 🙌' : mine.a === 'n' ? '불참으로 알렸어요' : '아직 몰라요로 알렸어요')));
-        myLine.appendChild(el('small', '', going ? line(mine, 0).replace(/^\d+\./, '') + (mine.w ? ' · 💬 ' + mine.w : '') : (mine.w ? '💬 ' + mine.w : '')));
+        myLine.appendChild(el('b', '', mine.n + '님, ' + (going ? (J ? '가입 신청이 접수되었어요 🙌' : '참석이 등록되었어요 🙌') : mine.a === 'n' ? '불참으로 알렸어요' : '아직 몰라요로 알렸어요')));
+        if (J) myLine.appendChild(el('small', '', going ? [mine.ph, mine.em, mine.adr].filter(Boolean).join(' · ') + (mine.rc ? ' · 추천 ' + mine.rc : '') : ''));
+        else myLine.appendChild(el('small', '', going ? line(mine, 0).replace(/^\d+\./, '') + (mine.w ? ' · 💬 ' + mine.w : '') : (mine.w ? '💬 ' + mine.w : '')));
         if (st.dl && !st.closed) { var d2 = new Date(st.dl); myLine.appendChild(el('small', '', (d2.getMonth() + 1) + '월 ' + d2.getDate() + '일 ' + d2.getHours() + ':' + ('0' + d2.getMinutes()).slice(-2) + '까지 바꿀 수 있어요')); }
-        if (!st.closed && !going) { // 12-01 대표님: 참석한 분 내 줄의 [🙅 불참으로 바꿀게요] 탭은 뺌 (취소는 ✏️ 내 신청 고치기 → 이번엔 못 가요)
+        if (!st.closed && !going && !J) { // 12-01 대표님: 참석한 분 내 줄의 [🙅 불참으로 바꿀게요] 탭은 뺌 (취소는 ✏️ 내 신청 고치기 → 이번엔 못 가요)
           var sw2 = el('button', 'sk-ro-swap', '🙋 참석으로 바꿀게요'); sw2.type = 'button';
           sw2.addEventListener('click', function () { openSheet('y'); });
           myLine.appendChild(sw2);
         }
       }
-      join.textContent = going ? '✏️ 내 신청 고치기' : '🙋 참석할게요';
+      join.textContent = going ? '✏️ 내 신청 고치기' : J ? '✍️ 가입 신청하기' : '🙋 참석할게요';
       nogo.textContent = going ? '🙅 신청 취소' : mine && mine.a === 'n' ? '✏️ 한마디 고치기' : '🙅 못 가요';
       byStop.innerHTML = '';
       if (seeAll() && stops.length && Y.length) stops.forEach(function (s) {
@@ -184,6 +195,7 @@
         var li = el('li', x.me ? 'me' : '', line(x, i));
         if (x.w) li.appendChild(el('small', 'sk-ro-w', ' 💬 ' + x.w));
         if (isOwner && x.k && x.k.charAt(0) === 'h') li.appendChild(el('small', 'sk-ro-w', ' ✍️대신 적음'));
+        if (J && isOwner) { var jd = el('small', 'sk-ro-jd', ''); jd.style.cssText = 'display:block;font-size:14px;line-height:1.45;opacity:.85;margin-top:2px'; jd.textContent = ['🏠 ' + (x.adr || '-'), '✉️ ' + (x.em || '-'), '🤝 추천 ' + (x.rc || '-')].join('\n'); jd.style.whiteSpace = 'pre-line'; li.appendChild(jd); }
         if (isOwner && x.ph) { var a = el('a', 'sk-ro-ph', x.ph); a.href = 'tel:' + String(x.ph).replace(/[^\d+]/g, ''); li.appendChild(document.createTextNode(' ')); li.appendChild(a); }
         if (isOwner && x.k) hostEdit(li, x);
         ol.appendChild(li);
@@ -204,10 +216,11 @@
       if (hid) ol.appendChild(el('li', 'sk-ro-sep', '🔒 싸바로 신청한 다른 ' + hid + '명 · 이름은 모임 연 분만 봐요'));
       ol.style.display = showNames ? '' : 'none';
       var lcnt = cN + '명' + (nP > cN ? ' (동반 포함 ' + nP + '명)' : '');
-      olT.textContent = '📋 참석자 ' + lcnt;
+      olT.textContent = J ? '📋 가입 신청 ' + cN + '명' : '📋 참석자 ' + lcnt;
       openL.style.display = showNames ? '' : 'none'; // 11-27: 아직 아무도 없어도 탭은 늘 보임
-      openL.textContent = '📋 참석자 명단 ›'; openL.appendChild(el('small', '', mkPE ? (cN ? '참석 ' + cN + '명 · 더 넣기' : '👆 눌러서 명단 넣기') : '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
-      if (!Y.length && !hid && !ol.querySelector('.sk-ro-none')) { ol.innerHTML = ''; ol.appendChild(el('li', 'sk-ro-sep sk-ro-none', '아직 신청한 분이 없어요 · 카드에서 [🙋 참석할게요]를 누르면 여기에 번호대로 올라와요')); }
+      openL.textContent = J ? '📋 가입자 명단 ›' : '📋 참석자 명단 ›'; openL.appendChild(el('small', '', J ? '신청 ' + cN + '명' : mkPE ? (cN ? '참석 ' + cN + '명 · 더 넣기' : '👆 눌러서 명단 넣기') : '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
+      if (J) { openL.style.display = isOwner ? '' : 'none'; jcopy.style.display = isOwner && Y.length ? '' : 'none'; }
+      if (!Y.length && !hid && !ol.querySelector('.sk-ro-none')) { ol.innerHTML = ''; ol.appendChild(el('li', 'sk-ro-sep sk-ro-none', J ? '아직 가입 신청한 분이 없어요 · 카드에서 [✍️ 가입 신청하기]를 누르면 여기에 번호대로 올라와요' : '아직 신청한 분이 없어요 · 카드에서 [🙋 참석할게요]를 누르면 여기에 번호대로 올라와요')); }
       myLine.style.display = mine && !isOwner ? '' : 'none';
     }
     function take(j) { isOwner = !!j.owner || (!live && !!hk); if (j.pub != null && !j.fresh) pub = j.pub | 0; st = { count: j.count || 0, people: j.people || 0, no: j.no || 0, maybe: j.maybe || 0, cap: j.cap || 0, dl: j.dl || 0, closed: !!j.closed }; list = merge(j.list || []); draw(); try { root.dispatchEvent(new CustomEvent('sava-roster', { detail: j })); } catch (e) {} } // 회비 상자(dues.js)도 같은 명단으로 그림
@@ -349,17 +362,27 @@
       var mine = list.filter(function (x) { return x.me; })[0] || {}, isNo = kind === 'n';
       var sheet = el('div', 'sk-sheet'); sheet.setAttribute('role', 'dialog'); sheet.setAttribute('aria-modal', 'true'); sheet.setAttribute('aria-label', isNo ? '불참 알리기' : '참석 신청');
       var bx = el('div', 'sk-sheet-box'), hd = el('div', 'sk-sheet-head'), x = el('button', 'sk-x', '닫기'); x.type = 'button';
-      hd.appendChild(el('strong', '', isNo ? '🙅 이번엔 못 가요' : '🙋 참석 신청')); hd.appendChild(x); bx.appendChild(hd);
+      hd.appendChild(el('strong', '', isNo ? '🙅 이번엔 못 가요' : J ? '✍️ 가입 신청' : '🙋 참석 신청')); hd.appendChild(x); bx.appendChild(hd);
       var form = el('div', 'sk-rform');
       function field(label, inp) { var l = el('label', 'sk-f'); l.appendChild(el('span', 'sk-f-l', label)); l.appendChild(inp); form.appendChild(l); return inp; }
       var nm = document.createElement('input'); nm.maxLength = 12; nm.autocomplete = 'name'; nm.placeholder = '홍길동';
       try { nm.value = mine.n || localStorage.getItem('ssaka-my-name') || ''; } catch (e) {}
-      field('이름', nm);
-      var ph = null, gs = null, stSel = null, plus = mine.p || 0, wv = null;
+      field(J ? '성명' : '이름', nm);
+      var ph = null, gs = null, stSel = null, plus = mine.p || 0, wv = null, adr = null, em = null, rc = null;
       if (!isNo) {
         ph = document.createElement('input'); ph.type = 'tel'; ph.inputMode = 'tel'; ph.maxLength = 20; ph.autocomplete = 'tel'; ph.placeholder = '010-0000-0000';
         try { ph.value = mine.ph || localStorage.getItem('sava-my-phone') || ''; } catch (e) {}
-        field('전화번호 (모임 연 분만 봐요, 선택)', ph);
+        field(J ? '연락처' : '전화번호 (모임 연 분만 봐요, 선택)', ph);
+      }
+      if (J && !isNo) {
+        // 가입 카드: 성명 · 주소 · 연락처 · 이메일 · 추천인 (자리 순서는 아래에서 맞춤)
+        adr = document.createElement('input'); adr.maxLength = 80; adr.autocomplete = 'street-address'; adr.placeholder = '예: 서울시 강남구 싸바로 12';
+        em = document.createElement('input'); em.type = 'email'; em.inputMode = 'email'; em.maxLength = 60; em.autocomplete = 'email'; em.placeholder = 'example@gmail.com';
+        rc = document.createElement('input'); rc.maxLength = 12; rc.placeholder = '추천해 준 분 이름 (없으면 비워 두세요)';
+        try { adr.value = mine.adr || localStorage.getItem('sava-my-addr') || ''; em.value = mine.em || localStorage.getItem('sava-my-email') || ''; rc.value = mine.rc || ''; } catch (e) {}
+        var phL = ph.closest('label'); field('주소', adr); form.insertBefore(adr.closest('label'), phL);
+        field('이메일', em); field('추천인 (선택)', rc);
+        form.appendChild(el('p', 'sk-fine', '🔒 적은 내용은 모임 연 분(회장·총무)만 봐요'));
       }
       if (R.g) { gs = document.createElement('input'); gs.maxLength = 6; gs.inputMode = 'numeric'; gs.placeholder = '예: 28'; try { gs.value = mine.g || localStorage.getItem('sava-my-gisu') || ''; } catch (e) {} field('기수 (선택)', gs); }
       if (!isNo && stops.length) {
@@ -370,7 +393,7 @@
         stSel.style.cssText = 'width:100%;min-height:48px;font:inherit;font-size:16px;border-radius:12px;padding:0 10px;border:1.5px solid var(--line-ink);background:var(--paper);color:var(--ink)';
         field('어디서 타세요?', stSel);
       }
-      if (!isNo) {
+      if (!isNo && !J) {
         var out = el('output', '', '+' + plus), step = el('div', 'sk-step sm');
         var mi = el('button', '', '−'), pl = el('button', '', '+'); mi.type = pl.type = 'button';
         mi.addEventListener('click', function () { plus = Math.max(0, plus - 1); out.textContent = '+' + plus; });
@@ -378,32 +401,40 @@
         step.appendChild(mi); step.appendChild(out); step.appendChild(pl);
         var sl = el('div', 'sk-f'); sl.appendChild(el('span', 'sk-f-l', '함께 오는 가족·동반 (나 빼고)')); sl.appendChild(step); form.appendChild(sl);
       }
-      wv = document.createElement('input'); wv.maxLength = 40; wv.placeholder = isNo ? '예: 집안 행사가 있어요 / 다음엔 꼭 갈게요' : '예: 30분 늦어요';
+      wv = document.createElement('input'); wv.maxLength = 40; if (J) wv.hidden = true; wv.placeholder = isNo ? '예: 집안 행사가 있어요 / 다음엔 꼭 갈게요' : '예: 30분 늦어요';
       wv.value = mine.w || '';
-      field('한마디 (선택' + (pub === 2 ? ' · 단톡방에 보여요' : '') + ')', wv);
+      if (!J) field('한마디 (선택' + (pub === 2 ? ' · 단톡방에 보여요' : '') + ')', wv);
       // 총무님께 문자로도 알리기 — 🔒 비공개 공지일 때만 (공개면 공지에 바로 보이니 필요 없음)
       var b0 = boss(), smsOn = null;
       if (b0) {
         var sw = el('label', 'sk-ro-sms'); smsOn = document.createElement('input'); smsOn.type = 'checkbox'; smsOn.checked = true;
-        sw.appendChild(smsOn); sw.appendChild(document.createTextNode(' ' + bossName() + '께도 알리기 (카톡·문자 골라요)'));
+        sw.appendChild(smsOn); sw.appendChild(document.createTextNode(' ' + bossName() + '께도 ' + (J ? '신청서 보내기' : '알리기') + ' (카톡·문자 골라요)'));
         form.appendChild(sw);
       } else if (pub > 0) form.appendChild(el('p', 'sk-fine', '✅ 저장하면 단톡방 싸바 공지에 바로 보여요 — 총무님께 따로 안 보내도 돼요'));
       bx.appendChild(form);
       var going = mine.n && mine.a !== 'n' && mine.a !== 'm';
-      var ok = el('button', isNo ? 'sk-ro-no' : 'sk-ro-join', isNo ? '🙅 불참으로 알리기' : going ? '✅ 고친 내용으로 저장' : '✅ 참석할게요'); ok.type = 'button'; ok.style.marginTop = '16px'; ok.style.width = '100%'; bx.appendChild(ok);
-      if (going && !isNo) { var del = el('button', 'sk-ro-copy', '이번엔 못 가요 (신청 취소)'); del.type = 'button'; bx.appendChild(del);
-        del.addEventListener('click', function () { send({ op: 'del' }).then(function () { shut(); doneMsg('신청을 취소했어요'); tellBoss(mine.n, '이번에는 참석이 어려워요 🙏'); }).catch(errT); }); }
+      var ok = el('button', isNo ? 'sk-ro-no' : 'sk-ro-join', isNo ? '🙅 불참으로 알리기' : going ? '✅ 고친 내용으로 저장' : J ? '✅ 가입 신청 보내기' : '✅ 참석할게요'); ok.type = 'button'; ok.style.marginTop = '16px'; ok.style.width = '100%'; bx.appendChild(ok);
+      if (going && !isNo) { var del = el('button', 'sk-ro-copy', J ? '가입 신청 취소' : '이번엔 못 가요 (신청 취소)'); del.type = 'button'; bx.appendChild(del);
+        del.addEventListener('click', function () { send({ op: 'del' }).then(function () { shut(); doneMsg('신청을 취소했어요'); tellBoss(mine.n, J ? '가입 신청을 취소합니다' : '이번에는 참석이 어려워요 🙏'); }).catch(errT); }); }
       ok.addEventListener('click', function () {
         var n = nm.value.trim(); if (!n) { toast('이름을 적어주세요'); nm.focus(); return; }
         var g = gs ? gs.value.trim().replace(/기$/, '') : '', s = stSel ? stSel.value : '', w = wv.value.trim();
         var phv = ph ? ph.value.trim() : '';
+        var av = adr ? adr.value.trim() : '', ev = em ? em.value.trim() : '', rv = rc ? rc.value.trim() : '';
+        if (J && !isNo) {
+          if (!av) { toast('주소를 적어 주세요'); adr.focus(); return; }
+          if (!phv) { toast('연락처를 적어 주세요'); ph.focus(); return; }
+          if (!ev || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ev)) { toast('이메일을 바르게 적어 주세요'); em.focus(); return; }
+          try { localStorage.setItem('sava-my-addr', av); localStorage.setItem('sava-my-email', ev); } catch (e) {}
+        }
         try { localStorage.setItem('ssaka-my-name', n); if (phv) localStorage.setItem('sava-my-phone', phv); if (g) localStorage.setItem('sava-my-gisu', g); if (s) localStorage.setItem('sava-my-stop', s); } catch (e) {}
         ok.disabled = true;
-        send({ op: 'add', a: isNo ? 'n' : 'y', n: n, ph: phv, g: g, s: s, p: isNo ? 0 : plus, w: w }).then(function () {
-          shut(); doneMsg(isNo ? '불참으로 알렸어요' : going ? '고쳤어요' : '참석 신청했어요! 싸바 🙌');
+        send({ op: 'add', a: isNo ? 'n' : 'y', n: n, ph: phv, g: g, s: s, p: isNo ? 0 : plus, w: w, adr: av || undefined, em: ev || undefined, rc: rv || undefined }).then(function () {
+          shut(); doneMsg(isNo ? '불참으로 알렸어요' : going ? '고쳤어요' : J ? '가입 신청을 보냈어요! 싸바 🙌' : '참석 신청했어요! 싸바 🙌');
           if (smsOn && smsOn.checked) {
             var me = isNo ? n : (yes().map(function (x, i) { return x.me ? line(x, i) : null; }).filter(Boolean)[0] || n);
-            tellBoss(me, (isNo ? '이번에는 참석이 어려워요 🙏' : going ? '신청 내용 고쳤어요' : '참석합니다') + (w ? '\n💬 ' + w : ''));
+            if (J && !isNo) tellBoss('', (going ? '가입 신청 내용을 고쳤어요' : '가입 신청합니다') + '\n• 성명: ' + n + '\n• 주소: ' + av + '\n• 연락처: ' + phv + '\n• 이메일: ' + ev + '\n• 추천인: ' + (rv || '없음'));
+            else tellBoss(me, (isNo ? '이번에는 참석이 어려워요 🙏' : going ? '신청 내용 고쳤어요' : '참석합니다') + (w ? '\n💬 ' + w : ''));
           }
         })
           .catch(function (e) { ok.disabled = false; errT(e); });

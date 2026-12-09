@@ -3,6 +3,7 @@
 // 저장하는 것: 이름, 전화번호(선택, 주최자만 봄), 기수(선택), 탑승지(선택), 동반 인원, 답(참석·불참·미정), 한마디, 신청 시각. 위치는 저장하지 않음.
 // 내 신청을 고치거나 빼는 열쇠(tok)는 신청한 휴대폰에만 있고, 남에게는 보여 주지 않음.
 // 120일 지난 신청은 자동 청소.
+// 가입 신청 카드(card.roster.j, 12-09 대표님 시학회): 주소(adr)·이메일(em)·추천인(rc)도 저장 — 모임 연 분과 본인만 봄 (모두 공개여도 안 보임)
 // 회비 입금 체크(d, 11-23): 0 없음 · 1 본인이 '입금했어요' · 2 모임 연 분이 확인. 누가 냈는지는 주최자와 본인만 봄.
 //   ⚠️ 대표님: 모임에서 안 낸 사람에게 알리는 건 금지 → 미납 알림·미납자 공개 기능은 만들지 않음
 import { currentUser } from '../auth/[[path]].js';
@@ -34,8 +35,8 @@ async function isHost(db, request, id, hk) {
 }
 // 답: a = y(참석) · n(불참 — '못 가요'·신청 취소도 여기로 자동 기록) · m(아직 몰라요)
 async function list(db, request, id, tok, hk) {
-  const r = await db.prepare('SELECT tok, n, ph, g, s, p, t, a, w, d FROM roster WHERE rid = ? ORDER BY t ASC LIMIT ?').bind(id, MAX).all();
-  const all = (r.results || []).map(function (x) { return { n: x.n, ph: x.ph || undefined, g: x.g, s: x.s, p: x.a === 'n' || x.a === 'm' ? 0 : x.p, t: x.t, a: x.a === 'n' || x.a === 'm' ? x.a : 'y', w: x.w || undefined, d: x.d | 0 || undefined, me: tok && x.tok === tok ? 1 : undefined }; });
+  const r = await db.prepare('SELECT tok, n, ph, g, s, p, t, a, w, d, adr, em, rc FROM roster WHERE rid = ? ORDER BY t ASC LIMIT ?').bind(id, MAX).all();
+  const all = (r.results || []).map(function (x) { return { n: x.n, ph: x.ph || undefined, g: x.g, s: x.s, p: x.a === 'n' || x.a === 'm' ? 0 : x.p, t: x.t, a: x.a === 'n' || x.a === 'm' ? x.a : 'y', w: x.w || undefined, d: x.d | 0 || undefined, adr: x.adr || undefined, em: x.em || undefined, rc: x.rc || undefined, me: tok && x.tok === tok ? 1 : undefined }; });
   const yes = all.filter(x => x.a === 'y');
   const stat = { count: yes.length, people: yes.reduce(function (a, x) { return a + 1 + (x.p || 0); }, 0), no: all.filter(x => x.a === 'n').length, maybe: all.filter(x => x.a === 'm').length };
   const h = await isHost(db, request, id, hk);
@@ -65,6 +66,9 @@ export async function onRequest({ request, env, params }) {
     try { await db.prepare('ALTER TABLE roster ADD COLUMN a TEXT').run(); } catch (e) {}
     try { await db.prepare('ALTER TABLE roster ADD COLUMN w TEXT').run(); } catch (e) {}
     try { await db.prepare('ALTER TABLE roster ADD COLUMN d INTEGER').run(); } catch (e) {}
+    try { await db.prepare('ALTER TABLE roster ADD COLUMN adr TEXT').run(); } catch (e) {}
+    try { await db.prepare('ALTER TABLE roster ADD COLUMN em TEXT').run(); } catch (e) {}
+    try { await db.prepare('ALTER TABLE roster ADD COLUMN rc TEXT').run(); } catch (e) {}
     if (Math.random() < 0.05) await db.prepare('DELETE FROM roster WHERE t < ?').bind(Date.now() - KEEP).run();
 
     const id = clean((params.id || [])[0], 16);
@@ -111,8 +115,8 @@ export async function onRequest({ request, env, params }) {
         if (cnt && cnt.c >= MAX) return json({ error: 'full' }, 409);
         const rk = 'h' + [...crypto.getRandomValues(new Uint8Array(12))].map(x => 'abcdefghjkmnpqrstuvwxyz23456789'[x % 31]).join('');
         const ph = clean(b.ph, 20).replace(/[^\d+\-\s]/g, '').trim();
-        await db.prepare('INSERT INTO roster (rid, tok, n, ph, g, s, p, t, a, w) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
-          .bind(id, rk, n, ph || null, clean(b.g, 6) || null, a === 'y' ? clean(b.s, 24) || null : null, a === 'y' ? Math.max(0, Math.min(9, b.p | 0)) : 0, Date.now(), a, clean(b.w, 40) || null).run(); // 대신 적은 줄은 열쇠가 h로 시작 (주최자 화면에만 ✍️ 표시)
+        await db.prepare('INSERT INTO roster (rid, tok, n, ph, g, s, p, t, a, w, adr, em, rc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
+          .bind(id, rk, n, ph || null, clean(b.g, 6) || null, a === 'y' ? clean(b.s, 24) || null : null, a === 'y' ? Math.max(0, Math.min(9, b.p | 0)) : 0, Date.now(), a, clean(b.w, 40) || null, clean(b.adr, 80) || null, clean(b.em, 60) || null, clean(b.rc, 12) || null).run(); // 대신 적은 줄은 열쇠가 h로 시작 (주최자 화면에만 ✍️ 표시)
       } else {
         const k = clean(b.k, 24); if (!/^[a-z0-9]{12,24}$/.test(k)) return json({ error: 'bad' }, 400);
         if (b.op === 'hostdel') await db.prepare('DELETE FROM roster WHERE rid = ? AND tok = ?').bind(id, k).run();
@@ -153,8 +157,8 @@ export async function onRequest({ request, env, params }) {
       const g = clean(b.g, 6), s = a === 'y' ? clean(b.s, 24) : '', p = a === 'y' ? Math.max(0, Math.min(9, b.p | 0)) : 0;
       const ph0 = clean(b.ph, 20).replace(/[^\d+\-\s]/g, '').trim();
       // 고칠 때는 처음 신청한 순서(시각)를 그대로 둠. 불참·미정으로 바꿀 때 전화번호를 안 보내면 예전 번호 그대로
-      await db.prepare('INSERT INTO roster (rid, tok, n, ph, g, s, p, t, a, w) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(rid, tok) DO UPDATE SET n = excluded.n, ph = COALESCE(excluded.ph, roster.ph), g = COALESCE(excluded.g, roster.g), s = excluded.s, p = excluded.p, a = excluded.a, w = excluded.w')
-        .bind(id, tok, n, ph0 || null, g || null, s || null, p, Date.now(), a, w || null).run();
+      await db.prepare('INSERT INTO roster (rid, tok, n, ph, g, s, p, t, a, w, adr, em, rc) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(rid, tok) DO UPDATE SET n = excluded.n, ph = COALESCE(excluded.ph, roster.ph), g = COALESCE(excluded.g, roster.g), s = excluded.s, p = excluded.p, a = excluded.a, w = excluded.w, adr = COALESCE(excluded.adr, roster.adr), em = COALESCE(excluded.em, roster.em), rc = COALESCE(excluded.rc, roster.rc)')
+        .bind(id, tok, n, ph0 || null, g || null, s || null, p, Date.now(), a, w || null, clean(b.adr, 80) || null, clean(b.em, 60) || null, clean(b.rc, 12) || null).run();
       return json(await list(db, request, id, tok, hk));
     }
     return json({ error: 'bad' }, 400);

@@ -942,3 +942,6 @@
 .sk-what-t b { font-size: 15px; }
 .sk-what-t small { font-size: 13px; color: #7A3B45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sk-what-go { font-size: 20px; }
+
+/* 12-09 가입 신청 카드: 회비 포함 내역은 회비 바로 아래 작은 줄 (모든 템플릿) */
+.sk-info .sk-info-r .sk-info-t small.sk-info-fsub { display: block !important; margin-top: 3px; font-size: .86em; line-height: 1.4; opacity: .78; font-weight: 400; }

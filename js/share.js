@@ -138,13 +138,16 @@
 
   // ---------- 604 (12-01 대표님 ㅇㅋ): 카톡 말풍선 그림에 제목 옆 '🙋 참석' 탭 모양 (그림이라 따로 눌리진 않음 — 어디를 눌러도 카드가 열림) ----------
   //   x = 왼쪽 끝, cy = 가운데 높이, h = 높이 · light: 밝은 바탕용(금빛) · 돌려주는 값 = 너비
-  function rsvpPillW(cx, h) { cx.save(); cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif'; var w = cx.measureText('🙋 참석').width + h * .9; cx.restore(); return Math.round(w); }
+  //   12-09: 가입 신청 카드는 '✍️ 가입' (SsakaRsvpLabel('✍️ 가입'))
+  var PILL = '🙋 참석';
+  window.SsakaRsvpLabel = function (t) { PILL = t || '🙋 참석'; };
+  function rsvpPillW(cx, h) { cx.save(); cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif'; var w = cx.measureText(PILL).width + h * .9; cx.restore(); return Math.round(w); }
   function rsvpPill(cx, x, cy, h, gold) {
     var w = rsvpPillW(cx, h);
     cx.save(); cx.shadowColor = 'rgba(0,0,0,.28)'; cx.shadowBlur = Math.round(h * .25); cx.shadowOffsetY = Math.round(h * .06);
     cx.fillStyle = gold ? '#F2D7A6' : '#ffffff'; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, cy - h / 2, w, h, h / 2); else cx.rect(x, cy - h / 2, w, h); cx.fill();
     cx.shadowColor = 'transparent'; cx.fillStyle = gold ? '#7B2D29' : '#B3132B'; cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
-    cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('🙋 참석', x + w / 2, cy + h * .03); cx.restore();
+    cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(PILL, x + w / 2, cy + h * .03); cx.restore();
     return w;
   }
   window.SsakaRsvpPill = rsvpPill; window.SsakaRsvpPillW = rsvpPillW;
@@ -152,7 +155,7 @@
   var titleImgCache = {}, titleImgWork = {};
   function titleImg(card) {
     var ttl = String(card.title || '').replace(/\s+/g, ' ').trim(); if (!ttl || !KAKAO_JS_KEY) return Promise.resolve(null);
-    var key = ttl + '|' + (card.subtitle || '') + (card.rsvp ? '|r' : ''); if (titleImgCache[key]) return Promise.resolve(titleImgCache[key]);
+    var key = ttl + '|' + (card.subtitle || '') + (card.rsvp ? '|r' + PILL : ''); if (titleImgCache[key]) return Promise.resolve(titleImgCache[key]);
     // 12-01: 미리 만들기 시작한 그림이 아직 올라가는 중이면 새로 만들지 않고 그걸 기다림
     var work = titleImgWork[key] || (titleImgWork[key] = new Promise(function (ok) {
       var cv = document.createElement('canvas'); cv.width = 800; cv.height = 800; var cx = cv.getContext('2d');

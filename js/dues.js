@@ -79,10 +79,10 @@
         var Y = list.filter(going), paid = Y.filter(function (x) { return (x.d | 0) === 2; });
         var sum = paid.reduce(function (a, x) { return a + amt * (1 + (x.p | 0)); }, 0);
         var st = el('div', 'sk-ro-stat');
-        st.appendChild(el('span', 'y', '✅ 입금 확인 ' + paid.length + ' / 참석 ' + Y.length + '명'));
+        st.appendChild(el('span', 'y', '✅ 입금 확인 ' + paid.length + ' / ' + (R && R.j ? '가입 신청 ' : '참석 ') + Y.length + '명'));
         if (amt) st.appendChild(el('span', '', '💰 모인 회비 ' + won(sum)));
         host.appendChild(st);
-        if (!Y.length) host.appendChild(el('p', 'sk-fine', '참석 신청이 들어오면 여기서 입금을 체크해요.'));
+        if (!Y.length) host.appendChild(el('p', 'sk-fine', (R && R.j ? '가입' : '참석') + ' 신청이 들어오면 여기서 입금을 체크해요.'));
         var ul = el('ul', 'sk-du-list');
         Y.forEach(function (x) {
           var d = x.d | 0, li = el('li', d === 2 ? 'on' : '');

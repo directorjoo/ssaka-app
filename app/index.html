@@ -485,11 +485,16 @@
     #v-alim .al-t3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
     #v-alim .al-t3 > * { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 108px; padding: 10px 4px; box-sizing: border-box;
       border: 1.5px solid rgba(255,255,255,.22); border-radius: 18px; color: #fff; text-decoration: none; font: inherit; cursor: pointer; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+    #v-alim .al-t3.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    #v-alim .al-t3.n4 > * { min-height: 112px; padding: 10px 2px; gap: 7px; border-radius: 16px; }
+    #v-alim .al-t3.n4 i { width: 40px; height: 40px; font-size: 21px; }
+    #v-alim .al-t3.n4 b { font-size: 14px; line-height: 1.2; text-align: center; white-space: normal; word-break: keep-all; }
     #v-alim .al-t3 i { font-style: normal; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-size: 26px; background: rgba(255,255,255,.18); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
     #v-alim .al-t3 b { font-size: 15px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; text-shadow: 0 1px 4px rgba(0,0,0,.35); }
     #v-alim .t-card { background: linear-gradient(155deg, #F0526A 0%, #C8182F 50%, #7E0C1E 100%); }
     #v-alim .t-blog { background: linear-gradient(180deg, rgba(40,25,10,.25), rgba(40,25,10,.7)), url(../img/library-blog.jpg) center/cover; }
     #v-alim .t-reel { background: linear-gradient(155deg, #4C86A8 0%, #2A4373 50%, #14254A 100%); }
+    #v-alim .t-hp { background: linear-gradient(155deg, #C29455 0%, #A8783A 50%, #6E4A1C 100%); }
     #v-alim .al-t3 [aria-current] { border: 2px solid #E8C470; box-shadow: 0 0 0 3px rgba(232,196,112,.25), 0 8px 18px rgba(0,0,0,.3); }
     #v-alim .al-t3 > *:active { transform: scale(.97); }
     #v-alim .al-t3 > *:focus-visible { outline: 3px solid #F2D58E; outline-offset: 2px; }
@@ -1039,15 +1044,17 @@
     var v = $('v-alim'); v.innerHTML = '';
     // 12-05 대표님: 탭 셋을 색이 다른 큰 단추로, 블로그·숏츠는 누르면 바로 그 화면 (한 단계 뺌) · 맨 위 진한 체리 띠
     var hero = el('div', 'al-hero');
-    hero.appendChild(el('small', '', '모임 공지 · 영업장 홍보 · 블로그 · 숏츠'));
+    hero.appendChild(el('small', '', '모임 공지 · 영업장 홍보 · 블로그 · 숏츠 · 홈페이지'));
     hero.appendChild(el('h2', '', '무엇이든 1분이면 완성!'));
-    var t3 = el('div', 'al-t3');
-    [['card', '카드 만들기', '💌', ''], ['blog', '블로그 쓰기', '✍️', '../survey/'], ['reel', '숏츠 만들기', '🎬', '../reel/']].forEach(function (t) {
+    // 12-14 대표님: 홈페이지 만들기까지 4개 나란히 (이름은 두 줄)
+    var t3 = el('div', 'al-t3 n4');
+    [['card', '카드\n만들기', '💌', ''], ['blog', '블로그\n쓰기', '✍️', '../survey/'], ['reel', '숏츠\n만들기', '🎬', '../reel/'], ['hp', '홈페이지\n만들기', '🏠', '../hp/']].forEach(function (t) {
       var b = el(t[3] ? 'a' : 'button', 't-' + t[0]);
       if (t[3]) b.href = t[3]; else { b.type = 'button'; b.addEventListener('click', function () { if (alimTab !== 'card') { alimTab = 'card'; renderAlim(); return; } var w = v.querySelector('.al-what'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
       if (alimTab === t[0] || (!t[3] && alimTab === 'card')) b.setAttribute('aria-current', 'true');
       var ic = el('i', '', t[2]); ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
-      b.appendChild(el('b', '', t[1]));
+      var nb = el('b', ''); t[1].split('\n').forEach(function (w, k) { if (k) nb.appendChild(document.createElement('br')); nb.appendChild(document.createTextNode(w)); }); b.appendChild(nb);
+      b.setAttribute('aria-label', t[1].replace('\n', ' '));
       t3.appendChild(b);
     });
     hero.appendChild(t3);

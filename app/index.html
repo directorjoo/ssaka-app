@@ -721,6 +721,14 @@
     #v-home.v2 .v2-sec { margin-bottom: 18px; }
     #v-home.v2 .v2-sec .n-h { padding: 0; }
     /* 싸바비앙 — 라파예트 사진 그대로, 글씨는 그림자로 */
+    /* 12-14 대표님: 홈페이지 만들기 칸 — 3번 살구 크림 그라데이션, 글씨 진한 갈색 */
+    #v-home.v2 .v2-hp { display: flex; align-items: center; gap: 14px; padding: 18px; background: linear-gradient(100deg, #EFE5DA 0%, #F1DECB 60%, #E5D3C1 100%); color: #1A1A1A; }
+    #v-home.v2 .v2-hp i { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #fff; font-size: 32px; font-style: normal; box-shadow: 0 6px 14px -8px rgba(90,50,20,.6); }
+    #v-home.v2 .v2-hp .t { flex: 1; min-width: 0; }
+    #v-home.v2 .v2-hp em { white-space: nowrap; color: #8E0E22; opacity: 1; font-weight: 800; font-size: 14px; }
+    #v-home.v2 .v2-hp b { display: block; white-space: nowrap; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    #v-home.v2 .v2-hp small { display: block; font-size: 15px; color: #573619; margin-top: 2px; word-break: keep-all; }
+    #v-home.v2 .v2-hp .go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #C8213A, #B3132B); color: #fff; font-size: 24px; font-weight: 800; }
     #v-home.v2 .v2-sv { min-height: 170px; background: #6E4C1E url(../img/savabien-dome.jpg) center 35%/cover; display: flex; align-items: flex-end; }
     #v-home.v2 .v2-sv .in { display: flex; align-items: center; gap: 12px; padding: 16px 18px; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.75); }
     #v-home.v2 .v2-sv .k { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #B3132B; font-size: 30px; text-shadow: none; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
@@ -1230,6 +1238,11 @@
     tapGo(mk, '#alim');
     v.appendChild(mk);
     rotPics(mk.querySelector('.mkph'), MK_PICS, 2200);
+
+    // 2-1. 홈페이지 만들기 (12-14 대표님 — 학원부터, 다음엔 카페·미용실·가게)
+    var hpb = el('a', 'v2c v2-hp'); hpb.href = '../hp/'; hpb.setAttribute('aria-label', '홈페이지 만들기');
+    hpb.innerHTML = '<i aria-hidden="true">🏠</i><span class="t"><em>NEW 싸바 홈페이지</em><b>홈페이지 만들기</b><small>디자인 고르고 화면 눌러 바로 쓰기</small></span><span class="go" aria-hidden="true">›</span>';
+    v.appendChild(hpb);
 
     // 3. 싸바 브리핑 — 큰 카드 (11-21 대표님: 중요한데 너무 작음). 싸바카드 = 내가 만들어 보내는 것, 싸바 브리핑 = 싸바가 매일 갖다 주는 것
     var td = el('section', 'v2c v2-td');

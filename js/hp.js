@@ -1,0 +1,310 @@
+/* 싸바 홈페이지 (12-14 대표님) — 내용(d) 하나를 디자인 4가지(A 블루 카드 · B 아이비 · C 주니어 · D 체리)로 그림
+   만들기 화면(hp/)과 공개 화면(sava.kr/영어이름)이 같은 그리기를 씀 → 디자인을 바꿔도 내용은 그대로.
+   고치기 화면에선 [data-f] 글칸 · [data-l] 목록 · [data-p] 사진 · [data-box] 주소·결제 칸을 누르면 바로 고침. */
+(function () {
+  'use strict';
+  var SKINS = [
+    { k: 'a', n: 'A 블루 카드형', d: '넘기는 카드 · 과정 추천 · 책 표지 강좌' },
+    { k: 'b', n: 'B 프리미엄 아이비형', d: '남색 + 금빛 · 명조 · 엠블럼' },
+    { k: 'c', n: 'C 밝은 주니어형', d: '파스텔 · 둥근 카드 · 아이콘' },
+    { k: 'd', n: 'D 체리 매거진형', d: '체리 바탕 · 큰 글씨 · 숫자 강조' }
+  ];
+  // 학원 예시 (족집게어학원) — 아직 안 바꾼 칸은 d.ex 에 이름이 남아 고치기 화면에서 빨간 테로 깜빡임
+  var DEF = {
+    academy: {
+      v: 1, ind: 'academy', skin: 'a',
+      name: '족집게어학원', en: 'JOKJIPGE ACADEMY', phone: '0507-1469-0583',
+      addr: '서울 강남구 역삼로63길 6', addr2: '1관 4층 · 2관 5층', way: '선릉역 1번 출구에서 483m', hours: '밤 10시까지',
+      ann: '❄️ 겨울방학 특강 선착순 모집 중! 단기 완성 코스',
+      kick: '겨울방학 특강 · 선착순 모집',
+      title: '유학 준비,\n이번 방학에 끝내세요',
+      sub: 'EBS 토플 교재 저자 원장 직강\n유학 준비 중·고생 · 대학생 · 대학원',
+      tileBig: 'WINTER\nCLASS', tileSmall: 'TOEFL · SAT · IELTS',
+      stat1n: '20+', stat1t: '년 대치·강남 토플', stat2n: 'EBS', stat2t: '토플 교재 단독 저자',
+      bossTitle: '원장 직강', bossSub: '원장이 교재를 쓰고, 원장이 직접 가르칩니다.',
+      boss: [['저서', 'EBS 『만만해지는 TOEFL iBT Listening』 단독 저자'], ['저서', 'CBT 토플 베스트셀러 『초토』 단독 저자'], ['경력', '前 EBS · 前 메가스터디 토플 인터넷 강사'], ['강의', '대치동 · 강남 토플 전문 20년 이상']],
+      subjTitle: '지금 모집 중인 강좌',
+      subj: [['개정 TOEFL', '2026 개정 시험 4영역 · 원장 직강', '선착순'], ['SAT 기초 & 실전', '미국 대학 입시 준비', '모집 중'], ['IELTS', '영국·호주·캐나다 유학·이민', '모집 중'],
+        ['듀오링고', '짧게 준비하는 영어 시험', '단기'], ['내신 · 수능영어', '중·고등 방학 동안 다지기', '모집 중'], ['기초 토익', '영어 기초부터 차근차근', '모집 중']],
+      band: '대치·강남 토플 소수정예는\n족집게어학원입니다.', bandSub: 'EBS 저자 원장 직강, 끝까지 짚어 주는 수업으로\n목표 점수까지 함께 가겠습니다.',
+      galTitle: '학원 둘러보기', galSub: '선릉역 1번 출구 · 1관 4층 · 2관 5층',
+      photos: [{ u: '/img/ex/jok-building.jpg', c: '학원 건물' }, { u: '/img/ex/jok-class.jpg', c: '강의실' }, { u: '/img/ex/jok-room.jpg', c: '자습 공간' },
+        { u: '/img/ex/jok-books.jpg', c: '교재 · 자료실' }, { u: '/img/ex/jok-lounge.jpg', c: '라운지' }, { u: '/img/ex/jok-sign.jpg', c: '1관 · 2관 간판' }],
+      faq: [['누가 가르치나요?', 'EBS 토플 교재를 쓴 원장이 직접 가르칩니다.'], ['대학생·대학원 준비생도 들을 수 있나요?', '네. 중·고생부터 대학생, 해외 대학원 준비생까지 목표 점수에 맞춰 수업합니다.'],
+        ['수업은 몇 시까지 하나요?', '밤 10시까지 합니다. 학교·학원 일정에 맞춰 반을 정해요.']],
+      links: { home: '', youtube: '', blog: '', insta: '', cafe: '', kakao: '' },
+      pay: { link: '', store: '', book: '', bank: '' }
+    }
+  };
+  // 예시로 남은 칸 이름(처음엔 모두)
+  function allEx(d) {
+    var ex = [];
+    ['name', 'en', 'phone', 'addr', 'addr2', 'way', 'hours', 'ann', 'kick', 'title', 'sub', 'tileBig', 'tileSmall', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'bossTitle', 'bossSub', 'band', 'bandSub', 'subjTitle', 'galTitle', 'galSub', 'boss', 'subj', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
+    for (var i = 0; i < 6; i++) ex.push('p' + i);
+    return ex;
+  }
+  function fresh(ind, skin) {
+    var d = JSON.parse(JSON.stringify(DEF[ind] || DEF.academy));
+    if (skin) d.skin = skin;
+    d.ex = allEx(d);
+    return d;
+  }
+  // 이름표 (고치기 창 제목)
+  var LABEL = {
+    name: '학원 이름', en: '영어 이름(디자인 장식용)', phone: '전화번호', addr: '주소', addr2: '건물·층', way: '찾아오는 길', hours: '수업 시간',
+    ann: '맨 위 알림 띠', kick: '작은 머리말', title: '큰 제목', sub: '소개 한두 줄', tileBig: '큰 장식 글씨', tileSmall: '과목 한 줄',
+    stat1n: '숫자 1', stat1t: '숫자 1 설명', stat2n: '숫자 2', stat2t: '숫자 2 설명', bossTitle: '원장 칸 제목', bossSub: '원장 칸 설명',
+    band: '모집 문구', bandSub: '모집 문구 설명', subjTitle: '과목 칸 제목', galTitle: '사진 칸 제목', galSub: '사진 칸 설명'
+  };
+  var LISTS = {
+    boss: { n: '원장 경력', cols: ['항목 (저서·경력·강의…)', '내용'], max: 8 },
+    subj: { n: '과목·강좌', cols: ['과목 이름', '한 줄 설명', '표시 (모집 중·선착순…)'], max: 10 },
+    faq: { n: '자주 묻는 질문', cols: ['질문', '답'], max: 10 }
+  };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function br(s) { return esc(s).replace(/\n/g, '<br>'); }
+  function digits(p) { return String(p || '').replace(/[^0-9+]/g, ''); }
+
+  // ---- 칸 그리기 도우미 ----
+  var D, ED;
+  function isEx(k) { return ED && D.ex && D.ex.indexOf(k) > -1; }
+  function F(k, tag, cls, html) { // 글칸
+    var v = D[k];
+    if (!v && !ED) return '';
+    var inner = html != null ? html : (v ? br(v) : '<span class="ph">✏️ ' + esc(LABEL[k] || '') + '</span>');
+    return '<' + tag + ' class="' + (cls || '') + (isEx(k) ? ' hp-ex' : '') + '"' + (ED ? ' data-f="' + k + '"' : '') + '>' + inner + '</' + tag + '>';
+  }
+  function LA(k) { return ED ? ' data-l="' + k + '"' : ''; }
+  function LX(k) { return isEx(k) ? ' hp-ex' : ''; }
+  function photo(i) { var p = D.photos[i] || {}; return p.u || ''; }
+  function PA(i) { return (ED ? ' data-p="' + i + '"' : '') ; }
+  function PX(i) { return isEx('p' + i) ? ' hp-ex' : ''; }
+  function list(k) { return D[k] || []; }
+  function tel() { return 'tel:' + digits(D.phone); }
+
+  var SNS = {
+    home: ['홈페이지', '<svg viewBox="0 0 24 24"><path d="M12 3 2 11h3v9h5v-6h4v6h5v-9h3z"/></svg>'],
+    youtube: ['유튜브', '<svg viewBox="0 0 24 24"><path d="M9 7v10l8-5z"/></svg>'],
+    blog: ['블로그', 'b'],
+    insta: ['인스타그램', '<svg viewBox="0 0 24 24"><path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm5 5a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zm5-3.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>'],
+    cafe: ['카페', '☕'], kakao: ['카톡채널', 'TALK']
+  };
+  var EMO = ['🎓', '🇺🇸', '🇬🇧', '⚡', '📘', '💼', '📚', '✏️', '🧮', '🔬'];
+  var BOOK = ['#1F5BFF', '#20232B', '#7B5CE0', '#14A85A', '#16206B', '#F0A020', '#E0457B', '#0E9AA7', '#8C5A2B', '#5A6B7B'];
+  var ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ', 'Ⅷ', 'Ⅸ', 'Ⅹ'];
+
+  // ---- 공통 칸 ----
+  function topBar() {
+    var sk = D.skin;
+    var call = D.phone || ED ? '<a class="call" href="' + (ED ? '#' : tel()) + '">' + (sk === 'b' ? '상담 ' + esc(D.phone) : sk === 'd' ? '상담 →' : '📞 상담') + '</a>' : '';
+    var logo = F('name', 'b', 'logo');
+    return '<header class="top"><div class="wrap">' + logo + call + '</div>' +
+      (sk === 'a' ? '<nav class="tabs"><a href="#hp-subj">과정 찾기</a><a href="#hp-boss">원장 소개</a><a href="#hp-gal">둘러보기</a><a href="#hp-faq">자주 묻는 질문</a><a href="#hp-where">오시는 길</a></nav>' : '') +
+      '</header>';
+  }
+  function ann() { return (D.ann || ED) ? F('ann', 'a', 'ann', D.ann ? br(D.ann) : null).replace('<a class', '<a href="#hp-apply" class') : ''; }
+
+  function heroA() {
+    var s = list('subj');
+    var h = '<div class="slides" id="hp-slides">' +
+      '<div class="slide s1"><div class="snow"></div>' + F('kick', 'small', '') + F('title', 'h1', '') +
+      '<a class="more" href="#hp-subj">과정 보기 <i>›</i></a>' +
+      '<div class="art"><div class="tile">' + F('tileBig', 'b', '') + F('tileSmall', 'span', '') + '</div></div><span class="num">1 / 3</span></div>' +
+      '<div class="slide s2">' + F('bossTitle', 'small', '') + F('bossSub', 'h2', '') + '<a class="more" href="#hp-boss">원장 소개 보기 <i>›</i></a>' +
+      '<div class="art">' + (photo(1) ? '<img src="' + esc(photo(1)) + '" alt="" class="' + PX(1) + '"' + PA(1) + '>' : '') + '</div><span class="num">2 / 3</span></div>' +
+      '<div class="slide s3">' + F('name', 'small', '') + F('sub', 'h2', '') + '<a class="more" href="#hp-subj">내 과정 찾기 <i>›</i></a>' +
+      '<div class="art' + LX('subj') + '"' + LA('subj') + '>' + s.slice(0, 4).map(function (r, i) { return '<div><i>' + EMO[i] + '</i>' + esc(r[0]) + '</div>'; }).join('') + '</div><span class="num">3 / 3</span></div>' +
+      '</div><div class="dots" id="hp-dots"><span class="on"></span><span></span><span></span></div>';
+    return h;
+  }
+  function heroB() {
+    var first = (D.en || D.name || 'S').trim().charAt(0);
+    return '<section class="hero"><div class="crest">' + esc(first) + '</div>' + F('en', 'small', 'spaced') + F('title', 'h1', 'serif') +
+      '<div class="line"></div>' + F('sub', 'p', '') +
+      '<div class="cta2w"><a class="cta" href="#hp-apply">상담 예약</a><a class="cta2" href="#hp-subj">과정 보기</a></div></section>' +
+      '<div class="win">' + '<small>PROGRAM</small>' + F('kick', 'h3', 'serif') + F('tileSmall', 'p', '') + '</div>';
+  }
+  function heroC() {
+    return '<section class="hero"><div class="card">' + F('kick', 'span', 'badge') + F('title', 'h1', '') + F('sub', 'p', '') +
+      '<div class="pics">' + [0, 1, 2].map(function (i) { return photo(i) ? '<i class="' + PX(i) + '"' + PA(i) + ' style="background-image:url(' + esc(photo(i)) + ')"></i>' : ''; }).join('') + '</div></div>' +
+      '<div class="two"><a class="btn o" href="#hp-apply">✍️ 상담 신청</a><a class="btn w" href="#hp-subj">과정 보기</a></div></section>';
+  }
+  function heroD() {
+    var t = D.title || '', lines = t.split('\n'), last = lines.pop();
+    var th = (lines.length ? lines.map(esc).join('<br>') + '<br>' : '') + '<em>' + esc(last) + '</em>';
+    return '<section class="hero">' + F('en', 'div', 'en') + F('kick', 'small', '') + F('title', 'h1', '', t ? th : null) + F('sub', 'p', '') + '</section>' +
+      ((D.stat1n || D.stat2n || ED) ? '<div class="stat"><div>' + F('stat1n', 'b', '') + F('stat1t', 'p', '') + '</div><div>' + F('stat2n', 'b', '') + F('stat2t', 'p', '') + '</div></div>' : '') +
+      '<a class="cta" href="#hp-apply">' + esc(D.kick ? D.kick.split('·')[0].trim() + ' 상담 신청' : '상담 신청') + '</a>';
+  }
+
+  function subjects() {
+    var s = list('subj'), sk = D.skin;
+    if (!s.length && !ED) return '';
+    var head = '<h2 class="t">' + (sk === 'b' ? '<small class="s">PROGRAMS</small>' : sk === 'd' ? '<small class="s">PROGRAMS</small>' : '') + (F('subjTitle', 'span', '') || '과정 안내') + '</h2>';
+    var body;
+    if (sk === 'a') {
+      body = '<div class="goals' + LX('subj') + '"' + LA('subj') + '>' + s.map(function (r, i) { return '<button class="goal' + (i ? '' : ' on') + '" data-i="' + i + '"><span class="e">' + EMO[i % EMO.length] + '</span><b>' + esc(r[0]) + '</b></button>'; }).join('') + '</div>' +
+        '<div class="answer" id="hp-answer"></div>' +
+        '<div class="courses' + LX('subj') + '"' + LA('subj') + '>' + s.map(function (r, i) {
+          return '<div class="cc"><div class="bk"><div class="book" style="background:' + BOOK[i % BOOK.length] + '"><small>' + esc((D.name || '').slice(0, 6)) + '</small><b>' + esc(r[0]) + '</b></div></div>' +
+            '<h4>' + esc(r[0]) + (r[1] ? ': ' + esc(r[1]) : '') + '</h4><div class="tg">' + (r[2] ? '<span class="' + (/선착|마감/.test(r[2]) ? 'r' : 'b') + '">' + esc(r[2]) + '</span>' : '') + '</div></div>';
+        }).join('') + '</div>';
+    } else if (sk === 'b') {
+      body = '<div class="rows' + LX('subj') + '"' + LA('subj') + '>' + s.map(function (r, i) { return '<div class="row"><i>' + ROMAN[i] + '</i><div><b>' + esc(r[0]) + '</b><p>' + esc(r[1]) + '</p></div>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+    } else if (sk === 'c') {
+      body = '<div class="grid' + LX('subj') + '"' + LA('subj') + '>' + s.map(function (r, i) { return '<div class="pc c' + (i % 4) + '"><i>' + EMO[i % EMO.length] + '</i><b>' + esc(r[0]) + '</b><p>' + esc(r[1]) + '</p>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+    } else {
+      body = '<div class="its' + LX('subj') + '"' + LA('subj') + '>' + s.map(function (r) { return '<div class="it"><div><b>' + esc(r[0]) + '</b><p>' + esc(r[1]) + '</p></div>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div>';
+    }
+    if (ED && !s.length) body = '<div class="empty"' + LA('subj') + '>➕ 과목·강좌 넣기</div>';
+    return '<section class="sec" id="hp-subj"><div class="wrap">' + head + body + '</div></section>';
+  }
+
+  function boss() {
+    var b = list('boss');
+    if (!b.length && !D.bossTitle && !ED) return '';
+    return '<section class="sec g" id="hp-boss"><div class="wrap">' +
+      '<h2 class="t">' + (D.skin === 'b' || D.skin === 'd' ? '<small class="s">DIRECTOR</small>' : '') + '누가 가르치나요?</h2>' + F('bossSub', 'p', 'd') +
+      '<div class="tcard">' + F('bossTitle', 'h3', '') +
+      '<div class="chips' + LX('boss') + '"' + LA('boss') + '>' + (b.length ? b.map(function (r) { return '<div class="chip"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') : (ED ? '<div class="chip">➕ 원장 경력 넣기</div>' : '')) + '</div>' +
+      (photo(3) ? '<div class="pic' + PX(3) + '"' + PA(3) + ' style="background-image:url(' + esc(photo(3)) + ')"></div>' : '') +
+      '</div></div></section>';
+  }
+  function band() {
+    if (!D.band && !ED) return '';
+    return '<section class="band">' + F('band', 'h2', '') + F('bandSub', 'p', '') + '<a href="#hp-apply">상담 신청</a></section>';
+  }
+  function gallery() {
+    var ps = (D.photos || []).map(function (p, i) { return { p: p, i: i }; }).filter(function (x) { return x.p.u || ED; });
+    if (!ps.length) return '';
+    return '<section class="sec" id="hp-gal"><div class="wrap">' + (F('galTitle', 'h2', 't') || '<h2 class="t">둘러보기</h2>') + F('galSub', 'p', 'd') +
+      '<div class="gal">' + ps.map(function (x) {
+        var i = x.i, u = x.p.u;
+        return '<figure>' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" class="' + PX(i) + '"' + PA(i) + '>' : '<div class="noimg"' + PA(i) + '>📷<br>사진 넣기</div>') +
+          (x.p.c || ED ? '<figcaption' + (ED ? ' data-f="photos.' + i + '.c"' : '') + '>' + (x.p.c ? esc(x.p.c) : '<span class="ph">✏️ 설명</span>') + '</figcaption>' : '') + '</figure>';
+      }).join('') + '</div></div></section>';
+  }
+  function faq() {
+    var q = list('faq');
+    if (!q.length && !ED) return '';
+    return '<section class="sec g" id="hp-faq"><div class="wrap faq' + LX('faq') + '"' + LA('faq') + '><h2 class="t">자주 묻는 질문</h2>' +
+      (q.length ? q.map(function (r, i) { return '<details' + (i ? '' : ' open') + '><summary>' + esc(r[0]) + '</summary><p>' + esc(r[1]) + '</p></details>'; }).join('') : '<div class="empty">➕ 자주 묻는 질문 넣기</div>') +
+      '</div></section>';
+  }
+  function pay() {
+    var P = D.pay || {}, btn = [];
+    if (P.link) btn.push('<a class="btn b" href="' + esc(P.link) + '" target="_blank" rel="noopener">💳 결제하기</a>');
+    if (P.store) btn.push('<a class="btn w" href="' + esc(P.store) + '" target="_blank" rel="noopener">🛍️ 스토어</a>');
+    if (P.book) btn.push('<a class="btn w" href="' + esc(P.book) + '" target="_blank" rel="noopener">📅 예약하기</a>');
+    if (P.bank) btn.push('<button class="btn w" data-copy="' + esc(P.bank) + '">🏦 계좌 복사</button>');
+    if (!btn.length && !ED) return '';
+    return '<section class="sec" id="hp-pay"><div class="wrap"><h2 class="t">💳 수강료 결제·예약</h2>' +
+      (ED ? '<div class="box-ed" data-box="pay">' + (btn.length ? '<div class="btns">' + btn.join('') + '</div><p class="hint">✏️ 눌러서 고치기</p>' : '<b>➕ 결제·예약 넣기</b><p>결제 링크 · 스마트스토어 · 예약 · 계좌번호 중 있는 것만 — 안 넣으면 홈페이지에 안 보여요</p>') + '</div>' :
+        (P.bank ? '<p class="d">' + esc(P.bank) + '</p>' : '') + '<div class="btns">' + btn.join('') + '</div><p class="note">결제는 ' + esc(D.name) + '(으)로 바로 들어가요.</p>') +
+      '</div></section>';
+  }
+  function apply() {
+    if (!D.phone && !ED) return '';
+    var s = list('subj');
+    return '<section class="sec" id="hp-apply"><div class="wrap"><div class="box form"><small>온라인 문의</small><h3>지금, 1:1 상담으로 시작해 보세요</h3><p>남겨 주시면 원장님 휴대폰으로 바로 전해져요.</p>' +
+      '<label>이름</label><input id="hp-fn" placeholder="학생 또는 학부모 이름">' +
+      '<label>연락처</label><input id="hp-fp" type="tel" inputmode="tel" placeholder="010-0000-0000">' +
+      (s.length ? '<label>관심 과정</label><select id="hp-fc">' + s.map(function (r) { return '<option>' + esc(r[0]) + '</option>'; }).join('') + '</select>' : '') +
+      '<label>내용</label><textarea id="hp-fm" placeholder="학년, 목표, 시작하고 싶은 때 등"></textarea>' +
+      '<label class="agree"><input type="checkbox" id="hp-fa"><span>상담을 위한 개인정보(이름·연락처) 수집 및 이용에 동의합니다</span></label>' +
+      '<button class="btn b" id="hp-send">✉️ 상담 신청 보내기</button></div>' +
+      '<div class="box"><small>전화 상담</small>' + F('phone', 'div', 'big') + F('hours', 'p', '') +
+      '<div class="btns"><a class="btn d" href="' + (ED ? '#' : tel()) + '">📞 전화 걸기</a><a class="btn w" href="' + (ED ? '#' : 'sms:' + digits(D.phone)) + '">💬 문자 상담</a></div></div>' +
+      '</div></section>';
+  }
+  function where() {
+    if (!D.addr && !ED) return '';
+    var q = encodeURIComponent((D.name || '') + ' ' + (D.addr || ''));
+    return '<section class="sec g" id="hp-where"><div class="wrap"><h2 class="t">오시는 길</h2><div class="where">' +
+      '<div class="row"><b>주소</b>' + F('addr', 'span', '') + '</div>' +
+      ((D.addr2 || ED) ? '<div class="row"><b>건물</b>' + F('addr2', 'span', '') + '</div>' : '') +
+      ((D.way || ED) ? '<div class="row"><b>오는 길</b>' + F('way', 'span', '') + '</div>' : '') +
+      ((D.hours || ED) ? '<div class="row"><b>시간</b>' + F('hours', 'span', '') + '</div>' : '') +
+      '</div><div class="btns"><a class="btn b" href="' + (ED ? '#' : 'https://map.naver.com/p/search/' + q) + '" target="_blank" rel="noopener">📍 네이버 길찾기</a>' +
+      '<button class="btn w" data-copy="' + esc((D.addr || '') + (D.addr2 ? ' ' + D.addr2 : '')) + '">📋 주소 복사</button></div></div></section>';
+  }
+  function foot() {
+    var L = D.links || {}, sns = '';
+    for (var k in SNS) if (L[k]) sns += '<a class="' + k + '" href="' + esc(L[k]) + '" target="_blank" rel="noopener" aria-label="' + SNS[k][0] + '">' + SNS[k][1] + '</a>';
+    var sbox = ED ? '<div class="box-ed" data-box="links">' + (sns ? '<div class="sns">' + sns + '</div><p class="hint">✏️ 눌러서 고치기</p>' : '<b>➕ 우리 학원 주소 넣기</b><p>홈페이지 · 유튜브 · 블로그 · 인스타 · 카페 · 카톡채널 — 넣은 것만 동그라미 단추로 보여요</p>') + '</div>' : (sns ? '<div class="sns">' + sns + '</div>' : '');
+    return '<footer><div class="wrap">' + sbox +
+      '<div class="info"><b>' + esc(D.name) + '</b>' + (D.addr ? ' · ' + esc(D.addr) : '') + (D.phone ? ' · ' + esc(D.phone) : '') + '<br>' + list('subj').map(function (r) { return esc(r[0]); }).join(' · ') + '</div>' +
+      '<a class="mk" href="/hp/" target="_blank">🍒 싸바 홈페이지로 만들었어요 · sava.kr</a></div></footer>';
+  }
+  function dock() {
+    if (ED || !D.phone) return '';
+    return '<div class="dock"><div class="in"><a class="btn d" href="' + tel() + '">📞 전화 상담</a><a class="btn b" href="#hp-apply">✍️ 상담 신청</a></div></div>';
+  }
+
+  function html(d, edit) {
+    D = d; ED = !!edit;
+    var sk = d.skin, h = '';
+    if (sk === 'a') h = ann() + topBar() + heroA() + subjects() + boss() + band() + gallery() + faq() + pay() + apply() + where();
+    else if (sk === 'b') h = topBar() + heroB() + ann() + subjects() + boss() + gallery() + band() + faq() + pay() + apply() + where();
+    else if (sk === 'c') h = topBar() + heroC() + subjects() + boss() + band() + gallery() + faq() + pay() + apply() + where();
+    else h = topBar() + heroD() + subjects() + boss() + band() + gallery() + faq() + pay() + apply() + where();
+    return h + foot() + dock();
+  }
+
+  function toast(m) {
+    var t = document.createElement('div'); t.className = 'hp-toast'; t.textContent = m; document.body.appendChild(t);
+    setTimeout(function () { t.classList.add('on'); }, 10); setTimeout(function () { t.classList.remove('on'); setTimeout(function () { t.remove(); }, 400); }, 2200);
+  }
+  function copy(t, msg) {
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { toast(msg || '복사했어요'); }, function () { prompt('복사해 주세요', t); });
+  }
+
+  // 그린 뒤 움직임(넘기는 카드 점·과정 추천·상담 신청·복사)
+  function wire(el, d) {
+    var sl = el.querySelector('#hp-slides'), ds = el.querySelector('#hp-dots');
+    if (sl && ds) sl.addEventListener('scroll', function () { var w = sl.children[0].offsetWidth + 12, i = Math.round(sl.scrollLeft / w); for (var k = 0; k < ds.children.length; k++) ds.children[k].classList.toggle('on', k === i); }, { passive: true });
+    var ans = el.querySelector('#hp-answer'), s = d.subj || [];
+    function show(i) {
+      if (!ans || !s[i]) return;
+      ans.innerHTML = '<small>추천 과정' + (s[i][2] ? ' · ' + esc(s[i][2]) : '') + '</small><h3>' + esc(s[i][0]) + '</h3><p>' + esc(s[i][1]) + '</p><a class="btn y" href="#hp-apply">✍️ 이 과정 상담 신청</a>';
+      var fc = el.querySelector('#hp-fc'); if (fc) fc.selectedIndex = i;
+    }
+    if (ans) { if (s.length) show(0); else ans.hidden = true; }
+    el.addEventListener('click', function (e) {
+      var g = e.target.closest('.goal');
+      if (g && !el.classList.contains('edit')) { el.querySelectorAll('.goal').forEach(function (x) { x.classList.toggle('on', x === g); }); show(+g.dataset.i); return; }
+      var c = e.target.closest('[data-copy]');
+      if (c && !el.classList.contains('edit')) { copy(c.dataset.copy, c.textContent.indexOf('계좌') > -1 ? '계좌번호를 복사했어요' : '주소를 복사했어요'); return; }
+      if (e.target.closest('#hp-send') && !el.classList.contains('edit')) {
+        var n = el.querySelector('#hp-fn').value.trim(), p = el.querySelector('#hp-fp').value.trim();
+        if (!n || !p) { alert('이름과 연락처를 적어 주세요'); return; }
+        if (!el.querySelector('#hp-fa').checked) { alert('개인정보 수집·이용에 동의해 주세요'); return; }
+        var fc = el.querySelector('#hp-fc');
+        var t = '[' + d.name + ' 상담 신청]\n이름: ' + n + '\n연락처: ' + p + (fc ? '\n과정: ' + fc.value : '') + '\n내용: ' + el.querySelector('#hp-fm').value.trim();
+        location.href = 'sms:' + digits(d.phone) + (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(t);
+      }
+    });
+  }
+
+  function render(el, d, edit) {
+    el.className = 'hp sk-' + d.skin + (edit ? ' edit' : '');
+    el.innerHTML = html(d, edit);
+    wire(el, d);
+  }
+
+  // 공개 화면: 주인(열쇠 가진 폰)에게만 [✏️ 고치기]
+  function publicPage(el, d, id) {
+    render(el, d, false);
+    document.body.classList.add('hp-sk-' + d.skin);
+    var KK = 'sava-hp-key-' + id, m = location.search.match(/[?&]edit=([0-9A-Za-z]{20,40})/);
+    try { if (m) { localStorage.setItem(KK, m[1]); history.replaceState(null, '', location.pathname); } } catch (e) {}
+    var key = ''; try { key = localStorage.getItem(KK) || ''; } catch (e) {}
+    if (key) {
+      var a = document.createElement('a'); a.className = 'hp-own'; a.href = '/hp/?id=' + encodeURIComponent(id); a.textContent = '✏️ 고치기';
+      document.body.appendChild(a);
+    }
+  }
+
+  window.SavaHP = { SKINS: SKINS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+})();

@@ -1,0 +1,136 @@
+// 싸바 홈페이지 만들기 (12-14 대표님) — 학원(다음엔 카페·미용실·가게…) 홈페이지를 sava.kr/영어이름 으로
+// 내용(d)과 디자인(d.skin)을 따로 둠 → 디자인을 바꿔도 쓴 내용은 그대로.
+//   GET  /api/hp/<id>              → { ok, d, at } · 없으면 { none:1, free:true|false }
+//   PUT  /api/hp/<id> {d, photos:{0:'data:image/jpeg;base64,…'}}  x-key
+//        아직 없는 주소면 처음 저장한 폰이 주인(열쇠를 돌려줌), 그다음부턴 그 열쇠로만 고침. 서버엔 열쇠 해시만.
+//   GET  /api/hp/<id>/p/<k>.jpg    → 사진 (R2 VIDEO hp/<id>/<k>.jpg)
+// 주소 이름은 영어 소문자·숫자·- 3~30자, 싸바가 쓰는 주소(app·make·c…)는 못 씀.
+
+export const RESERVED = ('admin ai-studio alkkagi app b baduk bv c call chosung css demo docs emo eodiya eye fly fonts functions grow idea img join joo ' +
+  'jopjipgetoefl js kimchi letter lucky make match mole my omok ottae pack pang pics pool privacy promo radio react reel rps savabien shoot sound star story ' +
+  'survey terms today tools updown api hp mig what www mail help home index sava saba ssaka login logout auth site sites shop store pay order cdn static assets ' +
+  'manifest robots sitemap favicon sw new edit 33').split(' ');
+export function slugOk(s) { return /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !/--/.test(s) && RESERVED.indexOf(s) < 0; }
+
+const BAD = [/카지노/, /바카라/, /슬롯\s*머신/, /온라인\s*슬롯/, /토토\s*사이트/, /먹튀/, /사설\s*토토/, /도박/, /베팅|배팅/, /급전/, /작업\s*대출/, /무직자\s*대출/, /당일\s*대출/, /신불자\s*대출/, /조건\s*만남/, /출장\s*(안마|마사지)/, /오피\s*(걸|방)/, /비아그라|시알리스/, /필로폰|대마초|마약\s*판매/, /리딩\s*방/, /(수익|원금)\s*보장/, /불법\s*(자금|환전)/, /t\.me\//i, /bit\.ly|tinyurl|han\.gl|me2\.kr|url\.kr|t\.ly\//i];
+function textOf(o, out) { out = out || []; if (typeof o === 'string') out.push(o); else if (Array.isArray(o)) o.forEach(x => textOf(x, out)); else if (o && typeof o === 'object') Object.keys(o).forEach(k => textOf(o[k], out)); return out; }
+
+function json(o, status) {
+  return new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
+}
+async function sha(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+const ABC = '0123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ';
+function rnd(n) { const a = crypto.getRandomValues(new Uint8Array(n)); let s = ''; for (let i = 0; i < n; i++) s += ABC[a[i] % ABC.length]; return s; }
+async function tooMany(db, key, limit, perSec) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS rate (k TEXT PRIMARY KEY, n INTEGER NOT NULL, until INTEGER NOT NULL)').run();
+  const now = Date.now(), r = await db.prepare('SELECT n, until FROM rate WHERE k = ?').bind(key).first();
+  if (!r || r.until < now) { await db.prepare('INSERT OR REPLACE INTO rate (k, n, until) VALUES (?, 1, ?)').bind(key, now + perSec * 1000).run(); return false; }
+  if (r.n >= limit) return true;
+  await db.prepare('UPDATE rate SET n = n + 1 WHERE k = ?').bind(key).run(); return false;
+}
+
+// ---- 내용 정리 (글자 수 제한·주소는 http(s)만) ----
+const s = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n);
+function url(v) {
+  let u = s(v, 400); if (!u) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u;
+  try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; }
+}
+const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
+  stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60 };
+const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], faq: [2, 10, [80, 300]] };
+export function cleanD(b) {
+  b = b || {};
+  const d = { v: 1, ind: b.ind === 'academy' ? 'academy' : 'academy', skin: /^[abcd]$/.test(b.skin) ? b.skin : 'a' };
+  for (const k in TEXT) d[k] = s(b[k], TEXT[k]);
+  for (const k in LISTS) {
+    const [w, max, lens] = LISTS[k];
+    d[k] = (Array.isArray(b[k]) ? b[k] : []).slice(0, max).map(r => { r = Array.isArray(r) ? r : []; const o = []; for (let i = 0; i < w; i++) o.push(s(r[i], lens[i])); return o; }).filter(r => r.some(x => x));
+  }
+  d.photos = (Array.isArray(b.photos) ? b.photos : []).slice(0, 6).map(p => {
+    p = p || {}; let u = s(p.u, 300);
+    if (!/^\/(img\/ex\/[a-z0-9-]+\.jpg|api\/hp\/[a-z0-9-]+\/p\/[0-9a-zA-Z]+\.jpg)$/.test(u)) u = '';
+    return { u, c: s(p.c, 30) };
+  });
+  while (d.photos.length < 6) d.photos.push({ u: '', c: '' });
+  const L = b.links || {}; d.links = {};
+  for (const k of ['home', 'youtube', 'blog', 'insta', 'cafe', 'kakao']) d.links[k] = url(L[k]);
+  const P = b.pay || {}; d.pay = { link: url(P.link), store: url(P.store), book: url(P.book), bank: s(P.bank, 80) };
+  d.ex = (Array.isArray(b.ex) ? b.ex : []).slice(0, 80).map(x => s(x, 20)).filter(x => /^[a-zA-Z0-9.]+$/.test(x));
+  return d;
+}
+
+async function table(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS hp (id TEXT PRIMARY KEY, hk TEXT NOT NULL, d TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER NOT NULL)').run();
+}
+export async function getSite(db, id) {
+  try { return await db.prepare('SELECT d, at FROM hp WHERE id = ?').bind(id).first(); } catch (e) { return null; }
+}
+
+export async function onRequest({ request, env, params }) {
+  const db = env.DB;
+  if (!db) return json({ error: 'no-db' }, 503);
+  const parts = params.id || [];
+  const id = String(parts[0] || '').toLowerCase();
+  if (!/^[a-z0-9-]{3,30}$/.test(id)) return json({ error: 'bad' }, 400);
+
+  // 사진
+  if (parts[1] === 'p' && request.method === 'GET') {
+    const m = /^([0-9a-zA-Z]{6,30})\.jpg$/.exec(parts[2] || '');
+    if (!m || !env.VIDEO) return new Response('not found', { status: 404 });
+    const o = await env.VIDEO.get('hp/' + id + '/' + m[1] + '.jpg');
+    if (!o) return new Response('not found', { status: 404 });
+    return new Response(o.body, { headers: { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=31536000, immutable' } });
+  }
+
+  await table(db);
+  const row = await db.prepare('SELECT hk, d, at FROM hp WHERE id = ?').bind(id).first();
+  if (request.method === 'GET') {
+    if (!row) return json({ none: 1, free: slugOk(id) });
+    return json({ ok: 1, d: JSON.parse(row.d), at: row.at });
+  }
+  if (request.method !== 'PUT') return json({ error: 'bad' }, 400);
+
+  const ip = request.headers.get('cf-connecting-ip') || 'x';
+  if (await tooMany(db, 'hp:' + (await sha(ip)).slice(0, 24), 40, 3600)) return json({ error: 'limit' }, 429);
+  let b; try { b = JSON.parse(await request.text()); } catch (e) { return json({ error: 'bad' }, 400); }
+  const key = String(request.headers.get('x-key') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
+  if (!row && !slugOk(id)) return json({ error: 'taken' }, 409);
+  if (row && (!key || row.hk !== await sha(key))) return json({ error: 'key' }, 403);
+
+  const d = cleanD(b.d);
+  if (BAD.some(r => r.test(textOf(d).join(' ')))) return json({ error: 'bad-words' }, 400);
+
+  // 새 사진 올리기 (폰에서 1280px로 줄여 옴)
+  const ph = b.photos || {};
+  for (const i of Object.keys(ph)) {
+    const n = +i; if (!(n >= 0 && n < 6)) continue;
+    const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(ph[i] || ''));
+    if (!m || m[1].length > 1400000 || !env.VIDEO) continue;
+    const bin = Uint8Array.from(atob(m[1]), c => c.charCodeAt(0));
+    const k = rnd(12);
+    await env.VIDEO.put('hp/' + id + '/' + k + '.jpg', bin, { httpMetadata: { contentType: 'image/jpeg' } });
+    d.photos[n].u = '/api/hp/' + id + '/p/' + k + '.jpg';
+  }
+  // 더 안 쓰는 예전 사진 지우기
+  if (row && env.VIDEO) {
+    try {
+      const keep = new Set(d.photos.map(p => p.u));
+      for (const p of (JSON.parse(row.d).photos || [])) if (p && p.u && p.u.indexOf('/api/hp/' + id + '/p/') === 0 && !keep.has(p.u)) await env.VIDEO.delete('hp/' + id + '/' + p.u.split('/').pop());
+    } catch (e) {}
+  }
+
+  const now = Date.now(), ds = JSON.stringify(d);
+  if (!row) {
+    const nkey = key && key.length >= 20 ? key : rnd(24);
+    try {
+      await db.prepare('INSERT INTO hp (id, hk, d, at, made) VALUES (?, ?, ?, ?, ?)').bind(id, await sha(nkey), ds, now, now).run();
+    } catch (e) { return json({ error: 'taken' }, 409); }
+    return json({ ok: 1, key: nkey, d });
+  }
+  await db.prepare('UPDATE hp SET d = ?, at = ? WHERE id = ?').bind(ds, now, id).run();
+  return json({ ok: 1, d });
+}

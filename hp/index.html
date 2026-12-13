@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>🏠 싸바 홈페이지 만들기</title>
+<meta name="description" content="우리 학원·가게 홈페이지, 디자인 고르고 화면을 눌러 바로 써서 sava.kr/영어이름 으로">
+<meta property="og:title" content="🏠 싸바 홈페이지 만들기">
+<meta property="og:description" content="디자인 고르고, 화면을 눌러 바로 쓰면 끝 — sava.kr/영어이름">
+<meta property="og:image" content="https://sava.kr/img/hp/academy-a.jpg">
+<meta name="theme-color" content="#B3132B">
+<link rel="icon" href="../img/favicon.png?v=4">
+<link rel="stylesheet" href="/css/hp.css?v=1">
+<style>
+body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
+*{box-sizing:border-box}
+button{font:inherit;cursor:pointer}
+.bar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:10px;height:54px;padding:0 14px;background:linear-gradient(90deg,#B3132B,#8E0E22);color:#fff}
+.bar a,.bar button{color:#fff;background:none;border:0;font-size:22px;text-decoration:none;padding:4px 6px}
+.bar b{font-size:17.5px;flex:1}
+.step{max-width:560px;margin:0 auto;padding:22px 16px 120px}
+.step[hidden]{display:none}
+.step h1{font-size:25px;line-height:1.3;margin:6px 0 6px;letter-spacing:-.5px}
+.step .lead{color:#6B5A4A;font-size:15.5px;margin:0 0 18px}
+.resume{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:#FFF8DC;border:2px dashed #E0B400;border-radius:18px;padding:14px 16px;margin-bottom:16px;font-size:15.5px;font-weight:800;color:#5A4A00}
+.inds{display:grid;gap:10px}
+.ind{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;border-radius:22px;padding:18px;background:linear-gradient(110deg,#EFE5DA,#F1DECB 60%,#E5D3C1);box-shadow:0 8px 18px -14px rgba(90,50,20,.6)}
+.ind i{font-style:normal;font-size:34px;width:56px;height:56px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:none}
+.ind b{display:block;font-size:18.5px}.ind small{display:block;font-size:14px;color:#6B5A4A;margin-top:2px}
+.ind[disabled]{opacity:.55;cursor:default}
+.ind .soon{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;background:#fff;color:#8E0E22;padding:4px 9px;border-radius:99px}
+.skins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skin{border:0;background:#fff;border-radius:20px;padding:8px 8px 12px;text-align:left;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
+.skin img{display:block;width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:14px;background:#eee}
+.skin b{display:block;font-size:15.5px;margin:9px 4px 2px}.skin small{display:block;font-size:12.5px;color:#777;margin:0 4px}
+.skin.on{box-shadow:0 0 0 3px #B3132B}
+.hint{position:sticky;top:54px;z-index:45;background:#FFF3B0;color:#5A4A00;font-weight:800;font-size:14.5px;text-align:center;padding:9px 12px}
+#ed{min-height:60vh}
+#ed .top{position:static}
+#s-ed{padding:0 0 100px;max-width:none}
+.ebar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid #E6DED4;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:8px}
+.ebar button{height:54px;border-radius:14px;border:1.5px solid #E0D6CA;background:#fff;font-weight:800;font-size:15.5px}
+.ebar .go{background:linear-gradient(180deg,#C8213A,#B3132B);color:#fff;border:0;font-size:17px}
+/* 시트(아래에서 올라오는 창) */
+.sh{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center}
+.sh[hidden]{display:none}
+.sh .in{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.sh h3{margin:0 0 4px;font-size:19px}.sh .sub{margin:0 0 12px;color:#777;font-size:14px}
+.sh textarea,.sh input{width:100%;border:1.5px solid #D9DCE3;border-radius:12px;padding:12px 13px;font:inherit;font-size:17px;color:#1A1A1A;background:#fff}
+.sh textarea{min-height:110px;resize:vertical}
+.sh label{display:block;font-size:14.5px;font-weight:800;margin:12px 0 6px}
+.sh .row{border:1.5px solid #EEE6DC;border-radius:14px;padding:10px;margin-bottom:10px;position:relative}
+.sh .row input{margin-top:6px;font-size:16px;padding:10px}
+.sh .row input:first-child{margin-top:0}
+.sh .row .del{position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;border:0;background:#EEE;font-size:15px}
+.sh .add{width:100%;height:46px;border:2px dashed #C9CDD6;border-radius:12px;background:#fff;font-weight:800;color:#555}
+.sh .ok2{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px}
+.sh .ok2 button,.sh .one{height:52px;border-radius:14px;border:1.5px solid #E0D6CA;background:#fff;font-weight:800;font-size:16px}
+.sh .ok2 .ok,.sh .one.ok{background:linear-gradient(180deg,#C8213A,#B3132B);color:#fff;border:0}
+.sh .one{width:100%;margin-top:8px}
+.slug{display:flex;align-items:center;border:2px solid #D9DCE3;border-radius:14px;overflow:hidden}
+.slug span{padding:0 4px 0 13px;font-weight:800;color:#666;font-size:17px}
+.slug input{border:0;padding:13px 10px 13px 0;font-size:18px;font-weight:800}
+.chk{min-height:24px;margin:8px 2px 0;font-size:14.5px;font-weight:700}
+.chk.y{color:#138A43}.chk.n{color:#C0102A}
+.sk4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.done{text-align:center}
+.done .link{display:block;margin:14px 0 18px;padding:16px;border-radius:16px;background:#fff;border:2px solid #B3132B;font-size:20px;font-weight:900;color:#B3132B;word-break:break-all;text-decoration:none}
+.done button,.done a.b{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-bottom:10px;border-radius:14px;border:1.5px solid #E0D6CA;background:#fff;font-weight:800;font-size:17px;color:#1A1A1A;text-decoration:none}
+.done .k{background:#FEE500;border:0;color:#3A1D1D}
+.done .r{background:linear-gradient(180deg,#C8213A,#B3132B);border:0;color:#fff}
+.done p{color:#6B5A4A;font-size:14px}
+.err{background:#fff;border-radius:18px;padding:22px;text-align:center;font-size:16px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bar"><a href="/app/" aria-label="싸바 홈">‹</a><b>🏠 싸바 홈페이지 만들기</b></div>
+
+<!-- 1. 업종 고르기 -->
+<section class="step" id="s-ind">
+  <button class="resume" id="resume" hidden>✏️ <span>만들다 만 홈페이지 이어 하기 — <u id="resumeName"></u></span></button>
+  <h1>어떤 홈페이지를 만들까요?</h1>
+  <p class="lead">업종을 고르면 그 업종에 맞는 디자인이 나와요.</p>
+  <div class="inds">
+    <button class="ind" data-ind="academy"><i>🏫</i><span><b>학원 · 교습소</b><small>과정 · 원장 소개 · 상담 신청 · 수강료 결제</small></span></button>
+    <button class="ind" disabled><i>☕</i><span><b>카페 · 베이커리 · 식당</b><small>메뉴 · 영업시간 · 예약·주문</small></span><em class="soon">곧 열려요</em></button>
+    <button class="ind" disabled><i>💇</i><span><b>미용실 · 네일 · 피부관리</b><small>시술 메뉴 · 디자이너 · 예약</small></span><em class="soon">곧 열려요</em></button>
+    <button class="ind" disabled><i>🛍️</i><span><b>화장품 · 액세서리 · 의류</b><small>상품 진열 · 스토어 연결</small></span><em class="soon">곧 열려요</em></button>
+  </div>
+</section>
+
+<!-- 2. 디자인 고르기 -->
+<section class="step" id="s-skin" hidden>
+  <h1>디자인을 골라 주세요</h1>
+  <p class="lead">나중에 바꿔도 쓴 내용은 그대로 남아요.</p>
+  <div class="skins" id="skins"></div>
+</section>
+
+<!-- 3. 화면 눌러 바로 쓰기 -->
+<section class="step" id="s-ed" hidden>
+  <div class="hint" id="edHint">👆 빨간 칸을 누르면 바로 고쳐요 · 사진도 눌러서 바꿔요</div>
+  <div id="ed"></div>
+  <div class="ebar"><button id="bSkin">🎨 디자인</button><button id="bUndo">↩ 되돌리기</button><button class="go" id="bDone">✅ 완성</button></div>
+</section>
+
+<!-- 4. 완성 -->
+<section class="step done" id="s-done" hidden>
+  <h1>🎉 홈페이지가 열렸어요!</h1>
+  <p>이 주소를 가진 사람 누구나 볼 수 있어요.</p>
+  <a class="link" id="dLink" target="_blank"></a>
+  <button class="k" id="dKakao">💬 카톡으로 보내기</button>
+  <button id="dCopy">📋 링크 복사</button>
+  <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
+  <button id="dEdit">✏️ 더 고치기</button>
+  <button id="dKey">🔑 고치기 링크 복사 (주인만 — 다른 폰에서 고칠 때)</button>
+  <p>고치기는 이 폰에서만 돼요. 다른 폰에서 고치려면 고치기 링크를 그 폰으로 보내 주세요.</p>
+</section>
+
+<section class="step" id="s-err" hidden><div class="err" id="errMsg"></div></section>
+
+<div class="sh" id="sh" hidden><div class="in" id="shIn"></div></div>
+<input type="file" id="pick" accept="image/*" hidden>
+
+<script src="/js/hp.js?v=1"></script>
+<script src="/js/share.js?v=23"></script>
+<script>
+(function () {
+  'use strict';
+  var H = window.SavaHP, $ = function (i) { return document.getElementById(i); };
+  var DK = 'sava-hp-draft-v1';
+  var D = null, ID = '', KEY = '', HIST = [];
+  var esc = H.esc;
+
+  function show(id) { ['s-ind', 's-skin', 's-ed', 's-done', 's-err'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function keyOf(id) { return get('sava-hp-key-' + id) || ''; }
+
+  // ---- 저장해 둔 초안 (새로 만드는 것만; 사진까지 안 들어가면 글만) ----
+  function saveDraft() {
+    if (ID) return;
+    var s = JSON.stringify(D);
+    if (!set(DK, s)) { var c = JSON.parse(s); c.photos.forEach(function (p) { if (/^data:/.test(p.u)) p.u = ''; }); set(DK, JSON.stringify(c)); }
+  }
+  function draft() { try { var d = JSON.parse(get(DK) || 'null'); return d && d.skin ? d : null; } catch (e) { return null; } }
+
+  // ---- 1. 업종 ----
+  var dr = draft();
+  if (dr) { $('resume').hidden = false; $('resumeName').textContent = dr.name || '홈페이지'; }
+  $('resume').onclick = function () { D = draft(); if (D) openEd(); };
+  document.querySelectorAll('.ind[data-ind]').forEach(function (b) { b.onclick = function () { pickSkin(b.dataset.ind); }; });
+
+  // ---- 2. 디자인 ----
+  function skinCards(box, cur, onPick) {
+    box.innerHTML = H.SKINS.map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/academy-' + s.k + '.jpg?v=1" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
+    box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
+  }
+  function pickSkin(ind) {
+    show('s-skin');
+    skinCards($('skins'), '', function (k) {
+      D = H.fresh(ind, k); // 새로 고르면 늘 빈 템플릿부터
+      HIST = []; openEd(); saveDraft();
+    });
+  }
+
+  // ---- 3. 고치기 ----
+  function draw() { H.render($('ed'), D, true); $('edHint').hidden = !(D.ex && D.ex.length); }
+  function openEd() { show('s-ed'); draw(); }
+  function push() { HIST.push(JSON.stringify(D)); if (HIST.length > 30) HIST.shift(); }
+  function unEx(k) { if (D.ex) D.ex = D.ex.filter(function (x) { return x !== k; }); }
+  function changed() { draw(); saveDraft(); }
+  $('bUndo').onclick = function () { if (!HIST.length) { H.toast('되돌릴 게 없어요'); return; } D = JSON.parse(HIST.pop()); changed(); };
+  $('bSkin').onclick = function () {
+    sheet('<h3>🎨 디자인 바꾸기</h3><p class="sub">쓴 내용은 그대로 두고 모양만 바뀌어요.</p><div class="sk4 skins" id="sk4"></div><button class="one" data-x>닫기</button>');
+    skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo(0, 0); });
+  };
+
+  $('ed').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-f],[data-l],[data-p],[data-box]');
+    var a = e.target.closest('a,button,summary,input,select,textarea');
+    if (a || t) e.preventDefault();
+    if (!t) return;
+    if (t.dataset.p != null) return pickPhoto(+t.dataset.p);
+    if (t.dataset.f) return editText(t.dataset.f);
+    if (t.dataset.l) return editList(t.dataset.l);
+    if (t.dataset.box) return editBox(t.dataset.box);
+  });
+
+  // 시트
+  function sheet(h) { $('shIn').innerHTML = h; $('sh').hidden = false; }
+  function closeSheet() { $('sh').hidden = true; $('shIn').innerHTML = ''; }
+  $('sh').addEventListener('click', function (e) { if (e.target === $('sh') || e.target.closest('[data-x]')) closeSheet(); });
+
+  // 글칸 하나
+  function editText(f) {
+    var m = /^photos\.(\d)\.c$/.exec(f), cur = m ? D.photos[+m[1]].c : D[f];
+    var label = m ? '사진 설명' : (H.LABEL[f] || f);
+    var multi = /^(title|sub|band|bandSub|tileBig|bossSub)$/.test(f);
+    var ex = D.ex && D.ex.indexOf(m ? 'p' + m[1] : f) > -1;
+    sheet('<h3>✏️ ' + esc(label) + '</h3>' + (multi ? '<p class="sub">줄을 바꾸면 홈페이지에서도 줄이 바뀌어요</p>' : '') +
+      (multi ? '<textarea id="tv"></textarea>' : '<input id="tv"' + (f === 'phone' ? ' type="tel" inputmode="tel"' : '') + '>') +
+      '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
+    var tv = $('tv'); tv.value = cur || ''; if (ex) { tv.placeholder = cur || ''; tv.value = ''; }
+    setTimeout(function () { tv.focus(); }, 50);
+    if (!multi) tv.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('tok').click(); });
+    $('tok').onclick = function () {
+      var v = tv.value.replace(/\s+$/, '');
+      if (ex && !v) { closeSheet(); return; } // 안 쓰고 닫으면 예시 그대로
+      push();
+      if (m) { D.photos[+m[1]].c = v; } else { D[f] = v; unEx(f); }
+      if (f === 'name' && D.ex && D.ex.indexOf('en') > -1) { D.en = ''; unEx('en'); } // 예시 영어 이름(JOKJIPGE…)이 남지 않게
+      closeSheet(); changed();
+    };
+  }
+
+  // 목록 (원장 경력·과목·질문)
+  function editList(k) {
+    var L = H.LISTS[k], rows = (D[k] || []).map(function (r) { return r.slice(); }), ex = D.ex && D.ex.indexOf(k) > -1;
+    function rowH(r, i) { return '<div class="row">' + L.cols.map(function (c, j) { return '<input data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(c) + '" value="' + esc(r[j] || '') + '">'; }).join('') + '<button class="del" data-del="' + i + '" aria-label="빼기">✕</button></div>'; }
+    function paint() {
+      sheet('<h3>✏️ ' + esc(L.n) + '</h3><p class="sub">' + (ex ? '지금은 예시예요. 우리 학원 것으로 바꿔 주세요. ' : '') + '칸마다: ' + L.cols.map(esc).join(' · ') + '</p>' +
+        '<div id="rows">' + rows.map(rowH).join('') + '</div>' + (rows.length < L.max ? '<button class="add" id="radd">➕ 한 줄 더하기</button>' : '') +
+        '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
+      $('rows').addEventListener('input', function (e) { var i = e.target.dataset; if (i.r != null) rows[+i.r][+i.c] = e.target.value; });
+      $('rows').addEventListener('click', function (e) { var d = e.target.closest('[data-del]'); if (d) { rows.splice(+d.dataset.del, 1); paint(); } });
+      if ($('radd')) $('radd').onclick = function () { rows.push(L.cols.map(function () { return ''; })); paint(); var ins = $('rows').querySelectorAll('.row'); ins[ins.length - 1].querySelector('input').focus(); };
+      $('tok').onclick = function () {
+        push();
+        D[k] = rows.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x) { return x; }); });
+        unEx(k); closeSheet(); changed();
+      };
+    }
+    paint();
+  }
+
+  // 바깥 주소 6칸 · 결제·예약
+  var BOX = {
+    links: { t: '🔗 우리 학원 주소', s: '넣은 것만 홈페이지 아래에 동그라미 단추로 보여요. 비워 두면 안 보여요.', f: [['home', '🏠 홈페이지', 'https://'], ['youtube', '▶️ 유튜브', 'https://youtube.com/@…'], ['blog', '📝 블로그', 'https://blog.naver.com/…'], ['insta', '📷 인스타그램', 'https://instagram.com/…'], ['cafe', '☕ 카페', 'https://cafe.naver.com/…'], ['kakao', '💬 카톡채널', 'https://pf.kakao.com/…']] },
+    pay: { t: '💳 수강료 결제·예약', s: '결제는 우리 학원 사업자로 바로 들어가요(싸바를 거치지 않아요). 있는 것만 넣으세요.', f: [['link', '💳 결제 링크', '토스·페이앱 등 결제 링크 https://…'], ['store', '🛍️ 스마트스토어', 'https://smartstore.naver.com/…'], ['book', '📅 예약 링크', '네이버 예약 등 https://…'], ['bank', '🏦 계좌번호', '은행 계좌번호 예금주']] }
+  };
+  function editBox(k) {
+    var B = BOX[k], cur = D[k] || {};
+    sheet('<h3>' + B.t + '</h3><p class="sub">' + B.s + '</p>' + B.f.map(function (x) { return '<label>' + x[1] + '</label><input data-k="' + x[0] + '" placeholder="' + esc(x[2]) + '"' + (x[0] === 'bank' ? '' : ' inputmode="url" autocapitalize="off"') + ' value="' + esc(cur[x[0]] || '') + '">'; }).join('') +
+      '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
+    $('tok').onclick = function () {
+      push(); var o = {};
+      $('shIn').querySelectorAll('input[data-k]').forEach(function (i) {
+        var v = i.value.trim();
+        if (v && i.dataset.k !== 'bank' && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+        o[i.dataset.k] = v;
+      });
+      D[k] = o; closeSheet(); changed();
+    };
+  }
+
+  // 사진 — 폰에서 1280px로 줄여 둠(완성할 때 올림)
+  var PI = 0;
+  function pickPhoto(i) {
+    PI = i;
+    sheet('<h3>📷 사진 ' + (i + 1) + '</h3><p class="sub">' + (i === 0 ? '맨 처음 사진은 카톡 말풍선에도 나와요.' : '홈페이지 둘러보기에 나와요.') + '</p>' +
+      '<button class="one ok" id="pk">📷 사진 고르기</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>닫기</button>');
+    $('pk').onclick = function () { $('pick').value = ''; $('pick').click(); };
+    if ($('prm')) $('prm').onclick = function () { push(); D.photos[i].u = ''; unEx('p' + i); closeSheet(); changed(); };
+  }
+  $('pick').onchange = function () {
+    var f = this.files && this.files[0]; if (!f) return;
+    var img = new Image(), url = URL.createObjectURL(f);
+    img.onload = function () {
+      var m = 1280, w = img.naturalWidth, h = img.naturalHeight, r = Math.min(1, m / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      push(); D.photos[PI].u = c.toDataURL('image/jpeg', 0.82); unEx('p' + PI);
+      closeSheet(); changed();
+    };
+    img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); };
+    img.src = url;
+  };
+
+  // ---- 완성 ----
+  $('bDone').onclick = function () {
+    if (!D.name) { editText('name'); return; }
+    if (!D.phone) { editText('phone'); return; }
+    var n = (D.ex || []).length;
+    if (n) {
+      sheet('<h3>예시 글이 ' + n + '칸 남았어요</h3><p class="sub">빨간 테가 깜빡이는 칸은 아직 예시예요. 우리 학원 내용으로 바꾸면 더 좋아요.</p>' +
+        '<button class="one ok" data-x>✏️ 고치러 가기</button><button class="one" id="goOn">그대로 완성하기</button>');
+      $('goOn').onclick = function () { closeSheet(); finish(); };
+      return;
+    }
+    finish();
+  };
+  function finish() { if (ID) save(ID); else askSlug(); }
+  function suggest() { var e = (D.en || '').toLowerCase().replace(/academy|어학원/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return e.slice(0, 30); }
+  function askSlug() {
+    sheet('<h3>🔗 홈페이지 주소 정하기</h3><p class="sub">영어 소문자·숫자·- 로 3~30자. 한 번 정하면 바꿀 수 없어요.</p>' +
+      '<div class="slug"><span>sava.kr/</span><input id="sl" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="jokjipge"></div><div class="chk" id="chk"></div>' +
+      '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 이 주소로 열기</button></div>');
+    var sl = $('sl'), chk = $('chk'), ok = false, tm;
+    sl.value = suggest();
+    function check() {
+      var v = sl.value.toLowerCase().replace(/[^a-z0-9-]/g, ''); if (v !== sl.value) sl.value = v;
+      ok = false; chk.className = 'chk'; chk.textContent = '';
+      if (v.length < 3) { if (v) chk.textContent = '3자 이상 써 주세요'; return; }
+      clearTimeout(tm); tm = setTimeout(function () {
+        chk.textContent = '확인 중…';
+        fetch('/api/hp/' + v).then(function (r) { return r.json(); }).then(function (j) {
+          if (sl.value !== v) return;
+          if (j.none && j.free) { ok = true; chk.className = 'chk y'; chk.textContent = '✅ 쓸 수 있어요 — sava.kr/' + v; }
+          else { chk.className = 'chk n'; chk.textContent = j.none ? '❌ 쓸 수 없는 주소예요 (싸바가 쓰는 이름이거나 모양이 안 맞아요)' : '❌ 이미 있는 주소예요. 다른 이름을 써 주세요'; }
+        }).catch(function () { chk.textContent = '인터넷 연결을 확인해 주세요'; });
+      }, 350);
+    }
+    sl.addEventListener('input', check); check();
+    $('tok').onclick = function () { if (!ok) { check(); sl.focus(); return; } save(sl.value); };
+  }
+  function save(id) {
+    var d = JSON.parse(JSON.stringify(D)), photos = {};
+    d.photos.forEach(function (p, i) { if (/^data:image\/jpeg/.test(p.u)) { photos[i] = p.u; p.u = ''; } });
+    var tok = $('tok'); if (tok) { tok.disabled = true; tok.textContent = '올리는 중…'; }
+    var key = keyOf(id);
+    fetch('/api/hp/' + id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-key': key }, body: JSON.stringify({ d: d, photos: photos }) })
+      .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
+      .then(function (x) {
+        var st = x[0], j = x[1];
+        if (tok) { tok.disabled = false; tok.textContent = '✓ 다시 해 보기'; }
+        if (st === 409) { alert('방금 다른 분이 이 주소를 가져갔어요. 다른 이름을 써 주세요.'); return; }
+        if (st === 403) { alert('이 폰에는 고칠 수 있는 열쇠가 없어요. 처음 만든 폰에서 고치거나 [🔑 고치기 링크]로 열어 주세요.'); return; }
+        if (st === 400 && j.error === 'bad-words') { alert('쓸 수 없는 말이 들어 있어요. 글을 고쳐 주세요.'); return; }
+        if (!j.ok) { alert('저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요.'); return; }
+        if (j.key) set('sava-hp-key-' + id, j.key);
+        ID = id; D = j.d; set(DK, null);
+        closeSheet(); done();
+      }).catch(function () { if (tok) { tok.disabled = false; tok.textContent = '✓ 다시 해 보기'; } alert('인터넷 연결을 확인해 주세요.'); });
+  }
+  function link() { return location.origin + '/' + ID; }
+  function done() {
+    show('s-done');
+    $('dLink').textContent = 'sava.kr/' + ID; $('dLink').href = $('dOpen').href = link();
+    history.replaceState(null, '', '/hp/?id=' + ID);
+  }
+  $('dCopy').onclick = function () { H.copy(link(), '링크를 복사했어요'); };
+  $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
+  $('dEdit').onclick = function () { HIST = []; openEd(); };
+  $('dKakao').onclick = function () {
+    var p = (D.photos || []).filter(function (x) { return x.u; })[0];
+    var info = { url: link(), title: D.name + (D.kick ? ' — ' + D.kick : ''), description: String(D.sub || '').replace(/\n/g, ' '), imageUrl: p ? location.origin + p.u : location.origin + '/img/card-share-shop.jpg', buttonTitle: '홈페이지 보기', noButtons: true };
+    if (window.SsakaShare) window.SsakaShare(info); else H.copy(link(), '링크를 복사했어요');
+  };
+
+  // ---- 이미 만든 홈페이지 고치기 (?id=) ----
+  var qm = location.search.match(/[?&]id=([a-z0-9-]{3,30})/);
+  if (qm) {
+    ID = qm[1];
+    if (!keyOf(ID)) { show('s-err'); $('errMsg').innerHTML = '이 폰에는 <b>sava.kr/' + esc(ID) + '</b> 를 고칠 수 있는 열쇠가 없어요.<br>처음 만든 폰에서 고치거나, 그 폰의 [🔑 고치기 링크]로 열어 주세요.'; }
+    else {
+      show('s-err'); $('errMsg').textContent = '불러오는 중…';
+      fetch('/api/hp/' + ID).then(function (r) { return r.json(); }).then(function (j) {
+        if (!j.ok) { $('errMsg').textContent = '홈페이지를 찾지 못했어요.'; return; }
+        D = j.d; openEd();
+      }).catch(function () { $('errMsg').textContent = '인터넷 연결을 확인해 주세요.'; });
+    }
+  }
+})();
+</script>
+</body>
+</html>

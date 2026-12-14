@@ -905,7 +905,7 @@
   .msh-dest { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
   .msh-dest button { flex: none; border: 1.5px solid #EEE6DC; background: #fff; border-radius: 99px; padding: 8px 12px; font: inherit; font-size: 14.5px; font-weight: 800; color: #3a2a24; cursor: pointer; }
   .msh-dest button[aria-pressed="true"] { background: #1E1A17; border-color: #1E1A17; color: #fff; }
-  .msh-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .msh-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-bottom: 14px; }
   .msh-use { border: 2px solid #EEE6DC; background: #fff; border-radius: 18px; padding: 13px 11px; display: flex; gap: 9px; align-items: center; text-align: left; font: inherit; color: #1E1A17; cursor: pointer; min-width: 0; }
   .msh-use > i { font-style: normal; font-size: 28px; flex: none; }
   .msh-use b { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.3px; }
@@ -987,10 +987,10 @@
           <button type="button" id="naGo">✏️ 이어 쓰기 <small>쓰던 내용 그대로</small></button>
         </div>
       </div>
-      <section class="stp s1"><h3 class="stp-h"><span class="stp-n">1</span>어디에 쓸까요? <small>나중에 다른 곳 크기로도 만들 수 있어요</small></h3>
-      <div class="dest-groups" id="dests" role="group" aria-label="올릴 곳"></div></section>
-      <section class="stp s2"><h3 class="stp-h"><span class="stp-n">2</span>무엇을 알릴까요? <small>하는 일을 한 단어로 써 주세요 · 맞는 카드를 찾아 드려요</small></h3>
+      <section class="stp s2"><h3 class="stp-h"><span class="stp-n">1</span>무엇을 알릴까요? <small>하는 일을 한 단어로 써 주세요 · 맞는 카드를 찾아 드려요</small></h3>
       <div class="inds" id="inds" role="group" aria-label="용도"></div></section>
+      <section class="stp s1"><h3 class="stp-h"><span class="stp-n">2</span>어디에 쓸까요? <small>나중에 다른 곳 크기로도 만들 수 있어요</small></h3>
+      <div class="dest-groups" id="dests" role="group" aria-label="올릴 곳"></div></section>
       <div class="use-go" id="useGo">👆 고르면 거기에 맞는 디자인이 바로 아래에 나와요</div>
       <div class="hlinks" id="hLinks" hidden></div>
       </div>
@@ -2491,6 +2491,7 @@
     document.querySelectorAll('[data-l]').forEach(function (el) {
       el.textContent = L[el.dataset.l] || BASE_L[el.dataset.l] || el.textContent;
     });
+    ['name', 'phone'].forEach(function (f) { var lb = document.querySelector('label[for="' + f + '"]'); if (lb) lb.classList.toggle('req', ind.id !== 'meet'); }); // ⑨ 모임 공지: 모임 연 분 이름·전화 선택
     var res = ind.res || {};
     $('depBox').hidden = res.deposit === false;
     $('bizNote').hidden = ind.id !== 'insurance';
@@ -2983,7 +2984,7 @@
   // ---------- 필수 칸 · 완료 ----------
   var REQUIRED_ALL = ['title', 'name', 'phone'];
   var REQUIRED = REQUIRED_ALL;
-  function missingFields() { REQUIRED = type === 'greet' ? ['title', 'name'] : REQUIRED_ALL; return REQUIRED.filter(function (f) { return !v(f); }); }
+  function missingFields() { REQUIRED = industry === 'meet' ? ['title'] : type === 'greet' ? ['title', 'name'] : REQUIRED_ALL; /* ⑨ 12-15 대표님: 모임 공지는 모임 연 분 이름·전화 둘 다 선택 */ return REQUIRED.filter(function (f) { return !v(f); }); }
   function refreshProgress() {
     var miss = missingFields(), done = REQUIRED.length - miss.length;
     // 617 12-03 ⑤: '필수 1/3' 대신 남은 칸 이름
@@ -5157,7 +5158,7 @@
     var shD = sheet('desSh', '디자인 고르기', '눌러 보세요 · 쓴 글은 그대로 옮겨 가요');
     // --- 용도 창 ---
     var ub = shU.querySelector('.msh-body');
-    ub.innerHTML = '<div class="msh-seg"><button type="button" data-g="0">💬 카톡으로 보내기</button><button type="button" data-g="1">📱 SNS·인쇄</button></div><div class="msh-dest"></div><div class="msh-uses"></div>';
+    ub.innerHTML = '<div class="msh-uses"></div><div class="msh-seg"><button type="button" data-g="0">💬 카톡으로 보내기</button><button type="button" data-g="1">📱 SNS·인쇄</button></div><div class="msh-dest"></div>'; // ⑧ 12-15 대표님 ㅇㅋ: 무엇을 알릴까요(용도) 먼저 → 어디에 쓸까요(올릴 곳)
     var segB = ub.querySelectorAll('.msh-seg button'), dRow = ub.querySelector('.msh-dest'), uses = ub.querySelector('.msh-uses');
     var segG = DEST_GROUPS[1][1].indexOf(dest) >= 0 ? 1 : 0;
     function paintSeg() {

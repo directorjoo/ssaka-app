@@ -11,6 +11,7 @@
 <meta name="theme-color" content="#B3132B">
 <link rel="icon" href="../img/favicon.png?v=4">
 <link rel="stylesheet" href="/css/hp.css?v=2">
+<link rel="stylesheet" href="/css/hpf.css?v=1">
 <link rel="stylesheet" href="/css/hpx.css?v=1">
 <style>
 body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
@@ -84,7 +85,7 @@ button{font:inherit;cursor:pointer}
   <p class="lead">업종을 고르면 그 업종에 맞는 디자인이 나와요.</p>
   <div class="inds">
     <button class="ind" data-ind="academy"><i>🏫</i><span><b>학원 · 교습소</b><small>과정 · 원장 소개 · 상담 신청 · 수강료 결제</small></span></button>
-    <button class="ind" disabled><i>☕</i><span><b>카페 · 베이커리 · 식당</b><small>메뉴 · 영업시간 · 예약·주문</small></span><em class="soon">곧 열려요</em></button>
+    <button class="ind" data-ind="food"><i>☕</i><span><b>카페 · 베이커리 · 식당</b><small>메뉴 · 영업시간 · 예약·주문</small></span></button>
     <button class="ind" disabled><i>💇</i><span><b>미용실 · 네일 · 피부관리</b><small>시술 메뉴 · 디자이너 · 예약</small></span><em class="soon">곧 열려요</em></button>
     <button class="ind" disabled><i>🛍️</i><span><b>화장품 · 액세서리 · 의류</b><small>상품 진열 · 스토어 연결</small></span><em class="soon">곧 열려요</em></button>
   </div>
@@ -122,7 +123,7 @@ button{font:inherit;cursor:pointer}
 <div class="sh" id="sh" hidden><div class="in" id="shIn"></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 
-<script src="/js/hp.js?v=2"></script>
+<script src="/js/hp.js?v=3"></script>
 <script src="/js/share.js?v=23"></script>
 <script>
 (function () {
@@ -152,8 +153,9 @@ button{font:inherit;cursor:pointer}
   document.querySelectorAll('.ind[data-ind]').forEach(function (b) { b.onclick = function () { pickSkin(b.dataset.ind); }; });
 
   // ---- 2. 디자인 ----
-  function skinCards(box, cur, onPick) {
-    box.innerHTML = H.SKINS.map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/academy-' + s.k + '.jpg?v=1" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
+  function skinCards(box, cur, onPick, ind) {
+    ind = ind || 'academy';
+    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : 'academy-') + s.k + '.jpg?v=1" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
   function pickSkin(ind) {
@@ -161,7 +163,7 @@ button{font:inherit;cursor:pointer}
     skinCards($('skins'), '', function (k) {
       D = H.fresh(ind, k); // 새로 고르면 늘 빈 템플릿부터
       HIST = []; openEd(); saveDraft();
-    });
+    }, ind);
   }
 
   // ---- 3. 고치기 ----
@@ -173,7 +175,7 @@ button{font:inherit;cursor:pointer}
   $('bUndo').onclick = function () { if (!HIST.length) { H.toast('되돌릴 게 없어요'); return; } D = JSON.parse(HIST.pop()); changed(); };
   $('bSkin').onclick = function () {
     sheet('<h3>🎨 디자인 바꾸기</h3><p class="sub">쓴 내용은 그대로 두고 모양만 바뀌어요.</p><div class="sk4 skins" id="sk4"></div><button class="one" data-x>닫기</button>');
-    skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo(0, 0); });
+    skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo(0, 0); }, D.ind);
   };
 
   $('ed').addEventListener('click', function (e) {
@@ -195,7 +197,7 @@ button{font:inherit;cursor:pointer}
   // 글칸 하나
   function editText(f) {
     var m = /^photos\.(\d)\.c$/.exec(f), cur = m ? D.photos[+m[1]].c : D[f];
-    var label = m ? '사진 설명' : (H.LABEL[f] || f);
+    var label = m ? '사진 설명' : (((H.LABELS || {})[D.ind] || H.LABEL)[f] || f);
     var multi = /^(title|sub|band|bandSub|tileBig|bossSub)$/.test(f);
     var ex = D.ex && D.ex.indexOf(m ? 'p' + m[1] : f) > -1;
     sheet('<h3>✏️ ' + esc(label) + '</h3>' + (multi ? '<p class="sub">줄을 바꾸면 홈페이지에서도 줄이 바뀌어요</p>' : '') +
@@ -219,7 +221,7 @@ button{font:inherit;cursor:pointer}
     var L = H.LISTS[k], rows = (D[k] || []).map(function (r) { return r.slice(); }), ex = D.ex && D.ex.indexOf(k) > -1;
     function rowH(r, i) { return '<div class="row">' + L.cols.map(function (c, j) { return '<input data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(c) + '" value="' + esc(r[j] || '') + '">'; }).join('') + '<button class="del" data-del="' + i + '" aria-label="빼기">✕</button></div>'; }
     function paint() {
-      sheet('<h3>✏️ ' + esc(L.n) + '</h3><p class="sub">' + (ex ? '지금은 예시예요. 우리 학원 것으로 바꿔 주세요. ' : '') + '칸마다: ' + L.cols.map(esc).join(' · ') + '</p>' +
+      sheet('<h3>✏️ ' + esc(L.n) + '</h3><p class="sub">' + (ex ? '지금은 예시예요. 우리 ' + (D.ind === 'food' ? '가게' : '학원') + ' 것으로 바꿔 주세요. ' : '') + '칸마다: ' + L.cols.map(esc).join(' · ') + '</p>' +
         '<div id="rows">' + rows.map(rowH).join('') + '</div>' + (rows.length < L.max ? '<button class="add" id="radd">➕ 한 줄 더하기</button>' : '') +
         '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
       $('rows').addEventListener('input', function (e) { var i = e.target.dataset; if (i.r != null) rows[+i.r][+i.c] = e.target.value; });
@@ -284,7 +286,7 @@ button{font:inherit;cursor:pointer}
     if (!D.phone) { editText('phone'); return; }
     var n = (D.ex || []).length;
     if (n) {
-      sheet('<h3>예시 글이 ' + n + '칸 남았어요</h3><p class="sub">빨간 테가 깜빡이는 칸은 아직 예시예요. 우리 학원 내용으로 바꾸면 더 좋아요.</p>' +
+      sheet('<h3>예시 글이 ' + n + '칸 남았어요</h3><p class="sub">빨간 테가 깜빡이는 칸은 아직 예시예요. 우리 ' + (D.ind === 'food' ? '가게' : '학원') + ' 내용으로 바꾸면 더 좋아요.</p>' +
         '<button class="one ok" data-x>✏️ 고치러 가기</button><button class="one" id="goOn">그대로 완성하기</button>');
       $('goOn').onclick = function () { closeSheet(); finish(); };
       return;

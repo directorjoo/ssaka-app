@@ -1,0 +1,113 @@
+/* 싸바 홈페이지 ☕ 먹는 곳 (629, 12-14 대표님 ㅇㅋ) — fa 크림 미니멀 · fb 버터 옐로 · fc 먹빛 금테 · fd 딥 그린 아치
+   벤치마킹 표: docs/designs/hp-food/benchmark.html (원본 → 따온 점 → 시안). 공통 칸(상담·게시판·오시는 길)은 hp.css·hpx.css 그대로, 색만 --ac 등으로 */
+.hp[class*="sk-f"] .serif,.hp[class*="sk-f"] h2.t{font-family:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo",serif;font-weight:700}
+.hp[class*="sk-f"] h2.t .s{letter-spacing:4px;font-family:inherit}
+.hp .fp{position:relative;background:center/cover no-repeat;display:grid;place-items:center;overflow:hidden}
+.hp .fp.none{background:linear-gradient(160deg,var(--f1,#D9C3A5),var(--f2,#7B5B43))}
+.hp .fp em{font-style:normal;font-size:64px;line-height:1;filter:drop-shadow(0 6px 12px rgba(0,0,0,.18))}
+.hp .fp .ps{position:absolute;right:10px;bottom:10px;font-size:12px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;padding:4px 9px;border-radius:99px}
+.hp .fopen{display:flex;align-items:center;gap:8px;max-width:560px;margin:18px auto 0;padding:12px 20px;font-size:14.5px}
+.hp .fopen i{flex:none;width:8px;height:8px;border-radius:50%;background:#BFB2A3}
+.hp .fopen i.y{background:#3FA45B}.hp .fopen i.b{background:#E0A020}.hp .fopen i.n{background:#B0A69C}
+.hp .fopen span{margin-left:auto;color:var(--sub);font-size:13.5px;text-align:right}
+.hp .fmenu{max-width:520px;margin:0 auto}
+.hp .fmenu .ct{font-size:12px;font-weight:900;letter-spacing:2px;color:var(--ac2);margin:16px 0 4px}
+.hp .fmenu .ct:first-child{margin-top:0}
+.hp .fmenu p{display:flex;align-items:baseline;font-size:15.5px;padding:7px 0}
+.hp .fmenu p i{flex:1;border-bottom:1px dotted var(--dot,#BFB2A3);margin:0 8px;transform:translateY(-4px)}
+.hp .fmenu p .v{font-weight:800;white-space:nowrap}
+.hp .ftimes{background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px rgba(107,66,38,.08)}
+.hp .ftimes h4{font-size:17px;font-weight:900;margin-bottom:8px}
+.hp .ftimes p{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:700;padding:7px 0;border-top:1px dashed var(--line)}
+.hp .ftimes p b{color:var(--ac2);text-align:right}
+.hp .ftsec{padding:18px 0 0}
+.hp .fdish .it{display:flex;gap:14px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.hp .fdish .fp{width:88px;height:88px;flex:none;border-radius:4px}
+.hp .fdish .fp em{font-size:34px}
+.hp .fdish b{display:block;font-size:16.5px}.hp .fdish p{font-size:13.5px;color:var(--sub);margin:3px 0}.hp .fdish span{font-size:14.5px;font-weight:800;color:var(--ac2)}
+
+/* ── A 크림 미니멀 (캔바 Cafe Bare Minimal · 윅스 Cafe Earthy) ── */
+.sk-fa{--ac:#2B211B;--ac2:#7C8B6F;--ink:#2B211B;--sub:#7A6A5C;--line:#E2D8CA;--bg:#EEE7DC;--f1:#B79A7E;--f2:#3E2B1F;background:#F4EFE6;color:#2B211B}
+.sk-fa .top{background:#F4EFE6;border-bottom:0}
+.sk-fa .top.hx{color:#2B211B}
+.sk-fa .top.hx .logo{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:5px;font-size:15px}
+.sk-fa .hero .fp.big{height:min(112vw,520px);max-width:560px;margin:0 auto;width:calc(100% - 28px);border-radius:3px}
+.sk-fa .hero .fp.big em{font-size:88px}
+.sk-fa .hero .hh{max-width:560px;margin:0 auto;padding:26px 22px 0}
+.sk-fa .hero .hh small{display:block;font-size:11px;letter-spacing:4px;font-weight:700;color:#7C8B6F}
+.sk-fa .hero .hh h1{font-size:30px;line-height:1.34;margin:8px 0 10px;letter-spacing:-.5px}
+.sk-fa .hero .hh p{font-size:15px;color:#6E5E51;line-height:1.65}
+.sk-fa .fopen{border-top:1px solid #E2D8CA;border-bottom:1px solid #E2D8CA;margin:18px 22px 0;padding:12px 0;max-width:516px}
+.sk-fa .fsig{padding-top:30px}
+.sk-fa .fsig h2.t{text-align:left;font-size:20px}
+.sk-fa .fcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sk-fa .fcards .fp{aspect-ratio:3/4;border-radius:2px}.sk-fa .fcards .fp em{font-size:30px}
+.sk-fa .fcards b{display:block;font-size:14px;margin-top:8px}.sk-fa .fcards span{font-size:13px;color:#8A7A6C}
+.sk-fa .sec.g{background:#EEE7DC}
+.sk-fa .ann{background:#2B211B;color:#F4EFE6}
+
+/* ── B 버터 옐로 (캔바 Bakery Pastel Yellow Brown · 윅스 Bakery Warm) ── */
+.sk-fb{--ac:#B5651D;--ac2:#B5651D;--ink:#4A2E1C;--sub:#7A5A3E;--line:#F0DDB4;--bg:#FDF1D6;--dot:#E4C98E;--f1:#E9B872;--f2:#9A6232;background:#FFF9EC;color:#4A2E1C}
+.sk-fb .ann{background:#6B4226;color:#FCE7A8;font-weight:800}
+.sk-fb .top{background:#FFF9EC;border-bottom:0}.sk-fb .top.hx{color:#4A2E1C}
+.sk-fb .hero .bk{max-width:560px;margin:4px auto 0;width:calc(100% - 28px);border-radius:30px;background:#F6E2A6;padding:26px 22px 0;overflow:hidden}
+.sk-fb .hero small{display:block;font-size:13.5px;font-weight:900;color:#B5651D}
+.sk-fb .hero h1{font-size:31px;line-height:1.25;font-weight:900;letter-spacing:-.8px;margin:6px 0 8px}
+.sk-fb .hero p{font-size:15px;font-weight:600;color:#7A5A3E}
+.sk-fb .hero .fp.arch{height:220px;margin:20px -22px 0;border-radius:140px 140px 0 0}
+.sk-fb .hero .fp.arch em{font-size:96px}
+.sk-fb .fopen{width:calc(100% - 28px)}
+.sk-fb .ftsec .wrap{padding:0 14px}
+.sk-fb .fsig h2.t{font-family:inherit;font-weight:900;text-align:left;font-size:22px}
+.sk-fb .fgoods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk-fb .fgoods>div{background:#fff;border-radius:20px;padding:10px;box-shadow:0 4px 12px rgba(107,66,38,.06)}
+.sk-fb .fgoods .fp{aspect-ratio:1;border-radius:14px;--f1:#F6E2A6;--f2:#EBC77F}.sk-fb .fgoods .fp em{font-size:44px}
+.sk-fb .fgoods b{display:block;font-size:15px;margin-top:8px}.sk-fb .fgoods span{font-size:14.5px;font-weight:900;color:#B5651D}
+.sk-fb .fgoods small{float:right;font-size:11px;font-weight:900;padding:2px 7px;border-radius:99px;margin-top:2px}
+.sk-fb .fgoods small.so{background:#FFE3E3;color:#D0102B}.sk-fb .fgoods small.t{background:#FFF1D6;color:#B5651D}
+.sk-fb .sec.g{background:#FDF1D6}
+.sk-fb h2.t{font-family:inherit!important;font-weight:900!important}
+
+/* ── C 먹빛 금테 (윅스 일식 레스토랑 미니멀 · 캔바 Black Gold Brown Luxury Vintage) ── */
+.sk-fc{--ac:#B8935A;--ac2:#D9B77A;--ink:#EFE6D6;--sub:#A89C88;--line:#3A332B;--bg:#1F1C19;--dot:#5A5044;--f1:#3A332B;--f2:#171513;background:#171513;color:#EFE6D6}
+.sk-fc .top{background:#171513;border-bottom:1px solid #2A251F}.sk-fc .top.hx{color:#D9B77A}
+.sk-fc .top.hx .logo{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:3px;font-size:17px}
+.sk-fc .hero{position:relative}
+.sk-fc .hero .fp.big{height:min(124vw,560px)}
+.sk-fc .hero .fp.big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,21,19,.05),rgba(23,21,19,.25) 50%,#171513)}
+.sk-fc .hero .in{position:absolute;left:0;right:0;bottom:22px;max-width:560px;margin:0 auto;padding:0 24px}
+.sk-fc .hero small{display:block;font-size:11px;letter-spacing:5px;color:#D9B77A;font-weight:700}
+.sk-fc .hero h1{font-size:34px;line-height:1.3;margin:8px 0 10px}
+.sk-fc .hero p{font-size:15px;color:#C9BDA8;line-height:1.6}
+.sk-fc .gl{height:1px;background:linear-gradient(90deg,transparent,#B8935A,transparent);margin:20px 24px}
+.sk-fc .finfo{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;max-width:560px;margin:0 auto;padding:0 24px;font-size:14.5px}
+.sk-fc .finfo b{color:#D9B77A;letter-spacing:1px}
+.sk-fc .sec.g{background:#1F1C19}
+.sk-fc .fdish .fp{border:1px solid #B8935A}
+.sk-fc h2.t .s,.sk-fc .fmenu .ct{color:#B8935A}
+.sk-fc .ann{background:#B8935A;color:#171513}
+.sk-fc .where,.sk-fc .xc,.sk-fc details,.sk-fc .xquick button,.sk-fc .xboard{background:#221F1B!important;color:#EFE6D6!important;border-color:#3A332B!important}
+.sk-fc .btn.w{background:#221F1B;color:#E9D7A5;border:1px solid #B8935A}
+.sk-fc .btn.b,.sk-fc .dock .btn.b{background:#B8935A;color:#171513}
+.sk-fc footer{background:#100F0D;color:#A89C88}
+
+/* ── D 딥 그린 아치 (윅스 Brasserie Cool · 캔바 Dark Green Mint Gold) ── */
+.sk-fd{--ac:#1F3B2D;--ac2:#9A7B34;--ink:#1F3B2D;--sub:#5E6E64;--line:#DCD3BC;--bg:#ECE6D6;--dot:#B9AE8E;--f1:#2C5240;--f2:#1F3B2D;background:#F3EFE4;color:#1F3B2D}
+.sk-fd .top{background:#1F3B2D;border-bottom:0}.sk-fd .top.hx{color:#F3EFE4}
+.sk-fd .top.hx .logo{font-family:"Noto Serif KR",serif;font-weight:700;letter-spacing:2px;font-size:16px}
+.sk-fd .hero{background:#1F3B2D;color:#F3EFE4;padding:8px 18px 24px;text-align:center}
+.sk-fd .hero .fp.arch{height:280px;max-width:420px;margin:0 auto;border-radius:220px 220px 6px 6px;border:1.5px solid #C9A961}
+.sk-fd .hero small{display:block;font-size:11px;letter-spacing:4px;color:#C9A961;margin:18px 0 6px;font-weight:700}
+.sk-fd .hero h1{font-size:30px;line-height:1.3}
+.sk-fd .hero .hr{font-size:14px;opacity:.82;margin-top:8px}
+.sk-fd .fbook{display:flex;justify-content:space-around;background:#2C5240;padding:13px 6px}
+.sk-fd .fbook a{color:#F3EFE4;font-size:14px;font-weight:800}
+.sk-fd .fmsec .fmenu{border:1.5px solid #C9A961;padding:18px 16px;background:#FBF8F0}
+.sk-fd .sec.g{background:#ECE6D6}
+.sk-fd .fdish .fp{border-radius:90px 90px 4px 4px;border:1px solid #C9A961}
+.sk-fd .ann{background:#C9A961;color:#1F3B2D}
+.sk-fd .btn.b,.sk-fd .dock .btn.b{background:#1F3B2D;color:#F3EFE4}
+body.hp-sk-fa{--xac:#2B211B;--xac2:#7C8B6F;--xhl:#7C8B6F}
+body.hp-sk-fb{--xac:#B5651D;--xac2:#6B4226;--xhl:#F6E2A6}
+body.hp-sk-fc{--xac:#171513;--xac2:#B8935A;--xhl:#B8935A}
+body.hp-sk-fd{--xac:#1F3B2D;--xac2:#C9A961;--xhl:#C9A961}

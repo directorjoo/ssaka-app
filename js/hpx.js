@@ -4,6 +4,8 @@
    SavaHPX.init({ root, id, name, phone, courses:[…], keyName, pages:[[k,이름,아이콘],…], anchors:{ 'hp-apply':'ask', … } }) */
 (function () {
   'use strict';
+  function BS() { return esc((C && C.boss) || '원장님'); }
+  function AW() { return esc((C && C.askW) || '상담 신청'); }
   var C, R, OWN = false, BOARD_ON = true, STAT = { ask: 0, bd: 0 }, CUR = 'home';
   var API = function (p) { return '/api/hpx/' + encodeURIComponent(C.id) + p; };
 
@@ -29,7 +31,7 @@
     setTimeout(function () { t.classList.add('on'); }, 10); setTimeout(function () { t.classList.remove('on'); setTimeout(function () { t.remove(); }, 400); }, 2400);
   }
   function errMsg(j) {
-    return { 'bad-words': '광고·도박·성인 낱말이나 단축 주소가 들어 있어 올릴 수 없어요', limit: '잠시 뒤에 다시 해 주세요 (너무 자주 보냈어요)', pin: '숫자 4자리가 맞지 않아요', need: '빈칸을 채워 주세요', off: '지금은 게시판이 꺼져 있어요', writer: '쓴 분만 고칠 수 있어요', key: '원장님 폰에서만 할 수 있어요' }[j.error] || '저장하지 못했어요. 잠시 뒤 다시 해 주세요';
+    return { 'bad-words': '광고·도박·성인 낱말이나 단축 주소가 들어 있어 올릴 수 없어요', limit: '잠시 뒤에 다시 해 주세요 (너무 자주 보냈어요)', pin: '숫자 4자리가 맞지 않아요', need: '빈칸을 채워 주세요', off: '지금은 게시판이 꺼져 있어요', writer: '쓴 분만 고칠 수 있어요', key: '' + BS() + ' 폰에서만 할 수 있어요' }[j.error] || '저장하지 못했어요. 잠시 뒤 다시 해 주세요';
   }
   function when(t) {
     var d = new Date(t), n = new Date(), diff = (n - d) / 60000;
@@ -79,7 +81,7 @@
   // ---- ☰ 메뉴 ----
   function menu() {
     var top = OWN ?
-      '<button class="own" data-hpx-admin><small>🔑 원장님 관리</small><b>상담 신청 <em>' + STAT.ask + '</em>건 · 새 글 <em>' + STAT.bd + '</em>건</b><span>눌러서 보기 ›</span></button>' :
+      '<button class="own" data-hpx-admin><small>🔑 ' + BS() + ' 관리</small><b>' + AW() + ' <em>' + STAT.ask + '</em>건 · 새 글 <em>' + STAT.bd + '</em>건</b><span>눌러서 보기 ›</span></button>' :
       '<div class="gst"><b>' + esc(C.name) + '</b><span>상담은 언제든 남겨 주세요</span></div>';
     var w = sheet('<div class="hd">' + top + '</div><nav>' + pagesHere().map(function (p) {
       return '<button data-hpx-go="' + p[0] + '"' + (p[0] === CUR ? ' class="on"' : '') + '><i>' + p[2] + '</i>' + esc(p[1]) + (p[0] === 'board' && !BOARD_ON ? ' <small>(꺼짐)</small>' : '') + '</button>';
@@ -98,13 +100,13 @@
   // ---- 상담 신청 ----
   function ask(course) {
     var cs = C.courses || [];
-    var w = sheet('<div class="frm"><small>온라인 문의</small><h3>상담 신청</h3><p class="d">남겨 주시면 ' + esc(C.name) + '에서 확인하고 연락드려요.</p>' +
+    var w = sheet('<div class="frm"><small>온라인 문의</small><h3>' + AW() + '</h3><p class="d">남겨 주시면 ' + esc(C.name) + '에서 확인하고 연락드려요.</p>' +
       '<label>이름</label><input id="xa-n" maxlength="30" placeholder="학생 또는 학부모 이름" autocomplete="name">' +
       '<label>연락처</label><input id="xa-p" type="tel" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel">' +
-      (cs.length ? '<label>관심 과정</label><select id="xa-c">' + cs.map(function (c) { return '<option' + (c === course ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option>기타 · 잘 모르겠어요</option></select>' : '') +
+      (cs.length ? '<label>' + esc(C.cLabel || '관심 과정') + '</label><select id="xa-c">' + cs.map(function (c) { return '<option' + (c === course ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option>기타 · 잘 모르겠어요</option></select>' : '') +
       '<label>내용 <small>(선택)</small></label><textarea id="xa-m" maxlength="1000" placeholder="학년, 목표, 시작하고 싶은 때 등"></textarea>' +
       '<label class="agree"><input type="checkbox" id="xa-a"><span>상담을 위한 개인정보(이름·연락처) 수집 및 이용에 동의합니다. 상담이 끝나면 지워요.</span></label>' +
-      '<button class="go" id="xa-go">✉️ 상담 신청 보내기</button></div>', 'hpx-ask');
+      '<button class="go" id="xa-go">✉️ ' + AW() + ' 보내기</button></div>', 'hpx-ask');
     var n0 = ls('sava-hpx-me'); if (n0) { try { var o = JSON.parse(n0); w.querySelector('#xa-n').value = o.n || ''; w.querySelector('#xa-p').value = o.p || ''; } catch (e) {} }
     w.querySelector('#xa-go').onclick = function () {
       var n = w.querySelector('#xa-n').value.trim(), p = w.querySelector('#xa-p').value.trim(), c = w.querySelector('#xa-c'), m = w.querySelector('#xa-m').value.trim();
@@ -114,14 +116,14 @@
       var btn = this; btn.disabled = true; btn.textContent = '보내는 중…';
       var body = { n: n, p: p, c: c ? c.value : '', m: m };
       req('POST', '/ask', body).then(function (j) {
-        if (!j.ok) { btn.disabled = false; btn.textContent = '✉️ 상담 신청 보내기'; toast(errMsg(j)); return; }
+        if (!j.ok) { btn.disabled = false; btn.textContent = '✉️ ' + AW() + ' 보내기'; toast(errMsg(j)); return; }
         ls('sava-hpx-me', JSON.stringify({ n: n, p: p }));
-        var t = '[' + C.name + ' 상담 신청]\n이름: ' + n + '\n연락처: ' + p + (body.c ? '\n과정: ' + body.c : '') + (m ? '\n내용: ' + m : '');
-        w.querySelector('.pn').innerHTML = '<div class="done"><div class="ok">✅</div><h3>상담 신청이 접수됐어요</h3><p>' + esc(C.name) + '에서 확인하고<br>' + esc(p) + '(으)로 연락드릴게요.</p>' +
-          (C.phone ? '<a class="go2" href="sms:' + digits(C.phone) + (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(t) + '">💬 원장님께 문자로도 알리기</a>' : '') +
+        var t = '[' + C.name + ' ' + AW() + ']\n이름: ' + n + '\n연락처: ' + p + (body.c ? '\n' + (C.cLabel || '과정') + ': ' + body.c : '') + (m ? '\n내용: ' + m : '');
+        w.querySelector('.pn').innerHTML = '<div class="done"><div class="ok">✅</div><h3>' + AW() + '이 접수됐어요</h3><p>' + esc(C.name) + '에서 확인하고<br>' + esc(p) + '(으)로 연락드릴게요.</p>' +
+          (C.phone ? '<a class="go2" href="sms:' + digits(C.phone) + (/iPhone|iPad/.test(navigator.userAgent) ? '&' : '?') + 'body=' + encodeURIComponent(t) + '">💬 ' + BS() + '께 문자로도 알리기</a>' : '') +
           '<button class="go" id="xa-x">확인</button></div>';
         w.querySelector('#xa-x').onclick = w.close;
-      }, function () { btn.disabled = false; btn.textContent = '✉️ 상담 신청 보내기'; toast('인터넷 연결을 확인해 주세요'); });
+      }, function () { btn.disabled = false; btn.textContent = '✉️ ' + AW() + ' 보내기'; toast('인터넷 연결을 확인해 주세요'); });
     };
   }
 
@@ -147,8 +149,8 @@
       if (!p.mine && !p.pinMine && !OWN) acts += '<button data-x="pin" class="sm">' + (p.sec ? '🔒 내 글 보기' : '내 글 고치기') + '</button>';
     }
     return '<article class="post" data-k="' + p.k + '"><div class="ph"><b>' + esc(p.nm) + '</b>' + (p.sec ? '<span class="lk">🔒 비밀글</span>' : '') + (p.mine ? '<span class="me">내 글</span>' : '') + '<time>' + when(p.at) + (p.up ? ' · 고침' : '') + '</time></div>' +
-      '<p class="tx">' + (see ? br(mini && p.tx.length > 80 ? p.tx.slice(0, 80) + '…' : p.tx) : '<span class="hid">🔒 비밀글이에요. 쓴 분과 원장님만 볼 수 있어요.</span>') + '</p>' +
-      (p.rp ? '<div class="rp"><small>' + esc(C.boss || '원장님') + ' 답변</small>' + (see && typeof p.rp === 'string' ? '<p>' + br(p.rp) + '</p>' : '<p class="hid">🔒 답변이 달렸어요</p>') + '</div>' : '') +
+      '<p class="tx">' + (see ? br(mini && p.tx.length > 80 ? p.tx.slice(0, 80) + '…' : p.tx) : '<span class="hid">🔒 비밀글이에요. 쓴 분과 ' + BS() + '만 볼 수 있어요.</span>') + '</p>' +
+      (p.rp ? '<div class="rp"><small>' + BS() + ' 답변</small>' + (see && typeof p.rp === 'string' ? '<p>' + br(p.rp) + '</p>' : '<p class="hid">🔒 답변이 달렸어요</p>') + '</div>' : '') +
       (acts ? '<div class="acts">' + acts + '</div>' : '') + '</article>';
   }
   function drawBoard() {
@@ -171,7 +173,7 @@
     var w = sheet('<div class="frm"><small>자유게시판</small><h3>' + (ed ? '글 고치기' : '글쓰기') + '</h3>' +
       (ed ? '' : '<label>이름 (별명)</label><input id="xb-n" maxlength="20" placeholder="예) 고2 학부모" value="' + esc(me) + '">') +
       '<label>내용</label><textarea id="xb-t" maxlength="1000" placeholder="궁금한 점이나 하고 싶은 말">' + (ed ? esc(p.tx) : '') + '</textarea>' +
-      '<label class="agree"><input type="checkbox" id="xb-s"' + (ed && p.sec ? ' checked' : '') + '><span>🔒 비밀글 — 나와 원장님만 볼 수 있어요</span></label>' +
+      '<label class="agree"><input type="checkbox" id="xb-s"' + (ed && p.sec ? ' checked' : '') + '><span>🔒 비밀글 — 나와 ' + BS() + '만 볼 수 있어요</span></label>' +
       (ed ? '' : '<label>숫자 4자리 <small>(다른 폰에서 고치거나 지울 때 써요)</small></label><input id="xb-p" type="tel" inputmode="numeric" maxlength="4" placeholder="예) 1234">') +
       '<button class="go" id="xb-go">' + (ed ? '✓ 고친 글 올리기' : '✍️ 올리기') + '</button></div>', 'hpx-ask');
     w.querySelector('#xb-go').onclick = function () {
@@ -196,7 +198,7 @@
     };
   }
   function reply(p) {
-    var w = sheet('<div class="frm"><small>원장님 답글</small><h3>' + esc(p.nm) + ' 님 글에 답하기</h3><p class="d q">' + br(p.tx) + '</p>' +
+    var w = sheet('<div class="frm"><small>' + BS() + ' 답글</small><h3>' + esc(p.nm) + ' 님 글에 답하기</h3><p class="d q">' + br(p.tx) + '</p>' +
       '<textarea id="xr-t" maxlength="1000" placeholder="답글을 적어 주세요">' + esc(typeof p.rp === 'string' ? p.rp : '') + '</textarea>' +
       '<button class="go" id="xr-go">✓ 답글 올리기</button>' + (p.rp ? '<button class="go2" id="xr-del">답글 지우기</button>' : '') + '</div>', 'hpx-ask');
     function send(rp) { req('POST', '/bd/' + p.k + '/rp', { rp: rp }).then(function (j) { if (!j.ok) { toast(errMsg(j)); return; } w.close(); toast(rp ? '답글을 올렸어요' : '답글을 지웠어요'); loadBoard(); }); }
@@ -212,7 +214,7 @@
     if (x === 'ed') write(p);
     else if (x === 'rp') reply(p);
     else if (x === 'del' || x === 'odel') {
-      if (!confirm(x === 'odel' ? '이 글을 지울까요? (원장님 지우기)' : '내 글을 지울까요?')) return true;
+      if (!confirm(x === 'odel' ? '이 글을 지울까요? (' + BS() + ' 지우기)' : '내 글을 지울까요?')) return true;
       req('DELETE', '/bd/' + k, null, PINS[k] ? { 'x-pin': PINS[k].pin } : null).then(function (j) { if (!j.ok) { toast(errMsg(j)); return; } toast('지웠어요'); delete PINS[k]; loadBoard(); });
     } else if (x === 'pin') {
       var pin = prompt('글 쓸 때 정한 숫자 4자리를 넣어 주세요'); if (!pin) return true;
@@ -227,11 +229,11 @@
 
   // ---- 원장님 관리 ----
   function admin() {
-    var w = sheet('<div class="adm"><small>🔑 원장님 관리</small><h3>' + esc(C.name) + '</h3>' +
-      '<div class="seg"><button class="on" data-t="ask">📋 상담 신청</button><button data-t="set">⚙️ 설정</button></div><div class="body"><p class="ld">불러오는 중…</p></div></div>', 'hpx-ask hpx-adm');
+    var w = sheet('<div class="adm"><small>🔑 ' + BS() + ' 관리</small><h3>' + esc(C.name) + '</h3>' +
+      '<div class="seg"><button class="on" data-t="ask">📋 ' + AW() + '</button><button data-t="set">⚙️ 설정</button></div><div class="body"><p class="ld">불러오는 중…</p></div></div>', 'hpx-ask hpx-adm');
     var body = w.querySelector('.body'), LIST = [];
     function drawAsk() {
-      if (!LIST.length) { body.innerHTML = '<div class="none">아직 상담 신청이 없어요.<br>손님이 [상담 신청]을 보내면 여기 모여요.</div>'; return; }
+      if (!LIST.length) { body.innerHTML = '<div class="none">아직 ' + AW() + '이 없어요.<br>손님이 [' + AW() + ']을 보내면 여기 모여요.</div>'; return; }
       var open = LIST.filter(function (a) { return !a.done; }).length;
       body.innerHTML = '<p class="cnt">모두 ' + LIST.length + '건 · 상담 전 <b>' + open + '</b>건</p>' + LIST.map(function (a) {
         return '<div class="ask' + (a.done ? ' dn' : '') + (a.seen ? '' : ' nw') + '" data-k="' + a.k + '"><div class="h"><b>' + esc(a.n) + '</b>' + (a.seen ? '' : '<span class="new">새 신청</span>') + (a.done ? '<span class="fin">상담 끝</span>' : '') + '<time>' + when(a.at) + '</time></div>' +
@@ -245,7 +247,7 @@
     function drawSet() {
       body.innerHTML = '<div class="set"><div class="row"><div><b>💬 자유게시판</b><p>' + (BOARD_ON ? '켜짐 — 손님이 글을 남길 수 있어요' : '꺼짐 — 손님에게 안 보여요') + '</p></div><button class="tg' + (BOARD_ON ? ' on' : '') + '" data-a="board" aria-label="게시판 켜기·끄기"><i></i></button></div>' +
         '<button class="go2" data-a="goboard">게시판 보러 가기 ›</button>' +
-        '<p class="nt">상담 신청은 원장님 폰에서만 보여요. 상담이 끝나면 🗑로 지워 주세요.</p></div>';
+        '<p class="nt">' + AW() + '은 ' + BS() + ' 폰에서만 보여요. 상담이 끝나면 🗑로 지워 주세요.</p></div>';
     }
     loadAsk();
     w.addEventListener('click', function (e) {
@@ -254,7 +256,7 @@
       var a = e.target.closest('[data-a]'); if (!a) return;
       var row = a.closest('.ask'), k = row && row.getAttribute('data-k'), it = LIST.filter(function (x) { return x.k === k; })[0];
       if (a.dataset.a === 'done' && it) req('POST', '/ask/' + k + '/done', { done: it.done ? 0 : 1 }).then(function (j) { if (j.ok) { it.done = it.done ? 0 : 1; drawAsk(); } });
-      if (a.dataset.a === 'del' && it && confirm(it.n + ' 님 상담 신청을 지울까요?')) req('DELETE', '/ask/' + k).then(function (j) { if (j.ok) { LIST = LIST.filter(function (x) { return x !== it; }); drawAsk(); toast('지웠어요'); } });
+      if (a.dataset.a === 'del' && it && confirm(it.n + ' 님 ' + AW() + '을 지울까요?')) req('DELETE', '/ask/' + k).then(function (j) { if (j.ok) { LIST = LIST.filter(function (x) { return x !== it; }); drawAsk(); toast('지웠어요'); } });
       if (a.dataset.a === 'board') req('PUT', '/opt', { board: BOARD_ON ? 0 : 1 }).then(function (j) { if (j.ok) { BOARD_ON = !!j.board; drawSet(); loadBoard(); toast(BOARD_ON ? '게시판을 켰어요' : '게시판을 껐어요'); } });
       if (a.dataset.a === 'goboard') { w.close(); go('board'); }
     });

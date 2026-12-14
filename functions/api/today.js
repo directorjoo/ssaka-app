@@ -81,6 +81,17 @@ function gnews(xml, n) {
   }).filter(x => x.t && /^https?:\/\//.test(x.url));
 }
 const GN = q => 'https://news.google.com/rss/search?q=' + encodeURIComponent(q) + '&hl=ko&gl=KR&ceid=KR:ko';
+// 📌 지금 주요 뉴스 — 네이버 뉴스 검색(속보·단독, 최신순)을 섞고 겹치는 제목은 뺌. 모자라면 구글 뉴스 첫 화면으로 채움
+async function naverTop() {
+  const [a, b] = await Promise.all([rss(GN('속보 when:1d')).then(x => gnews(x, 12)).catch(() => []), rss(GN('단독 when:1d')).then(x => gnews(x, 8)).catch(() => [])]);
+  let list = [];
+  for (let i = 0; i < Math.max(a.length, b.length); i++) { if (a[i]) list.push(a[i]); if (b[i]) list.push(b[i]); }
+  if (list.length < 8) list = list.concat(await rss('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko').then(x => gnews(x, 14)).catch(() => []));
+  const seen = new Set();
+  list = list.filter(x => { const k = x.t.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, '').slice(0, 22); if (!k || seen.has(k)) return false; seen.add(k); return true; }).slice(0, 14);
+  if (!list.length) throw new Error('news');
+  return list;
+}
 
 async function summarize(env, heads, biz) {
   const key = env.BLOG_AI_KEY || env.ANTHROPIC_API_KEY; if (!key) return null;
@@ -184,8 +195,9 @@ async function build(k, env, t) {
   if (k === 'music') return music(t);
   if (k === 'globe') {
     // 🌐 오늘 지구촌 뉴스 10개 (11-23 대표님) — 구글 뉴스 '세계' 한국어 판, 안 되면 국제 뉴스 검색
-    let list = await rss('https://news.google.com/rss/headlines/section/topic/WORLD?hl=ko&gl=KR&ceid=KR:ko').then(x => gnews(x, 14)).catch(() => []);
-    if (list.length < 6) list = list.concat(await rss(GN('국제 OR 외신 when:1d')).then(x => gnews(x, 14)).catch(() => []));
+    // 12-14 대표님 '네이버 위주로': 네이버 뉴스 '국제·외신' 먼저, 모자라면 구글 뉴스 '세계'
+    let list = await rss(GN('국제 OR 외신 when:1d')).then(x => gnews(x, 14)).catch(() => []);
+    if (list.length < 6) list = list.concat(await rss('https://news.google.com/rss/headlines/section/topic/WORLD?hl=ko&gl=KR&ceid=KR:ko').then(x => gnews(x, 14)).catch(() => []));
     const seen = new Set(); list = list.filter(x => { const key = x.t.replace(/\s+/g, '').slice(0, 26); if (seen.has(key)) return false; seen.add(key); return true; }).slice(0, 10);
     if (!list.length) throw new Error('globe');
     return { k, at: kst().toISOString().slice(0, 16).replace('T', ' '), list };
@@ -195,7 +207,7 @@ async function build(k, env, t) {
   if (k === 'market') { const m = await market(); if (!m) throw new Error('no-market'); return m; }
   if (k === 'news') {
     const [top, biz] = await Promise.all([
-      rss('https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko').then(x => gnews(x, 14)), // 11-22 대표님: 탭마다 기사 20개 정도
+      naverTop(), // 12-14 대표님 '네이버 위주로': 네이버 뉴스 속보·단독 먼저, 모자라면 구글 뉴스 첫 화면
       rss(GN('자영업 OR 소상공인 when:2d')).then(x => gnews(x, 6)).catch(() => [])
     ]);
     const sum = await summarize(env, top, biz).catch(() => null);

@@ -467,7 +467,7 @@
       if (d.sum && d.sum.lines && d.sum.lines.length) h += '<div class="sum"><div class="sec" style="margin-top:0">☕ 대표님 아침 3줄</div><ul>' + d.sum.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' + (d.sum.tip ? '<div class="tip">💡 ' + esc(d.sum.tip) + '</div>' : '') + '</div>';
       if (d.biz && d.biz.length) h += '<div class="sec">🏪 자영업·소상공인 소식</div>' + nlist(d.biz);
       h += '<div class="sec">📌 지금 주요 뉴스</div>' + nlist(d.top || []);
-      h += '<p class="note">뉴스 제목과 원문 링크는 구글 뉴스에서 모아 와요. ‘아침 3줄’은 AI가 제목만 보고 정리한 것이라, 자세한 내용은 원문에서 확인해 주세요.</p>';
+      h += '<p class="note">뉴스 제목과 원문 링크는 네이버 뉴스에서 모아 와요. ‘아침 3줄’은 AI가 제목만 보고 정리한 것이라, 자세한 내용은 원문에서 확인해 주세요.</p>';
       pane.innerHTML = h;
     }).catch(function () { if (cur === 'news') msg('뉴스를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'); });
   }
@@ -479,10 +479,10 @@
       if (cur !== 'google') return;
       var h = '<h2>🔥 구글 인기 검색어</h2><div class="src">' + esc(d.at) + ' 기준 · 한국에서 지금 많이 찾는 말</div><ul class="nl rk">';
       h += (d.list || []).map(function (x, i) {
-        var u = x.news && x.news.url ? x.news.url : 'https://www.google.com/search?q=' + encodeURIComponent(x.t);
-        var nu = x.news && x.news.url ? x.news.url : '';
-        return '<li' + suAttr(nu, x.news ? x.news.t : '') + '><a href="' + esc(u) + '" target="_blank" rel="noopener"><em>' + (i + 1) + '</em><span><b>' + esc(x.t) + '</b>' + (x.news ? '<small>' + esc(x.news.t) + ' · ' + esc(x.news.src) + '</small>' : '') + suBox(nu) + '</span>' + (x.traffic ? '<span class="tr">검색 ' + esc(x.traffic) + '</span>' : '') + '</a></li>';
-      }).join('') + '</ul><p class="note">구글 트렌드의 ‘지금 뜨는 검색어’예요. 누르면 관련 기사로 가요.</p>';
+        // 12-14 대표님 '네이버 위주로': 누르면 네이버 뉴스 검색(그 말의 최신 기사)으로
+        var u = 'https://m.search.naver.com/search.naver?where=m_news&sort=1&query=' + encodeURIComponent(x.t);
+        return '<li><a href="' + esc(u) + '" target="_blank" rel="noopener"><em>' + (i + 1) + '</em><span><b>' + esc(x.t) + '</b>' + (x.news ? '<small>' + esc(x.news.t) + '</small>' : '') + '</span>' + (x.traffic ? '<span class="tr">검색 ' + esc(x.traffic) + '</span>' : '') + '</a></li>';
+      }).join('') + '</ul><p class="note">지금 한국에서 많이 찾는 말이에요(구글 트렌드). 누르면 네이버 뉴스에서 그 말의 최신 기사를 보여 줘요.</p>';
       pane.innerHTML = h;
     }).catch(function () { if (cur === 'google') msg('검색어를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'); });
   }
@@ -563,7 +563,7 @@
       if (cur !== 'globe') return;
       pane.innerHTML = '<h2>🌐 오늘 지구촌 뉴스</h2><div class="src">' + esc(d.at) + ' 기준 · 세계에서 일어난 일 10가지 · 제목을 누르면 원문</div>' + nlist(d.list || [], true) +
         '<div class="grid2" style="margin-top:12px"><button type="button" class="lk" id="gToW" style="font:inherit;text-align:left;cursor:pointer"><b>🌏 세계 방송</b><span>BBC·NHK·알자지라 제목 · 생방송</span></button><button type="button" class="lk" id="gToM" style="font:inherit;text-align:left;cursor:pointer"><b>🎵 인기 노래</b><span>세계 차트 · 바로 듣기</span></button></div>' +
-        '<p class="note">제목과 원문 링크는 구글 뉴스(세계) 한국어판에서 모아 와요. 1시간마다 새로 바뀌어요.</p>';
+        '<p class="note">제목과 원문 링크는 네이버 뉴스(국제·외신)에서 모아 와요. 1시간마다 새로 바뀌어요.</p>';
       $('gToW').onclick = function () { show('world'); paneTop(); }; $('gToM').onclick = function () { show('music'); paneTop(); };
     }).catch(function () { if (cur === 'globe') msg('지구촌 뉴스를 불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'); });
   }
@@ -1107,7 +1107,7 @@
   function tp(k) {
     var c = TPC[k];
     pane.innerHTML = '<h2>' + c.h + '</h2><div class="src">' + esc(c.s) + '</div>' + links(c.L) + '<div id="tpL"><div class="msg">오늘 소식을 모으는 중이에요…</div></div>' +
-      '<p class="note">' + (c.note ? esc(c.note) + ' ' : '') + '기사 제목과 원문 링크는 구글 뉴스에서 모아 와요. 자세한 내용은 원문에서 확인해 주세요.</p>';
+      '<p class="note">' + (c.note ? esc(c.note) + ' ' : '') + '기사 제목과 원문 링크는 네이버 뉴스에서 모아 와요. 자세한 내용은 원문에서 확인해 주세요.</p>';
     fetch('/api/today?k=tp&t=' + k).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
       if (cur !== k || !$('tpL')) return;
       var h = '<div class="src" style="margin-top:12px">' + esc(d.at) + ' 기준</div>';

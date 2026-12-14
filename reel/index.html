@@ -473,7 +473,7 @@
     }
     scenes = [hook].concat(mid.slice(0, 4).map(function (m) { m.dur = beats(T); return m; }));
     scenes.push({ type: 'end', dur: beats(3.4) });
-    var t = 0; scenes.forEach(function (s) { s.t0 = t; t += s.dur; }); TOTAL = t;
+    var t = 0; scenes.forEach(function (s, i) { s.t0 = t; s.n = i; t += s.dur; }); TOTAL = t;
     if (narBuf && NAR_AT + narBuf.duration + 1.2 > TOTAL) { var e = scenes[scenes.length - 1], add = NAR_AT + narBuf.duration + 1.2 - TOTAL; e.dur += add; TOTAL += add; } // 성우가 다 읽을 때까지 마지막 장면을 늘림
     $('len').textContent = Math.round(TOTAL);
   }
@@ -517,9 +517,18 @@
   function C() { return col(); }
   function deep() { return S.color === 'red' ? '#70060E' : C().c; }
   // 바탕: 사진(톡 튀며 들어와 천천히 다가감) 또는 색
-  function bgPhoto(pic, lt, dur, dark) {
+  // 📸 클로즈업 (12-15 대표님 '클로즈업이 너무 약하네'): 장면마다 확 다가가기 · 옆으로 흐르며 다가가기 · 멀어지기 · 위로 다가가기 번갈아 + 바뀔 때 '툭' 당겨짐
+  function io(x) { x = x < 0 ? 0 : x > 1 ? 1 : x; return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+  function cam(lt, dur, n) {
+    var p = io(lt / dur), punch = 0.16 * (1 - ease(lt / 0.28)), m = (n || 0) % 4;
+    if (m === 0) return { z: 1.0 + 0.38 * p + punch, x: 0, y: -0.15 * p };
+    if (m === 1) return { z: 1.18 + 0.22 * p + punch, x: -0.9 + 1.8 * p, y: 0 };
+    if (m === 2) return { z: 1.45 - 0.35 * p + punch, x: 0.3 - 0.3 * p, y: 0.2 - 0.2 * p };
+    return { z: 1.05 + 0.4 * p + punch, x: 0.2, y: 0.6 - 0.9 * p };
+  }
+  function bgPhoto(pic, lt, dur, dark, n) {
     cx.fillStyle = '#111'; cx.fillRect(0, 0, W, H);
-    if (pic) { var z = 1.1 - 0.1 * ease(lt / 0.32) + 0.05 * (lt / dur); cover(pic.img, z, 0, 0); }
+    if (pic) { var c = cam(lt, dur, n); cover(pic.img, c.z, c.x, c.y); }
     var g = cx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, 'rgba(0,0,0,' + (dark ? .25 : .08) + ')'); g.addColorStop(.55, 'rgba(0,0,0,' + (dark ? .3 : .12) + ')'); g.addColorStop(1, 'rgba(0,0,0,.6)');
     cx.fillStyle = g; cx.fillRect(0, 0, W, H);
   }
@@ -613,7 +622,7 @@
       return;
     }
     // 가게·학원: 사진 위 큰 질문
-    if (!s.clip) bgPhoto(s.pic, lt, s.dur, true);
+    if (!s.clip) bgPhoto(s.pic, lt, s.dur, true, 0);
     var t = hk || F('subtitle') || F('title') || '싸바', tl = lines2(t, 112, W - 160), y0 = H * 0.42 - (tl.length - 1) * 66;
     tl.slice(0, 3).forEach(function (l, i) {
       cx.save(); var a = back((lt - i * 0.12) / 0.28); cx.globalAlpha = Math.min(1, Math.max(0, (lt - i * 0.12) / 0.12));
@@ -628,7 +637,7 @@
   function drawName(s, lt) {
     var tp = S.tpl, c = C();
     if (tp === 'shop') {
-      bgPhoto(s.pic, lt, s.dur);
+      bgPhoto(s.pic, lt, s.dur, false, s.n);
       var o = rise(lt), tl = lines2(F('title') || '싸바', 120, W - 160, SERIF), y = 1180 - (tl.length - 1) * 140;
       tl.slice(0, 2).forEach(function (l, i) { txt(l, 80, y + o + i * 140, 120, '#fff', 'left', null, 900, SERIF); });
       cx.globalAlpha = ease((lt - .2) / .3); var yy = y + tl.slice(0, 2).length * 140 - 50;
@@ -662,7 +671,7 @@
       var face = S.color === 'yellow' ? '#fff' : '#FFC21F';
       bgColor(face, false);
       cx.save(); cx.beginPath(); cx.ellipse(W / 2, -60, W * 0.78, 1060, 0, 0, Math.PI * 2); cx.clip();
-      if (s.pic) { var z = 1.08 - 0.08 * ease(lt / 0.32) + 0.04 * (lt / s.dur), sw = s.pic.img.width, sh = s.pic.img.height, k2 = Math.max(W / sw, 1000 / sh) * z; cx.drawImage(s.pic.img, (W - sw * k2) / 2, 500 - sh * k2 / 2, sw * k2, sh * k2); }
+      if (s.pic) { var z = cam(lt, s.dur, 0).z, sw = s.pic.img.width, sh = s.pic.img.height, k2 = Math.max(W / sw, 1000 / sh) * z; cx.drawImage(s.pic.img, (W - sw * k2) / 2, 500 - sh * k2 / 2, sw * k2, sh * k2); }
       else { cx.fillStyle = C().c; cx.fillRect(0, 0, W, 1000); }
       cx.restore();
       var o = rise(lt, .1);
@@ -674,14 +683,14 @@
       else if (it.p) txt(it.p, W / 2, py, 84, '#111', 'center', 'transparent');
       cx.globalAlpha = 1; return;
     }
-    bgPhoto(s.pic, lt, s.dur);
+    bgPhoto(s.pic, lt, s.dur, false, s.n);
     var a = back(lt / 0.28); cx.save(); cx.translate(100, 820); cx.rotate(-2 * Math.PI / 180); cx.scale(0.6 + 0.4 * a, 0.6 + 0.4 * a);
     cx.font = '900 104px ' + FONT; var nw = Math.min(W - 160, cx.measureText(it.n).width + 70); cx.fillStyle = 'rgba(0,0,0,.28)'; rr(0, 12, nw, 150, 24); cx.fill(); cx.fillStyle = YEL; rr(0, 0, nw, 150, 24); cx.fill();
     txt(it.n, 35, 112, 104, '#111', 'left', 'transparent'); cx.restore();
     if (it.p) { cx.globalAlpha = ease((lt - BEAT * 0.5) / 0.2); txt(it.p, 110, 1090, 96, '#fff', 'left'); cx.globalAlpha = 1; }
   }
   function drawCap(s, lt) {
-    bgPhoto(s.pic, lt, s.dur);
+    bgPhoto(s.pic, lt, s.dur, false, s.n);
     if (s.cap) popWords(s.cap, lt, s.dur, 860);
   }
   function drawPills(s, lt) { // 모임: 일시·장소·회비
@@ -782,7 +791,7 @@
       o.connect(g); g.connect(dest || lp); o.start(at); o.stop(at + len + 0.05);
     }
     var nb = Math.ceil(dur / bar) + 1, noise = null;
-    if (style === 'up') { noise = ac.createBuffer(1, ac.sampleRate * 0.1, ac.sampleRate); var d = noise.getChannelData(0); for (var j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1; }
+    noise = ac.createBuffer(1, ac.sampleRate * 0.25, ac.sampleRate); var d = noise.getChannelData(0); for (var j = 0; j < d.length; j++) d[j] = Math.random() * 2 - 1; // 640: 밝게·신나게 모두 북·박수
     for (var b = 0; b < nb; b++) {
       var at = t0 + b * bar, c = CH[b % 4];
       if (at > t0 + dur) break;
@@ -791,6 +800,12 @@
       else {
         [0, 2].forEach(function (k) { tone(NOTE(ROOT[b % 4]), at + k * beat, beat * 1.6, 'sine', 0.16); });
         for (var e = 0; e < 8; e++) tone(NOTE(c[e % 3] + 12 + (e >= 4 ? 12 : 0) * (style === 'up' ? 0 : 1) ), at + e * beat / 2, beat * 0.45, style === 'up' ? 'square' : 'triangle', style === 'up' ? 0.018 : 0.035);
+      }
+      if (style === 'bright') for (var k2 = 0; k2 < 4; k2++) { // 640 (12-15 대표님 '음악'): 밝게에도 북(1·3박)·박수(2·4박)·찰랑(반박) — 장면 바뀜과 박자가 맞게
+        var bt = at + k2 * beat;
+        if (k2 % 2 === 0) { var bo = ac.createOscillator(), bg = ac.createGain(); bo.frequency.setValueAtTime(120, bt); bo.frequency.exponentialRampToValueAtTime(42, bt + 0.16); bg.gain.setValueAtTime(0.42, bt); bg.gain.exponentialRampToValueAtTime(0.0001, bt + 0.22); bo.connect(bg); bg.connect(master); bo.start(bt); bo.stop(bt + 0.25); }
+        else { var cs = ac.createBufferSource(), cf = ac.createBiquadFilter(), cg = ac.createGain(); cs.buffer = noise; cf.type = 'bandpass'; cf.frequency.value = 1500; cf.Q.value = 0.8; cg.gain.setValueAtTime(0.0001, bt); cg.gain.exponentialRampToValueAtTime(0.32, bt + 0.005); cg.gain.exponentialRampToValueAtTime(0.0001, bt + 0.16); cs.connect(cf); cf.connect(cg); cg.connect(master); cs.start(bt); cs.stop(bt + 0.2); }
+        [0, 0.5].forEach(function (h) { var hs2 = ac.createBufferSource(), hf2 = ac.createBiquadFilter(), hg2 = ac.createGain(), ht = bt + h * beat; hs2.buffer = noise; hf2.type = 'highpass'; hf2.frequency.value = 8000; hg2.gain.setValueAtTime(0.07, ht); hg2.gain.exponentialRampToValueAtTime(0.0001, ht + 0.05); hs2.connect(hf2); hf2.connect(hg2); hg2.connect(master); hs2.start(ht); hs2.stop(ht + 0.06); });
       }
       if (style === 'up') for (var k = 0; k < 4; k++) {
         var kt = at + k * beat, ko = ac.createOscillator(), kg = ac.createGain();

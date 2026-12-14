@@ -861,6 +861,71 @@
   /* ② 카드 길이만큼 틀 — 화면 하나로만 넘김 (make pvFit) */
   body.pv-tall .preview .phone { height: auto; max-height: none; }
   body.pv-tall .preview .phone iframe { height: var(--pvH, 620px); }
+
+  /* ===== 629 (12-14 대표님 ㅇㅋ): 만들기 화면 개편 — 맨 위 큰 탭 둘(용도·디자인) · 큰 안내 상자 · 더 넣을 것 큰 단추 ===== */
+  .mk-flow { display: none !important; }
+  .usesum, .mk-s3 .usesum { display: none !important; }
+  #d1step, .tp[data-tab="design"] > .stp, #useGo { display: none !important; }
+  .mk-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 14px; }
+  .mk-tabs button { position: relative; text-align: left; background: #fff; border: 2px solid #E6DCCF; border-radius: 20px; padding: 12px 44px 11px 14px; box-shadow: 0 6px 16px rgba(80,40,10,.07); font: inherit; color: #1E1A17; cursor: pointer; min-width: 0; }
+  .mk-tabs small { display: block; font-size: 14px; font-weight: 800; color: #B3132B; }
+  .mk-tabs b { display: block; font-size: 18px; font-weight: 900; margin-top: 2px; letter-spacing: -.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mk-tabs b.none { color: #9A8B80; }
+  .mk-tabs i { position: absolute; right: 11px; top: 50%; margin-top: -14px; font-style: normal; width: 28px; height: 28px; border-radius: 50%; background: #B3132B; color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .mk-tabs button:disabled { opacity: .5; }
+  body.made .mk-tabs { display: none; }
+  .msh { position: fixed; inset: 0; z-index: 400; display: flex; flex-direction: column; justify-content: flex-end; }
+  .msh[hidden] { display: none; }
+  .msh-dim { position: absolute; inset: 0; background: rgba(20,14,10,.5); }
+  .msh-in { position: relative; background: #fff; border-radius: 28px 28px 0 0; padding: 10px 16px calc(22px + env(safe-area-inset-bottom)); max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; width: 100%; max-width: 620px; margin: 0 auto; }
+  .msh-grab { width: 44px; height: 5px; border-radius: 9px; background: #D9D2CA; margin: 0 auto 10px; }
+  .msh-x { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F3EEE8; font-size: 18px; font-weight: 900; color: #5C5049; cursor: pointer; }
+  .msh h3 { font-size: 23px; font-weight: 900; letter-spacing: -.5px; color: #1E1A17; }
+  .msh .msh-sub { font-size: 16px; color: #5C5049; font-weight: 600; margin: 3px 0 12px; }
+  .msh-seg { display: grid; grid-template-columns: 1fr 1fr; background: #F3EEE8; border-radius: 14px; padding: 4px; margin-bottom: 8px; }
+  .msh-seg button { border: 0; background: none; padding: 11px 0; border-radius: 11px; font: inherit; font-weight: 900; font-size: 16px; color: #7A6A5E; cursor: pointer; }
+  .msh-seg button[aria-pressed="true"] { background: #fff; color: #1E1A17; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+  .msh-dest { display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px; scrollbar-width: none; }
+  .msh-dest button { flex: none; border: 1.5px solid #EEE6DC; background: #fff; border-radius: 99px; padding: 8px 12px; font: inherit; font-size: 14.5px; font-weight: 800; color: #3a2a24; cursor: pointer; }
+  .msh-dest button[aria-pressed="true"] { background: #1E1A17; border-color: #1E1A17; color: #fff; }
+  .msh-uses { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+  .msh-use { border: 2px solid #EEE6DC; background: #fff; border-radius: 18px; padding: 13px 11px; display: flex; gap: 9px; align-items: center; text-align: left; font: inherit; color: #1E1A17; cursor: pointer; min-width: 0; }
+  .msh-use > i { font-style: normal; font-size: 28px; flex: none; }
+  .msh-use b { display: block; font-size: 17px; font-weight: 900; letter-spacing: -.3px; }
+  .msh-use small { display: block; font-size: 13.5px; color: #7A6A5E; font-weight: 600; margin-top: 1px; line-height: 1.35; }
+  .msh-use[aria-pressed="true"] { border-color: #B3132B; background: #FFF5F6; }
+  .msh-use.hp { grid-column: 1/-1; background: linear-gradient(100deg,#F4EBDD,#EADBC6); border-color: #D8C3A3; }
+  .msh-use.hp em { margin-left: auto; flex: none; font-style: normal; background: #1E1A17; color: #fff; font-size: 14px; font-weight: 900; padding: 8px 12px; border-radius: 99px; }
+  .msh-more { grid-column: 1/-1; background: #FAF7F2; border-radius: 16px; padding: 12px; }
+  .msh-more[hidden] { display: none; }
+  .msh-more .mk3-shop { display: block !important; }
+  .msh-more .mk3-shop[hidden] { display: block !important; }
+  .msh-pros { display: flex; flex-wrap: wrap; gap: 7px; }
+  .msh-pros button { border: 1.5px solid #E3C2BA; background: #fff; border-radius: 99px; padding: 9px 13px; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .msh #tplPick { margin: 0; }
+  .msh #tplPick #tplH, .msh #tplPick #tplP { display: none; }
+  .msh .tpl-g { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  body.msh-on { overflow: hidden; }
+  body.msh-on .sava-dock, body.msh-on .sava-dock-sp, body.msh-on #bar, body.msh-on .pe-bar { display: none !important; }
+  /* 안내 상자 (예전 노란 한 줄 자리) */
+  .tpl-hint.mk-guide { padding: 13px 15px; border-radius: 20px; background: #FFF6D9; border: 2px solid #EDC75E; }
+  .mk-guide h4 { font-size: 18px; font-weight: 900; margin: 0 0 6px; }
+  .mk-guide ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .mk-guide li { display: flex; gap: 9px; align-items: flex-start; font-size: 16.5px; font-weight: 700; line-height: 1.45; }
+  .mk-guide li > i { font-style: normal; flex: none; width: 24px; height: 24px; border-radius: 50%; background: #1E1A17; color: #fff; font-size: 14px; display: grid; place-items: center; margin-top: 1px; }
+  .mk-guide .red { color: #D0102B; font-weight: 900; }
+  /* 더 넣을 것 — 한 줄 하나 큰 단추 */
+  .tpl-chips.mb-list { display: block; margin: 16px 0 6px; }
+  .tpl-chips.mb-list .mb-h { font-size: 20px; font-weight: 900; color: #1E1A17; }
+  .tpl-chips.mb-list .mb-p { font-size: 16px; color: #5C5049; font-weight: 600; margin: 2px 0 10px; }
+  .tpl-chips.mb-list .tc-hint { display: none; }
+  .tpl-chips.mb-list button { display: flex; width: 100%; align-items: center; gap: 12px; text-align: left; background: #fff; border: 2px solid #EEE6DC; border-radius: 18px; padding: 12px 14px; margin: 0 0 8px; color: #1E1A17; }
+  .tpl-chips.mb-list button.tc-paste { border-color: #EEE6DC; background: #fff; color: #1E1A17; }
+  .tpl-chips.mb-list button > i { font-style: normal; font-size: 24px; width: 44px; height: 44px; flex: none; border-radius: 14px; background: #FAF3EA; display: grid; place-items: center; }
+  .tpl-chips.mb-list button > span { flex: 1; min-width: 0; }
+  .tpl-chips.mb-list button b { display: block; font-size: 17.5px; font-weight: 900; }
+  .tpl-chips.mb-list button small { display: block; margin: 1px 0 0; font-size: 14.5px; color: #6B5A4E; font-weight: 600; line-height: 1.35; }
+  .tpl-chips.mb-list button > em { font-style: normal; font-size: 22px; color: #B9AEA4; flex: none; }
 </style>
 <script src="/js/launch.js?v=3"></script>
 </head>
@@ -886,6 +951,8 @@
       <a class="m3 m3-blog" href="../survey/"><span>✍️</span><b>블로그 쓰기</b><small>AI가 글을 써요</small></a>
       <a class="m3 m3-reel" href="../reel/"><span>🎬</span><b>숏츠 자동생성</b><small>사진·자막·목소리</small></a>
     </nav>
+    <!-- 629: 맨 위 큰 탭 둘 -->
+    <div class="mk-tabs" id="mkTabs"><button type="button" id="tabUse"><small>🎯 용도</small><b class="none">골라 주세요</b><i>▾</i></button><button type="button" id="tabDes"><small>🎨 디자인</small><b class="none">용도 먼저</b><i>▾</i></button></div>
     <div id="appInst"></div><style>#appInst:empty{display:none}#appInst .si-chip{margin:12px 0;border-color:#F2C2CA;background:#FFFCF8}</style>
   </header>
 
@@ -1329,7 +1396,7 @@
       <h2>미리보기 <small id="pvSmall" style="font-weight:600;font-size:12px;opacity:.7">· 글자를 누르면 바로 고쳐요</small></h2>
       <div class="pvdest" id="pvDest" hidden></div>
       <div class="pv-up">👆 <b><span id="pvUpName">영업장 정보</span>·사진·동영상 넣는 칸은 이 미리보기 위에 있어요.</b> 화면을 위로 올려 차례로 입력하세요. 다 쓰고 ✅ 완성을 누르면 다른 디자인과 비교해 볼 수 있어요.<button type="button" id="pvUpGo">✏️ 입력하러 가기</button></div>
-      <div class="tpl-hint" id="tplHint">👆 깜빡이는 빨간 칸을 누르면 바로 쓸 수 있어요</div>
+      <div class="tpl-hint mk-guide" id="tplHint"><h4>✏️ 이렇게 만들어요</h4><ol><li><i>1</i><span><span class="red">깜빡이는 빨간 칸</span>을 누르면 바로 써져요</span></li><li><i>2</i><span>카드 아래 <b>➕ 더 넣을 것</b>으로 채워요</span></li><li><i>3</i><span>다 쓰면 맨 아래 <b>✅ 완성</b></span></li></ol></div>
       <div class="phone"><iframe id="frame" title="카드 미리보기"></iframe></div>
       <div class="tpl-chips" id="tplChips" hidden>
         <span class="tc-hint">👆 카드의 사진·글을 누르면 바로 바뀌어요 · 아래는 더 넣을 것</span>
@@ -4988,6 +5055,143 @@
     if (editCard && qp.get('f') === 'news' && !qp.get('copy')) setTimeout(function () { try { peOpen(tplKind === 'shop' ? 'snews' : 'all'); } catch (e) {} }, 700); // 📣 소식만 바꾸기 → 소식 창 바로
   }
   else goStage(1); // 615: 질문지 대신 고르기부터
+
+  // ===== 629 (12-14 대표님 ㅇㅋ): 맨 위 큰 탭 둘 — 🎯 용도 · 🎨 디자인 (아래 창) · 더 넣을 것 큰 단추 =====
+  (function () {
+    function sheet(id, title, sub) {
+      var w = document.createElement('div'); w.className = 'msh'; w.id = id; w.hidden = true;
+      w.innerHTML = '<div class="msh-dim"></div><div class="msh-in" role="dialog" aria-modal="true"><div class="msh-grab"></div><button type="button" class="msh-x" aria-label="닫기">✕</button><h3></h3><p class="msh-sub"></p><div class="msh-body"></div></div>';
+      w.querySelector('h3').textContent = title; w.querySelector('.msh-sub').textContent = sub;
+      document.body.appendChild(w);
+      w.querySelector('.msh-dim').addEventListener('click', function () { shClose(w); });
+      w.querySelector('.msh-x').addEventListener('click', function () { shClose(w); });
+      return w;
+    }
+    function shOpen(w) { [shU, shD].forEach(function (x) { if (x !== w) x.hidden = true; }); w.hidden = false; document.body.classList.add('msh-on'); w.querySelector('.msh-in').scrollTop = 0; }
+    function shClose(w) {
+      w.hidden = true; document.body.classList.remove('msh-on');
+      // 디자인 창을 고르지 않고 닫으면 쓰던 카드 화면으로 그대로 (템플릿 고르기 상태로 남지 않게)
+      if (w === shD && document.body.classList.contains('tpl-pick') && /-tpl-/.test(design || '') && TPLX) { tplMode(); try { editMode(true); } catch (e) {} }
+    }
+    var shU = sheet('useSh', '무엇을 만들까요?', '고르면 맞는 디자인이 바로 나와요');
+    var shD = sheet('desSh', '디자인 고르기', '눌러 보세요 · 쓴 글은 그대로 옮겨 가요');
+    // --- 용도 창 ---
+    var ub = shU.querySelector('.msh-body');
+    ub.innerHTML = '<div class="msh-seg"><button type="button" data-g="0">💬 카톡으로 보내기</button><button type="button" data-g="1">📱 SNS·인쇄</button></div><div class="msh-dest"></div><div class="msh-uses"></div>';
+    var segB = ub.querySelectorAll('.msh-seg button'), dRow = ub.querySelector('.msh-dest'), uses = ub.querySelector('.msh-uses');
+    var segG = DEST_GROUPS[1][1].indexOf(dest) >= 0 ? 1 : 0;
+    function paintSeg() {
+      segB.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.g === segG ? 'true' : 'false'); });
+      dRow.innerHTML = '';
+      DEST_GROUPS[segG][1].forEach(function (id) {
+        var d = DEST_BY[id]; if (!d) return;
+        var b = document.createElement('button'); b.type = 'button'; b.textContent = d.i + ' ' + d.b; b.setAttribute('aria-pressed', dest === id ? 'true' : 'false');
+        b.addEventListener('click', function () { setDest(id); paintSeg(); });
+        dRow.appendChild(b);
+      });
+    }
+    segB.forEach(function (b) { b.addEventListener('click', function () { segG = +b.dataset.g; if (DEST_GROUPS[segG][1].indexOf(dest) < 0) setDest(DEST_GROUPS[segG][1][0]); paintSeg(); }); });
+    var PROS = ['actor', 'freelancer', 'insurance'].filter(function (id) { return D.industry(id) && (!D.isOpen || D.isOpen(id)); });
+    var U = [
+      { k: 'meet', i: '🥂', b: '모임 공지', s: '송년회·동창회·산악회' },
+      { k: 'shop', i: '🏪', b: '영업장 홍보', s: '카페·식당·학원·미용실' },
+      { k: 'greeting', i: '💌', b: '인사 카드', s: '새해·명절·감사' },
+      { k: 'news', i: '📰', b: '소식 알림', s: '개업·이벤트·공지' },
+      { k: 'pro', i: '🎬', b: '프로필', s: '배우·강사·보험·영업' },
+      { k: 'join', i: '📝', b: '회원 모집', s: '동호회·시학회 가입' }
+    ].filter(function (u) { return u.k === 'shop' || u.k === 'join' || u.k === 'pro' ? (u.k !== 'pro' || PROS.length) : D.industry(u.k) && (!D.isOpen || D.isOpen(u.k)); });
+    var shopBox = document.createElement('div'); shopBox.className = 'msh-more'; shopBox.hidden = true;
+    var proBox = document.createElement('div'); proBox.className = 'msh-more'; proBox.hidden = true;
+    proBox.innerHTML = '<div class="msh-pros"></div>';
+    PROS.forEach(function (id) { var I = D.industry(id), b = document.createElement('button'); b.type = 'button'; b.textContent = I.emoji + ' ' + I.label; b.addEventListener('click', function () { go(function () { pickNew(id); }); }); proBox.firstChild.appendChild(b); });
+    function go(fn) { shU.hidden = true; document.body.classList.remove('msh-on'); fn(); paintTabs(); }
+    var uBtn = {};
+    U.forEach(function (u) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'msh-use'; b.dataset.u = u.k;
+      b.innerHTML = '<i aria-hidden="true"></i><span><b></b><small></small></span>';
+      b.querySelector('i').textContent = u.i; b.querySelector('b').textContent = u.b; b.querySelector('small').textContent = u.s;
+      b.addEventListener('click', function () {
+        if (u.k === 'shop') { shopBox.hidden = !shopBox.hidden; proBox.hidden = true; if (!shopBox.hidden) { var q = $('indQ'); if (q) setTimeout(function () { q.focus(); }, 60); shopBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return; }
+        if (u.k === 'pro') { proBox.hidden = !proBox.hidden; shopBox.hidden = true; return; }
+        if (u.k === 'join') { go(function () { pickNew('meet'); tplUseK = 'jn'; try { localStorage.setItem('sava-tpluse', 'jn'); } catch (e) {} tplShow(true); }); return; }
+        go(function () { pickNew(u.k); });
+      });
+      uBtn[u.k] = b; uses.appendChild(b);
+      if (u.k === 'shop') uses.appendChild(shopBox);
+      if (u.k === 'pro') uses.appendChild(proBox);
+    });
+    var hp = document.createElement('a'); hp.className = 'msh-use hp'; hp.href = '/hp/';
+    hp.innerHTML = '<i aria-hidden="true">🏠</i><span><b>홈페이지 만들기</b><small>sava.kr/우리이름 · 상담·게시판까지</small></span><em>만들기 ›</em>';
+    uses.appendChild(hp);
+    // 영업장: 예전 '무슨 영업장인지 한 단어로' 칸을 이 창으로 옮김 (renderIndustries가 다시 그려도 새 칸으로)
+    function moveShop() { var sb = document.querySelector('#inds .mk3-shop'); if (sb) { shopBox.innerHTML = ''; shopBox.appendChild(sb); sb.hidden = false; } }
+    moveShop();
+    new MutationObserver(function () { if (document.querySelector('#inds .mk3-shop')) moveShop(); }).observe($('inds'), { childList: true, subtree: true });
+    // 업종을 고르면(영업장 찾기 결과 등) 창 닫기
+    shU.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ind]'); if (t && shU.contains(t)) { shU.hidden = true; document.body.classList.remove('msh-on'); setTimeout(paintTabs, 0); } }, true);
+    // --- 디자인 창: 템플릿 고르기 칸을 이 창 안으로 ---
+    shD.querySelector('.msh-body').appendChild($('tplPick'));
+    var _show = tplShow;
+    tplShow = function (keepUse) {
+      _show(keepUse);
+      if (!shD.hidden || !tplShow.quiet) shOpen(shD);
+      paintTabs();
+    };
+    var _use = tplUse;
+    tplUse = function (n) { shD.hidden = true; document.body.classList.remove('msh-on'); _use(n); paintTabs(); };
+    var _mode = tplMode;
+    tplMode = function () { _mode(); paintTabs(); };
+    // --- 탭 글씨 ---
+    function useLabel() {
+      var I = D.industry(industry);
+      if (!I || (!document.body.classList.contains('tpl-mode') && !document.body.classList.contains('tpl-pick') && stage !== 3)) return '';
+      var t = (I.emoji || '') + ' ' + (industry === 'meet' && joinMode ? '회원 모집' : I.label);
+      if (industry === 'meet' && D.TPL_USES && !joinMode) { var X = D.TPL_USES.filter(function (u) { return u.k === tplUseK; })[0]; if (X) t += ' · ' + X.label.replace(/^\S+\s/, ''); }
+      return t;
+    }
+    function desLabel() {
+      if (!/-tpl-/.test(design || '') || !document.body.classList.contains('tpl-mode')) return '';
+      var L = tplList() || [], ix = -1, t = null;
+      L.forEach(function (x, i) { if (x.id === design) { ix = i; t = x; } });
+      if (!t) return '';
+      if (tplKind === 'meet' && D.TPL_USES) { var X = D.TPL_USES.filter(function (u) { return u.k === tplUseK; })[0]; if (X) { var k = X.list.indexOf(t.n); if (k >= 0) ix = k; } }
+      return t.name + ' · ' + (ix + 1) + '번';
+    }
+    function paintTabs() {
+      var a = useLabel(), d = desLabel(), ba = $('tabUse').querySelector('b'), bd = $('tabDes').querySelector('b');
+      ba.textContent = a || '골라 주세요'; ba.className = a ? '' : 'none';
+      bd.textContent = d || (a ? '골라 주세요' : '용도 먼저'); bd.className = d ? '' : 'none';
+      $('tabDes').disabled = !a || tplKind === 'edit';
+    }
+    window.SavaPaintTabs = paintTabs;
+    $('tabUse').addEventListener('click', function () { paintSeg(); Object.keys(uBtn).forEach(function (k) { uBtn[k].setAttribute('aria-pressed', 'false'); }); shOpen(shU); });
+    $('tabDes').addEventListener('click', function () { if (this.disabled) return; tplShow(true); shOpen(shD); });
+    // 맨 위 [💌 카드 만들기] → 용도 창
+    var m3 = $('m3Card'); if (m3) { var m3n = m3.cloneNode(true); m3.parentNode.replaceChild(m3n, m3); m3n.addEventListener('click', function () { $('tabUse').click(); }); }
+    // 카드 아래 칩 → 한 줄 하나 큰 단추 + 쉬운 설명
+    var tc = $('tplChips'), DESC = {
+      notice: '단톡방 공지를 붙이면 칸이 저절로 채워져요', fee: '계좌 복사 단추 · 입금 체크', roster: '누가 오는지 한눈에', bring: '챙길 것, 꼭 알릴 말', contact: '이름·전화 (문의받을 분)',
+      sfind: '가게 이름으로 주소·전화를 채워요', smenu: '메뉴판 사진을 찍으면 메뉴가 채워져요', snews: '할인·새 메뉴 같은 오늘 소식 한 줄', sresv: '날짜·인원 예약을 받아요', slink: '플레이스 주소를 붙여 리뷰·길찾기로',
+      tpl: '쓴 글은 그대로, 모양만 바꿔요' };
+    tc.classList.add('mb-list');
+    var hh = document.createElement('div'); hh.innerHTML = '<div class="mb-h">➕ 더 넣을 것</div><div class="mb-p">필요한 것만 누르세요. 안 넣으면 카드에 안 나와요.</div>';
+    tc.insertBefore(hh, tc.firstChild);
+    tc.querySelectorAll('button[data-tc]').forEach(function (b) {
+      var sm = b.querySelector('small'), desc = sm ? sm.textContent : (DESC[b.dataset.tc] || ''); if (sm) sm.remove();
+      var txt = b.textContent.trim(), m = /^(\S+)\s+(.*)$/.exec(txt) || [0, '', txt];
+      b.textContent = '';
+      var i = document.createElement('i'); i.setAttribute('aria-hidden', 'true'); i.textContent = m[1];
+      var sp = document.createElement('span'), bb = document.createElement('b'); bb.textContent = m[2]; sp.appendChild(bb);
+      if (desc) { var s2 = document.createElement('small'); s2.textContent = desc; sp.appendChild(s2); }
+      var em = document.createElement('em'); em.textContent = '›';
+      b.appendChild(i); b.appendChild(sp); b.appendChild(em);
+    });
+    paintTabs();
+    // 처음 들어오면(고른 게 없으면) 용도 창이 저절로 열림 — 고치기·이어 하기·바로가기(?ind=)는 그대로
+    if (!editCard && !RESUMING && !qInd && stage === 1) setTimeout(function () { $('tabUse').click(); }, 250);
+    // 바로가기(?ind=)로 들어와 템플릿 고르기 중이면 디자인 창을 열어 둠
+    if (document.body.classList.contains('tpl-pick')) setTimeout(function () { shOpen(shD); }, 200);
+  })();
   if (jump) setTimeout(function () { jump.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 350);
 })();
 </script>

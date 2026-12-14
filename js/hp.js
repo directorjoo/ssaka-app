@@ -25,7 +25,14 @@
     { k: 'bc', n: 'C 스톤 오가닉 · 피부', d: '돌 질감 사진 · 숫자 세 칸 · 관리 코스' },
     { k: 'bd', n: 'D 모노 바버 · 남성 컷', d: '흑백 사진 · 가는 줄 메뉴 · 디자이너' }
   ];
-  function skinsOf(ind) { return ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : SKINS; }
+  // 636 (12-15 대표님 ㅇㅋ): 🛍️ 화장품·액세서리·의류 디자인 4가지 — 벤치마킹 표 docs/designs/hp-shop/
+  var SKINS_S = [
+    { k: 'sa', n: 'A 파우더 클린 · 화장품', d: '검은 메뉴 띠 · 굵은 두 줄 · 베스트 상품' },
+    { k: 'sb', n: 'B 펄 주얼리 · 액세서리', d: '흘림체 로고 · 명조 대문자 · 기획 배너' },
+    { k: 'sc', n: 'C 데일리 캐주얼 · 의류', d: '사진 가득 · 할인 % · 단골 세일 띠' },
+    { k: 'sd', n: 'D 에디토리얼 셀렉트 · 편집숍', d: '크림 바탕 · 아주 큰 이름 · 세로 사진' }
+  ];
+  function skinsOf(ind) { return ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS; }
   // 학원 예시 (족집게어학원) — 아직 안 바꾼 칸은 d.ex 에 이름이 남아 고치기 화면에서 빨간 테로 깜빡임
   var DEF = {
     academy: {
@@ -159,6 +166,51 @@
     }
     return d;
   }
+  // 🛍️ 예시 — 디자인마다 어울리는 예시(A SAVA. 화장품 · B Sava 주얼리 · C SAVA 의류 · D 싸바 셀렉트), 디자인을 바꿔도 쓴 내용은 그대로
+  // 사진: 0 대표 · 1~4 상품(앞 4개) · 5 브랜드 소개
+  var SHOP = {
+    v: 1, ind: 'shop', skin: 'sa',
+    name: 'SAVA.', en: 'SKINCARE', phone: '010-0000-0000',
+    addr: '서울 성동구 성수동', addr2: '1층 쇼룸', way: '', hours: '11:00 – 20:00', off: '월요일',
+    ann: '', kick: '자극 없이 깨끗하게, 싸바 클렌징 라인', title: '순한 성분으로\n가볍게 지워내는 하루.',
+    sub: '순한 성분, 맑은 피부.\n싸바가 매일 쓰는 화장품을 만들어요.', lead: 'Hello',
+    goodsTitle: 'BEST PRODUCT',
+    goods: [['스킨케어', '수분 앰플', '가볍게 스며드는 촉촉함', '22,000원', '', ''], ['메이크업', '립 틴트', '맑게 물드는 데일리 컬러', '18,000원', '', ''],
+      ['스킨케어', '클렌징 오일', '메이크업까지 한 번에', '24,000원', '30,000원', ''], ['메이크업', '블러셔', '자연스러운 볼 혈색', '16,000원', '', '']],
+    bn: [['NEW', '내추럴 비건 아이섀도', ''], ['GIFT', '연말 선물 세트', '']],
+    rv: [['순해서 예민한 피부에도 잘 맞아요.', '김○○ 님'], ['포장이 예뻐서 선물로 좋았어요.', '이○○ 님']],
+    askSub: '상품·단체 주문·입점 문의를 남겨 주시면 연락드려요.',
+    faq: [['어디서 살 수 있나요?', '아래 [사러 가기]를 누르면 온라인 스토어로 가요. 쇼룸에서도 살 수 있어요.'], ['교환·반품 되나요?', '받으신 뒤 7일 안에, 뜯지 않은 상품은 돼요.']],
+    photos: [{ u: '', c: '대표 사진' }, { u: '', c: '상품 사진' }, { u: '', c: '상품 사진' }, { u: '', c: '상품 사진' }, { u: '', c: '상품 사진' }, { u: '', c: '브랜드 사진' }],
+    links: { home: '', youtube: '', blog: '', insta: '', cafe: '', kakao: '' },
+    pay: { link: '', store: '', book: '', bank: '' }
+  };
+  function shopEx(skin) {
+    var d = JSON.parse(JSON.stringify(SHOP)); d.skin = skin;
+    if (skin === 'sb') {
+      d.name = 'Sava'; d.en = 'JEWELRY'; d.kick = '싸바는 나를 빛내는 주얼리를 만들어요.'; d.title = "MAY TODAY'S RADIANCE\nLAST A LITTLE LONGER";
+      d.sub = '매일 하기 좋은 가벼운 주얼리.\n선물 포장은 무료예요.'; d.lead = 'ABOUT'; d.goodsTitle = 'BEST PRODUCT';
+      d.goods = [['시계', '실버 데일리 시계', '', '97,000원', '', ''], ['반지', '진주 레이어드 반지', '', '70,000원', '', ''], ['목걸이', '꽃잎 목걸이', '', '58,000원', '', ''], ['팔찌', '큐빅 테니스 팔찌', '품절', '117,000원', '', '']];
+      d.bn = [['SHOP NOW ›', 'NEW WINTER|collection', ''], ['SHOP NOW ›', 'GIFT FOR|you', ''], ['연말 선물 기획전', 'SEASON|OFF 30%', '']];
+      d.rv = [['사진보다 실물이 더 반짝여요.', '김○○ 님'], ['선물 포장이 정말 예뻐요.', '이○○ 님']];
+      d.faq = [['선물 포장 되나요?', '네. 모든 상품 무료로 포장해 드려요.'], ['사이즈 조절 되나요?', '반지는 한 번 무료로 조절해 드려요.']];
+    } else if (skin === 'sc') {
+      d.name = 'SAVA'; d.en = 'DAILY CASUAL'; d.kick = '이번 주 단골 할인'; d.title = '겨울 베스트 컬렉션'; d.sub = '단골 손님께 최대 30% 할인 혜택으로 만날 수 있어요.';
+      d.lead = '일상에 자연스럽게 스며드는 옷을 골라요. 과한 장식 없이 편안한 매일을 만나 보세요.'; d.goodsTitle = 'Unisex Casual';
+      d.goods = [['하의', '와이드 카고 팬츠 베이지', '', '135,200원', '169,000원', ''], ['상의', '오버핏 반팔 티셔츠', '', '39,000원', '', ''], ['아우터', '울 블렌드 코트', '', '189,000원', '239,000원', ''], ['가방', '캔버스 토트백', '품절', '45,000원', '', '']];
+      d.bn = [['주말 동안 시크릿 할인을 만나 보세요', '단골 손님에게만, 최대 30% 세일', '']];
+      d.rv = [['핏이 예쁘고 편해요. 색 하나 더 샀어요.', '김○○ 님'], ['배송이 빨라서 좋았어요.', '이○○ 님']];
+      d.faq = [['사이즈는 어떻게 골라요?', '상품마다 실측 사이즈를 적어 두었어요. 문의 주시면 골라 드려요.'], ['교환·반품 되나요?', '받으신 뒤 7일 안에 돼요.']];
+    } else if (skin === 'sd') {
+      d.name = '싸바 셀렉트'; d.en = 'SAVA SELECT'; d.kick = ''; d.title = '오래 입을 옷만 골라 둡니다.'; d.sub = '고르고 고른 옷과 소품, 동네 편집숍';
+      d.lead = '매주 금요일 새 물건이 들어와요 · 매장에서도 볼 수 있어요'; d.goodsTitle = '신상품';
+      d.goods = [['가방', '가죽 숄더백', '', '89,000원', '', ''], ['소품', '울 니트 머플러', '', '39,000원', '', ''], ['옷', '빈티지 데님 셔츠', '하나뿐', '58,000원', '', ''], ['소품', '은 귀걸이', '', '29,000원', '', '']];
+      d.bn = [['이번 주', '겨울 빈티지 입고', ''], ['매장 행사', '금요일 저녁 7시 신상 공개', '']];
+      d.rv = [['사진보다 실물이 더 예뻐요. 머플러 색이 딱 좋아요.', '박○○ 님'], ['사장님이 잘 골라 주셔서 믿고 사요.', '이○○ 님']];
+      d.faq = [['매장에서도 살 수 있나요?', '네. 온라인에 올린 물건은 매장에도 있어요. 하나뿐인 물건은 먼저 오신 분께 드려요.'], ['택배 되나요?', '네. 3만 원 이상 무료 배송이에요.']];
+    }
+    return d;
+  }
   // 예시로 남은 칸 이름(처음엔 모두)
   function allEx(d) {
     var ex = [];
@@ -177,7 +229,13 @@
     ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'stat3n', 'stat3t', 'svcTitle', 'galTitle', 'askSub', 'svc', 'menu', 'staff', 'rv', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
     return ex;
   }
+  function allExS(d) {
+    var ex = [];
+    ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'goodsTitle', 'askSub', 'goods', 'bn', 'rv', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
+    return ex;
+  }
   function fresh(ind, skin) {
+    if (ind === 'shop') { var g = shopEx(skin || 'sa'); g.ex = allExS(g); return g; }
     if (ind === 'food') { var f = foodEx(skin || 'fc'); f.ex = allExF(f); return f; }
     if (ind === 'beauty') { var b = beautyEx(skin || 'ba'); b.ex = allExB(b); return b; }
     var d = JSON.parse(JSON.stringify(DEF[ind] || DEF.academy));
@@ -204,8 +262,14 @@
     stat1n: '숫자 1', stat1t: '숫자 1 설명', stat2n: '숫자 2', stat2t: '숫자 2 설명', stat3n: '숫자 3', stat3t: '숫자 3 설명',
     svcTitle: '시술 칸 제목', galTitle: '사진 칸 제목', galSub: '사진 칸 설명', askSub: '예약·문의 설명'
   };
-  var LABELS = { academy: LABEL, food: LABEL_F, beauty: LABEL_B };
+  var LABEL_S = {
+    name: '가게·브랜드 이름', en: '영어 한 줄 (디자인 장식용)', phone: '전화번호', addr: '매장 주소 (없으면 비워 두세요)', addr2: '건물·층', way: '찾아오는 길', hours: '영업시간', off: '쉬는 날',
+    ann: '맨 위 알림 띠', kick: '작은 머리말', title: '큰 제목', sub: '브랜드 소개 한두 줄', lead: '소개 칸 작은 제목·한 줄', goodsTitle: '상품 칸 제목', askSub: '문의 설명'
+  };
+  var LABELS = { academy: LABEL, food: LABEL_F, beauty: LABEL_B, shop: LABEL_S };
   var LISTS = {
+    goods: { n: '상품', cols: ['갈래 (스킨케어·반지·상의…)', '상품 이름', '한 줄 설명 (품절이라고 쓰면 딱지)', '가격', '원래 가격 (쓰면 할인 % 표시)', '사러 가기 링크 (스마트스토어 등)'], max: 20 },
+    bn: { n: '기획전 배너', cols: ['작은 글', '큰 글 (| 로 줄 나눔)', '누르면 갈 링크 (없으면 상품으로)'], max: 3 },
     svc: { n: '시술 안내', cols: ['갈래 (커트·펌·네일…)', '시술 이름', '한 줄 설명 (시간·대상)', '가격'], max: 10 },
     staff: { n: '디자이너', cols: ['직함 (대표 원장·실장…)', '경력', '잘하는 것'], max: 6 },
     rv: { n: '손님 후기', cols: ['후기 글', '이름 (김○○ 님)'], max: 6 },
@@ -228,7 +292,7 @@
   function F(k, tag, cls, html) { // 글칸
     var v = D[k];
     if (!v && !ED) return '';
-    var inner = html != null ? html : (v ? br(v) : '<span class="ph">✏️ ' + esc((D.ind === 'beauty' ? LABEL_B : LABEL)[k] || '') + '</span>');
+    var inner = html != null ? html : (v ? br(v) : '<span class="ph">✏️ ' + esc((D.ind === 'beauty' ? LABEL_B : D.ind === 'shop' ? LABEL_S : LABEL)[k] || '') + '</span>');
     return '<' + tag + ' class="' + (cls || '') + (isEx(k) ? ' hp-ex' : '') + '"' + (ED ? ' data-f="' + k + '"' : '') + '>' + inner + '</' + tag + '>';
   }
   function LA(k) { return ED ? ' data-l="' + k + '"' : ''; }
@@ -376,8 +440,8 @@
     if (!D.phone && !ED) return '';
     var lines = String(D.askSub || '').split('\n');
     return '<section class="sec xask" id="hp-apply" data-pg="ask home"><div class="wrap">' + promo() +
-      '<button class="xc" data-hpx-ask' + (ED ? ' disabled' : '') + '><small>온라인 ' + (D.ind !== 'academy' ? '예약·문의' : '문의') + '</small><h3>' + (D.ind !== 'academy' ? '예약·문의 남기기' : '문의 남기기') + '</h3>' + F('askSub', 'p', '') + '<i class="ar">↗</i></button>' +
-      '<a class="xc" href="' + (ED ? '#' : tel()) + '"><small>' + (D.ind !== 'academy' ? '전화 예약' : '전화 상담') + '</small>' + F('phone', 'div', 'big') + F('hours', 'p', '') + '<i class="ar">' +
+      '<button class="xc" data-hpx-ask' + (ED ? ' disabled' : '') + '><small>온라인 ' + (D.ind !== 'academy' && D.ind !== 'shop' ? '예약·문의' : '문의') + '</small><h3>' + (D.ind !== 'academy' && D.ind !== 'shop' ? '예약·문의 남기기' : '문의 남기기') + '</h3>' + F('askSub', 'p', '') + '<i class="ar">↗</i></button>' +
+      '<a class="xc" href="' + (ED ? '#' : tel()) + '"><small>' + (D.ind === 'shop' ? '전화 문의' : D.ind !== 'academy' ? '전화 예약' : '전화 상담') + '</small>' + F('phone', 'div', 'big') + F('hours', 'p', '') + '<i class="ar">' +
       '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></i></a>' +
       '</div></section>';
   }
@@ -416,12 +480,13 @@
     for (var k in SNS) if (L[k]) sns += '<a class="' + k + '" href="' + esc(L[k]) + '" target="_blank" rel="noopener" aria-label="' + SNS[k][0] + '">' + SNS[k][1] + '</a>';
     var sbox = ED ? '<div class="box-ed" data-box="links">' + (sns ? '<div class="sns">' + sns + '</div><p class="hint">✏️ 눌러서 고치기</p>' : '<b>➕ 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 주소 넣기</b><p>홈페이지 · 유튜브 · 블로그 · 인스타 · 카페 · 카톡채널 — 넣은 것만 동그라미 단추로 보여요</p>') + '</div>' : (sns ? '<div class="sns">' + sns + '</div>' : '');
     return '<footer><div class="wrap">' + sbox +
-      '<div class="info"><b>' + esc(D.name) + '</b>' + (D.addr ? ' · ' + esc(D.addr) : '') + (D.phone ? ' · ' + esc(D.phone) : '') + '<br>' + list(D.ind === 'food' ? 'sig' : D.ind === 'beauty' ? 'svc' : 'subj').map(function (r) { return esc(r[0]); }).join(' · ') + '</div>' +
+      '<div class="info"><b>' + esc(D.name) + '</b>' + (D.addr ? ' · ' + esc(D.addr) : '') + (D.phone ? ' · ' + esc(D.phone) : '') + '<br>' + (D.ind === 'shop' ? list('goods').map(function (r) { return r[1]; }).slice(0, 6) : list(D.ind === 'food' ? 'sig' : D.ind === 'beauty' ? 'svc' : 'subj').map(function (r) { return r[0]; })).map(esc).join(' · ') + '</div>' +
       '<a class="mk" href="/hp/" target="_blank">🍒 싸바 홈페이지로 만들었어요 · sava.kr</a></div></footer>';
   }
   function dock() {
     if (ED || !D.phone) return '';
     if (D.skin === 'ba') return '<div class="bfloat"><a href="#hp-svc">🎉 이벤트</a><button data-hpx-ask>📞 비용상담</button></div>'; // 635 A: 오른쪽 아래 떠 있는 단추
+    if (D.ind === 'shop') return '<div class="dock"><div class="in"><button class="btn d" data-hpx-ask>💬 문의</button><a class="btn b" href="' + esc(storeUrl() || '#hp-goods') + '"' + (storeUrl() ? ' target="_blank" rel="noopener"' : '') + '>🛒 사러 가기</a></div></div>';
     if (D.ind === 'beauty') return '<div class="dock"><div class="in"><a class="btn d" href="' + tel() + '">📞 전화</a><button class="btn b" data-hpx-ask>🗓️ 예약하기</button></div></div>';
     return '<div class="dock"><div class="in"><a class="btn d" href="' + tel() + '">' + (D.ind === 'food' ? '📞 전화' : '📞 전화 상담') + '</a><button class="btn b" data-hpx-ask>' + (D.ind === 'food' ? '🗓️ 예약·문의' : '✍️ 상담 신청') + '</button></div></div>';
   }
@@ -549,8 +614,8 @@
     if (P.store) btn.push('<a class="btn w" href="' + esc(P.store) + '" target="_blank" rel="noopener">🛍️ 스토어</a>');
     if (P.bank) btn.push('<button class="btn w" data-copy="' + esc(P.bank) + '">🏦 계좌 복사</button>');
     if (!btn.length && !ED) return '';
-    return '<section class="sec" id="hp-pay" data-pg="menu ask"><div class="wrap"><h2 class="t">' + (D.ind === 'beauty' ? '🗓️ 예약·결제' : '🗓️ 예약·주문') + '</h2>' +
-      (ED ? '<div class="box-ed" data-box="pay">' + (btn.length ? '<div class="btns">' + btn.join('') + '</div><p class="hint">✏️ 눌러서 고치기</p>' : '<b>➕ 예약·주문 링크 넣기</b><p>네이버 예약 · 주문 링크 · 스마트스토어 · 계좌</p>') + '</div>' :
+    return '<section class="sec" id="hp-pay" data-pg="menu ask"><div class="wrap"><h2 class="t">' + (D.ind === 'beauty' ? '🗓️ 예약·결제' : D.ind === 'shop' ? '🛒 온라인 스토어' : '🗓️ 예약·주문') + '</h2>' +
+      (ED ? '<div class="box-ed" data-box="pay">' + (btn.length ? '<div class="btns">' + btn.join('') + '</div><p class="hint">✏️ 눌러서 고치기</p>' : (D.ind === 'shop' ? '<b>➕ 스토어 링크 넣기</b><p>스마트스토어 · 쿠팡 · 자사몰 주소 · 계좌 — 아래 [🛒 사러 가기]가 여기로 가요</p>' : '<b>➕ 예약·주문 링크 넣기</b><p>네이버 예약 · 주문 링크 · 스마트스토어 · 계좌</p>')) + '</div>' :
         (P.bank ? '<p class="d">' + esc(P.bank) + '</p>' : '') + '<div class="btns">' + btn.join('') + '</div><p class="note">결제는 ' + esc(D.name) + '(으)로 바로 들어가요.</p>') +
       '</div></section>';
   }
@@ -646,8 +711,105 @@
     return h + tabs + fPay() + where() + faq() + board() + foot() + dock();
   }
 
+  // ===== 🛍️ 화장품·액세서리·의류 그리기 (636, 12-15 대표님 ㅇㅋ — sa 파우더 클린 · sb 펄 주얼리 · sc 데일리 캐주얼 · sd 에디토리얼 셀렉트) =====
+  // 칸: 상품(goods: 갈래·이름·설명·가격·원래 가격·링크) · 기획전 배너(bn: 작은 글·큰 글·링크) · 브랜드 소개(lead·sub·사진 5) · 손님 후기(rv)
+  var SEMO_S = { sa: ['🧴', '💄', '🫧', '🌸', '🧼', '✨'], sb: ['⌚', '💍', '📿', '💎', '🎀', '✨'], sc: ['👖', '👕', '🧥', '👜', '🧢', '👟'], sd: ['👜', '🧶', '👔', '💫', '🧣', '🕶️'] };
+  function sUrl(u) { u = String(u || '').trim(); return /^https?:\/\/[^\s"'<>]+$/i.test(u) ? u : ''; }
+  function storeUrl() { var P = D.pay || {}; return sUrl(P.store) || sUrl(P.link); }
+  function semo(i) { var E = SEMO_S[D.skin] || SEMO_S.sa; return E[i % E.length]; }
+  function spic(i, cls, emo) { return fpic(i, cls, emo || semo(i)); }
+  function num(p) { var n = String(p || '').replace(/[^0-9]/g, ''); return n ? +n : 0; }
+  function gsOf() { var gs = []; list('goods').forEach(function (r) { if (r[0] && gs.indexOf(r[0]) < 0) gs.push(r[0]); }); return gs; }
+  function sTopBar() {
+    var sk = D.skin, bag = '<a class="bag" href="#hp-goods" aria-label="상품">🛍</a>';
+    var logo = sk === 'sd' && D.en ? '<b class="logo">' + esc(D.en) + '</b>' : F('name', 'b', 'logo'); // 에디토리얼: 위엔 영어, 아래 아주 큰 한글 이름
+    var h = '<header class="top hx"><div class="wrap"><button class="mn" data-hpx-menu aria-label="메뉴"><i></i><i></i><i></i></button>' + logo + bag + '</div></header>';
+    var tp = function (sep) { return '<div class="stp"><a href="#hp-apply">문의</a><em>' + sep + '</em><a href="#hp-board">게시판</a><em>' + sep + '</em><a href="#hp-where">오시는 길</a></div>'; };
+    if (sk === 'sa') return tp('/') + h + '<nav class="snav"><a href="#hp-brand">브랜드</a><a href="#hp-goods">전체 상품</a><a href="#hp-bn">기획전</a><a href="#hp-rv">후기</a><a href="#hp-apply">문의</a></nav>';
+    if (sk === 'sb') return tp('|') + h + '<nav class="snav"><a href="#hp-goods">MD PICK</a><a href="#hp-goods">SHOP</a><a href="#hp-bn">COLLECTION</a><a href="#hp-rv">REVIEW</a></nav>';
+    if (sk === 'sc') return h + ((D.kick || ED) ? '<div class="soff"><i>%</i>' + F('kick', 'span', '') + '</div>' : '') +
+      '<nav class="snav"><a class="on" href="#hp-goods">전체</a>' + gsOf().slice(0, 4).map(function (g) { return '<a href="#hp-goods">' + esc(g) + '</a>'; }).join('') + '</nav>';
+    return h;
+  }
+  function sHero() {
+    var sk = D.skin;
+    if (sk === 'sa') return '<section class="hero" data-pg="home"><div class="tx">' + F('kick', 'small', '') + F('title', 'h1', '') + '<a class="sn" href="#hp-goods">SHOP NOW ›</a></div>' + spic(0, 'big', '🧴') + '</section>';
+    if (sk === 'sb') return '<section class="hero" data-pg="home">' + spic(0, 'big', '💍') + '<div class="tx">' + F('kick', 'small', '') + F('title', 'h1', 'serif') + '</div><a class="sn" href="#hp-goods">SHOP NOW ›</a></section>';
+    if (sk === 'sc') return '<section class="hero" data-pg="home">' + spic(0, 'big', '🧥') + '<div class="tx">' + F('title', 'h1', '') + F('sub', 'p', '') + '<div class="bar"><i></i><span>‹ ›</span></div></div></section>';
+    return '<section class="hero" data-pg="home">' + F('name', 'h1', 'nm') + spic(0, 'big', '🧣') + F('sub', 'p', 'sub') +
+      '<div class="mo"><a href="#hp-goods">' + esc(D.goodsTitle || '신상품') + ' ⌄</a><a href="#hp-where">오시는 길 ⌄</a></div></section>';
+  }
+  function sItem(r, i) {
+    var so = /품절/.test(r[2] || ''), p = num(r[3]), o = num(r[4]), pct = o > p && p ? Math.round((1 - p / o) * 100) : 0, u = sUrl(r[5]);
+    var pic = i < 4 ? spic(i + 1, 'g') : '<div class="fp g none"><em>' + semo(i) + '</em></div>';
+    var tag = so ? '<em class="so">품절</em>' : r[2] && D.skin === 'sd' ? '<em class="tg">' + esc(r[2]) + '</em>' : '';
+    var inner = '<div class="pw">' + pic + tag + (D.skin === 'sb' || D.skin === 'sc' ? '<span class="ic">♡</span>' : '') + '</div>' +
+      '<b class="nm">' + esc(r[1]) + '</b>' + (r[2] && !so && D.skin !== 'sd' ? '<small>' + esc(r[2]) + '</small>' : '') +
+      '<p class="pr">' + (pct ? '<em>' + pct + '%</em>' : '') + '<span>' + esc(r[3] || '') + '</span>' + (pct ? '<s>' + esc(r[4]) + '</s>' : '') + '</p>';
+    if (ED) return '<div class="gi" data-sg="' + esc(r[0] || '') + '">' + inner + '</div>';
+    return u ? '<a class="gi" data-sg="' + esc(r[0] || '') + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + inner + '</a>' :
+      '<button class="gi" data-sg="' + esc(r[0] || '') + '" data-hpx-ask data-c="' + esc(r[1] || '') + '">' + inner + '</button>';
+  }
+  function sBest() { // 처음 화면: 앞 4개(C는 2개)만 + [전체 상품 보기]
+    var g = list('goods'), sk = D.skin;
+    if (!g.length && !ED) return '';
+    var n = sk === 'sc' ? 2 : 4;
+    var body = g.length ? '<div class="sg' + (sk === 'sc' ? ' one' : '') + LX('goods') + '"' + LA('goods') + '>' + g.slice(0, n).map(sItem).join('') + '</div>' : '<div class="empty"' + LA('goods') + '>➕ 상품 넣기</div>';
+    return '<section class="sec sbest" data-pg="home"><div class="wrap">' +
+      (sk === 'sc' ? '<div class="cu">' + F('lead', 'p', '') + '<a href="#hp-goods">컬렉션 살펴보기 ›</a></div>' : '<h2 class="t">' + (F('goodsTitle', 'span', '') || '베스트') + '</h2>') + body +
+      (sk === 'sa' || sk === 'sb' ? '<a class="va" href="#hp-goods">전체 상품 보기</a>' : '') + (sk === 'sc' && (D.goodsTitle || ED) ? F('goodsTitle', 'h3', 'gt') : '') + '</div></section>';
+  }
+  function sGoods() { // 상품 탭: 갈래 칩 + 전체
+    var g = list('goods'), gs = gsOf();
+    if (!g.length && !ED) return '';
+    return '<section class="sec sgoods" id="hp-goods" data-pg="goods"><div class="wrap"><h2 class="t"><small class="s">SHOP</small>전체 상품</h2>' +
+      (gs.length > 1 ? '<div class="schips"><button class="on" data-sg="">전체</button>' + gs.map(function (x) { return '<button data-sg="' + esc(x) + '">' + esc(x) + '</button>'; }).join('') + '</div>' : '') +
+      (g.length ? '<div class="sg' + LX('goods') + '"' + LA('goods') + '>' + g.map(sItem).join('') + '</div>' : '<div class="empty"' + LA('goods') + '>➕ 상품 넣기</div>') +
+      (!ED && storeUrl() ? '<a class="va" href="' + esc(storeUrl()) + '" target="_blank" rel="noopener">🛒 온라인 스토어 가기</a>' : '') + '</div></section>';
+  }
+  function sBn() {
+    var b = list('bn'), sk = D.skin;
+    if (!b.length && !ED) return '';
+    var BE = { sa: ['🎨', '🎁', '🌿'], sb: ['💎', '📿', '🎀'], sc: ['🧥', '🧣', '👟'], sd: ['🧺', '🕯️', '🪞'] }[sk] || ['🎁', '✨', '🌿'];
+    var body = b.length ? '<div class="sbn' + LX('bn') + '"' + LA('bn') + '>' + b.map(function (r, i) {
+      var big = String(r[1] || '').split('|'), u = sUrl(r[2]), tg = ED ? 'div' : 'a', at = ED ? '' : ' href="' + esc(u || '#hp-goods') + '"' + (u ? ' target="_blank" rel="noopener"' : '');
+      return '<' + tg + ' class="bn b' + i + '"' + at + '><i class="e">' + BE[i % 3] + '</i><span class="tx">' + (r[0] ? '<small>' + esc(r[0]) + '</small>' : '') +
+        '<b>' + esc(big[0] || '') + (big[1] ? '<br><i>' + esc(big[1]) + '</i>' : '') + '</b>' + (sk === 'sb' && i === 2 ? '<s>SHOP NOW ›</s>' : '') + '</span></' + tg + '>';
+    }).join('') + '</div>' : '<div class="empty"' + LA('bn') + '>➕ 기획전 배너 넣기</div>';
+    return '<section class="sec sbnsec" id="hp-bn" data-pg="home event"><div class="wrap">' + (sk === 'sd' ? '<h2 class="t">이번 소식</h2>' : '') + body + '</div></section>';
+  }
+  function sBrand() {
+    if (!D.sub && !D.lead && !photo(5) && !ED) return '';
+    var sk = D.skin, pg = sk === 'sa' ? 'home about' : 'about';
+    return '<section class="sec sbrand" id="hp-brand" data-pg="' + pg + '"><div class="wrap">' + spic(5, 'w', sk === 'sb' ? '💎' : sk === 'sc' ? '🏷️' : sk === 'sd' ? '🪡' : '🧴') +
+      '<div class="in">' + (sk === 'sc' ? '<u class="hl">ABOUT</u>' : F('lead', 'u', 'hl')) + F('sub', 'p', 'tx') + '<hr></div></div></section>';
+  }
+  function sQuote() { // D 에디토리얼: 처음 화면에 큰 한 문장
+    if (D.skin !== 'sd' || (!D.title && !D.lead && !ED)) return '';
+    return '<section class="sec squote" data-pg="home"><div class="wrap">' + F('title', 'h3', '') + F('lead', 'p', '') + '</div></section>';
+  }
+  function sTags() { // D 에디토리얼: 갈래 칩 (누르면 상품 탭)
+    if (D.skin !== 'sd') return '';
+    var gs = gsOf();
+    return gs.length ? '<div class="stags" data-pg="home"><a class="on" href="#hp-goods">전체</a>' + gs.map(function (g) { return '<a href="#hp-goods">' + esc(g) + '</a>'; }).join('') + '</div>' : '';
+  }
+  function sQuick() {
+    if (ED) return '<section class="sec xq" data-pg="home"><div class="wrap"><div class="xquick ed"><button><i>🏷️</i><b>브랜드 소개</b><span>›</span></button><button><i>🛍️</i><b>상품</b><span>›</span></button><button><i>🎁</i><b>기획전</b><span>›</span></button><button><i>💬</i><b>문의</b><span>›</span></button><button><i>📝</i><b>자유게시판</b><span>›</span></button></div></div></section>';
+    return '<section class="sec xq" data-pg="home"><div class="wrap"><div class="xquick" data-hpx-quick></div></div></section>';
+  }
+  function sRv() { return bRv().replace('data-pg="about"', 'data-pg="' + (D.skin === 'sd' ? 'home about' : 'about') + '"'); }
+  function htmlShop() {
+    var sk = D.skin, h = sTopBar() + ann() + sHero();
+    if (sk === 'sa') h += sBest() + sBn() + sBrand();
+    else if (sk === 'sb') h += sBn() + sBest() + sBrand();
+    else if (sk === 'sc') h += sBest() + sBn() + sBrand();
+    else h += sTags() + sBest() + sQuote() + sRv() + sBn() + sBrand();
+    return h + sQuick() + apply() + sGoods() + fPay() + (sk === 'sd' ? '' : sRv()) + where() + faq() + board() + foot() + dock();
+  }
+
   function html(d, edit) {
     D = d; ED = !!edit;
+    if (d.ind === 'shop') return htmlShop();
     if (d.ind === 'food') return htmlFood();
     if (d.ind === 'beauty') return htmlBeauty();
     var sk = d.skin, h = '';
@@ -683,6 +845,8 @@
       if (g && !el.classList.contains('edit')) { el.querySelectorAll('.goal').forEach(function (x) { x.classList.toggle('on', x === g); }); show(+g.dataset.i); return; }
       var bg = e.target.closest('.bchips [data-bg]'); // 635 미용실 A: 시술 갈래 칩
       if (bg && !el.classList.contains('edit')) { var bv = bg.dataset.bg; el.querySelectorAll('.bchips button').forEach(function (x) { x.classList.toggle('on', x === bg); }); el.querySelectorAll('.bcards>div').forEach(function (x) { x.hidden = !!bv && x.dataset.bg !== bv; }); return; }
+      var sgc = e.target.closest('.schips [data-sg]'); // 636 🛍️ 상품 갈래 칩
+      if (sgc && !el.classList.contains('edit')) { var sv = sgc.dataset.sg; el.querySelectorAll('.schips button').forEach(function (x) { x.classList.toggle('on', x === sgc); }); el.querySelectorAll('.sgoods .gi').forEach(function (x) { x.hidden = !!sv && x.dataset.sg !== sv; }); return; }
       var eg = e.target.closest('.etabs [data-eg]');
       if (eg && !el.classList.contains('edit')) { var gv = eg.dataset.eg; el.querySelectorAll('.etabs button').forEach(function (x) { x.classList.toggle('on', x === eg); }); el.querySelectorAll('.ecards>div').forEach(function (x) { x.hidden = !!gv && (x.dataset.eg || '').indexOf(gv) < 0; }); return; }
       if (e.target.closest('[data-hp-print]')) { document.body.classList.add('hp-print-menu'); setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('hp-print-menu'); }, 500); }, 50); return; }
@@ -708,6 +872,15 @@
       var a = document.createElement('a'); a.className = 'hp-own'; a.href = '/hp/?id=' + encodeURIComponent(id); a.textContent = '✏️ 고치기';
       document.body.appendChild(a);
     }
+    if (d.ind === 'shop') { // 636 🛍️ 화장품·액세서리·의류 — 문의 저장·게시판·사장님 관리·☰ 탭은 학원·먹는 곳·미용실과 같은 것
+      if (window.SavaHPX) window.SavaHPX.init({
+        root: el, id: id, name: d.name || '', phone: d.phone || '', boss: '사장님', keyName: KK, askW: '문의', cLabel: '상품',
+        courses: (d.goods || []).map(function (r) { return r[1]; }).filter(Boolean).slice(0, 12),
+        pages: [['home', '처음 화면', '🏠'], ['about', '브랜드 소개', '🏷️'], ['goods', '상품', '🛍️'], ['event', '기획전', '🎁'], ['ask', '문의', '💬'], ['board', '자유게시판', '📝']],
+        anchors: { 'hp-apply': 'ask', 'hp-goods': 'goods', 'hp-pay': 'goods', 'hp-bn': 'event', 'hp-brand': 'about', 'hp-rv': 'about', 'hp-where': 'about', 'hp-faq': 'ask', 'hp-board': 'board' }
+      });
+      return;
+    }
     if (d.ind === 'beauty') { // 635 💇 미용실·네일·피부 — 예약·문의 저장·게시판·사장님 관리·☰ 탭은 학원·먹는 곳과 같은 것
       if (window.SavaHPX) window.SavaHPX.init({
         root: el, id: id, name: d.name || '', phone: d.phone || '', boss: '원장님', keyName: KK, askW: '예약·문의', cLabel: '시술',
@@ -726,5 +899,5 @@
     });
   }
 
-  window.SavaHP = { MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+  window.SavaHP = { MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
 })();

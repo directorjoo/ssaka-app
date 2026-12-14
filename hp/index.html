@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="/css/hp.css?v=4">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=1">
+<link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpx.css?v=2">
 <style>
 body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
@@ -88,7 +89,7 @@ button{font:inherit;cursor:pointer}
     <button class="ind" data-ind="academy"><i>🏫</i><span><b>학원 · 교습소</b><small>과정 · 원장 소개 · 상담 신청 · 수강료 결제</small></span></button>
     <button class="ind" data-ind="food"><i>☕</i><span><b>카페 · 베이커리 · 식당</b><small>메뉴 · 영업시간 · 예약·주문</small></span></button>
     <button class="ind" data-ind="beauty"><i>💇</i><span><b>미용실 · 네일 · 피부관리</b><small>시술 메뉴 · 디자이너 · 예약</small></span></button>
-    <button class="ind" disabled><i>🛍️</i><span><b>화장품 · 액세서리 · 의류</b><small>상품 진열 · 스토어 연결</small></span><em class="soon">곧 열려요</em></button>
+    <button class="ind" data-ind="shop"><i>🛍️</i><span><b>화장품 · 액세서리 · 의류</b><small>상품 진열 · 스토어 연결</small></span></button>
   </div>
 </section>
 
@@ -124,7 +125,7 @@ button{font:inherit;cursor:pointer}
 <div class="sh" id="sh" hidden><div class="in" id="shIn"></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 
-<script src="/js/hp.js?v=5"></script>
+<script src="/js/hp.js?v=6"></script>
 <script src="/js/share.js?v=24"></script>
 <script>
 (function () {
@@ -156,7 +157,7 @@ button{font:inherit;cursor:pointer}
   // ---- 2. 디자인 ----
   function skinCards(box, cur, onPick, ind) {
     ind = ind || 'academy';
-    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
+    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : ind === 'shop' ? 'shop-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
   function pickSkin(ind) {

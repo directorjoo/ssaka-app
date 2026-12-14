@@ -42,6 +42,17 @@
     .chips { display: flex; gap: 6px; flex-wrap: wrap; }
     .chip { min-height: 42px; padding: 0 14px; border: 1.5px solid #e6d8ce; border-radius: 21px; background: #fff; font: 800 15px var(--font); color: var(--ink); }
     .chip.on { border-color: var(--ssaka); background: var(--ssaka); color: #fff; }
+    /* 12-15 음악 208곡: 분위기 묶음 + 곡 목록 */
+    .mnow { margin: 4px 0 10px; padding: 12px 14px; border-radius: 14px; background: #FBE9EC; color: #70060E; font-size: 16px; font-weight: 900; line-height: 1.45; word-break: keep-all; }
+    .mnow small { display: block; font-size: 13.5px; font-weight: 700; color: #97090E; }
+    .mcats { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+    .mcats .chip { flex: 0 0 auto; }
+    .mcats .chip.on { background: #70060E; border-color: #70060E; }
+    .mlist { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; max-height: 330px; overflow-y: auto; padding: 2px; }
+    .mlist button { min-height: 48px; padding: 6px 10px; border: 1.5px solid #e6d8ce; border-radius: 14px; background: #fff; font: 800 14.5px var(--font); color: var(--ink); text-align: left; line-height: 1.25; word-break: keep-all; }
+    .mlist button small { display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); }
+    .mlist button.on { border-color: var(--ssaka); background: var(--ssaka); color: #fff; }
+    .mlist button.on small { color: #FFD9DE; }
     .sw { width: 42px; min-height: 42px; padding: 0; border-radius: 21px; }
     .sw.on { outline: 3px solid #1A1A1A; outline-offset: 2px; }
     .note { margin: 8px 2px 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; word-break: keep-all; }
@@ -181,8 +192,11 @@
     <div class="chips" id="colors"></div>
     <label class="f">빠르기</label>
     <div class="chips" id="tempo"></div>
-    <label class="f">🎵 무료 음악 고르기 <small>(누르면 7초 미리 들려 드려요)</small></label>
-    <div class="chips" id="music"></div>
+    <label class="f">🎵 무료 음악 고르기 <small>(208곡 · 누르면 7초 미리 들려 드려요)</small></label>
+    <div class="mnow" id="mnow"></div>
+    <div class="chips mcats" id="mcats"></div>
+    <div class="mlist" id="music"></div>
+    <div class="chips" id="mextra" style="margin-top:8px"></div>
     <p class="tip">🎵 싸바가 직접 만든 곡이라 인스타·유튜브에 올려도 <b>저작권 걱정이 없어요.</b> 장면은 음악 박자에 맞춰 바뀌어요.</p>
     <p class="note" id="mineSt" hidden></p>
     <input type="file" id="mfile" accept="audio/*" hidden>
@@ -191,6 +205,7 @@
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn"></div></div>
 <script src="/js/codec.js"></script>
 <script src="/js/reelfrom.js?v=1"></script>
+<script src="/js/reelmusic.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -206,8 +221,9 @@
   ];
   var TEMPO = [{ id: 'calm', n: '🐢 잔잔하게', t: 3.4 }, { id: 'mid', n: '🙂 보통', t: 2.7 }, { id: 'fast', n: '⚡ 경쾌하게', t: 2.0 }];
   // 12-15 대표님 '무료 음악을 고를 수 없나': 싸바가 폰 안에서 직접 연주하는 곡(저작권 걱정 없음) 8가지 + 내 폰 음악
-  var MUSIC = [{ id: 'bright', n: '☀️ 밝게' }, { id: 'calm', n: '🌙 잔잔하게' }, { id: 'up', n: '🎉 신나게' }, { id: 'lofi', n: '☕ 카페 로파이' }, { id: 'citypop', n: '🌃 시티팝' },
-    { id: 'trot', n: '🎺 트로트풍' }, { id: 'piano', n: '🎹 감성 피아노' }, { id: 'retro', n: '🕹️ 8비트' }, { id: 'mine', n: '📁 내 폰 음악' }, { id: 'off', n: '🔇 음악 없음' }];
+  // 12-15 대표님 '100개, 가능하면 200개': 기본 8곡 + 장르 20가지 × 10곡 = 208곡 (js/reelmusic.js)
+  var SM = window.SavaMusic;
+  var MEXTRA = [{ id: 'rand', n: '🎲 아무 곡이나' }, { id: 'mine', n: '📁 내 폰 음악' }, { id: 'off', n: '🔇 음악 없음' }];
   // 12-15 대표님 '클로즈업만으로는 단순': 장면 스타일 5가지 (캔바 필름 릴스·콜라주 릴스·사진 일기 벤치마킹)
   var STYLES = [{ id: 'close', n: '🎥 클로즈업' }, { id: 'film', n: '🎞️ 필름' }, { id: 'band', n: '🧩 3단 콜라주' }, { id: 'polar', n: '📸 폴라로이드' }, { id: 'grid', n: '🔲 4칸 사진일기' }];
   var MOTIONS = [['steam', '♨️ 김 모락모락'], ['sizzle', '🔥 지글지글'], ['pour', '✨ 윤기 반짝'], ['push', '🎥 천천히 다가가기'], ['orbit', '🔄 빙 둘러보기'], ['life', '🌿 가게가 살아나게'], ['people', '👥 사진 속 사람들 움직이기']];
@@ -391,13 +407,39 @@
       if (sw) { b.style.background = o.c; b.title = o.n; b.setAttribute('aria-label', o.n); } else b.textContent = o.n;
       b.addEventListener('click', function () {
         if (key === 'music' && o.id === 'mine' && !mineBuf) { $('mfile').click(); return; } // 내 폰 음악은 파일부터
+        if (key === 'music' && o.id === 'rand') { var all = SM.TRACKS.filter(function (t) { return t.g && t.id !== S.music; }); pickMusic(all[Math.floor(Math.random() * all.length)].id, true); return; }
         S[key] = o.id; [].forEach.call(box.children, function (x) { x.classList.remove('on'); }); b.classList.add('on');
-        if (key === 'music') preview(o.id); keep('sava-reel-opt', { color: S.color, tempo: S.tempo, music: S.music, style: S.style }); plan(); drawStill(); });
+        if (key === 'music') { paintMusic(); preview(o.id); } keep('sava-reel-opt', { color: S.color, tempo: S.tempo, music: S.music, style: S.style }); plan(); drawStill(); });
       box.appendChild(b);
     });
   }
-  chips($('colors'), COLORS, 'color', true); chips($('tempo'), TEMPO, 'tempo'); chips($('music'), MUSIC, 'music'); chips($('styles'), STYLES, 'style');
-  function paintMusic() { [].forEach.call($('music').children, function (x, i) { x.classList.toggle('on', MUSIC[i].id === S.music); }); }
+  chips($('colors'), COLORS, 'color', true); chips($('tempo'), TEMPO, 'tempo'); chips($('mextra'), MEXTRA, 'music'); chips($('styles'), STYLES, 'style');
+  // 🎵 분위기 묶음 → 곡 목록
+  var mcat = (SM.get(S.music) || {}).cat || 'pick';
+  function catTracks(c) {
+    if (c === 'pick') return SM.TRACKS.filter(function (t) { return t.basic; }).concat(SM.PICKS.map(SM.get));
+    return SM.TRACKS.filter(function (t) { return t.g && t.cat === c; });
+  }
+  function musicName(id) { var t = SM.get(id); if (t) return t.n + (t.genre ? ' <small>' + t.genre + ' · 박자 ' + t.bpm + '</small>' : ' <small>기본 곡</small>'); return id === 'mine' ? '📁 내 폰 음악' : '🔇 음악 없음'; }
+  function paintMusic() {
+    $('mnow').innerHTML = '🎵 지금 고른 곡: ' + musicName(S.music);
+    $('mcats').innerHTML = ''; SM.CATS.forEach(function (c) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (c.id === mcat ? ' on' : ''); b.textContent = c.n + ' ' + catTracks(c.id).length;
+      b.onclick = function () { mcat = c.id; paintMusic(); $('music').scrollTop = 0; }; $('mcats').appendChild(b);
+    });
+    $('music').innerHTML = ''; catTracks(mcat).forEach(function (t) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = t.id === S.music ? 'on' : ''; b.dataset.id = t.id;
+      b.innerHTML = esc(t.n) + (t.genre ? '<small>' + t.genre + '</small>' : '');
+      b.onclick = function () { pickMusic(t.id); }; $('music').appendChild(b);
+    });
+    [].forEach.call($('mextra').children, function (x, i) { x.classList.toggle('on', MEXTRA[i].id === S.music); });
+  }
+  function pickMusic(id, jump) {
+    S.music = id; if (jump) mcat = (SM.get(id) || {}).cat || mcat; paintMusic();
+    if (jump) { var on = $('music').querySelector('.on'); if (on) $('music').scrollTop = on.offsetTop - $('music').offsetTop - 60; }
+    preview(id); keep('sava-reel-opt', { color: S.color, tempo: S.tempo, music: S.music, style: S.style }); plan(); drawStill();
+  }
+  paintMusic();
   function paintColors() { [].forEach.call($('colors').children, function (x, i) { x.classList.toggle('on', COLORS[i].id === S.color); }); }
   [['aiMotion', MOTIONS], ['aiStory', STORIES]].forEach(function (g) {
     g[1].forEach(function (m) {
@@ -458,7 +500,7 @@
   function picAt(i) { return photos.length ? photos[((i % photos.length) + photos.length) % photos.length] : null; }
   function picOf(url, i) { for (var k = 0; k < photos.length; k++) if (url && photos[k].src === url) return photos[k]; return picAt(i); }
   function plan() {
-    BEAT = 60 / (BPM[S.music] || 100);
+    BEAT = 60 / (BPM[S.music] || SM.bpm(S.music) || 100);
     var T = { calm: 2.9, mid: 2.3, fast: 1.8 }[S.tempo] || 2.3; // 640: 15초 안팎
     var L = lines(), IT = items(), IN = info(), tp = S.tpl, mid = [], k = 1;
     var hook = { type: 'hook', pic: picAt(0), dur: beats(1.2) };
@@ -852,6 +894,7 @@
     var ac = AC; if (!ac || style === 'off') return null;
     if (style === 'mine') return mineMusic(dur, outs);
     if (BPM2[style]) return music2(style, dur, outs);
+    if (SM.has(style)) return SM.play(ac, style, dur, outs, narBuf ? 0.32 : 0.95); // 208곡
     var MV = narBuf ? 0.32 : 0.9; // 성우 목소리가 있으면 음악은 뒤로 작게
     var t0 = ac.currentTime + 0.08, bpm = { bright: 100, calm: 72, up: 118 }[style] || 100, beat = 60 / bpm, bar = beat * 4;
     var master = ac.createGain(); master.gain.setValueAtTime(0.0001, t0); master.gain.exponentialRampToValueAtTime(MV, t0 + 0.6);

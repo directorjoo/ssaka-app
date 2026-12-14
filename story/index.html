@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <title>싸바스토리 · 싸바</title>
   <meta property="og:title" content="📖 싸바스토리 — 먼저 건넨 한 마디">
   <meta property="og:description" content="오래 누르지 못한 번호에 먼저 건넨 '싸바? 잘 지내?' 그 한 마디의 이야기들">
   <meta property="og:image" content="https://sava.kr/img/today-share.jpg?v=1">
   <link rel="icon" href="../img/favicon.png?v=4">
   <link rel="stylesheet" href="../css/brand.css">
-  <link rel="stylesheet" href="../css/steps.css?v=6">
+  <link rel="stylesheet" href="../css/steps.css?v=7">
   <style>
     * { box-sizing: border-box; } [hidden] { display: none !important; }
     html, body { margin: 0; background: #FBF7F1; color: var(--ink); font-family: var(--font); }
@@ -21,7 +21,7 @@
     .hero .k { font-size: 14px; font-weight: 800; color: var(--ssaka); letter-spacing: .04em; }
     .hero h1 { margin: 4px 0 8px; font-size: 32px; font-weight: 900; letter-spacing: -.03em; }
     .hero p { margin: 0; color: var(--ink-2); font-size: 15.5px; line-height: 1.65; word-break: keep-all; }
-    .contest { margin: 18px 0 8px; padding: 18px; border-radius: 20px; background: linear-gradient(135deg, #B3132B, #7d0c1d); color: #fff; }
+    .contest { margin: 18px 0 8px; padding: 18px; border-radius: 20px; background: linear-gradient(135deg, #97090E, #7d0c1d); color: #fff; }
     .contest .t { font-size: 13px; font-weight: 800; opacity: .85; letter-spacing: .06em; }
     .contest h2 { margin: 4px 0 6px; font-size: 24px; font-weight: 900; }
     .contest p { margin: 0; font-size: 14.5px; line-height: 1.6; opacity: .92; word-break: keep-all; }
@@ -51,13 +51,13 @@
     .kinds button { min-height: 78px; padding: 10px 8px; border-radius: 16px; border: 2px solid #E9E2D8; background: #fff; font: inherit; color: var(--ink); cursor: pointer; text-align: center; }
     .kinds button b { display: block; font-size: 17px; font-weight: 900; }
     .kinds button span { display: block; margin-top: 3px; font-size: 13.5px; color: var(--ink-2); font-weight: 700; word-break: keep-all; }
-    .kinds button[aria-pressed="true"] { border-color: #B3132B; background: #FFF7F8; box-shadow: 0 0 0 2px rgba(179,19,43,.12); }
-    .kinds button[aria-pressed="true"] b { color: #B3132B; }
+    .kinds button[aria-pressed="true"] { border-color: #97090E; background: #FFF7F8; box-shadow: 0 0 0 2px rgba(151, 9, 14,.12); }
+    .kinds button[aria-pressed="true"] b { color: #97090E; }
     .fl { display: block; margin: 0 0 6px; font-size: 15px; font-weight: 800; color: #5A4632; }
     .fl em { font-style: normal; font-weight: 700; color: #A0907E; font-size: 13.5px; }
     .in, .ta { display: block; width: 100%; padding: 12px 14px; border-radius: 14px; border: 1.5px solid #DDD3C6; background: #fff; font: inherit; font-size: 17px; color: var(--ink); }
     .in + .fl { margin-top: 12px; }
-    .in:focus, .ta:focus { outline: none; border-color: #B3132B; box-shadow: 0 0 0 3px rgba(179,19,43,.12); }
+    .in:focus, .ta:focus { outline: none; border-color: #97090E; box-shadow: 0 0 0 3px rgba(151, 9, 14,.12); }
     .ta { min-height: 260px; line-height: 1.75; resize: vertical; font-family: "Noto Serif KR", "AppleMyungjo", serif; }
     .cnt { margin-top: 6px; display: flex; justify-content: space-between; font-size: 13.5px; color: #8A7660; font-weight: 700; }
     .cnt .ok { color: #2F7A45; }
@@ -65,18 +65,18 @@
     .tips li { position: relative; padding: 0 0 4px 18px; font-size: 14.5px; line-height: 1.55; color: #6B5845; word-break: keep-all; }
     .tips li::before { content: '🍒'; position: absolute; left: 0; top: 0; font-size: 12px; }
     .lines { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
-    .lines button { min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1.5px solid #E6DCCD; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: #8E0F22; cursor: pointer; }
+    .lines button { min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1.5px solid #E6DCCD; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: #70060E; cursor: pointer; }
     .agree { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; font-size: 14.5px; line-height: 1.55; color: #5A4632; word-break: keep-all; cursor: pointer; }
-    .agree input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #B3132B; }
-    .go { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #B3132B; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #7A0C1C; }
+    .agree input { flex: none; width: 22px; height: 22px; margin: 1px 0 0; accent-color: #97090E; }
+    .go { display: block; width: 100%; min-height: 58px; border: 0; border-radius: 16px; background: #97090E; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #7A0C1C; }
     .go:disabled { opacity: .45; cursor: default; }
     .gnote { margin: 8px 0 0; font-size: 13.5px; color: var(--ink-2); text-align: center; word-break: keep-all; }
-    .done { text-align: center; padding: 30px 18px; border-radius: 20px; background: #fff; border: 2px solid #B3132B; }
+    .done { text-align: center; padding: 30px 18px; border-radius: 20px; background: #fff; border: 2px solid #97090E; }
     .done .big { font-size: 54px; }
     .done h2 { margin: 6px 0 8px; font-size: 24px; font-weight: 900; }
     .done p { margin: 0 0 16px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; word-break: keep-all; }
     .done a, .done button { display: grid; place-items: center; width: 100%; min-height: 50px; margin-top: 8px; border-radius: 14px; border: 0; font: inherit; font-size: 16px; font-weight: 800; text-decoration: none; cursor: pointer; }
-    .done .p { background: #B3132B; color: #fff; } .done .s { background: #f0ece6; color: var(--ink); }
+    .done .p { background: #97090E; color: #fff; } .done .s { background: #f0ece6; color: var(--ink); }
     a.back, button.back { border: 0; background: none; font: inherit; cursor: pointer; padding: 0; }
   </style>
 <script src="/js/launch.js?v=3"></script>
@@ -234,6 +234,6 @@
   }).catch(function () {});
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

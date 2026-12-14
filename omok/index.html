@@ -99,7 +99,7 @@
 
   <p class="foot">재미로 하는 싸바 놀이예요. 기록은 이 휴대폰에만 남아요.<br><a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -141,8 +141,8 @@
       if (bd[y][x] === 1) { g.addColorStop(0, '#666'); g.addColorStop(1, '#111'); } else { g.addColorStop(0, '#fff'); g.addColorStop(1, '#d5d5d5'); }
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill();
     }
-    var L = hist[hist.length - 1]; if (L) { ctx.fillStyle = '#B3132B'; ctx.beginPath(); ctx.arc(P + L[0] * C, P + L[1] * C, C * .14, 0, 7); ctx.fill(); }
-    if (over && over.line) { ctx.strokeStyle = '#B3132B'; ctx.lineWidth = C * .12; ctx.lineCap = 'round'; var a = over.line[0], b = over.line[1]; ctx.beginPath(); ctx.moveTo(P + a[0] * C, P + a[1] * C); ctx.lineTo(P + b[0] * C, P + b[1] * C); ctx.stroke(); }
+    var L = hist[hist.length - 1]; if (L) { ctx.fillStyle = '#97090E'; ctx.beginPath(); ctx.arc(P + L[0] * C, P + L[1] * C, C * .14, 0, 7); ctx.fill(); }
+    if (over && over.line) { ctx.strokeStyle = '#97090E'; ctx.lineWidth = C * .12; ctx.lineCap = 'round'; var a = over.line[0], b = over.line[1]; ctx.beginPath(); ctx.moveTo(P + a[0] * C, P + a[1] * C); ctx.lineTo(P + b[0] * C, P + b[1] * C); ctx.stroke(); }
   }
   var D = [[1, 0], [0, 1], [1, 1], [1, -1]];
   function inb(x, y) { return x >= 0 && y >= 0 && x < N && y < N; }
@@ -217,6 +217,6 @@
 
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

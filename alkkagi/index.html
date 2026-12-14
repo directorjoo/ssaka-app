@@ -104,7 +104,7 @@
 
   <p class="foot">재미로 하는 싸바 놀이예요. 기록은 이 휴대폰에만 남아요.<br><a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -196,9 +196,9 @@
     for (var i = 0; i < 9; i++) { var v = (.1 + i * .1) * S; ctx.beginPath(); ctx.moveTo(.1 * S, v); ctx.lineTo(.9 * S, v); ctx.stroke(); ctx.beginPath(); ctx.moveTo(v, .1 * S); ctx.lineTo(v, .9 * S); ctx.stroke(); }
     if (aim) {
       var s = st[aim.k], dx = aim.dx, dy = aim.dy, pw = aim.pw;
-      ctx.setLineDash([S * .015, S * .012]); ctx.strokeStyle = '#B3132B'; ctx.lineWidth = S * .008;
+      ctx.setLineDash([S * .015, S * .012]); ctx.strokeStyle = '#97090E'; ctx.lineWidth = S * .008;
       ctx.beginPath(); ctx.moveTo(s.x * S, s.y * S); ctx.lineTo((s.x + dx * (.08 + pw * .45)) * S, (s.y + dy * (.08 + pw * .45)) * S); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#B3132B'; ctx.font = '900 ' + Math.round(S * .045) + 'px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#97090E'; ctx.font = '900 ' + Math.round(S * .045) + 'px sans-serif'; ctx.textAlign = 'center';
       ctx.fillText('힘 ' + Math.round(pw * 100) + '%', s.x * S, (s.y > .5 ? s.y - .08 : s.y + .11) * S);
     }
     st.forEach(function (s) {
@@ -209,7 +209,7 @@
       var g = ctx.createRadialGradient(cx - r * .35, cy - r * .35, r * .1, cx, cy, r);
       if (s.c === 1) { g.addColorStop(0, '#666'); g.addColorStop(1, '#111'); } else { g.addColorStop(0, '#fff'); g.addColorStop(1, '#d0d0d0'); }
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
-      if (aim && st[aim.k] === s) { ctx.strokeStyle = '#B3132B'; ctx.lineWidth = S * .007; ctx.beginPath(); ctx.arc(cx, cy, r + S * .01, 0, 7); ctx.stroke(); }
+      if (aim && st[aim.k] === s) { ctx.strokeStyle = '#97090E'; ctx.lineWidth = S * .007; ctx.beginPath(); ctx.arc(cx, cy, r + S * .01, 0, 7); ctx.stroke(); }
     });
   }
   function shoot(k, ang, pw) {
@@ -286,6 +286,6 @@
   reset(); size(); paintBest();
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

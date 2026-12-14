@@ -22,10 +22,10 @@
       '.sv-set h2{margin:0 0 4px;font-size:22px;display:flex;justify-content:space-between;align-items:center}.sv-set h2 button{border:0;background:#f1ece6;border-radius:999px;width:40px;height:40px;font-size:18px}' +
       '.sv-set h3{margin:18px 0 8px;font-size:15px;color:#8a7f76}' +
       '.sv-fs{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:16px;background:#f7f3ee}.sv-fs b{flex:none;font-weight:800;color:#333;line-height:1}.sv-fs .s{font-size:14px}.sv-fs .l{font-size:28px}' +
-      '.sv-fs input{flex:1;min-width:0;height:44px;margin:0;accent-color:#B3132B;-webkit-appearance:none;appearance:none;background:transparent}' +
-      '.sv-fs input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#B3132B var(--p,20%),#ddd5cc var(--p,20%))}.sv-fs input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
-      '.sv-fs input::-moz-range-track{height:6px;border-radius:3px;background:#ddd5cc}.sv-fs input::-moz-range-progress{height:6px;border-radius:3px;background:#B3132B}.sv-fs input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
-      '.sv-fsv{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#8a7f76;font-size:14px;font-weight:700}.sv-fsv button{border:0;background:none;color:#B3132B;font:inherit;font-weight:800;padding:6px 4px}' +
+      '.sv-fs input{flex:1;min-width:0;height:44px;margin:0;accent-color:#97090E;-webkit-appearance:none;appearance:none;background:transparent}' +
+      '.sv-fs input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#97090E var(--p,20%),#ddd5cc var(--p,20%))}.sv-fs input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-12px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
+      '.sv-fs input::-moz-range-track{height:6px;border-radius:3px;background:#ddd5cc}.sv-fs input::-moz-range-progress{height:6px;border-radius:3px;background:#97090E}.sv-fs input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.35)}' +
+      '.sv-fsv{display:flex;justify-content:space-between;align-items:center;margin-top:8px;color:#8a7f76;font-size:14px;font-weight:700}.sv-fsv button{border:0;background:none;color:#97090E;font:inherit;font-weight:800;padding:6px 4px}' +
       '.sv-row{display:flex;justify-content:space-between;align-items:center;min-height:56px;padding:0 4px;border-bottom:1px solid #f0ebe5;text-decoration:none;color:#222;font-size:17px;font-weight:700;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left;font-family:inherit}.sv-row span{color:#8a7f76;font-size:14px;font-weight:600}' +
       '.sv-admin{margin-top:6px;padding:4px 12px;border-radius:14px;background:#fff6d9;border:1.5px solid #f5d46b}';
     document.head.appendChild(st);
@@ -121,7 +121,7 @@
 })();
 // 싸바 공통 이동 단추 — 어느 화면에서든 같은 자리
 //   아래쪽: [‹ 이전] [🏠 홈] [💬 카톡]   위쪽 오른쪽: [🌐 언어]
-// <script src="/js/home.js?v=4" defer></script>
+// <script src="/js/home.js?v=5" defer></script>
 //   data-bar="0"   : 아래 단추 없이 (싸바 홈처럼 자체 탭이 있는 화면) — 🌐 기능만
 //   data-shift=".bar,.chat" : 화면 아래에 붙은 자체 막대를 공통 단추 위로 올림
 //   data-lang-top="12" : 🌐 단추 위치 (위에서 px)
@@ -139,7 +139,7 @@
         if (!j || !j.ok) return;
         try { localStorage.removeItem(K); } catch (e) {}
         var d = document.createElement('div'); d.textContent = '🍒 로그인됐어요';
-        d.style.cssText = 'position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:2147483000;padding:14px 22px;border-radius:999px;background:#B3132B;color:#fff;font:800 17px system-ui,sans-serif';
+        d.style.cssText = 'position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:2147483000;padding:14px 22px;border-radius:999px;background:#97090E;color:#fff;font:800 17px system-ui,sans-serif';
         document.body.appendChild(d);
         setTimeout(function () { location.reload(); }, 900);
       }).catch(function () {});
@@ -204,7 +204,7 @@
     if (document.querySelector('.sava-lang')) return;
     var base = 'position:fixed;z-index:9990;top:calc(' + (+(ds.langTop || 10)) + 'px + env(safe-area-inset-top));width:36px;height:36px;border:1px solid rgba(110,68,21,.18);border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 2px 6px rgba(110,68,21,.16)';
     // 11-21 홈과 같이: 작은 반투명 흰 동그라미 + 진한 색 아이콘 (가=갈색, A·톱니=체리 레드)
-    if (!document.getElementById('sava-ic-css')) { var cs = document.createElement('style'); cs.id = 'sava-ic-css'; cs.textContent = '.sava-set svg{width:21px;height:21px}.sava-set svg path{fill:#B3132B}.sava-lang svg{width:27px;height:27px}.sava-lang svg text:first-of-type{fill:#5A3A14}.sava-lang svg text:last-of-type{fill:#B3132B}.sava-lang svg path{stroke:#5A3A14}'; document.head.appendChild(cs); }
+    if (!document.getElementById('sava-ic-css')) { var cs = document.createElement('style'); cs.id = 'sava-ic-css'; cs.textContent = '.sava-set svg{width:21px;height:21px}.sava-set svg path{fill:#97090E}.sava-lang svg{width:27px;height:27px}.sava-lang svg text:first-of-type{fill:#5A3A14}.sava-lang svg text:last-of-type{fill:#97090E}.sava-lang svg path{stroke:#5A3A14}'; document.head.appendChild(cs); }
     var g = document.createElement('button');
     g.type = 'button'; g.className = 'sava-set notranslate'; g.setAttribute('translate', 'no'); g.setAttribute('aria-label', '설정 · 글씨 크기');
     g.innerHTML = ICON_SET;
@@ -227,10 +227,10 @@
       '.sava-dock-in{height:100%;display:grid;grid-template-columns:1fr 1fr 1.25fr 1.25fr;gap:4px;padding:6px;box-sizing:border-box}' +
       '.sava-dock button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:0;border-radius:999px;background:none;color:#4a423c;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s}' +
       '.sava-dock button b{font-size:18px;line-height:1}' +
-      '.sava-dock .h{background:linear-gradient(180deg,#FFE8EB 0%,#FBD7DD 100%);color:#B3132B}' +
+      '.sava-dock .h{background:linear-gradient(180deg,#FFE8EB 0%,#FBD7DD 100%);color:#97090E}' +
       '.sava-dock .k{background:#FFF6C2;color:#3A1D1D}' +
-      '.sava-dock .w{background:linear-gradient(180deg,#C8243C,#B3132B);color:#fff;font-size:14px;line-height:1.1;letter-spacing:-.04em;padding:0 4px;word-break:keep-all;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.3)}' +
-      '.sava-dock button:active{transform:scale(.95)}'+'.sava-dock button:focus-visible{outline:3px solid #B3132B;outline-offset:2px}' +
+      '.sava-dock .w{background:linear-gradient(180deg,#C8243C,#97090E);color:#fff;font-size:14px;line-height:1.1;letter-spacing:-.04em;padding:0 4px;word-break:keep-all;text-align:center;text-shadow:0 1px 2px rgba(0,0,0,.3)}' +
+      '.sava-dock button:active{transform:scale(.95)}'+'.sava-dock button:focus-visible{outline:3px solid #97090E;outline-offset:2px}' +
       '.sava-dock-sp{height:var(--sava-dock)}' +
       '.toast{bottom:calc(var(--sava-dock) + 18px) !important}' +
       (shift.length ? shift.join(',') + '{bottom:var(--sava-dock) !important}' : '') +
@@ -253,7 +253,7 @@
   }
   // 🌐 번역 기능 붙이기 (다른 화면에서 고른 말 이어서)
   if (!document.querySelector('script[src*="translate.js"]')) {
-    var tr = document.createElement('script'); tr.src = '/js/translate.js?v=1'; tr.defer = true; tr.setAttribute('data-btn', '0');
+    var tr = document.createElement('script'); tr.src = '/js/translate.js?v=2'; tr.defer = true; tr.setAttribute('data-btn', '0');
     document.head.appendChild(tr);
   }
   if (ds.bar === '0') return; // 자체 탭·🌐이 있는 화면 (싸바 홈)

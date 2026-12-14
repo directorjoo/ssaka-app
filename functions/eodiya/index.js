@@ -49,7 +49,7 @@ export async function onRequest({ request, env }) {
   if (!d && !sp.get('s')) return rewrite(res, { title: '📍 어디야', desc: '안부 묻고, 위치로 답장받아요 · 눌러서 열기', image: IMG + 'eodiya-app.png?v=1', w: 1000, h: 600 });
   const c = d && decodeCard(d);
   if (!c) return res;
-  if (isBad(c)) return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>볼 수 없는 메시지 · 싸바</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px;color:#333"><div style="font-size:48px">🍒</div><h2>이 메시지는 볼 수 없어요</h2><p>싸바 이용 규칙에 맞지 않는 내용이에요.</p><p><a href="/app/" style="color:#B3142B;font-weight:800">싸바로 가기</a></p></body>', { status: 451, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  if (isBad(c)) return new Response('<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>볼 수 없는 메시지 · 싸바</title><body style="font-family:sans-serif;text-align:center;padding:60px 20px;color:#333"><div style="font-size:48px">🍒</div><h2>이 메시지는 볼 수 없어요</h2><p>싸바 이용 규칙에 맞지 않는 내용이에요.</p><p><a href="/app/" style="color:#97090E;font-weight:800">싸바로 가기</a></p></body>', { status: 451, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
   const from = clip(c.from, 12), nim = from ? from + '님이 ' : '';
   let og;
   if (c.m === 'play') og = { title: (from ? from + ': ' : '') + '친구야 놀자!', desc: clip(c.act || '', 30) + ' · 눌러서 답장하기', image: IMG + 'eodiya-play.png?v=4', w: 800, h: 800 };

@@ -175,7 +175,7 @@
     var d = (design && design.colors) || {};
     return {
       bg: d.bg || '#f4f1ea', paper: d.paper || '#ffffff', ink: d.ink || '#1a1a1a', sub: d.sub || '#555555',
-      accent: d.accent || '#B3132B', onAccent: d.onAccent || '#ffffff',
+      accent: d.accent || '#97090E', onAccent: d.onAccent || '#ffffff',
       line: 'rgba(0,0,0,.12)'
     };
   }
@@ -437,12 +437,12 @@
   // ---------- 액자 메뉴판 템플릿 (캔바 시안에서 가져온 배치를 싸바가 직접 그림) ----------
   // 색 6가지 × 크기 4가지(인스타 4:5 · 정사각 · 스토리 9:16 · 블로그·유튜브 썸네일 16:9)
   var FRAME_PALS = [
-    { id: 'cream', label: '미색·체리', paper: '#F7EEDF', ink: '#2B2320', line: '#C98B7A', accent: '#B3132B', sub: '#6B5A4C' },
+    { id: 'cream', label: '미색·체리', paper: '#F7EEDF', ink: '#2B2320', line: '#C98B7A', accent: '#97090E', sub: '#6B5A4C' },
     { id: 'hanji', label: '한지·먹', paper: '#EEE8DA', ink: '#1E1C1A', line: '#8C8378', accent: '#7A2E1F', sub: '#5E574F' },
     { id: 'green', label: '진녹·금', paper: '#17382E', ink: '#F3E7C9', line: '#C8A55A', accent: '#E5C27A', sub: '#CFC3A3' },
     { id: 'navy', label: '남색·금', paper: '#16213A', ink: '#F1E6CC', line: '#C2A15A', accent: '#E8C47C', sub: '#C9BFA8' },
     { id: 'black', label: '먹·금', paper: '#161412', ink: '#F2E8D2', line: '#B8955A', accent: '#E2BC72', sub: '#BDB3A0' },
-    { id: 'white', label: '흰·체리', paper: '#FFFFFF', ink: '#222222', line: '#E3B9BF', accent: '#B3132B', sub: '#666666' },
+    { id: 'white', label: '흰·체리', paper: '#FFFFFF', ink: '#222222', line: '#E3B9BF', accent: '#97090E', sub: '#666666' },
     { id: 'pink', label: '분홍·코랄', paper: '#FCEFEF', ink: '#3A2228', line: '#E7A6B0', accent: '#D94F6B', sub: '#86636B' },
     { id: 'sky', label: '하늘·남색', paper: '#EAF3FB', ink: '#16263D', line: '#9DBAD8', accent: '#1F4E8C', sub: '#56677D' }
   ];

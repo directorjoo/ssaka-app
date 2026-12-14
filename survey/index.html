@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <title>대표님 설문 · 싸바</title>
   <meta property="og:title" content="📋 싸바 블로그 쓰기 — 상호와 강점만 적으면 블로그 글이 술술">
   <meta property="og:description" content="짧게 답만 적어 주세요. 싸바가 우리 가게 블로그 글을 3편·5편·10편 골라서 써 드려요.">
   <meta property="og:image" content="https://sava.kr/img/ssaka-share.png">
   <link rel="icon" href="../img/favicon.png?v=4">
   <link rel="stylesheet" href="../css/brand.css">
-  <link rel="stylesheet" href="../css/steps.css?v=6">
+  <link rel="stylesheet" href="../css/steps.css?v=7">
   <style>
     * { box-sizing: border-box; } [hidden] { display: none !important; }
     html, body { margin: 0; background: #FBF7F1; color: var(--ink); font-family: var(--font); -webkit-text-size-adjust: 100%; }
     .w { max-width: 620px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom)); }
     .topnav { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 -16px 8px; padding: calc(6px + env(safe-area-inset-top)) 16px 8px; background: rgba(251,247,241,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ece4d8; }
     .topnav button { min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #E9E2D8; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
-    .topnav button.h { background: #FFE8EB; border-color: #F6C9D0; color: #B3132B; }
+    .topnav button.h { background: #FFE8EB; border-color: #F6C9D0; color: #97090E; }
     .topnav #navTop { margin-left: auto; color: var(--ink-2); }
     .w { padding-top: 0 !important; }
     a.back { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-2); text-decoration: none; font-weight: 700; }
@@ -57,7 +57,7 @@
     .btn:disabled { opacity: .45; cursor: default; }
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
     .linkbox { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #f6f2ec; font-size: 13px; word-break: break-all; color: var(--ink-2); }
-    .gen { margin-top: 26px; padding: 18px 16px; border-radius: 20px; background: linear-gradient(135deg, #B3132B, #7d0c1d); color: #fff; }
+    .gen { margin-top: 26px; padding: 18px 16px; border-radius: 20px; background: linear-gradient(135deg, #97090E, #7d0c1d); color: #fff; }
     .gen h2 { margin: 0 0 6px; } .gen p { margin: 0 0 12px; font-size: 14px; opacity: .92; line-height: 1.6; word-break: keep-all; }
     .gen input { width: 100%; min-height: 46px; padding: 0 12px; border-radius: 12px; border: 0; font: inherit; font-size: 15px; margin-bottom: 10px; }
     .types { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
@@ -75,7 +75,7 @@
     .prog .pt2 { font-size: 16px; font-weight: 900; }
     .prog i { display: block; height: 10px; border-radius: 9px; background: #eee3d6; margin: 10px 0 4px; overflow: hidden; }
     .prog i b { display: block; height: 100%; width: 0; background: var(--ssaka); transition: width .4s; }
-    .prog .pe { margin-top: 8px; padding: 10px; border-radius: 10px; background: #fdecee; color: #8E0A1C; font-size: 14px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
+    .prog .pe { margin-top: 8px; padding: 10px; border-radius: 10px; background: #fdecee; color: #70060E; font-size: 14px; font-weight: 700; line-height: 1.5; word-break: keep-all; }
     .prog .btn { margin-top: 10px; }
     .out { margin-top: 18px; }
     .post { background: #fff; border-radius: 18px; margin: 12px 0; padding: 16px; box-shadow: 0 8px 26px -18px rgba(0,0,0,.35); }
@@ -90,7 +90,7 @@
     .post .c4:disabled { opacity: .45; }
     .post .ed { margin: 8px 0 4px; }
     .post .hint2 { margin: 8px 0 0; font-size: 12.5px; color: #888; }
-    .post .c4:not(:disabled) { color: #B3132B; border-color: #B3132B; }
+    .post .c4:not(:disabled) { color: #97090E; border-color: #97090E; }
     .warn { font-size: 12.5px; color: var(--ink-2); margin: 10px 0 0; line-height: 1.55; }
     .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,247,241,.96); backdrop-filter: blur(8px); border-top: 1px solid #ece4d8; z-index: 5; }
     .bar .in { max-width: 620px; margin: 0 auto; display: flex; gap: 10px; align-items: center; }
@@ -101,7 +101,7 @@
     .toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 11px 16px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 14px; font-weight: 700; z-index: 9; max-width: 90vw; text-align: center; }
     /* 11-22 쓰기 화면 정리 — 공통 틀(css/steps.css) + 업종 9색 묶음 상자 + 붉은 바탕 빼고 흰색·미색 */
     .sv-s { margin-top: 18px; }
-    .stp-h .rec { padding: 2px 9px; border-radius: 999px; background: #FFE8EB; color: #B3132B; font-size: 14px; font-weight: 800; }
+    .stp-h .rec { padding: 2px 9px; border-radius: 999px; background: #FFE8EB; color: #97090E; font-size: 14px; font-weight: 800; }
     #inds .ibox { margin: 0 0 12px; border-radius: 18px; overflow: hidden; background: var(--bx); border: 2px solid var(--bl); }
     #inds .ibox:last-child { margin-bottom: 0; }
     #inds .ib-h { display: flex; align-items: center; gap: 6px; padding: 9px 14px; background: var(--bh); color: #fff; font-size: 18px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
@@ -120,9 +120,9 @@
     .qk p { margin: 0 0 12px; font-size: 15px; color: var(--ink-2); line-height: 1.6; word-break: keep-all; }
     .qk label { font-size: 15px; color: #2b2420; }
     .qk input, .gen input { width: 100%; min-height: 48px; padding: 0 12px; margin-bottom: 10px; border-radius: 12px; border: 1.5px solid #E9E2D8; background: #FFFCF5; font: inherit; font-size: 16px; color: var(--ink); }
-    .qk input:focus, .gen input:focus { outline: none; border-color: #B3132B; background: #fff; }
+    .qk input:focus, .gen input:focus { outline: none; border-color: #97090E; background: #fff; }
     .qkn button { background: #fff; color: #5a4a42; border: 1.5px solid #E9E2D8; }
-    .qkn button[aria-pressed="true"] { background: #B3132B; border-color: #B3132B; color: #fff; }
+    .qkn button[aria-pressed="true"] { background: #97090E; border-color: #97090E; color: #fff; }
     .sv-s .warn { font-size: 15px; color: var(--ink-2); }
     .prog { border: 1.5px solid #E9E2D8; }
     /* ③ 설문(선택): 안의 질문·저장·글 만들기도 흰색·미색으로 */
@@ -136,7 +136,7 @@
     .ty span { font-size: 14px; opacity: 1; color: var(--ink-2); }
     .ty .s { font-size: 13px; }
     .ty.done { background: #fff; border-color: #3F9A5C; }
-    .ty.work { background: #FFE8EB; border-color: #B3132B; }
+    .ty.work { background: #FFE8EB; border-color: #97090E; }
     .note { font-size: 15px; }
     .mode button small { font-size: 14px; }
     /* 12-01 대표님: 참고할 글 붙여넣기 · 글마다 [블로그에 바로 보내기][카톡으로 보내기] */
@@ -147,7 +147,7 @@
     .refs .rfi { margin: 0 0 12px; }
     .refs .rfh { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 15px; font-weight: 800; }
     .refs .rfh small { margin-left: auto; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-    .refs .rfh button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E9E2D8; background: #fff; font: inherit; font-size: 13px; font-weight: 800; color: #8E0A1C; cursor: pointer; }
+    .refs .rfh button { min-height: 34px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #E9E2D8; background: #fff; font: inherit; font-size: 13px; font-weight: 800; color: #70060E; cursor: pointer; }
     .refs textarea { width: 100%; min-height: 96px; max-height: 260px; padding: 11px 12px; border-radius: 12px; border: 1.5px solid #e6dfd5; background: #fff; font: inherit; font-size: 15px; line-height: 1.5; color: var(--ink); resize: vertical; }
     .refs textarea:focus { outline: none; border-color: var(--ssaka); }
     .post .ptop { display: flex; align-items: center; gap: 8px; }
@@ -250,8 +250,8 @@
 </div></div>
 
 <script src="../js/survey-q.js?v=4"></script>
-<script src="../js/blogedit.js?v=3"></script><!-- 12-01: 본문 스크립트보다 먼저 (저장된 글을 다시 열 때 SavaBlog 없음 오류) -->
-<script src="/js/share.js?v=21"></script>
+<script src="../js/blogedit.js?v=4"></script><!-- 12-01: 본문 스크립트보다 먼저 (저장된 글을 다시 열 때 SavaBlog 없음 오류) -->
+<script src="/js/share.js?v=22"></script>
 <script>
 (function () {
   var S = window.SavaSurvey, $ = function (id) { return document.getElementById(id); };
@@ -655,7 +655,7 @@
   } else boot();
 })();
 </script>
-<script src="/js/home.js?v=18" defer data-shift=".bar"></script>
-<script src="../js/cherry.js?v=1"></script>
+<script src="/js/home.js?v=19" defer data-shift=".bar"></script>
+<script src="../js/cherry.js?v=2"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <title>싸바 브리핑 · 뉴스 · 날씨 · 혜택 알리미 · SNS 만들기 · 보험 점검 · 축제</title>
   <meta property="og:title" content="☀️ 싸바 브리핑 — 뉴스 요약 · 날씨 · 인기 검색어 · 건강 · 정부 혜택">
   <meta property="og:description" content="매일 보는 생활 채널을 싸바 안에서 한 번에. 대표님용 아침 뉴스 3줄, 우리 동네 날씨·미세먼지, 오늘의 인기 검색어, 어르신 건강, 정부 혜택.">
@@ -19,9 +19,9 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="브리핑">
   <meta name="application-name" content="브리핑">
-  <link rel="stylesheet" href="../css/brand.css?v=2">
+  <link rel="stylesheet" href="../css/brand.css?v=3">
   <script src="/js/launch.js?v=3"></script>
-  <link rel="stylesheet" href="../css/cherry.css?v=2">
+  <link rel="stylesheet" href="../css/cherry.css?v=3">
   <style>
     * { box-sizing: border-box; } [hidden] { display: none !important; }
     html, body { margin: 0; background: #FFF8F3; color: var(--ink); font-family: var(--font); }
@@ -55,17 +55,17 @@
     /* 동그라미 탭 */
     .circles { padding: 8px 10px 6px; }
     .grp { margin: 0 0 6px; padding: 8px 4px 8px; border-radius: 18px; background: rgba(255,255,255,.55); }
-    .grp h3 { margin: 0 8px 8px; font-size: 17px; font-weight: 900; letter-spacing: -.03em; color: var(--g, #8E0A1C); }
+    .grp h3 { margin: 0 8px 8px; font-size: 17px; font-weight: 900; letter-spacing: -.03em; color: var(--g, #70060E); }
     .grp h3 small { margin-left: 6px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
     html.bigtxt .gr { grid-template-columns: repeat(3, 1fr); }
     html.bigtxt .hero h1 { font-size: 25px; }
     html.bigtxt .gl-g { grid-template-columns: 1fr; }
     .gr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 4px; }
-    .cb.new i::after { content: 'NEW'; position: absolute; top: -6px; right: -12px; padding: 1px 5px; border-radius: 999px; background: #B3132B; color: #fff; font-size: 10px; font-weight: 900; }
+    .cb.new i::after { content: 'NEW'; position: absolute; top: -6px; right: -12px; padding: 1px 5px; border-radius: 999px; background: #97090E; color: #fff; font-size: 10px; font-weight: 900; }
     .cb i { position: relative; }
     /* 단계 따라하기 */
     .prog { height: 10px; border-radius: 999px; background: #F3ECE6; overflow: hidden; margin: 6px 0 4px; }
-    .prog b { display: block; height: 100%; background: linear-gradient(90deg, #d9466a, #B3132B); border-radius: 999px; transition: width .3s; }
+    .prog b { display: block; height: 100%; background: linear-gradient(90deg, #d9466a, #97090E); border-radius: 999px; transition: width .3s; }
     .st { margin: 8px 0; border: 1.5px solid #f0e2d8; border-radius: 16px; background: #fff; overflow: hidden; }
     .st > button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 12px; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; color: var(--ink); }
     .st .n { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #F3ECE6; font-weight: 900; font-size: 15px; }
@@ -79,9 +79,9 @@
     .ck input { width: 22px; height: 22px; accent-color: #12924a; }
     .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
     .chips button { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid #e9dcd2; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: #5a4a42; cursor: pointer; }
-    .chips button[aria-pressed="true"] { background: var(--cc, #B3132B); border-color: var(--cc, #B3132B); color: #fff; }
+    .chips button[aria-pressed="true"] { background: var(--cc, #97090E); border-color: var(--cc, #97090E); color: #fff; }
     .dd { flex: none; align-self: center; min-width: 52px; padding: 3px 6px; border-radius: 999px; background: #FFF0E6; color: #a14a12; font-size: 13px; font-weight: 900; text-align: center; }
-    .dd.hot { background: #B3132B; color: #fff; }
+    .dd.hot { background: #97090E; color: #fff; }
     .tagr { display: inline-block; margin-right: 4px; padding: 0 6px; border-radius: 6px; background: #EEF3FB; color: #1A4FB0; font-size: 12.5px; font-weight: 800; }
     .pic { display: flex; gap: 10px; padding: 10px 2px; border-bottom: 1px solid #f3ebe5; color: var(--ink); text-decoration: none; }
     .pic img, .pic .ph { flex: none; width: 84px; height: 64px; border-radius: 12px; object-fit: cover; background: #F3ECE6; display: grid; place-items: center; font-size: 26px; }
@@ -92,10 +92,10 @@
     .q > b { display: block; font-size: 16px; font-weight: 900; margin-bottom: 6px; word-break: keep-all; }
     .q label { display: inline-flex; align-items: center; gap: 6px; margin: 4px 10px 4px 0; font-size: 15.5px; font-weight: 700; }
     .q input[type=number] { width: 110px; min-height: 42px; padding: 0 10px; border: 1.5px solid #e2d4c9; border-radius: 10px; font: inherit; font-size: 17px; }
-    .q input[type=radio], .q input[type=checkbox] { width: 20px; height: 20px; accent-color: #B3132B; }
+    .q input[type=radio], .q input[type=checkbox] { width: 20px; height: 20px; accent-color: #97090E; }
     .res { margin-top: 10px; }
     .res div { margin: 6px 0; padding: 11px 13px; border-radius: 14px; font-size: 16px; line-height: 1.55; font-weight: 700; word-break: keep-all; }
-    .r1 { background: #FFECEC; color: #8E0A1C; } .r2 { background: #FFF6E0; color: #7a5200; } .r3 { background: #EAF7EF; color: #0d6b36; }
+    .r1 { background: #FFECEC; color: #70060E; } .r2 { background: #FFF6E0; color: #7a5200; } .r3 { background: #EAF7EF; color: #0d6b36; }
     textarea.ta { width: 100%; min-height: 150px; padding: 12px; border: 1.5px solid #e2d4c9; border-radius: 14px; font: inherit; font-size: 15.5px; line-height: 1.5; resize: vertical; }
     .tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; margin-top: 8px; }
     .tbl th, .tbl td { padding: 7px 5px; border-bottom: 1px solid #f0e6de; text-align: left; vertical-align: top; word-break: keep-all; }
@@ -111,12 +111,12 @@
     .sum { margin: 0 0 14px; padding: 14px 14px 12px; border-radius: 16px; background: #FFF3E6; }
     .sum li { margin: 0 0 6px; font-size: 17px; line-height: 1.5; font-weight: 700; word-break: keep-all; }
     .sum ul { margin: 0; padding-left: 20px; }
-    .tip { margin-top: 8px; padding-top: 10px; border-top: 1px dashed #e9cdb5; font-size: 16px; font-weight: 800; color: #B3132B; word-break: keep-all; }
-    .sec { margin: 18px 0 6px; font-size: 16px; font-weight: 900; color: #8E0A1C; }
+    .tip { margin-top: 8px; padding-top: 10px; border-top: 1px dashed #e9cdb5; font-size: 16px; font-weight: 800; color: #97090E; word-break: keep-all; }
+    .sec { margin: 18px 0 6px; font-size: 16px; font-weight: 900; color: #70060E; }
     .nl { list-style: none; margin: 0; padding: 0; }
     .nl li { border-bottom: 1px solid #f3ebe5; }
     .nl a { display: flex; gap: 10px; padding: 11px 2px; color: var(--ink); text-decoration: none; font-size: 16.5px; line-height: 1.45; word-break: keep-all; }
-    .nl a em { flex: none; min-width: 26px; font-style: normal; font-weight: 900; color: #B3132B; }
+    .nl a em { flex: none; min-width: 26px; font-style: normal; font-weight: 900; color: #97090E; }
     .nl a small { display: block; margin-top: 2px; color: var(--ink-2); font-size: 15px; }
     .nl a > span:first-of-type { flex: 1; min-width: 0; }
     .nl .ss { display: block; margin-top: 7px; padding: 9px 11px; border-radius: 12px; background: #FFFCF5; border: 1px solid #F0E6D6; color: #33291F; font-size: 15.5px; font-weight: 500; line-height: 1.6; white-space: pre-line; }
@@ -161,7 +161,7 @@
     .hcard { padding: 18px 16px; border-radius: 18px; background: linear-gradient(135deg, #E9F7EF, #F5FBF7); }
     .hcard .no { color: #12924a; font-weight: 900; font-size: 14px; }
     .hcard p { margin: 6px 0 0; font-size: 19px; line-height: 1.6; font-weight: 800; word-break: keep-all; }
-    .warn { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #FFF0F0; color: #8E0A1C; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+    .warn { margin-top: 12px; padding: 12px 14px; border-radius: 14px; background: #FFF0F0; color: #70060E; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
     .fx { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .fx div { padding: 12px; border-radius: 14px; background: #F7F7FA; }
     .fx b { display: block; font-size: 15px; } .fx strong { display: block; margin-top: 2px; font-size: 22px; font-weight: 900; letter-spacing: -.02em; }
@@ -184,12 +184,12 @@
       .pl-b { position: absolute; top: max(8px, env(safe-area-inset-top)); right: max(8px, env(safe-area-inset-right)); margin: 0; gap: 6px; opacity: .9; }
       .pl-b .pl-x, .pl-b .pl-f { min-height: 40px; min-width: 0; padding: 0 12px; font-size: 14px; border-radius: 12px; }
     }
-    .pl-x { display: block; width: 100%; min-height: 58px; margin-top: 14px; border: 0; border-radius: 16px; background: #B3132B; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
+    .pl-x { display: block; width: 100%; min-height: 58px; margin-top: 14px; border: 0; border-radius: 16px; background: #97090E; color: #fff; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
     .sendbar { display: flex; align-items: center; gap: 8px; margin: 6px 14px 8px; }
     .sendbar .btn { flex: 1; min-height: 50px; background: #FEE500; color: #191600; font-size: 16.5px; box-shadow: 0 6px 14px -10px rgba(0,0,0,.5); }
     .sendbar .btn.l { flex: none; background: #F3ECE6; color: #5a4a42; font-size: 15px; }
     .welcome { scroll-margin-top: 76px; margin: 4px 14px 8px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #FFF0F3, #FFF8F0); border: 1.5px solid #f6cdd6; font-size: 16px; line-height: 1.6; font-weight: 700; word-break: keep-all; }
-    .welcome b { color: #B3132B; }
+    .welcome b { color: #97090E; }
     .welcome .row { display: flex; gap: 8px; margin-top: 10px; }
     .welcome .row .btn { flex: 1; min-height: 46px; font-size: 15.5px; }
     .backbar { margin: 14px 2px 0; padding: 12px 14px; border-radius: 14px; background: #F3ECE6; color: #5a4a42; font-size: 15.5px; line-height: 1.6; word-break: keep-all; }
@@ -238,7 +238,7 @@
     .ml small { display: block; font-size: 15px; font-weight: 600; color: #7a6d64; }
     .ml a.ap { font-size: 13px; font-weight: 800; color: #1F6FB2; text-decoration: none; }
     .ml .pl { width: 48px; height: 48px; border-radius: 50%; border: 0; background: #1F6FB2; color: #fff; font-size: 18px; cursor: pointer; box-shadow: 0 4px 10px -4px rgba(31,111,178,.7); }
-    .ml .pl.on { background: #B3132B; }
+    .ml .pl.on { background: #97090E; }
     .ml .pl:disabled { background: #d4d4d8; box-shadow: none; }
     .ml li.on { background: #FFF6F0; }
     .grp.tb-me   { --bh: #8A63B0; --bx: #F3EEF9; --bl: #D2C2E6; } /* 보라 — 나에게 맞는 소식(11-22) */
@@ -287,11 +287,11 @@
   var G = [
     { id: 'am', h: '🌅 매일 아침', s: '날씨·뉴스부터', c: [
       { k: 'letter', t: '오늘도 싸바?', i: '💌', c: '#d9466a', href: '../letter/' },
-      { k: 'news', t: '뉴스 요약', i: '🗞️', c: '#B3132B' },
+      { k: 'news', t: '뉴스 요약', i: '🗞️', c: '#97090E' },
       { k: 'wx', t: '날씨', i: '☀️', c: '#1A4FB0' }] },
     { id: 'glb', h: '🌍 세계 소식·음악', s: '검색 안 해도 최신', c: [
       { k: 'globe', t: '지구촌 뉴스', i: '🌐', c: '#1F6FB2', n: 1 },
-      { k: 'music', t: '인기 노래', i: '🎵', c: '#B3132B', n: 1 },
+      { k: 'music', t: '인기 노래', i: '🎵', c: '#97090E', n: 1 },
       { k: 'movie', t: '영화 흥행', i: '🎬', c: '#5b2a86', n: 1 }] },
     { id: 'hot', h: '🔥 지금 화제·방송', s: '많이 보는 것', c: [
       { k: 'google', t: '구글 검색어', i: '🔥', c: '#E8710A' },
@@ -300,7 +300,7 @@
       { k: 'world', t: '세계 방송', i: '🌏', c: '#0b4ea2' },
       { k: 'radio', t: '라디오·TV', i: '📻', c: '#6a3a9c', href: '../radio/' }] },
     { id: 'me', h: '🙋 나에게 맞는 소식', s: '골라 보세요', c: [
-      { k: 'audition', t: '오디션', i: '🎬', c: '#B3132B', n: 1 },
+      { k: 'audition', t: '오디션', i: '🎬', c: '#97090E', n: 1 },
       { k: 'women', t: '여성', i: '🌸', c: '#d9466a', n: 1 },
       { k: 'youth', t: '청년·취업', i: '🧑', c: '#2F73C4', n: 1 },
       { k: 'family', t: '학부모·아이', i: '🎒', c: '#E0A800', n: 1 },
@@ -312,7 +312,7 @@
       { k: 'ledger', t: '대표님 장부', i: '📒', c: '#5b4636', n: 1 },
       { k: 'minwon', t: '세금·민원', i: '🏛️', c: '#3d5a80' },
       { k: 'sns', t: 'SNS 만들기', i: '📱', c: '#E1306C', n: 1 },
-      { k: 'card', t: '싸바카드', i: '🍒', c: '#B3132B', href: '../make/' },
+      { k: 'card', t: '싸바카드', i: '🍒', c: '#97090E', href: '../make/' },
       { k: 'promo', t: '싸바 홍보', i: '📣', c: '#C2410C', href: '../promo/', n: 1 }] },
     { id: 'sen', h: '👵 어르신·가족', s: '건강과 살림', c: [
       { k: 'health', t: '건강', i: '💊', c: '#12924a' },
@@ -574,7 +574,7 @@
   function auStop() { if (au) { au.pause(); au.src = ''; } pane.querySelectorAll('.ml li.on').forEach(function (li) { li.classList.remove('on'); var b = li.querySelector('.pl'); if (b) { b.classList.remove('on'); b.textContent = '▶'; } }); }
   function music() {
     var sel = ls('sava-music') || 'kpop'; if (!MU.some(function (m) { return m[0] === sel; })) sel = 'kpop';
-    pane.innerHTML = '<h2>🎵 요즘 가장 잘나가는 노래</h2><div class="src">나라별로 지금 가장 많이 듣는 노래 · ▶ 누르면 30초 미리듣기</div>' + chips('muC', MU, sel, '#B3132B') + '<div id="muL"><div class="msg">순위를 불러오는 중이에요…</div></div>' +
+    pane.innerHTML = '<h2>🎵 요즘 가장 잘나가는 노래</h2><div class="src">나라별로 지금 가장 많이 듣는 노래 · ▶ 누르면 30초 미리듣기</div>' + chips('muC', MU, sel, '#97090E') + '<div id="muL"><div class="msg">순위를 불러오는 중이에요…</div></div>' +
       '<p class="note">순위는 애플 뮤직 나라별 ‘가장 많이 들은 노래’예요. ▶는 애플이 공식으로 주는 30초 미리듣기이고, 끝나면 다음 곡이 이어져요. 전체 곡은 ‘애플 뮤직’이나 ‘유튜브’ 단추로 들으세요.</p>';
     onChip('muC', function (v) { ls('sava-music', v); auStop(); load(v); });
     load(sel);
@@ -628,7 +628,7 @@
         var h = '';
         if (d.rank && d.rank.list.length) {
           h += '<div class="sec">🏆 ' + esc(d.rank.day) + ' 관객 순위 (영화진흥위원회)</div><ul class="ml">' + d.rank.list.map(function (x) {
-            var mv = x.nw ? '<span style="color:#B3132B;font-weight:900">NEW</span>' : x.up > 0 ? '<span style="color:#B3132B">▲' + x.up + '</span>' : x.up < 0 ? '<span style="color:#1F6FB2">▼' + (-x.up) + '</span>' : '<span style="color:#999">-</span>';
+            var mv = x.nw ? '<span style="color:#97090E;font-weight:900">NEW</span>' : x.up > 0 ? '<span style="color:#97090E">▲' + x.up + '</span>' : x.up < 0 ? '<span style="color:#1F6FB2">▼' + (-x.up) + '</span>' : '<span style="color:#999">-</span>';
             return '<li style="grid-template-columns:26px 1fr auto"><em>' + x.r + '</em><div><b>' + esc(x.t) + '</b><small>하루 ' + man(x.a) + '명 · 누적 ' + man(x.acc) + '명' + (x.open ? ' · ' + esc(x.open) + ' 개봉' : '') + '</small></div><small style="font-size:14px">' + mv + '</small></li>';
           }).join('') + '</ul>';
         }
@@ -1186,7 +1186,7 @@
   if (GO) paneTop(); // 처음 열 때도 맨 위부터 (예전 '고른 동그라미 보이게' 줄이 화면을 아래로 끌어내려 중간부터 보였음 — 뺌)
 })();
 </script>
-<script src="/js/install.js?v=4" data-name="브리핑" data-mark="☀️" data-icon="/img/brief-icon-192.png?v=1" data-url="sava.kr/today"></script>
+<script src="/js/install.js?v=5" data-name="브리핑" data-mark="☀️" data-icon="/img/brief-icon-192.png?v=1" data-url="sava.kr/today"></script>
 <script>
   // 11-25 단독 앱: 홈 화면 앱으로 열리면 body.is-app, 아니면 위에 '☀️ 싸바 브리핑 앱으로 쓰기' 띠 (조용한 공개 중엔 install.js가 알아서 숨김)
   (function () {
@@ -1196,7 +1196,7 @@
     if (c) c.querySelector('span').textContent = '홈 화면에 아이콘 하나 · 앱스토어 없이 3초';
   })();
 </script>
-<script src="/js/share.js?v=3" defer></script>
-<script src="/js/home.js?v=18" defer data-home="/today/"></script>
+<script src="/js/share.js?v=4" defer></script>
+<script src="/js/home.js?v=19" defer data-home="/today/"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
 (function () {
   var FONT = '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif';
   var TH = {
-    ask: { bg: '#FDEEF0', grid: 'rgba(179,20,43,.07)', ink: '#B3142B', sub: '#8A0F22' },
+    ask: { bg: '#FDEEF0', grid: 'rgba(151, 9, 14,.07)', ink: '#97090E', sub: '#70060E' },
     reply: { bg: '#E9F7EE', grid: 'rgba(20,130,60,.08)', ink: '#14823C', sub: '#0E5F2B' }
   };
 

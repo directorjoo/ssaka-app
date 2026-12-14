@@ -45,7 +45,7 @@
 .inds.circ .ind-grid button i,
 .cb i {
   background: #FFFFFF !important;
-  box-shadow: 0 0 0 2px #B3132B, 0 4px 10px -6px rgba(120, 10, 30, .35) !important;
+  box-shadow: 0 0 0 2px #97090E, 0 4px 10px -6px rgba(120, 10, 30, .35) !important;
 }
 /* 고른 체리: 속은 그대로 흰색, 테두리만 굵게 + 체리빛 번짐 */
 [aria-pressed="true"] > .chy,
@@ -53,7 +53,7 @@
 .inds.circ .ind-grid button[aria-pressed="true"] i,
 .cb[aria-pressed="true"] i {
   background: #FFFFFF !important;
-  box-shadow: 0 0 0 4px #B3132B, 0 0 0 8px rgba(179, 19, 43, .14), 0 8px 16px -6px rgba(179, 19, 43, .45) !important;
+  box-shadow: 0 0 0 4px #97090E, 0 0 0 8px rgba(151, 9, 14, .14), 0 8px 16px -6px rgba(151, 9, 14, .45) !important;
 }
 @media (prefers-reduced-motion: no-preference) {
   [aria-pressed="true"] > .chy,
@@ -65,8 +65,8 @@
 /* 오늘의 싸바 NEW 딱지는 빛 대신 딱지 그대로 (체리 오른쪽 어깨) */
 .cb.new i::after {
   left: auto; right: -14px; top: 4px; width: auto; height: auto;
-  transform: none; border-radius: 999px; background: #B3132B;
+  transform: none; border-radius: 999px; background: #97090E;
   padding: 1px 5px; color: #fff; font-size: 10px; font-weight: 900; line-height: 1.5;
 }
 
-.cb[aria-pressed="true"] b { color: #B3132B; }
+.cb[aria-pressed="true"] b { color: #97090E; }

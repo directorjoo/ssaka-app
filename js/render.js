@@ -501,7 +501,12 @@
           main.appendChild(sInfo);
         }
         var mns = (Array.isArray(card.menus) ? card.menus : []).filter(function (m) { return m && String(m.n || '').trim(); }).slice(0, 20);
-        if (mns.length) {
+        var MB = global.SavaMenuBoard;
+        if (mns.length && MB && MB.ok(card.mt)) { // 12-14 메뉴판 모양 (js/menuboard.js, 홈페이지 메뉴판과 같은 모양)
+          var mbx = el('section', 'sk-menu sk-mt'); mbx.setAttribute('aria-label', '메뉴판');
+          mbx.innerHTML = MB.html(card.mt, mns, { name: card.title, hours: card.subtitle, phone: c.phone });
+          main.appendChild(mbx);
+        } else if (mns.length) {
           var mb = el('section', 'sk-menu'); mb.setAttribute('aria-label', '메뉴 · 가격');
           mns.forEach(function (m) {
             var mr = el('div', 'sk-menu-r');

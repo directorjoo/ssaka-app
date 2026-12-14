@@ -146,7 +146,7 @@
     var w = rsvpPillW(cx, h);
     cx.save(); cx.shadowColor = 'rgba(0,0,0,.28)'; cx.shadowBlur = Math.round(h * .25); cx.shadowOffsetY = Math.round(h * .06);
     cx.fillStyle = gold ? '#F2D7A6' : '#ffffff'; cx.beginPath(); if (cx.roundRect) cx.roundRect(x, cy - h / 2, w, h, h / 2); else cx.rect(x, cy - h / 2, w, h); cx.fill();
-    cx.shadowColor = 'transparent'; cx.fillStyle = gold ? '#7B2D29' : '#B3132B'; cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
+    cx.shadowColor = 'transparent'; cx.fillStyle = gold ? '#7B2D29' : '#97090E'; cx.font = '800 ' + Math.round(h * .5) + 'px -apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif';
     cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(PILL, x + w / 2, cy + h * .03); cx.restore();
     return w;
   }

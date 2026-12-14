@@ -829,7 +829,7 @@
     function needExport() {
       if (window.SsakaExport) return Promise.resolve(window.SsakaExport);
       return new Promise(function (ok, no) {
-        var sc = document.createElement('script'); sc.src = '/js/export.js?v=83';
+        var sc = document.createElement('script'); sc.src = '/js/export.js?v=84';
         sc.onload = function () { window.SsakaExport ? ok(window.SsakaExport) : no(); }; sc.onerror = no;
         document.head.appendChild(sc);
       });

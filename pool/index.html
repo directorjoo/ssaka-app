@@ -18,7 +18,7 @@
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=4">
   <meta name="apple-mobile-web-app-title" content="싸바">
   <style>
-    :root { --bg: #F4F7FB; --card: #fff; --line: #DFE6F0; --ink: #1d2433; --dim: #6b7a90; --blue: #1d6fd1; --cherry: #B3142B; --gold: #F6C915; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+    :root { --bg: #F4F7FB; --card: #fff; --line: #DFE6F0; --ink: #1d2433; --dim: #6b7a90; --blue: #1d6fd1; --cherry: #97090E; --gold: #F6C915; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
     [hidden] { display: none !important; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; }
@@ -148,7 +148,7 @@
     .mini span { font-size: 11px; font-weight: 900; color: #5b6b82; }
     .pull { position: relative; flex: 1; min-width: 0; min-height: 64px; border-radius: 16px; background: linear-gradient(90deg, #ffe3e7, #ffb3bd); box-shadow: inset 0 0 0 2px #e8a2ac; overflow: hidden; touch-action: none; }
     .pull .pf { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: linear-gradient(90deg, #E0455D, var(--cherry)); }
-    .pull .pf.ghost { background: transparent; border-right: 3px dashed rgba(179,20,43,.55); }
+    .pull .pf.ghost { background: transparent; border-right: 3px dashed rgba(151, 9, 14,.55); }
     .pull .pt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: var(--cherry); pointer-events: none; text-shadow: 0 1px 0 rgba(255,255,255,.6); }
     .pull.on .pt { color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.35); font-size: 20px; }
     .pull.off { opacity: .4; }
@@ -268,7 +268,7 @@
   <p class="foot">재미로 하는 당구 놀이예요. 실제 당구와 물리가 조금 다를 수 있어요.<br><a href="../?story=1">싸바가 뭐지?</a> · <a href="../privacy/">개인정보처리방침</a> · <a href="../terms/">이용약관</a></p>
 </div>
 
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -883,6 +883,6 @@
   window.__pool = { balls: function () { return balls; }, strike: strike, step: step, score: score, R: R, W: W, H: H, state: function () { return { S: S, ME: ME, phase: phase, aim: aim, spinX: spinX, spinY: spinY, localSeq: localSeq }; }, setAim: function (x, y) { var l = Math.hypot(x, y); aim = { x: x / l, y: y / l }; thick = null; draw(); }, setSpin: function (x, y) { spinX = x; spinY = y; drawTip(); } };
 })();
 </script>
-<script src="/js/home.js?v=18" defer data-shift=".chat"></script>
+<script src="/js/home.js?v=19" defer data-shift=".chat"></script>
 </body>
 </html>

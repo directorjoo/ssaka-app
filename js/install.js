@@ -30,14 +30,14 @@
     '.si-steps{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:4px;margin:6px 0 12px}' +
     '.si-step{display:grid;justify-items:center;gap:8px;text-align:center;font-size:14.5px;font-weight:800;line-height:1.3;word-break:keep-all}' +
     '.si-step small{font-size:12px;color:#888;font-weight:700}.si-step i{font-style:normal;width:62px;height:62px;border-radius:18px;background:#F2F2F4;display:grid;place-items:center;font-size:26px;font-weight:900;color:#1a1a1a}' +
-    '.si-step:first-child i{background:#B3132B;color:#fff}' +
+    '.si-step:first-child i{background:#97090E;color:#fff}' +
     '.si-arrow{font-size:22px;color:#bbb;padding-top:18px}' +
     '.si-go[hidden]{display:none!important}' +
-    '.si-how{margin:4px 0 12px;padding:0;list-style:none;counter-reset:h}.si-how li{position:relative;padding:0 0 12px 38px;font-size:17px;font-weight:600;line-height:1.55;color:#2b2420;word-break:keep-all;counter-increment:h}.si-how li::before{content:counter(h);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#B3132B;color:#fff;font-size:15px;font-weight:900;display:grid;place-items:center}.si-how b{color:#B3132B}.si-note{margin:0 0 12px;font-size:15px;color:#7A5A3A;line-height:1.5;word-break:keep-all}' +
+    '.si-how{margin:4px 0 12px;padding:0;list-style:none;counter-reset:h}.si-how li{position:relative;padding:0 0 12px 38px;font-size:17px;font-weight:600;line-height:1.55;color:#2b2420;word-break:keep-all;counter-increment:h}.si-how li::before{content:counter(h);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:#97090E;color:#fff;font-size:15px;font-weight:900;display:grid;place-items:center}.si-how b{color:#97090E}.si-note{margin:0 0 12px;font-size:15px;color:#7A5A3A;line-height:1.5;word-break:keep-all}' +
     '.si-tip{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#FBF3F4;font-size:13.5px;color:#7a2a35;line-height:1.5;word-break:keep-all}' +
-    '.si-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;background:#B3132B;color:#fff;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}' +
+    '.si-go{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border:0;border-radius:16px;background:#97090E;color:#fff;font:inherit;font-size:18px;font-weight:800;text-decoration:none;cursor:pointer}' +
     '.si-later{display:block;width:100%;min-height:44px;margin-top:6px;border:0;background:none;color:#777;font:inherit;font-size:15px;cursor:pointer}' +
-    '.si-point{position:absolute;right:18px;bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#B3132B;animation:siBob 1s ease-in-out infinite}' +
+    '.si-point{position:absolute;right:18px;bottom:calc(6px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#97090E;animation:siBob 1s ease-in-out infinite}' +
     '.si-point b{font-size:26px;line-height:1}' +
     '@keyframes siBob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}' +
     '@media (prefers-reduced-motion:reduce){.si-point{animation:none}}' +
@@ -45,9 +45,9 @@
     '.si-chip img{width:40px;height:40px;border-radius:11px;flex:none}' +
     '.si-chip b{display:block;font-size:16px}' +
     '.si-chip span{font-size:13px;color:#777}' +
-    '.si-upd{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;display:grid;gap:2px;width:min(92vw,420px);padding:14px 18px;border:0;border-radius:18px;background:#B3132B;color:#fff;font:inherit;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.3);cursor:pointer}' +
+    '.si-upd{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:95;display:grid;gap:2px;width:min(92vw,420px);padding:14px 18px;border:0;border-radius:18px;background:#97090E;color:#fff;font:inherit;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.3);cursor:pointer}' +
     '.si-upd b{font-size:17px}.si-upd span{font-size:13.5px;opacity:.9}' +
-    '.si-chip em{margin-left:auto;font-style:normal;font-size:14px;font-weight:800;color:#B3132B;white-space:nowrap}';
+    '.si-chip em{margin-left:auto;font-style:normal;font-size:14px;font-weight:800;color:#97090E;white-space:nowrap}';
   function addCss() {
     if (document.getElementById('si-css')) return;
     var s = document.createElement('style'); s.id = 'si-css'; s.textContent = css; document.head.appendChild(s);
@@ -72,7 +72,7 @@
       var op = el('a', 'si-go', (ios ? '사파리' : '크롬') + '로 열기');
       op.href = ios ? url.href.replace(/^https:/, 'x-safari-https:') : 'intent://' + url.href.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
       b.appendChild(op);
-      var cp = el('button', 'si-later', '🔗 주소 복사하기 (안 열리면 사파리에 붙여넣기)'); cp.type = 'button'; cp.style.fontWeight = '800'; cp.style.color = '#B3132B';
+      var cp = el('button', 'si-later', '🔗 주소 복사하기 (안 열리면 사파리에 붙여넣기)'); cp.type = 'button'; cp.style.fontWeight = '800'; cp.style.color = '#97090E';
       cp.addEventListener('click', function () { var t = url.href; if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { cp.textContent = '✅ 복사했어요! 사파리 주소창에 붙여넣으세요'; }); else prompt('주소를 복사하세요', t); });
       b.appendChild(cp);
     } else if (inKakao) {

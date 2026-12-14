@@ -9,17 +9,17 @@
 .stp:last-child { margin-bottom: 0; }
 .stp.s1 { background: #fff; border-color: #E9E2D8; }
 .stp.s2 { background: #FFFCF5; border-color: #EFE6D6; }
-.stp.s3 { background: #fff; border: 2px solid #B3132B; box-shadow: 0 8px 18px -14px rgba(179,19,43,.6); }
+.stp.s3 { background: #fff; border: 2px solid #97090E; box-shadow: 0 8px 18px -14px rgba(151, 9, 14,.6); }
 .stp.opt { background: #fff; border: 2px dashed #DDD3C6; }
 .stp-h { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 0 0 12px; font-size: 20px; font-weight: 900; color: #2b2420; letter-spacing: -0.04em; line-height: 1.25; }
-.stp-n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #B3132B; color: #fff; font-size: 16px; font-weight: 900; box-shadow: 0 2px 0 #7A0C1C; }
-.stp.opt .stp-n { background: #fff; color: #B3132B; border: 2px solid #B3132B; box-shadow: none; font-size: 15px; }
+.stp-n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #97090E; color: #fff; font-size: 16px; font-weight: 900; box-shadow: 0 2px 0 #7A0C1C; }
+.stp.opt .stp-n { background: #fff; color: #97090E; border: 2px solid #97090E; box-shadow: none; font-size: 15px; }
 .stp-h small { flex-basis: 100%; padding-left: 38px; font-size: 15px; font-weight: 700; color: #7A5A3A; letter-spacing: -0.03em; }
 .stp > .gsubs, .stp > .gtabs { margin-bottom: 0 !important; }
 /* 묶음 소제목 */
 .grp { margin: 0 0 12px; }
 .grp:last-child { margin-bottom: 0; }
-.grp-h { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #8E0F22; letter-spacing: -0.03em; }
+.grp-h { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #70060E; letter-spacing: -0.03em; }
 .grp-h::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, #E6DCCD, transparent); }
 .grp-h em { font-style: normal; font-size: 14px; font-weight: 700; color: #A88; }
 .grp .chips { gap: 7px; }
@@ -27,13 +27,13 @@
 /* 말투 탭이 4개·2개면 두 줄 두 칸 */
 #gTabs.big.n2, #gTabs.big.n4, .gtabs.big.n2, .gtabs.big.n4 { grid-template-columns: repeat(2, 1fr) !important; }
 /* 선택 칸 안 이동 단추 */
-.stp-go { display: block; width: 100%; margin-top: 10px; min-height: 46px; border-radius: 14px; border: 1.5px solid #B3132B; background: #fff; color: #B3132B; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+.stp-go { display: block; width: 100%; margin-top: 10px; min-height: 46px; border-radius: 14px; border: 1.5px solid #97090E; background: #fff; color: #97090E; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
 html.bigtxt .stp-h small { display: none; }
 html.bigtxt .grp-h em { display: none; }
 
 /* 11-23 대표님: 질문 글씨(만나서 뭐할까? · 언제? · 어디서? …)를 상자로 — 내용 칸과 확실히 구분되게.
    steps.css를 쓰는 모든 쓰기·고르기 화면(어디야·만들기·블로그·오늘도 싸바?·싸바스타·홍보·이야기·관리자)에 한 번에 적용 */
-.stp-h { margin: -2px -2px 12px; padding: 9px 12px 9px 9px; border-radius: 14px; background: linear-gradient(90deg, #FFF3E8 0%, #FFF9F3 100%); border: 1.5px solid #EED9C4; box-shadow: inset 4px 0 0 #B3132B; }
+.stp-h { margin: -2px -2px 12px; padding: 9px 12px 9px 9px; border-radius: 14px; background: linear-gradient(90deg, #FFF3E8 0%, #FFF9F3 100%); border: 1.5px solid #EED9C4; box-shadow: inset 4px 0 0 #97090E; }
 .stp.s2 .stp-h { background: linear-gradient(90deg, #FDF0D9 0%, #FFF8EA 100%); border-color: #EBD6AE; }
 .stp.s3 .stp-h { background: linear-gradient(90deg, #FFE9EC 0%, #FFF5F6 100%); border-color: #F1C4CB; }
 .stp.opt .stp-h { background: #FAF7F2; border: 1.5px dashed #DDD3C6; box-shadow: none; }
@@ -42,7 +42,7 @@ html.bigtxt .grp-h em { display: none; }
 .grp-h { padding: 6px 10px; border-radius: 10px; background: #FAF3EA; border: 1px solid #EFE2D2; }
 .grp-h::after { display: none; }
 /* 칸 이름(활동명·우리 집 자랑·작은 글씨 …)도 작은 이름표 상자로 — 입력 칸과 구분 */
-.stp label.f, .stp label:not([class]):not(:has(input, select, textarea, button)) { display: block; width: fit-content; max-width: 100%; margin: 14px 0 6px; padding: 5px 11px 5px 12px; border-radius: 10px; background: #F7EFE6; color: #3a2a22; font-weight: 800; box-shadow: inset 3px 0 0 #B3132B; }
+.stp label.f, .stp label:not([class]):not(:has(input, select, textarea, button)) { display: block; width: fit-content; max-width: 100%; margin: 14px 0 6px; padding: 5px 11px 5px 12px; border-radius: 10px; background: #F7EFE6; color: #3a2a22; font-weight: 800; box-shadow: inset 3px 0 0 #97090E; }
 .stp label.f:first-child, .stp > label:not([class]):first-child { margin-top: 2px; }
 
 /* 11-23 05:55 대표님: 빨간 l자 줄도 너무 튐 → 줄은 없애고 자연스럽게: 왼쪽에서 오른쪽으로 옅어지는 연분홍 바탕 + 옅은 테두리 + 부드러운 모서리.

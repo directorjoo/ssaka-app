@@ -4,14 +4,14 @@
   var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   var css = document.createElement('style');
   css.textContent =
-    '.vc-btn{position:static;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#B3132B;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #7E0C1E;margin-left:auto;margin-right:6px;white-space:nowrap}' +
-    '.vc-tidy{margin-left:0;background:#fff;color:#B3132B;border:2px solid #B3132B;box-shadow:none}' +
+    '.vc-btn{position:static;min-height:40px;padding:0 14px;border:0;border-radius:999px;background:#97090E;color:#fff;font:inherit;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 2px 0 #7E0C1E;margin-left:auto;margin-right:6px;white-space:nowrap}' +
+    '.vc-tidy{margin-left:0;background:#fff;color:#97090E;border:2px solid #97090E;box-shadow:none}' +
     '.vc-ov{position:fixed;inset:0;z-index:10050;display:none;align-items:center;justify-content:center;background:rgba(20,8,10,.72);padding:24px}' +
     '.vc-ov.on{display:flex}' +
     '.vc-box{width:100%;max-width:400px;background:#fff;border-radius:24px;padding:28px 22px 22px;text-align:center;color:#111}' +
-    '.vc-mic{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:#B3132B;color:#fff;display:grid;place-items:center;font-size:46px;animation:vcp 1.2s ease-in-out infinite}' +
+    '.vc-mic{width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:#97090E;color:#fff;display:grid;place-items:center;font-size:46px;animation:vcp 1.2s ease-in-out infinite}' +
     '.vc-ov.busy .vc-mic{animation:vcs 1s linear infinite;background:#555}' +
-    '@keyframes vcp{0%,100%{box-shadow:0 0 0 0 rgba(179,19,43,.45)}50%{box-shadow:0 0 0 22px rgba(179,19,43,0)}}' +
+    '@keyframes vcp{0%,100%{box-shadow:0 0 0 0 rgba(151, 9, 14,.45)}50%{box-shadow:0 0 0 22px rgba(151, 9, 14,0)}}' +
     '@keyframes vcs{to{transform:rotate(360deg)}}' +
     '.vc-t{font-size:23px;font-weight:900;margin-bottom:8px}' +
     '.vc-s{font-size:17px;font-weight:600;color:#444;line-height:1.5;min-height:52px}' +

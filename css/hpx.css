@@ -3,7 +3,7 @@
 body{--xac:#1F5BFF;--xac2:#0B1640;--xhl:#1F5BFF}
 body.hp-sk-b{--xac:#0F1A3D;--xac2:#C9A961;--xhl:#C9A961}
 body.hp-sk-c{--xac:#FF6B4A;--xac2:#2B9BD6;--xhl:#FFE14D}
-body.hp-sk-d{--xac:#B3132B;--xac2:#FFE9B8;--xhl:#B3132B}
+body.hp-sk-d{--xac:#97090E;--xac2:#FFE9B8;--xhl:#97090E}
 body.hpx-lock{overflow:hidden}
 [hidden]{display:none!important}
 .hpx-gone{display:none!important}
@@ -71,7 +71,7 @@ body.hpx-lock{overflow:hidden}
 .hp .xteach .av1{background:#14A85A}.hp .xteach .av2{background:#7B5CE0}.hp .xteach .av3{background:#F0A020}
 .sk-b .xteach .av{background:#0F1A3D;color:#C9A961;border:1px solid #C9A961;font-family:"Noto Serif KR",serif}
 .sk-c .xteach .av{background:#FF6B4A}.sk-c .xteach .av1{background:#2B9BD6}.sk-c .xteach .av2{background:#7CC36B}.sk-c .xteach .av3{background:#FFB020}
-.sk-d .xteach .av{background:#FFE9B8;color:#8E0E22}
+.sk-d .xteach .av{background:#FFE9B8;color:#70060E}
 .hp .xteach small{font-size:12.5px;font-weight:800;color:var(--sub)}
 .hp .xteach b{display:block;font-size:17px;font-weight:900}
 .hp .xteach p{font-size:14px;color:var(--sub);line-height:1.45}
@@ -145,7 +145,7 @@ body.hp-sk-b .hpx-ask .frm small,body.hp-sk-b .hpx-adm .adm>small{color:#9A7B34}
 .hpx-ask .agree{display:flex;gap:8px;align-items:flex-start;font-weight:600;font-size:13.5px;color:#4A4F5C;line-height:1.45}
 .hpx-ask .agree input{width:20px;height:20px;flex:none;margin:0}
 .hpx-ask .go{display:block;width:100%;margin-top:18px;border:0;border-radius:14px;background:var(--xac);color:#fff;font-weight:900;font-size:17px;padding:16px}
-body.hp-sk-b .hpx-ask .go{color:#E9D7A5}body.hp-sk-d .hpx-ask .go{background:#B3132B}
+body.hp-sk-b .hpx-ask .go{color:#E9D7A5}body.hp-sk-d .hpx-ask .go{background:#97090E}
 .hpx-ask .go:disabled{opacity:.6}
 .hpx-ask .go2{display:block;width:100%;box-sizing:border-box;margin-top:10px;border:1.5px solid #DADDE3;border-radius:14px;background:#fff;color:#14161C;font-weight:800;font-size:16px;padding:14px;text-align:center;text-decoration:none}
 .hpx-ask .done{text-align:center;padding:16px 4px 4px}

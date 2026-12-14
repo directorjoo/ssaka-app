@@ -5,7 +5,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#F3E3C7",
-  "theme_color": "#B3132B",
+  "theme_color": "#97090E",
   "lang": "ko",
   "icons": [
     { "src": "img/icon-192.png?v=4", "sizes": "192x192", "type": "image/png" },

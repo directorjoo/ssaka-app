@@ -26,9 +26,9 @@ async function mailPromo(env, o) {
   const when = new Date(Date.now() + 9 * 3600e3).toISOString().slice(5, 16).replace('-', '/').replace('T', ' ');
   const rows = [['상품', PLAN_NAME[o.plan] || o.plan], ['가게', o.shop], ['업종', o.ind], ['지역', o.area], ['성함', o.name], ['연락처', o.tel], ['한마디', o.msg], ['받은 시각', when]];
   const tel = o.tel.replace(/[^0-9+]/g, '');
-  const html = '<div style="font-family:sans-serif;max-width:520px"><h2 style="color:#B3132B;margin:0 0 12px">📣 싸바 홍보 상담 신청</h2><table style="border-collapse:collapse;width:100%;font-size:15px">' +
+  const html = '<div style="font-family:sans-serif;max-width:520px"><h2 style="color:#97090E;margin:0 0 12px">📣 싸바 홍보 상담 신청</h2><table style="border-collapse:collapse;width:100%;font-size:15px">' +
     rows.filter(r => r[1]).map(r => '<tr><td style="padding:8px 10px;background:#FBF1EC;color:#7a3b2e;font-weight:700;white-space:nowrap;border-bottom:1px solid #f3dcd2">' + r[0] + '</td><td style="padding:8px 10px;border-bottom:1px solid #f3dcd2;white-space:pre-wrap">' + esc(r[1]) + '</td></tr>').join('') +
-    '</table><p style="margin:16px 0"><a href="tel:' + esc(tel) + '" style="display:inline-block;padding:12px 18px;background:#B3132B;color:#fff;border-radius:10px;text-decoration:none;font-weight:800">📞 바로 전화하기</a> &nbsp; <a href="https://sava.kr/admin/#s-promo" style="color:#B3132B;font-weight:700">관리자 화면에서 보기 ›</a></p><p style="color:#888;font-size:12px">연락드린 뒤 관리자 화면에서 \'연락함\'을 눌러 주세요 (90일 뒤 저절로 지워져요).</p></div>';
+    '</table><p style="margin:16px 0"><a href="tel:' + esc(tel) + '" style="display:inline-block;padding:12px 18px;background:#97090E;color:#fff;border-radius:10px;text-decoration:none;font-weight:800">📞 바로 전화하기</a> &nbsp; <a href="https://sava.kr/admin/#s-promo" style="color:#97090E;font-weight:700">관리자 화면에서 보기 ›</a></p><p style="color:#888;font-size:12px">연락드린 뒤 관리자 화면에서 \'연락함\'을 눌러 주세요 (90일 뒤 저절로 지워져요).</p></div>';
   const text = rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n') + '\n\n관리자 화면: https://sava.kr/admin/#s-promo';
   try {
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },

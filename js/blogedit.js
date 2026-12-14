@@ -4,9 +4,9 @@
  */
 (function (global) {
   var CSS = '' +
-    '.sb{--sb-red:#B3132B;font:16px/1.75 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222}' +
+    '.sb{--sb-red:#97090E;font:16px/1.75 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#222}' +
     '.sb [contenteditable]{outline:none;border-radius:8px;transition:box-shadow .15s}' +
-    '.sb [contenteditable]:focus{box-shadow:0 0 0 2px rgba(179,19,43,.35)}' +
+    '.sb [contenteditable]:focus{box-shadow:0 0 0 2px rgba(151, 9, 14,.35)}' +
     '.sb-title{display:block;width:100%;box-sizing:border-box;border:0;border-bottom:2px solid #eee;padding:6px 2px 10px;margin:0 0 14px;font-weight:800;font-size:23px;line-height:1.35;font-family:inherit;color:#111;background:transparent}' +
     '.sb-h{margin:26px 0 8px;padding-left:12px;border-left:5px solid var(--sb-red);font-size:19.5px;font-weight:800;line-height:1.45;color:#111}' +
     '.sb-p{margin:0 0 14px;font-size:16px;line-height:1.8;color:#333}' +
@@ -59,9 +59,9 @@
     var h = [];
     p.blocks.forEach(function (b) {
       var k = 1 + 0.14 * (b.size || 0), px = function (n) { return Math.round(n * k) + 'px'; };
-      if (b.t === 'h') h.push('<h3 style="font-size:' + px(20) + ';font-weight:bold;border-left:5px solid #B3132B;padding-left:10px;margin:24px 0 8px">' + esc(b.text) + '</h3>');
+      if (b.t === 'h') h.push('<h3 style="font-size:' + px(20) + ';font-weight:bold;border-left:5px solid #97090E;padding-left:10px;margin:24px 0 8px">' + esc(b.text) + '</h3>');
       else if (b.t === 'p') h.push('<p style="font-size:' + px(16) + ';line-height:1.8;margin:0 0 14px">' + esc(b.text) + '</p>');
-      else if (b.t === 'q') h.push('<blockquote style="font-size:' + px(18) + ';font-weight:bold;color:#7A0E1E;background:#FFF4F5;border-left:5px solid #B3132B;padding:14px 18px;margin:20px 0">“' + esc(b.text) + '”</blockquote>');
+      else if (b.t === 'q') h.push('<blockquote style="font-size:' + px(18) + ';font-weight:bold;color:#7A0E1E;background:#FFF4F5;border-left:5px solid #97090E;padding:14px 18px;margin:20px 0">“' + esc(b.text) + '”</blockquote>');
       else if (b.t === 'sum' || b.t === 'info') {
         var bg = b.t === 'sum' ? '#FFF6D9' : '#E9F4FF', bd = b.t === 'sum' ? '#F5D46B' : '#A9D1F5', tc = b.t === 'sum' ? '#8A5A00' : '#0B5394';
         h.push('<div style="background:' + bg + ';border:1.5px solid ' + bd + ';border-radius:14px;padding:14px 16px;margin:20px 0"><p style="font-size:17px;font-weight:bold;color:' + tc + ';margin:0 0 6px">' + (b.t === 'sum' ? '📌 요점 정리' : 'ℹ️ ' + esc(b.title)) + '</p>' +

@@ -6,7 +6,7 @@
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
   <title>체리랑 가위바위보 — 싸바</title>
   <meta name="description" content="싸바 체리를 몇 번 연속 이길 수 있을까? 지면 끝!">
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sava.kr/rps/">
   <meta property="og:title" content="✊ 체리랑 가위바위보 — 몇 연승?">
@@ -17,11 +17,11 @@
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=4">
   <meta name="apple-mobile-web-app-title" content="싸바">
   <style>
-    :root { --bg: #B3132B; --ink: #1E1E1E; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    :root { --bg: #97090E; --ink: #1E1E1E; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
     [hidden] { display: none !important; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--bg); color: #fff; font-family: var(--font); -webkit-font-smoothing: antialiased; }
-    body { min-height: 100svh; background: linear-gradient(180deg,#C2172F 0%,#B3132B 40%,#A0101F 100%); background-attachment: fixed; }
+    body { min-height: 100svh; background: linear-gradient(180deg,#C2172F 0%,#97090E 40%,#A0101F 100%); background-attachment: fixed; }
     .wrap { max-width: 480px; margin: 0 auto; padding: calc(10px + env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom)); }
     .top { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
     .top a { display: flex; align-items: center; gap: 6px; color: #fff; text-decoration: none; font-weight: 900; font-size: 17px; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
@@ -32,13 +32,13 @@
     .hero h1 { margin: 8px 0 0; font-size: 34px; font-weight: 900; letter-spacing: -0.04em; text-shadow: 0 2px 4px rgba(0,0,0,.3); }
     .hero p { margin: 8px 0 0; font-size: 17px; line-height: 1.55; word-break: keep-all; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
     .chal { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: rgba(255,255,255,.95); color: var(--ink); font-size: 16px; font-weight: 700; line-height: 1.5; text-align: center; word-break: keep-all; }
-    .go { display: grid; place-items: center; width: 100%; min-height: 68px; margin-top: 14px; border: 0; border-radius: 20px; background: #fff; color: #B3132B; font: inherit; font-size: 21px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px -14px rgba(0,0,0,.6); }
+    .go { display: grid; place-items: center; width: 100%; min-height: 68px; margin-top: 14px; border: 0; border-radius: 20px; background: #fff; color: #97090E; font: inherit; font-size: 21px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 24px -14px rgba(0,0,0,.6); }
     .ghost { display: grid; place-items: center; width: 100%; min-height: 54px; margin-top: 8px; border: 0; border-radius: 16px; background: rgba(255,255,255,.18); color: #fff; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
     .kakao { display: grid; place-items: center; width: 100%; min-height: 58px; margin-top: 8px; border: 0; border-radius: 16px; background: #FEE500; color: #3a1d1d; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; }
     .result { margin-top: 16px; padding: 20px 16px 16px; border-radius: 24px; background: #fff; color: var(--ink); text-align: center; animation: pop .4s cubic-bezier(.2,1.4,.4,1); }
     @keyframes pop { from { transform: scale(.88); opacity: 0; } to { transform: none; opacity: 1; } }
     .result .e { font-size: 54px; line-height: 1; }
-    .result h2 { margin: 8px 0 2px; font-size: 28px; font-weight: 900; color: #B3132B; }
+    .result h2 { margin: 8px 0 2px; font-size: 28px; font-weight: 900; color: #97090E; }
     .result .s { font-size: 18px; font-weight: 800; color: #666; }
     .name { display: flex; gap: 8px; align-items: center; margin-top: 12px; font-size: 16px; font-weight: 800; }
     .name input { flex: 1; min-height: 46px; padding: 0 12px; border: 0; border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
@@ -61,7 +61,7 @@
     .call { margin-top: 12px; min-height: 40px; text-align: center; font-size: 26px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,.35); }
     .streak { text-align: center; margin-top: 4px; font-size: 19px; font-weight: 900; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
     .hands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
-    .hands button { min-height: 96px; border: 0; border-radius: 20px; background: #fff; color: #B3132B; font: inherit; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 20px -14px rgba(0,0,0,.6); }
+    .hands button { min-height: 96px; border: 0; border-radius: 20px; background: #fff; color: #97090E; font: inherit; font-size: 17px; font-weight: 900; cursor: pointer; box-shadow: 0 10px 20px -14px rgba(0,0,0,.6); }
     .hands button i { display: block; font-style: normal; font-size: 44px; line-height: 1.1; }
     .hands button:disabled { opacity: .55; }
 
@@ -108,7 +108,7 @@
   <div class="more"><a href="../lucky/">🎰 럭키 7초</a><a href="../fly/">🪰 파리 잡기</a></div>
   <p class="foot">재미로 하는 싸바 놀이예요. 기록은 이 휴대폰에만 남아요.<br><a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -172,6 +172,6 @@
 
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

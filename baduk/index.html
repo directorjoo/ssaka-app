@@ -107,7 +107,7 @@
 
   <p class="foot">재미로 하는 싸바 놀이예요. 기록은 이 휴대폰에만 남아요.<br><a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -256,11 +256,11 @@
       if (v === 1 || v === 2) {
         var dead = final && final.owner[p] && final.owner[p] !== v;
         stone(cx, cy, C * .46, v, dead ? .4 : 1);
-        if (dead) { ctx.strokeStyle = '#B3132B'; ctx.lineWidth = C * .08; ctx.beginPath(); ctx.moveTo(cx - C * .2, cy - C * .2); ctx.lineTo(cx + C * .2, cy + C * .2); ctx.moveTo(cx + C * .2, cy - C * .2); ctx.lineTo(cx - C * .2, cy + C * .2); ctx.stroke(); }
+        if (dead) { ctx.strokeStyle = '#97090E'; ctx.lineWidth = C * .08; ctx.beginPath(); ctx.moveTo(cx - C * .2, cy - C * .2); ctx.lineTo(cx + C * .2, cy + C * .2); ctx.moveTo(cx + C * .2, cy - C * .2); ctx.lineTo(cx - C * .2, cy + C * .2); ctx.stroke(); }
       }
       if (final && final.owner[p] && (v === 0 || final.owner[p] !== v)) { ctx.fillStyle = final.owner[p] === 1 ? '#111' : '#fff'; ctx.strokeStyle = '#5A3420'; ctx.lineWidth = 1; var h = C * .2; ctx.fillRect(cx - h / 2, cy - h / 2, h, h); ctx.strokeRect(cx - h / 2, cy - h / 2, h, h); }
     }
-    var L = hist[hist.length - 1]; if (L && L.p > 0 && !final) { var lx = L.p % W - 1, ly = ((L.p / W) | 0) - 1; ctx.fillStyle = '#B3132B'; ctx.beginPath(); ctx.arc(P + lx * C, P + ly * C, C * .15, 0, 7); ctx.fill(); }
+    var L = hist[hist.length - 1]; if (L && L.p > 0 && !final) { var lx = L.p % W - 1, ly = ((L.p / W) | 0) - 1; ctx.fillStyle = '#97090E'; ctx.beginPath(); ctx.arc(P + lx * C, P + ly * C, C * .15, 0, 7); ctx.fill(); }
   }
   function cherryTurn() {
     busy = true; $('msg').textContent = '🍒 체리가 생각 중…';
@@ -335,6 +335,6 @@
   reset(); size(); paintBest();
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

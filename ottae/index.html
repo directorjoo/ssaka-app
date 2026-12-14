@@ -10,37 +10,37 @@
 <meta property="og:image" content="https://sava.kr/img/ssaka-square.png?v=1">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
-<meta name="theme-color" content="#B3132B">
+<meta name="theme-color" content="#97090E">
 <style>
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;word-break:keep-all}
   body{margin:0;background:linear-gradient(180deg,#FFF8EE 0%,#FFFFFF 38%,#FFF9F2 100%);color:#2a211c;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;min-height:100dvh}
   .wrap{max-width:520px;margin:0 auto;padding:14px 16px 40px}
   .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-  .top a{color:#B3132B;font-weight:800;text-decoration:none;font-size:16px}
+  .top a{color:#97090E;font-weight:800;text-decoration:none;font-size:16px}
   h1{font-size:30px;margin:6px 0 4px;letter-spacing:-1px}
   .lead{font-size:17px;color:#6b5f57;margin:0 0 14px;line-height:1.55}
   .stp{background:#fff;border:1px solid #f0e3d6;border-radius:18px;padding:14px 14px 16px;margin:12px 0;box-shadow:0 4px 14px -10px rgba(110,60,20,.35)}
   .stp-h{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;margin:0 0 10px}
-  .stp-h b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#B3132B;color:#fff;font-size:15px}
+  .stp-h b{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#97090E;color:#fff;font-size:15px}
   .stp-h small{font-weight:600;color:#9a8c81;font-size:15px}
   textarea,input[type=text]{width:100%;font:inherit;font-size:17px;padding:12px 13px;border:1.5px solid #e6d8ca;border-radius:12px;background:#fffdfa;color:#2a211c}
-  textarea:focus,input:focus{outline:none;border-color:#B3132B}
+  textarea:focus,input:focus{outline:none;border-color:#97090E}
   .hint{font-size:15px;color:#8a7d73;margin:8px 2px 0;line-height:1.5}
   .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;border:0;border-radius:14px;font:inherit;font-size:19px;font-weight:900;cursor:pointer;text-decoration:none}
-  .btn.cherry{background:linear-gradient(180deg,#C8243C,#B3132B);color:#fff;box-shadow:0 6px 14px -8px rgba(120,10,30,.7)}
+  .btn.cherry{background:linear-gradient(180deg,#C8243C,#97090E);color:#fff;box-shadow:0 6px 14px -8px rgba(120,10,30,.7)}
   .btn.kakao{background:#FEE500;color:#191919}
   .btn.ghost{background:#f6efe8;color:#5a4a3f;min-height:46px;font-size:16px}
   .btn:disabled{opacity:.45}
   .row{display:flex;gap:8px}.row>*{flex:1}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip{border:1.5px solid #ecdccd;background:#fff;border-radius:999px;padding:10px 14px;font:inherit;font-size:17px;font-weight:800;color:#3a2d25;cursor:pointer}
-  .chip.on{background:#B3132B;border-color:#B3132B;color:#fff}
+  .chip.on{background:#97090E;border-color:#97090E;color:#fff}
   /* 상품 미리보기 */
   .prod{display:flex;gap:12px;align-items:center;background:#fffaf4;border:1px solid #f0e3d6;border-radius:14px;padding:10px;margin-top:10px}
   .prod img{width:84px;height:84px;object-fit:cover;border-radius:10px;background:#f3e9df;flex:none}
   .prod .pn{font-size:16px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-  .prod .pp{font-size:17px;font-weight:900;color:#B3132B;margin-top:3px}
+  .prod .pp{font-size:17px;font-weight:900;color:#97090E;margin-top:3px}
   .loading{font-size:15px;color:#8a7d73;margin-top:8px}
   .shot{display:flex;align-items:center;gap:10px;margin-top:10px}
   .shot label{flex:1}
@@ -55,13 +55,13 @@
   .pic{display:block;width:calc(100% - 32px);margin:14px 16px 0;aspect-ratio:1/1;object-fit:contain;background:#faf5ef;border-radius:16px}
   .pinfo{padding:12px 18px 0}
   .pinfo .pn{font-size:19px;font-weight:800;line-height:1.45}
-  .pinfo .pp{font-size:22px;font-weight:900;color:#B3132B;margin-top:4px}
+  .pinfo .pp{font-size:22px;font-weight:900;color:#97090E;margin-top:4px}
   .go{margin:14px 16px 18px;width:calc(100% - 32px)}
   .prev{font-size:15px;color:#7a6d63;background:#f3eee8;border-radius:14px 14px 14px 4px;padding:9px 12px;margin:12px 16px 0;display:inline-block}
   .rbox{margin-top:16px;background:linear-gradient(180deg,#FFFDF7,#FFF6EA);border:1px solid #f0e0cb;border-radius:20px;padding:22px 14px 16px;position:relative}
-  .rbox .tag{position:absolute;top:-14px;left:16px;background:linear-gradient(180deg,#C8243C,#B3132B);color:#fff;font-size:15px;font-weight:900;padding:6px 14px;border-radius:999px}
+  .rbox .tag{position:absolute;top:-14px;left:16px;background:linear-gradient(180deg,#C8243C,#97090E);color:#fff;font-size:15px;font-weight:900;padding:6px 14px;border-radius:999px}
   .rbox textarea{margin-top:12px;background:repeating-linear-gradient(#fffdfa 0 33px,#efe3d6 33px 34px);line-height:34px;padding-top:2px}
-  .sv-wtab{display:flex;align-items:center;justify-content:center;gap:6px;margin:40px auto 6px;max-width:320px;min-height:50px;border-radius:999px;background:linear-gradient(180deg,#C8243C,#B3132B);color:#fff;font-size:17px;font-weight:900;text-decoration:none}
+  .sv-wtab{display:flex;align-items:center;justify-content:center;gap:6px;margin:40px auto 6px;max-width:320px;min-height:50px;border-radius:999px;background:linear-gradient(180deg,#C8243C,#97090E);color:#fff;font-size:17px;font-weight:900;text-decoration:none}
   .note{font-size:14px;color:#9a8c81;text-align:center;margin-top:14px;line-height:1.5}
   .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,20,15,.9);color:#fff;padding:12px 18px;border-radius:14px;font-size:16px;font-weight:700;z-index:99;max-width:90vw;text-align:center}
   [hidden]{display:none!important}
@@ -129,7 +129,7 @@
 
 </div>
 <script src="/js/codec.js"></script>
-<script src="/js/share.js?v=20"></script>
+<script src="/js/share.js?v=21"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -251,6 +251,6 @@
   show();
 })();
 </script>
-<script src="/js/home.js?v=18" defer data-home="/ottae/" data-bar="0"></script>
+<script src="/js/home.js?v=19" defer data-home="/ottae/" data-bar="0"></script>
 </body>
 </html>

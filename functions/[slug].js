@@ -30,9 +30,9 @@ export async function onRequest(ctx) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(img)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/css/hp.css?v=3">
-<link rel="stylesheet" href="/css/hpx.css?v=1">
-<link rel="stylesheet" href="/css/hpf.css?v=2">
+<link rel="stylesheet" href="/css/hp.css?v=4">
+<link rel="stylesheet" href="/css/hpx.css?v=2">
+<link rel="stylesheet" href="/css/hpf.css?v=3">
 </head><body class="hp-pub">
 <div id="hp"></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>

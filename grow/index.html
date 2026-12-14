@@ -70,7 +70,7 @@
     .badge { position: absolute; left: 12px; top: 12px; padding: 6px 12px; border-radius: 99px; background: rgba(255,255,255,.95); color: #1E1E1E; font-size: 16px; font-weight: 900; }
     .bar { height: 12px; margin-top: 10px; border-radius: 99px; background: rgba(255,255,255,.25); overflow: hidden; } .bar i { display: block; height: 100%; width: 0; background: #FFD84D; border-radius: 99px; transition: width .5s; }
     .go:disabled { background: rgba(255,255,255,.35); color: #fff; font-size: 18px; cursor: default; box-shadow: none; }
-    .pick { background: #B3132B; color: #fff; }
+    .pick { background: #97090E; color: #fff; }
     .tip { margin: 10px 0 0; text-align: center; font-size: 15px; line-height: 1.55; word-break: keep-all; text-shadow: var(--sh); }
     .box { margin-top: 16px; padding: 6px 14px; border-radius: 18px; background: #fff; color: #1E1E1E; }
     .box div { display: flex; justify-content: space-between; padding: 10px 0; border-top: 1px solid #eee; font-size: 16px; } .box div:first-child { border-top: 0; } .box b { color: #1E7A46; }
@@ -115,7 +115,7 @@
 
   <p class="foot">물은 하루 3번, 한 번 주면 2시간 뒤에 또 줄 수 있어요.<br>사흘 넘게 안 오면 나무가 시들해져요 (물 주면 금방 살아나요).<br>기록은 이 휴대폰에만 남아요. <a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -197,7 +197,7 @@
   }
   function cherry(x, y, r) {
     ctx.strokeStyle = '#3E6B2A'; ctx.lineWidth = r * .25; ctx.beginPath(); ctx.moveTo(x - r * .9, y); ctx.quadraticCurveTo(x - r * .3, y - r * 2.4, x + r * .2, y - r * 2.6); ctx.moveTo(x + r * .9, y + r * .2); ctx.quadraticCurveTo(x + r * .5, y - r * 1.6, x + r * .2, y - r * 2.6); ctx.stroke();
-    [[-r * .9, 0], [r * .9, r * .2]].forEach(function (o) { var gg = ctx.createRadialGradient(x + o[0] - r * .3, y + o[1] - r * .3, r * .1, x + o[0], y + o[1], r); gg.addColorStop(0, '#FF5A6E'); gg.addColorStop(1, '#B3132B'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x + o[0], y + o[1], r, 0, 7); ctx.fill(); });
+    [[-r * .9, 0], [r * .9, r * .2]].forEach(function (o) { var gg = ctx.createRadialGradient(x + o[0] - r * .3, y + o[1] - r * .3, r * .1, x + o[0], y + o[1], r); gg.addColorStop(0, '#FF5A6E'); gg.addColorStop(1, '#97090E'); ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(x + o[0], y + o[1], r, 0, 7); ctx.fill(); });
   }
 
   $('water').addEventListener('click', function () {
@@ -230,6 +230,6 @@
   size(); paint(); requestAnimationFrame(draw);
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

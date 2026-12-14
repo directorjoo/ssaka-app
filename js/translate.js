@@ -70,10 +70,10 @@
       '.str-sh{width:min(560px,100%);max-height:82vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));font:600 15px/1.3 system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1a1a1a}' +
       '.str-sh h3{margin:0 0 4px;font-size:19px;font-weight:900}.str-sh p{margin:0 0 12px;color:#777;font-size:13px;line-height:1.5}' +
       '.str-g{display:grid;grid-template-columns:1fr 1fr;gap:7px}.str-g button{min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid #ece6dd;background:#fff;font:inherit;text-align:left;cursor:pointer;color:#1a1a1a}' +
-      '.str-g button[aria-pressed="true"]{border-color:#B3132B;background:#FBE9EC;font-weight:900}.str-ko{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:0;background:#1a1a1a;color:#fff;font:inherit;font-weight:800;cursor:pointer}' +
+      '.str-g button[aria-pressed="true"]{border-color:#97090E;background:#FBE9EC;font-weight:900}.str-ko{width:100%;margin-top:10px;min-height:48px;border-radius:12px;border:0;background:#1a1a1a;color:#fff;font:inherit;font-weight:800;cursor:pointer}' +
       '.str-x{float:right;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:#f0ece6;font:inherit;font-weight:800;cursor:pointer}' +
       '.str-btn{position:fixed;z-index:25;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;font-size:22px;line-height:1;cursor:pointer;background:rgba(255,255,255,.88);box-shadow:0 6px 16px -8px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}' +
-      '.str-btn i{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:18px;padding:0 4px;border-radius:9px;background:#B3132B;color:#fff;font:800 10px/18px system-ui,sans-serif;font-style:normal}';
+      '.str-btn i{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:18px;padding:0 4px;border-radius:9px;background:#97090E;color:#fff;font:800 10px/18px system-ui,sans-serif;font-style:normal}';
     document.head.appendChild(st);
   }
   function open() {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <title>블로그 글 미리보기 · 싸바</title>
   <meta property="og:title" content="📝 블로그 글 미리보기 · 싸바">
   <meta property="og:description" content="블로그에 올리기 전에 먼저 읽어 보는 글이에요.">
@@ -15,7 +15,7 @@
     * { box-sizing: border-box; } [hidden] { display: none !important; }
     html, body { margin: 0; background: #FBF7F1; color: #222; font-family: var(--font, system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif); -webkit-text-size-adjust: 100%; }
     .w { max-width: 680px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px calc(120px + env(safe-area-inset-bottom)); }
-    .tag { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #FFE8EB; color: #8E0A1C; font-size: 13.5px; font-weight: 800; }
+    .tag { display: inline-block; padding: 4px 11px; border-radius: 999px; background: #FFE8EB; color: #70060E; font-size: 13.5px; font-weight: 800; }
     .paper { margin-top: 10px; padding: 20px 18px 18px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px -20px rgba(0,0,0,.35); }
     .paper h1 { margin: 0 0 16px; padding-bottom: 12px; border-bottom: 2px solid #eee; font-size: 23px; font-weight: 800; line-height: 1.38; word-break: keep-all; }
     .paper .body { font-size: 16px; line-height: 1.8; word-break: keep-all; }
@@ -26,9 +26,9 @@
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .btn { display: grid; place-items: center; width: 100%; min-height: 54px; border-radius: 14px; border: 0; font: inherit; font-size: 16px; font-weight: 900; cursor: pointer; text-decoration: none; text-align: center; line-height: 1.25; }
     .row .btn { font-size: 15px; letter-spacing: -.02em; word-break: keep-all; padding: 4px 6px; }
-    .btn.red { background: #B3132B; color: #fff; } .btn.bl { background: #03C75A; color: #fff; } .btn.gh { background: #f0ece6; color: #222; min-height: 42px; font-size: 14px; margin-top: 8px; }
+    .btn.red { background: #97090E; color: #fff; } .btn.bl { background: #03C75A; color: #fff; } .btn.gh { background: #f0ece6; color: #222; min-height: 42px; font-size: 14px; margin-top: 8px; }
     .msg { margin-top: 40px; text-align: center; font-size: 17px; color: #6b5d55; line-height: 1.6; }
-    .foot { display: block; margin: 18px auto 0; text-align: center; font-size: 14px; font-weight: 800; color: #8E0A1C; text-decoration: none; }
+    .foot { display: block; margin: 18px auto 0; text-align: center; font-size: 14px; font-weight: 800; color: #70060E; text-decoration: none; }
     .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 11px 16px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 14px; font-weight: 700; z-index: 9; max-width: 90vw; text-align: center; }
   </style>
 </head>
@@ -45,7 +45,7 @@
   </div>
   <a class="foot" href="/survey/">🍒 싸바 블로그 쓰기로 만든 글이에요 ›</a>
 </div>
-<script src="../js/blogedit.js?v=3"></script>
+<script src="../js/blogedit.js?v=4"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -83,6 +83,6 @@
   }).catch(function () { $('msg').textContent = '글을 찾지 못했어요. 지워졌거나 주소가 틀렸어요.'; });
 })();
 </script>
-<script src="/js/home.js?v=18" defer data-shift=".own"></script>
+<script src="/js/home.js?v=19" defer data-shift=".own"></script>
 </body>
 </html>

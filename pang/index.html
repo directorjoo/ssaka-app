@@ -6,7 +6,7 @@
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
   <title>체리 팡! — 싸바</title>
   <meta name="description" content="같은 과일 3개를 맞춰 팡! 1분 동안 몇 점까지 갈까?">
-  <meta name="theme-color" content="#B3132B">
+  <meta name="theme-color" content="#97090E">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://sava.kr/pang/">
   <meta property="og:title" content="🍒 체리 팡! — 싸바 1분 도전">
@@ -17,7 +17,7 @@
   <link rel="apple-touch-icon" href="../img/apple-touch-icon.png?v=4">
   <meta name="apple-mobile-web-app-title" content="싸바">
   <style>
-    :root { --bg: #B3132B; --ac: #B3132B; --fg: #fff; --sh: 0 1px 2px rgba(0,0,0,.45); --ink: #1E1E1E; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+    :root { --bg: #97090E; --ac: #97090E; --fg: #fff; --sh: 0 1px 2px rgba(0,0,0,.45); --ink: #1E1E1E; --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
     [hidden] { display: none !important; }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); -webkit-font-smoothing: antialiased; }
@@ -63,8 +63,8 @@
     .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
 
-    body { background: linear-gradient(180deg,#D0283F 0%,#B3132B 50%,#8E0E22 100%); background-attachment: fixed; }
-    :root { --ac: #B3132B; }
+    body { background: linear-gradient(180deg,#D0283F 0%,#97090E 50%,#70060E 100%); background-attachment: fixed; }
+    :root { --ac: #97090E; }
     .bwrap { background: #fff; padding: 6px; } canvas { touch-action: none; }
     .bar { height: 12px; margin-top: 10px; border-radius: 99px; background: rgba(255,255,255,.25); overflow: hidden; } .bar i { display: block; height: 100%; width: 100%; background: #FFC400; border-radius: 99px; }
     .tip { margin: 10px 0 0; text-align: center; font-size: 15px; line-height: 1.55; word-break: keep-all; text-shadow: var(--sh); }
@@ -107,7 +107,7 @@
 
   <p class="foot">재미로 하는 싸바 놀이예요. 기록은 이 휴대폰에만 남아요.<br><a href="../?story=1">싸바가 뭐지?</a></p>
 </div>
-<script src="../js/install.js?v=3"></script>
+<script src="../js/install.js?v=4"></script>
 <script src="../js/share.js"></script>
 <script>
 (function () {
@@ -203,7 +203,7 @@
   function draw(now) {
     if (!S) return; ctx.clearRect(0, 0, S, S);
     for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) { ctx.fillStyle = (r + c) % 2 ? 'rgba(255,255,255,.92)' : 'rgba(255,241,243,.95)'; rr(c * C + 2, r * C + 2, C - 4, C - 4, C * .18); ctx.fill(); }
-    if (sel) { ctx.strokeStyle = '#B3132B'; ctx.lineWidth = C * .07; rr(sel.c * C + 4, sel.r * C + 4, C - 8, C - 8, C * .18); ctx.stroke(); }
+    if (sel) { ctx.strokeStyle = '#97090E'; ctx.lineWidth = C * .07; rr(sel.c * C + 4, sel.r * C + 4, C - 8, C - 8, C * .18); ctx.stroke(); }
     var hb = hint && idle > 5 ? 1 + Math.sin(now / 120) * .08 : 1;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.save(); ctx.beginPath(); ctx.rect(0, 0, S, S); ctx.clip();
@@ -215,14 +215,14 @@
     }
     ctx.restore();
     pops = pops.filter(function (p) { return p.a > 0; });
-    pops.forEach(function (p) { ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = '#B3132B'; ctx.strokeStyle = '#fff'; ctx.lineWidth = C * .08; ctx.font = '900 ' + Math.round(C * .4) + 'px sans-serif'; var y = (p.y + .5) * C - (1 - p.a) * C; ctx.strokeText(p.t, (p.x + .5) * C, y); ctx.fillText(p.t, (p.x + .5) * C, y); ctx.globalAlpha = 1; p.a -= .02; });
+    pops.forEach(function (p) { ctx.globalAlpha = Math.max(0, p.a); ctx.fillStyle = '#97090E'; ctx.strokeStyle = '#fff'; ctx.lineWidth = C * .08; ctx.font = '900 ' + Math.round(C * .4) + 'px sans-serif'; var y = (p.y + .5) * C - (1 - p.a) * C; ctx.strokeText(p.t, (p.x + .5) * C, y); ctx.fillText(p.t, (p.x + .5) * C, y); ctx.globalAlpha = 1; p.a -= .02; });
   }
   function loop(now) {
     var dt = Math.min(.05, (now - lastT) / 1000 || 0); lastT = now;
     if (state === 'play' || state === 'busy') {
       left -= dt; idle += dt; if (left < 0) left = 0;
       $('time').textContent = '⏱ ' + Math.ceil(left); $('tbar').style.width = (left / TIME * 100) + '%';
-      $('tbar').style.background = left < 10 ? '#B3132B' : '#FFC400';
+      $('tbar').style.background = left < 10 ? '#97090E' : '#FFC400';
       if (left <= 0 && state === 'play') { state = 'end'; end(); }
     }
     if (g) { step(dt); draw(now); }
@@ -267,6 +267,6 @@
   size(); fill(); state = 'ready'; paintBest(); requestAnimationFrame(loop);
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body>
 </html>

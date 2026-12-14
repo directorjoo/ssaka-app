@@ -2,7 +2,7 @@
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
-<title>싸바 회원가입</title><meta name="theme-color" content="#B3132B">
+<title>싸바 회원가입</title><meta name="theme-color" content="#97090E">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/favicon.png?v=4"><link rel="stylesheet" href="../css/brand.css">
 <style>
@@ -50,7 +50,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}th,td{bord
     <p style="font-size:14px;color:#666;margin:8px 0">로그인된 사파리·다른 폰에서 sava.kr/join → <b>로그인 숫자 받기</b>를 누르면 나오는 6자리를 넣으세요.</p>
     <input id="codeIn" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6자리 숫자" style="display:block;width:100%;box-sizing:border-box;min-width:0;max-width:none;font-size:22px;letter-spacing:2px;text-align:center;padding:12px 8px">
     <button type="button" id="codeGo" style="width:100%;margin:8px 0 0">로그인</button>
-    <p id="codeMsg" style="font-size:14px;color:#B3132B;margin:6px 0 0"></p>
+    <p id="codeMsg" style="font-size:14px;color:#97090E;margin:6px 0 0"></p>
   </details>
   <ul class="perks">
     <li><b>🎱</b>집에서 친구들과 온라인 당구 · 대화</li>
@@ -112,7 +112,7 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}th,td{bord
     fetch('/api/auth/code', { method: 'POST', credentials: 'same-origin' }).then(function (r) { return r.json(); }).then(function (j) {
       if (!j.code) return;
       $('codeShow').hidden = false;
-      $('codeShow').innerHTML = '로그인 숫자 <b style="font-size:30px;letter-spacing:6px;color:#B3132B">' + j.code + '</b><br>5분 안에 싸바 앱 → 더보기 → 로그인 → <b>숫자로 로그인</b>에 넣으세요';
+      $('codeShow').innerHTML = '로그인 숫자 <b style="font-size:30px;letter-spacing:6px;color:#97090E">' + j.code + '</b><br>5분 안에 싸바 앱 → 더보기 → 로그인 → <b>숫자로 로그인</b>에 넣으세요';
     });
   });
   $('codeGo').addEventListener('click', function () {
@@ -167,5 +167,5 @@ table{width:100%;border-collapse:collapse;margin:8px 0;font-size:13px}th,td{bord
   });
 })();
 </script>
-<script src="/js/home.js?v=18" defer></script>
+<script src="/js/home.js?v=19" defer></script>
 </body></html>

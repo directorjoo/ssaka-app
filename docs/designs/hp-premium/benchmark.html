@@ -1,0 +1,109 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>싸바 홈페이지 프리미엄 시안 — 아임웹 Hanok Stay 벤치마킹 (12-14)</title>
+<style>
+/* 싸바 홈페이지 '진짜 고급' 시안 — 아임웹 템플릿 Hanok Stay(GOYOJAE)를 크롬 모바일 미리보기로 직접 열어 보고 벤치마킹. 원본 사진·로고는 쓰지 않고 배치·비율·색만 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E4DC;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR",sans-serif;color:#1E1A17;word-break:keep-all;padding:28px}
+.sf{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif}
+h1.pg{font-size:30px;font-weight:900;letter-spacing:-.6px}
+p.pg{font-size:17px;color:#5C5049;font-weight:600;margin:6px 0 22px}
+.row{display:flex;gap:24px;align-items:flex-start}
+.box{background:#fff;border-radius:24px;padding:18px;box-shadow:0 6px 18px rgba(60,30,10,.08)}
+.k{display:inline-block;font-size:13px;font-weight:900;padding:3px 10px;border-radius:99px;background:#1E1A17;color:#fff;margin-bottom:10px}
+.k.r{background:#B3132B}
+.origs{display:flex;gap:10px}.origs img{width:200px;border-radius:12px;border:1px solid #ddd;display:block}
+.how{width:430px}
+.how h2{font-size:24px;font-weight:900;letter-spacing:-.4px}
+.how h2 small{display:block;font-size:14px;color:#B3132B;font-weight:800}
+.how ul{list-style:none;display:grid;gap:8px;margin-top:12px}
+.how li{font-size:15.5px;line-height:1.5;font-weight:600;padding-left:18px;position:relative}
+.how li::before{content:"→";position:absolute;left:0;color:#B3132B;font-weight:900}
+.ratio{margin-top:12px;background:#FAF7F2;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6;color:#4A3D34;font-weight:600}
+.sw{display:flex;gap:6px;margin-top:10px}.sw i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.why{margin-top:12px;font-size:14.5px;line-height:1.6;font-weight:700;color:#3A2A20;background:#FFF6D9;border:2px solid #EDC75E;border-radius:14px;padding:10px 12px}
+.ph{width:360px;height:760px;border-radius:40px;overflow:hidden;position:relative;border:9px solid #1D1B1A;box-shadow:0 20px 50px rgba(60,30,10,.25);background:#F7F1E8;flex:none}
+.cap{text-align:center;font-weight:900;font-size:16px;margin-bottom:8px;color:#3A2A20}
+/* E 한옥 먹빛 */
+.e .hd{height:54px;background:#3B2A22;color:#F3E9DA;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:0 6px}
+.e .mn{width:22px;display:grid;gap:5px;margin-left:8px}.e .mn i{display:block;height:1.6px;background:#F3E9DA}
+.e .lg{display:flex;align-items:center;justify-content:center;gap:8px}
+.e .lg .mk{width:26px;height:26px;border:1.5px solid #F3E9DA;display:grid;place-items:center;font-size:13px;font-family:"Noto Serif KR",serif}
+.e .lg b{font-size:15px;letter-spacing:2px;font-weight:700;line-height:1}.e .lg small{display:block;font-size:7.5px;letter-spacing:1.6px;opacity:.8;margin-top:3px;font-weight:600}
+.e .call{justify-self:end;margin-right:10px;font-size:18px}
+.e .hero{height:440px;background:center/cover;position:relative}
+.e .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,12,8,.12),rgba(20,12,8,.28))}
+.e .vt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:1;color:#fff;writing-mode:vertical-rl;font-size:30px;letter-spacing:12px;font-family:"Noto Serif KR",serif;font-weight:500;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.e .band{background:#3B2A22;padding:16px 18px 18px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.e .band a{display:block;text-align:center;font-size:14px;font-weight:700;padding:11px 0}
+.e .band a.f{background:#F7F1E8;color:#2A1E18}.e .band a.o{border:1px solid #CDB9A3;color:#F3E9DA}
+.e .intro{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:30px 18px 0}
+.e .intro i{display:block;height:110px;background:center/cover}
+.e .intro p{font-size:13.5px;line-height:1.75;color:#3A2A20}
+.e .intro small{grid-column:1;font-size:10.5px;color:#7A6A5C;margin-top:-6px}
+.e .more{display:inline-block;margin:26px 18px 0;font-size:13.5px;color:#2A1E18;border-bottom:1px solid #2A1E18;padding-bottom:2px}
+.e .wide{height:200px;margin:20px 18px 0;background:center/cover;position:relative}
+.e .wide::after{content:"";position:absolute;left:50%;bottom:12px;width:64px;height:2px;margin-left:-32px;background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.4) 40%)}
+.e .hr{height:1px;background:#CDBFAE;margin:34px 0 0 18px}
+.e .sec{padding:18px 18px 0}
+.e .sec h3{font-size:21px;font-weight:600;color:#2A1E18}
+.e .sec p{font-size:13px;color:#6A5A4C;line-height:1.6;margin-top:6px}
+.e .tabs{display:flex;gap:16px;margin:18px 0 12px;font-size:14.5px;color:#5A4A3C}
+.e .tabs b{color:#2A1E18;border-bottom:1.5px solid #2A1E18;padding-bottom:2px}
+.e .cards{display:flex;gap:9px;overflow:hidden}
+.e .cards div{flex:none;width:226px}
+.e .cards i{display:block;height:150px;background:center/cover}
+.e .cards b{display:block;font-size:15px;font-weight:600;margin-top:9px;color:#2A1E18}
+.e .cards small{font-size:12px;color:#7A6A5C}
+.e .cards span{display:block;font-size:13px;color:#2A1E18;margin-top:4px}
+.e .dock{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.3fr;background:#3B2A22}
+.e .dock a{text-align:center;color:#F3E9DA;font-size:14px;font-weight:700;padding:15px 0}
+.e .dock a+a{background:#F7F1E8;color:#2A1E18}
+.note{margin-top:22px;background:#fff;border-radius:18px;padding:14px 18px;font-size:15.5px;font-weight:700;line-height:1.65;max-width:1400px}
+</style></head><body>
+<h1 class="pg">✨ 싸바 홈페이지 '진짜 고급' 시안 — E 한옥 먹빛</h1>
+<p class="pg">아임웹 템플릿 <b>Hanok Stay</b>를 대표님 크롬에서 모바일 미리보기로 직접 열어 위에서 아래까지 넘겨 보고 따왔어요 · 원본 → 따온 점 → 시안</p>
+<div class="row">
+<div class="box"><span class="k">원본 · 아임웹 Hanok Stay (모바일 화면)</span>
+<div class="origs"><img src="../ref/imweb-hanok-1.jpg"><img src="../ref/imweb-hanok-2.jpg"><img src="../ref/imweb-hanok-3.jpg"></div></div>
+<div class="box how"><h2><small>왜 고급스러운가 — 따온 점</small>'덜어 내서' 고급</h2>
+<ul>
+<li>맨 위 <b>호두나무 갈색 띠</b> + 가운데 네모 도장 로고 · 영어 작은 부제</li>
+<li>첫 화면은 <b>사진 한 장이 화면 가득</b>, 그 위에 이름을 <b>세로로</b> 한 글자씩 — 글은 이것뿐</li>
+<li>사진 바로 아래 같은 갈색 띠에 단추 둘: <b>채운 단추 [예약하기] + 테두리 단추 [메뉴 보기]</b></li>
+<li>본문은 <b>한지 미색</b>, 작은 사진 왼쪽 + 긴 글 오른쪽, 사진 아래 작은 설명</li>
+<li>단추 대신 <b>밑줄 글 링크</b> '더 알아보기 →'</li>
+<li>넓은 사진 + 아래 <b>가는 진행 막대</b>(넘기는 사진)</li>
+<li>칸 제목은 <b>왼쪽 정렬 명조</b>, 위에 가는 줄, 갈래는 <b>밑줄 글 탭</b>(전체·점심·저녁·술상)</li>
+<li>둥근 모서리·그림자·이모지 <b>없음</b> — 색 3가지, 여백이 가장 큼</li></ul>
+<div class="ratio">글씨 비율: 세로 이름 30 : 칸 제목 21 : 본문 13.5 : 설명 10.5 · 줄 간격 1.75 · 칸 사이 여백 34px 이상</div>
+<div class="sw"><i style="background:#3B2A22"></i><i style="background:#F7F1E8"></i><i style="background:#CDBFAE"></i><i style="background:#2A1E18"></i></div>
+<div class="why">지금 4가지(A~D)는 '꾸며서' 예쁜 쪽이고, E는 '덜어 내서' 비싸 보이는 쪽이에요. 한식·남도 음식, 한정식·오마카세·찻집에 특히 잘 맞아요.</div></div>
+</div>
+
+<div class="row" style="margin-top:24px">
+<div><div class="cap">싸바 시안 E — 첫 화면</div>
+<div class="ph e"><div class="hd"><span class="mn"><i></i><i></i><i></i></span><div class="lg"><span class="mk">順</span><div><b>압구정 순천만</b><small>NAMDO TABLE · SINSA</small></div></div><span class="call">📞</span></div>
+<div class="hero" style="background-image:url(../../../img/ex/suncheon-sunset.jpg)"><div class="vt">順天灣</div></div>
+<div class="band"><a class="f">예약하기</a><a class="o">메뉴 보기</a></div>
+<div class="intro"><i style="background-image:url(../../../img/ex/suncheon-sign2.jpg)"></i><p>순천만 갯벌에서 나는 것들로 남도의 한 상을 차립니다. 짱뚱어탕과 홍어삼합, 생선찜까지 — 고향의 손맛을 압구정에서 그대로 내어 드립니다.</p><small>압구정 순천만 입구</small></div>
+<a class="more">가게 더 알아보기 →</a>
+<div class="dock"><a>📞 전화</a><a>🗓️ 예약하기</a></div></div></div>
+
+<div><div class="cap">싸바 시안 E — 내려 보면</div>
+<div class="ph e"><div class="hd"><span class="mn"><i></i><i></i><i></i></span><div class="lg"><span class="mk">順</span><div><b>압구정 순천만</b><small>NAMDO TABLE · SINSA</small></div></div><span class="call">📞</span></div>
+<div class="wide" style="background-image:url(../../../img/ex/suncheon-banchan.jpg);margin-top:18px"></div>
+<div class="hr"></div>
+<div class="sec"><h3 class="sf">남도 한 상</h3><p>순천만의 계절이 그릇마다 담깁니다.<br>점심과 저녁, 차림이 조금씩 달라요.</p>
+<div class="tabs"><b>전체</b><span>점심</span><span>저녁</span><span>술상</span></div>
+<div class="cards"><div><i style="background-image:url(../../../img/ex/suncheon-tang.jpg)"></i><b class="sf">짱뚱어탕</b><small>점심 · 순천만 짱뚱어 보양탕</small><span>15,000원</span></div><div><i style="background-image:url(../../../img/ex/suncheon-gul.jpg)"></i><b class="sf">굴국밥</b><small>점심</small><span>12,000원</span></div></div></div>
+<div class="hr"></div>
+<div class="sec"><h3 class="sf">오시는 길</h3><p>서울 강남구 신사동 609-1 지하1층<br>11:30 – 22:00 · 15–17시 쉬는 시간 · 일·공휴일 휴무</p><a class="more" style="margin:12px 0 0">네이버 지도로 길찾기 →</a></div>
+<div class="dock"><a>📞 전화</a><a>🗓️ 예약하기</a></div></div></div>
+
+<div class="box how" style="width:400px"><span class="k r">대표님께 여쭤요</span>
+<ul><li>E를 ☕ 먹는 곳 디자인 <b>5번째</b>로 넣을까요? (고르는 화면 맨 앞에 '프리미엄'으로)</li>
+<li>같은 '덜어 내는 고급' 방식으로 <b>학원(아이비 B)</b>도 다듬을지</li>
+<li>미용실·피부는 아임웹 <b>LAVIE</b>(하늘색 · 큰 배경 글씨 · 금빛 테 단추)를 보고 왔어요 — 다음 💇 단계에서 이 방식으로 시안</li></ul>
+<div class="origs" style="margin-top:12px"><img src="../ref/imweb-lavie-1.jpg" style="width:120px"><img src="../ref/imweb-lavie-2.jpg" style="width:120px"><img src="../ref/imweb-lavie-3.jpg" style="width:120px"></div></div>
+</div>
+</body></html>

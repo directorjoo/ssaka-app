@@ -12,7 +12,7 @@ export const RESERVED = ('admin ai-studio alkkagi app b baduk bv c call chosung 
   'manifest robots sitemap favicon sw new edit 33').split(' ');
 export function slugOk(s) { return /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !/--/.test(s) && RESERVED.indexOf(s) < 0; }
 
-const BAD = [/카지노/, /바카라/, /슬롯\s*머신/, /온라인\s*슬롯/, /토토\s*사이트/, /먹튀/, /사설\s*토토/, /도박/, /베팅|배팅/, /급전/, /작업\s*대출/, /무직자\s*대출/, /당일\s*대출/, /신불자\s*대출/, /조건\s*만남/, /출장\s*(안마|마사지)/, /오피\s*(걸|방)/, /비아그라|시알리스/, /필로폰|대마초|마약\s*판매/, /리딩\s*방/, /(수익|원금)\s*보장/, /불법\s*(자금|환전)/, /t\.me\//i, /bit\.ly|tinyurl|han\.gl|me2\.kr|url\.kr|t\.ly\//i];
+export const BAD = [/카지노/, /바카라/, /슬롯\s*머신/, /온라인\s*슬롯/, /토토\s*사이트/, /먹튀/, /사설\s*토토/, /도박/, /베팅|배팅/, /급전/, /작업\s*대출/, /무직자\s*대출/, /당일\s*대출/, /신불자\s*대출/, /조건\s*만남/, /출장\s*(안마|마사지)/, /오피\s*(걸|방)/, /비아그라|시알리스/, /필로폰|대마초|마약\s*판매/, /리딩\s*방/, /(수익|원금)\s*보장/, /불법\s*(자금|환전)/, /t\.me\//i, /bit\.ly|tinyurl|han\.gl|me2\.kr|url\.kr|t\.ly\//i];
 function textOf(o, out) { out = out || []; if (typeof o === 'string') out.push(o); else if (Array.isArray(o)) o.forEach(x => textOf(x, out)); else if (o && typeof o === 'object') Object.keys(o).forEach(k => textOf(o[k], out)); return out; }
 
 function json(o, status) {
@@ -40,8 +40,8 @@ function url(v) {
   try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; }
 }
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
-  stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60 };
-const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], faq: [2, 10, [80, 300]] };
+  stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120 };
+const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]] };
 export function cleanD(b) {
   b = b || {};
   const d = { v: 1, ind: b.ind === 'academy' ? 'academy' : 'academy', skin: /^[abcd]$/.test(b.skin) ? b.skin : 'a' };

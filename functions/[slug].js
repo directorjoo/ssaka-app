@@ -30,11 +30,13 @@ export async function onRequest(ctx) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(img)}">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="/css/hp.css?v=1">
+<link rel="stylesheet" href="/css/hp.css?v=2">
+<link rel="stylesheet" href="/css/hpx.css?v=1">
 </head><body class="hp-pub">
 <div id="hp"></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
-<script src="/js/hp.js?v=1"></script>
+<script src="/js/hp.js?v=2"></script>
+<script src="/js/hpx.js?v=1"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });

@@ -152,6 +152,10 @@
 
 
     .story-back { display: none; }
+    /* 12-14 대표님: '싸바가 뭐지?'에 [📱 내 싸바(받은 앱만)] [🏠 전체 홈(누구나, /app/?hub=1 은 gate가 막지 않음)] 탭 — 찾기 칸은 안 둠 */
+    .hub-tabs { position: fixed; right: 12px; top: calc(10px + env(safe-area-inset-top)); z-index: 45; display: flex; gap: 6px; }
+    .hub-tabs a { display: inline-flex; align-items: center; min-height: 42px; padding: 0 13px; border-radius: 999px; font-size: 15px; font-weight: 800; text-decoration: none; white-space: nowrap; background: rgba(255,255,255,.95); color: #8E0F22; border: 1px solid #E9D5D8; box-shadow: 0 6px 16px -10px rgba(0,0,0,.4); }
+    .hub-tabs a.all { background: linear-gradient(110deg,#B3132B,#8E0F22); color: #fff; border-color: #8E0F22; }
     .story-mode .story-back { position: fixed; left: 14px; top: calc(10px + env(safe-area-inset-top)); z-index: 45; display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border: 1px solid #E9D5D8; border-radius: 999px; background: rgba(255,255,255,.94); color: #8E0F22; font: inherit; font-size: 16px; font-weight: 800; box-shadow: 0 6px 16px -10px rgba(0,0,0,.4); }
     footer { padding: 32px 22px calc(96px + env(safe-area-inset-bottom)); text-align: center; font-size: 15px; color: #8a8178; line-height: 1.8; }
     footer a { color: inherit; }
@@ -320,6 +324,7 @@
 <footer>© 2026 싸바 SAVA · sava.kr<br>싸바? 어디야? 싸바! 여기야!<br><a href="privacy/">개인정보처리방침</a> · <a href="terms/">이용약관</a></footer>
 
 <button type="button" class="story-back" id="storyBack">← 이전</button>
+<nav class="hub-tabs" aria-label="싸바 홈"><a href="/my/">📱 내 싸바</a><a class="all" href="/app/?hub=1">🏠 전체 홈</a></nav>
 
 <a class="cta" href="eodiya/#ask"><img src="img/cherry-white.svg" alt="">어디야 보내 보기</a>
 

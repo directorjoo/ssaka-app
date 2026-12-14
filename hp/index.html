@@ -10,8 +10,8 @@
 <meta property="og:image" content="https://sava.kr/img/hp/academy-a.jpg">
 <meta name="theme-color" content="#B3132B">
 <link rel="icon" href="../img/favicon.png?v=4">
-<link rel="stylesheet" href="/css/hp.css?v=2">
-<link rel="stylesheet" href="/css/hpf.css?v=1">
+<link rel="stylesheet" href="/css/hp.css?v=3">
+<link rel="stylesheet" href="/css/hpf.css?v=2">
 <link rel="stylesheet" href="/css/hpx.css?v=1">
 <style>
 body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
@@ -123,7 +123,7 @@ button{font:inherit;cursor:pointer}
 <div class="sh" id="sh" hidden><div class="in" id="shIn"></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 
-<script src="/js/hp.js?v=3"></script>
+<script src="/js/hp.js?v=4"></script>
 <script src="/js/share.js?v=23"></script>
 <script>
 (function () {
@@ -155,7 +155,7 @@ button{font:inherit;cursor:pointer}
   // ---- 2. 디자인 ----
   function skinCards(box, cur, onPick, ind) {
     ind = ind || 'academy';
-    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : 'academy-') + s.k + '.jpg?v=1" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
+    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
   function pickSkin(ind) {
@@ -179,6 +179,8 @@ button{font:inherit;cursor:pointer}
   };
 
   $('ed').addEventListener('click', function (e) {
+    var mt = e.target.closest('[data-mt]');
+    if (mt) { e.preventDefault(); push(); D.mt = mt.dataset.mt; changed(); return; }
     var t = e.target.closest('[data-f],[data-l],[data-p],[data-box]');
     var a = e.target.closest('a,button,summary,input,select,textarea');
     if (a || t) e.preventDefault();
@@ -198,7 +200,7 @@ button{font:inherit;cursor:pointer}
   function editText(f) {
     var m = /^photos\.(\d)\.c$/.exec(f), cur = m ? D.photos[+m[1]].c : D[f];
     var label = m ? '사진 설명' : (((H.LABELS || {})[D.ind] || H.LABEL)[f] || f);
-    var multi = /^(title|sub|band|bandSub|tileBig|bossSub)$/.test(f);
+    var multi = /^(title|sub|band|bandSub|tileBig|bossSub|sigSub)$/.test(f);
     var ex = D.ex && D.ex.indexOf(m ? 'p' + m[1] : f) > -1;
     sheet('<h3>✏️ ' + esc(label) + '</h3>' + (multi ? '<p class="sub">줄을 바꾸면 홈페이지에서도 줄이 바뀌어요</p>' : '') +
       (multi ? '<textarea id="tv"></textarea>' : '<input id="tv"' + (f === 'phone' ? ' type="tel" inputmode="tel"' : '') + '>') +

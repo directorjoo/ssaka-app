@@ -40,13 +40,14 @@ function url(v) {
   try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; }
 }
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
-  stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30 };
+  stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30, vt: 12, sigSub: 120 };
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]] };
 export function cleanD(b) {
   b = b || {};
   const ind = b.ind === 'food' ? 'food' : 'academy'; // 629: ☕ 먹는 곳 (디자인 fa·fb·fc·fd)
-  const d = { v: 1, ind, skin: ind === 'food' ? (/^f[abcd]$/.test(b.skin) ? b.skin : 'fc') : (/^[abcd]$/.test(b.skin) ? b.skin : 'a') };
+  const d = { v: 1, ind, skin: ind === 'food' ? (/^f[abcde]$/.test(b.skin) ? b.skin : 'fc') : (/^[abcd]$/.test(b.skin) ? b.skin : 'a') };
   for (const k in TEXT) d[k] = s(b[k], TEXT[k]);
+  d.mt = /^(photo|classic|bakery|salon|member)$/.test(b.mt) ? b.mt : ''; // 12-14 메뉴판 템플릿
   for (const k in LISTS) {
     const [w, max, lens] = LISTS[k];
     d[k] = (Array.isArray(b[k]) ? b[k] : []).slice(0, max).map(r => { r = Array.isArray(r) ? r : []; const o = []; for (let i = 0; i < w; i++) o.push(s(r[i], lens[i])); return o; }).filter(r => r.some(x => x));

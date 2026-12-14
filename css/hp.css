@@ -145,19 +145,25 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
 .sk-b .top{background:#0F1A3D;border-bottom:1px solid rgba(201,169,97,.35)}
 .sk-b .logo{color:#E9D7A5;letter-spacing:2px;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-weight:700;font-size:17px}
 .sk-b .top .call{color:#E9D7A5;border:1px solid #C9A961;border-radius:2px;font-weight:600;font-size:12px}
-.sk-b .hero{background:#0F1A3D;color:#fff;text-align:center;padding:34px 24px 58px}
-.sk-b .crest{width:84px;height:84px;margin:0 auto 18px;border:1.5px solid #C9A961;border-radius:50%;display:grid;place-items:center;color:#C9A961;font:600 34px "Noto Serif KR","Nanum Myeongjo",serif;box-shadow:inset 0 0 0 5px #0F1A3D,inset 0 0 0 6px rgba(201,169,97,.5)}
-.sk-b .hero small{display:block;font-size:11.5px;margin-bottom:12px}
-.sk-b .hero h1{font-size:30px;line-height:1.35}
-.sk-b .hero .line{width:40px;height:1px;background:#C9A961;margin:18px auto}
-.sk-b .hero p{font-size:14.5px;opacity:.82;line-height:1.7;margin-bottom:22px}
-.sk-b .cta2w{display:flex;justify-content:center;gap:8px}
-.sk-b .cta{background:#C9A961;color:#0F1A3D;font-weight:800;padding:14px 26px;font-size:15px}
-.sk-b .cta2{border:1px solid #C9A961;color:#E9D7A5;padding:13px 20px;font-size:15px}
-.sk-b .win{margin:-28px 20px 0;position:relative;background:#fff;border:1px solid #E5DCC4;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(15,26,61,.12);max-width:520px}
-@media(min-width:560px){.sk-b .win{margin-left:auto;margin-right:auto}}
-.sk-b .win small{color:#9A7B34;font-weight:800;letter-spacing:3px;font-size:11px}
-.sk-b .win h3{font-size:20px;margin:6px 0}.sk-b .win p{font-size:13.5px;color:#666}
+/* 12-14 대표님 ㅇㅋ: B를 '덜어 내는 고급'으로 (E 한옥 먹빛과 같은 방식) — 사진 가득 + 명조 제목, 남색 띠 단추 둘, 작은 사진 + 긴 글 + 밑줄 링크, 칸 제목 왼쪽 명조 + 위 가는 줄 */
+.sk-b .hero{background:#0F1A3D;color:#fff;padding:0}
+.sk-b .bph{position:relative;height:min(118vw,600px);background:#1A2550 center/cover no-repeat}
+.sk-b .bph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,40,.15),rgba(10,16,40,.35) 45%,rgba(15,26,61,.92))}
+.sk-b .bph .ps{position:absolute;right:10px;top:10px;z-index:2;font-size:12px;font-weight:800;background:rgba(0,0,0,.5);color:#fff;padding:4px 9px;border-radius:99px}
+.sk-b .bph .in{position:absolute;left:0;right:0;bottom:30px;z-index:1;max-width:560px;margin:0 auto;padding:0 24px}
+.sk-b .hero small{display:block;font-size:11.5px;margin-bottom:10px;color:#E9D7A5}
+.sk-b .hero h1{font-size:31px;line-height:1.38;font-weight:600;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.sk-b .bband{background:#0F1A3D;padding:16px 20px 20px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sk-b .bband a{display:block;text-align:center;font-size:15px;font-weight:700;padding:13px 0}
+.sk-b .bband a.f{background:#F7F3EA;color:#0F1A3D}.sk-b .bband a.o{border:1px solid #C9A961;color:#E9D7A5}
+.sk-b .bintro{display:grid;grid-template-columns:104px 1fr;gap:16px;max-width:560px;margin:0 auto;padding:34px 20px 6px}
+.sk-b .bintro>i{display:block;height:128px;background:#E5DCC4 center/cover}
+.sk-b .bintro p{font-size:15px;line-height:1.8;color:#2A2F45}
+.sk-b .bintro .more{display:inline-block;margin-top:14px;font-size:14.5px;color:#0F1A3D;border-bottom:1px solid #0F1A3D;padding-bottom:2px}
+.sk-b h2.t{text-align:left;font-weight:600!important;border-top:1px solid #D8CDB2;padding-top:22px}
+.sk-b p.d{text-align:left}
+.sk-b .xc,.sk-b .xquick button,.sk-b details,.sk-b .where,.sk-b .xboard,.sk-b .xpromo,.sk-b .xteach .tc,.sk-b .box-ed{border-radius:0!important;box-shadow:none!important}
+.sk-b .xc,.sk-b .xquick button,.sk-b .where{border:1px solid #E5DCC4!important}
 .sk-b .rows .row{display:flex;gap:14px;align-items:center;border-top:1px solid #E5DCC4;padding:18px 4px}
 .sk-b .rows .row:last-child{border-bottom:1px solid #E5DCC4}
 .sk-b .rows i{font-style:normal;font-size:22px;color:#C9A961;width:30px;text-align:center;font-family:serif;flex:none}

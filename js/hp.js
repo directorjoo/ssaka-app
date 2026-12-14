@@ -10,7 +10,9 @@
     { k: 'd', n: 'D 체리 매거진형', d: '체리 바탕 · 큰 글씨 · 숫자 강조' }
   ];
   // 629 (12-14 대표님 ㅇㅋ): ☕ 먹는 곳(카페·베이커리·식당) 디자인 4가지 — 벤치마킹 표 docs/designs/hp-food/
+  // 12-14 대표님 ㅇㅋ: E 한옥 먹빛(프리미엄, 아임웹 Hanok Stay 벤치마킹 docs/designs/hp-premium/)을 맨 앞에
   var SKINS_F = [
+    { k: 'fe', n: '✨ E 한옥 먹빛 · 프리미엄', d: '사진 가득 · 세로 이름 · 덜어 낸 고급' },
     { k: 'fa', n: 'A 크림 미니멀 · 카페', d: '큰 사진 · 명조 제목 · 점선 가격표' },
     { k: 'fb', n: 'B 버터 옐로 · 베이커리', d: '아치 사진 · 오늘 나오는 빵 · 상품 카드' },
     { k: 'fc', n: 'C 먹빛 금테 · 식당', d: '어두운 바탕 · 금빛 선 · 대표 요리' },
@@ -84,6 +86,14 @@
       d.menu = [['빵', '버터 크루아상', '4,200'], ['빵', '소금빵', '3,000'], ['케이크', '딸기 케이크 (1호)', '38,000'], ['음료', '아메리카노', '3,500']];
       d.faq = [['케이크 예약은 언제까지요?', '받으시기 3일 전까지 해 주세요.'], ['빵은 몇 시에 나와요?', '위 [오늘 나오는 빵] 시간표를 봐 주세요.']];
       d.askSub = '케이크 예약·단체 주문을 남겨 주시면 연락드려요.'; d.photos = none;
+    } else if (skin === 'fe') {
+      d.vt = '順天灣'; d.en = 'NAMDO TABLE · SINSA'; d.kick = ''; d.title = '남도 한 상,\n정성껏 차립니다';
+      d.sub = '순천만 갯벌에서 나는 것들로\n남도의 한 상을 차립니다.\n짱뚱어탕과 홍어삼합, 생선찜까지\n— 고향의 손맛을 압구정에서';
+      d.sigTitle = '남도 한 상'; d.sigSub = '순천만의 계절이 그릇마다 담깁니다.\n점심과 저녁, 차림이 조금씩 달라요.';
+      d.sig = [['짱뚱어탕', '점심 · 순천만 짱뚱어 보양탕', '15,000원'], ['굴국밥', '점심 · 생굴을 듬뿍', '12,000원'], ['생선구이', '점심 · 고등어 · 갈치', '13,000원'], ['홍어삼합', '저녁 · 술상', '시가']];
+      d.mt = 'photo';
+      d.photos = [{ u: '/img/ex/suncheon-sunset.jpg', c: '순천만' }, { u: '/img/ex/suncheon-tang.jpg', c: '짱뚱어탕' }, { u: '/img/ex/suncheon-gul.jpg', c: '굴국밥' },
+        { u: '/img/ex/suncheon-gui.jpg', c: '생선구이' }, { u: '/img/ex/suncheon-banchan.jpg', c: '남도 반찬' }, { u: '/img/ex/suncheon-sign2.jpg', c: '압구정 순천만 간판' }];
     } else if (skin === 'fd') {
       d.kick = 'NAMDO TABLE · SINCE SINSA'; d.title = '남도 한 상,\n정성껏 차립니다'; d.sub = '짱뚱어탕 · 홍어삼합 · 생선찜';
       d.photos[0] = { u: '/img/ex/suncheon-banchan.jpg', c: '대표 사진' }; d.photos[4] = { u: '/img/ex/suncheon-jorim.jpg', c: '생선조림' };
@@ -99,6 +109,7 @@
   }
   function allExF(d) {
     var ex = ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'sigTitle', 'galTitle', 'askSub', 'sig', 'menu', 'times', 'faq'];
+    ['vt', 'sigSub'].forEach(function (k) { if (d[k]) ex.push(k); });
     for (var i = 0; i < 6; i++) if (d.photos[i] && d.photos[i].u) ex.push('p' + i);
     return ex;
   }
@@ -119,7 +130,7 @@
   };
   var LABEL_F = {
     name: '가게 이름', en: '영어 이름(디자인 장식용)', phone: '전화번호', addr: '주소', addr2: '건물·층', way: '찾아오는 길', hours: '영업시간', off: '쉬는 날',
-    ann: '맨 위 알림 띠', kick: '작은 머리말', title: '큰 제목', sub: '소개 한두 줄', sigTitle: '대표 메뉴 칸 제목', menuTitle: '메뉴판 제목',
+    ann: '맨 위 알림 띠', kick: '작은 머리말', title: '큰 제목', sub: '소개 한두 줄', sigTitle: '대표 메뉴 칸 제목', menuTitle: '메뉴판 제목', vt: '세로 이름 (사진 위에 한 글자씩 세로로)', sigSub: '대표 메뉴 칸 설명',
     galTitle: '사진 칸 제목', galSub: '사진 칸 설명', askSub: '예약·문의 설명'
   };
   var LABELS = { academy: LABEL, food: LABEL_F };
@@ -170,6 +181,7 @@
   var HEAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a8 8 0 0 0-8 8v6a3 3 0 0 0 3 3h1a1 1 0 0 0 1-1v-5a1 1 0 0 0-1-1H6v-2a6 6 0 0 1 12 0v2h-2a1 1 0 0 0-1 1v5a1 1 0 0 0 1 1h2v.5a1.5 1.5 0 0 1-1.5 1.5H13a1 1 0 0 0 0 2h3.5a3.5 3.5 0 0 0 3.5-3.5V11a8 8 0 0 0-8-8z"/></svg>';
   function topBar() {
     var logo = F('name', 'b', 'logo');
+    if (D.skin === 'fe') logo = '<div class="logo elg"><span class="mk">' + esc((D.vt || D.name || '').trim().charAt(0)) + '</span><span>' + F('name', 'b', '') + F('en', 'small', '') + '</span></div>';
     return '<header class="top hx"><div class="wrap"><button class="mn" data-hpx-menu aria-label="메뉴"><i></i><i></i><i></i></button>' + logo +
       '<a class="hs" href="#ask" aria-label="상담 예약">' + HEAD + '</a></div></header>';
   }
@@ -188,12 +200,14 @@
       '</div><div class="dots" id="hp-dots"><span class="on"></span><span></span><span></span></div></div>';
     return h;
   }
+  // 12-14 대표님 ㅇㅋ: B 아이비를 E처럼 '덜어 내는 고급'으로 — 사진 가득 + 명조 제목, 남색 띠에 채운/테두리 단추, 작은 사진 + 긴 글 + 밑줄 링크
   function heroB() {
-    var first = (D.en || D.name || 'S').trim().charAt(0);
-    return '<div data-pg="home"><section class="hero"><div class="crest">' + esc(first) + '</div>' + F('en', 'small', 'spaced') + F('title', 'h1', 'serif') +
-      '<div class="line"></div>' + F('sub', 'p', '') +
-      '<div class="cta2w"><a class="cta" href="#hp-apply">상담 예약</a><a class="cta2" href="#hp-subj">과정 보기</a></div></section>' +
-      '<div class="win">' + '<small>PROGRAM</small>' + F('kick', 'h3', 'serif') + F('tileSmall', 'p', '') + '</div></div>';
+    var u = photo(0);
+    return '<div data-pg="home"><section class="hero"><div class="bph' + PX(0) + '"' + PA(0) + (u ? ' style="background-image:url(' + esc(u) + ')"' : '') + '>' +
+      (u ? '' : (ED ? '<span class="ps">📷 사진 넣기</span>' : '')) + '<div class="in">' + F('en', 'small', 'spaced') + F('title', 'h1', 'serif') + '</div></div></section>' +
+      '<div class="bband"><a class="f" href="#hp-apply">상담 예약</a><a class="o" href="#hp-subj">과정 보기</a></div>' +
+      '<div class="bintro">' + (photo(2) || ED ? '<i class="' + PX(2) + '"' + PA(2) + (photo(2) ? ' style="background-image:url(' + esc(photo(2)) + ')"' : '') + '></i>' : '') +
+      '<div>' + F('sub', 'p', '') + '<a class="more" href="#hp-boss">원장 소개 더 알아보기 →</a></div></div></div>';
   }
   function heroC() {
     return '<section class="hero" data-pg="home"><div class="card">' + F('kick', 'span', 'badge') + F('title', 'h1', '') + F('sub', 'p', '') +
@@ -335,7 +349,7 @@
 
 
   // ===== ☕ 먹는 곳 그리기 (fa 크림 미니멀 · fb 버터 옐로 · fc 먹빛 금테 · fd 딥 그린 아치) =====
-  var FEMO = { fa: '☕', fb: '🥐', fc: '🍲', fd: '🍽️' };
+  var FEMO = { fa: '☕', fb: '🥐', fc: '🍲', fd: '🍽️', fe: '🍲' };
   function fpic(i, cls, emo) { // 사진 칸 — 없으면 색 바탕 + 그림 (고치기에선 눌러 넣기)
     var u = photo(i);
     return '<div class="fp ' + (cls || '') + PX(i) + (u ? '' : ' none') + '"' + PA(i) + (u ? ' style="background-image:url(' + esc(u) + ')"' : '') + '>' +
@@ -359,6 +373,15 @@
     var s = list('sig'), sk = D.skin;
     if (!s.length && !ED) return '';
     var t = F('sigTitle', 'span', '') || '대표 메뉴', body;
+    if (sk === 'fe') {
+      var gs = []; list('menu').forEach(function (r) { var g = r[0]; if (g && gs.indexOf(g) < 0 && s.some(function (x) { return (x[1] || '').indexOf(g) > -1; })) gs.push(g); });
+      body = (gs.length ? '<div class="etabs"><button class="on" data-eg="">전체</button>' + gs.map(function (g) { return '<button data-eg="' + esc(g) + '">' + esc(g) + '</button>'; }).join('') + '</div>' : '') +
+        '<div class="ecards' + LX('sig') + '"' + LA('sig') + '>' + s.map(function (r, i) {
+          return '<div data-eg="' + esc(r[1] || '') + '">' + (i < 3 ? fpic(i + 1, 'c') : '<div class="fp c none"><em>🍽️</em></div>') + '<b>' + esc(r[0]) + '</b>' + (r[1] ? '<small>' + esc(r[1]) + '</small>' : '') + '<span>' + price(r[2]) + '</span></div>';
+        }).join('') + '</div>';
+      if (ED && !s.length) body = '<div class="empty"' + LA('sig') + '>➕ 대표 메뉴 넣기</div>';
+      return '<section class="sec fsig" id="hp-sig" data-pg="home menu"><div class="wrap"><h2 class="t">' + t + '</h2>' + F('sigSub', 'p', 'd') + body + '</div></section>';
+    }
     if (sk === 'fa') body = '<div class="fcards' + LX('sig') + '"' + LA('sig') + '>' + s.slice(0, 3).map(function (r, i) { return '<div>' + fpic(i + 1, 'r', '☕') + '<b>' + esc(r[0]) + '</b><span>' + price(r[2]) + '</span></div>'; }).join('') + '</div>';
     else if (sk === 'fb') body = '<div class="fgoods' + LX('sig') + '"' + LA('sig') + '>' + s.map(function (r, i) {
       var so = /품절/.test(r[1] || ''), tag = r[1] && !so ? '<small class="t">' + esc(r[1]) + '</small>' : so ? '<small class="so">품절</small>' : '';
@@ -370,15 +393,49 @@
     if (ED && !s.length) body = '<div class="empty"' + LA('sig') + '>➕ 대표 메뉴 넣기</div>';
     return '<section class="sec fsig" id="hp-sig" data-pg="home menu"><div class="wrap"><h2 class="t"><small class="s">SIGNATURE</small>' + t + '</h2>' + body + '</div></section>';
   }
+  // 12-14 대표님 ㅇㅋ: 메뉴판 템플릿 5가지 (캔바 메뉴판 벤치마킹 docs/designs/menu-tpl/) — d.mt 로 고름, '' = 예전 점선 목록
+  var MT = [['', '📄 기본 점선'], ['photo', '📷 사진 메뉴판'], ['classic', '☕ 명조 클래식'], ['bakery', '🥐 그림 카드'], ['salon', '✂️ 흑백 가격표'], ['member', '💎 회원권 안내']];
+  function won(p) { p = String(p || ''); return /^[\d,]+원?$/.test(p) ? '₩' + p.replace(/원$/, '') : p; }
+  function memo(n) { var E = [[/크루아상|크로와상/, '🥐'], [/식빵|빵/, '🍞'], [/바게트/, '🥖'], [/케이크|케익/, '🍰'], [/쿠키/, '🍪'], [/스콘|휘낭시에|마들렌/, '🧁'], [/라떼|커피|아메리카노|드립/, '☕'], [/티|차/, '🍵'], [/에이드|주스/, '🥤']]; for (var i = 0; i < E.length; i++) if (E[i][0].test(n)) return E[i][1]; return '🍽️'; }
+  function mtBody(k, groups, by) {
+    var nm = esc(D.name || '');
+    function rows(g) { return by[g].map(function (r) { return '<p><span class="n">' + esc(r[1]) + '</span><span class="v">' + price(r[2]) + '</span></p>'; }).join(''); }
+    if (k === 'photo') {
+      var g0 = groups[0], first = by[g0].slice(0, 6), rest = by[g0].slice(6);
+      return '<div class="mt mt-photo"><small>' + esc(D.kick || D.en || '') + '</small><h3>' + nm + '</h3>' +
+        (g0 ? '<div class="ct">' + esc(g0) + '</div>' : '') + '<div class="pg">' + first.map(function (r, i) { return '<div>' + (i < 5 ? fpic(i + 1, 'r') : '<div class="fp r none"><em>' + memo(r[1]) + '</em></div>') + '<b>' + esc(r[1]) + '</b><span>' + won(r[2]) + '</span></div>'; }).join('') + '</div>' +
+        '<div class="tl">' + (rest.length ? '<div><div class="ct">' + esc(g0) + '</div>' + rest.map(function (r) { return '<p><span class="n">' + esc(r[1]) + '</span><span class="v">' + price(r[2]) + '</span></p>'; }).join('') + '</div>' : '') +
+        groups.slice(1).map(function (g) { return '<div>' + (g ? '<div class="ct">' + esc(g) + '</div>' : '') + rows(g) + '</div>'; }).join('') + '</div></div>';
+    }
+    if (k === 'classic' || k === 'salon') return '<div class="mt mt-' + k + '">' + (k === 'classic' ? '<small>' + nm + '</small><h3>MENU</h3>' : '<h3>SERVICES</h3>') +
+      groups.map(function (g) { return '<div class="gr"><div class="mgl">' + esc(g) + '</div><div class="gi">' + rows(g) + '</div></div>'; }).join('') +
+      '<div class="ft">' + (k === 'classic' ? esc(D.en || D.name || '') : '<b>' + nm + '</b><span>' + esc(D.hours || '') + '</span>') + '</div></div>';
+    if (k === 'bakery') {
+      var all = []; groups.forEach(function (g) { all = all.concat(by[g]); });
+      return '<div class="mt mt-bakery"><small>' + esc(D.kick || nm) + '</small><h3>menu</h3><div class="bs">' + nm + '</div><div class="bg">' + all.map(function (r) {
+        return '<div><i>' + memo(r[1]) + '</i><b>' + esc(r[1]) + '</b><span>' + won(r[2]) + '</span>' + (r[0] ? '<small>' + esc(r[0]) + '</small>' : '') + '</div>';
+      }).join('') + '</div></div>';
+    }
+    if (k === 'member') {
+      var al = []; groups.forEach(function (g) { al = al.concat(by[g]); });
+      return '<div class="mt mt-member"><small>' + esc(D.en || 'Membership') + '</small><h3>회원권 안내</h3><div class="mc">' + al.map(function (r) {
+        return '<div>' + (r[0] ? '<em>' + esc(r[0]) + '</em>' : '') + '<b>' + esc(r[1]) + '</b><span>' + won(r[2]) + '</span></div>';
+      }).join('') + '</div><div class="ft">' + nm + (D.phone ? ' · 예약 ' + esc(D.phone) : '') + '</div></div>';
+    }
+    return '';
+  }
   function fMenu() {
     var m = list('menu');
     if (!m.length && !ED) return '';
-    var groups = [], by = {};
+    var groups = [], by = {}, k = D.mt || '';
     m.forEach(function (r) { var g = r[0] || ''; if (!by[g]) { by[g] = []; groups.push(g); } by[g].push(r); });
-    var body = '<div class="fmenu' + LX('menu') + '"' + LA('menu') + '>' + (m.length ? groups.map(function (g) {
-      return (g ? '<div class="ct">' + esc(g) + '</div>' : '') + by[g].map(function (r) { return '<p><span class="n">' + esc(r[1]) + '</span><i></i><span class="v">' + price(r[2]) + '</span></p>'; }).join('');
-    }).join('') : '<div class="empty">➕ 메뉴판 넣기</div>') + '</div>';
-    return '<section class="sec g fmsec" id="hp-menu" data-pg="menu"><div class="wrap"><h2 class="t"><small class="s">MENU</small>메뉴</h2>' + body + '</div></section>';
+    var body = k && m.length ? '<div class="' + LX('menu').trim() + '"' + LA('menu') + '>' + mtBody(k, groups, by) + '</div>' :
+      '<div class="fmenu' + LX('menu') + '"' + LA('menu') + '>' + (m.length ? groups.map(function (g) {
+        return (g ? '<div class="ct">' + esc(g) + '</div>' : '') + by[g].map(function (r) { return '<p><span class="n">' + esc(r[1]) + '</span><i></i><span class="v">' + price(r[2]) + '</span></p>'; }).join('');
+      }).join('') : '<div class="empty">➕ 메뉴판 넣기</div>') + '</div>';
+    var pick = ED ? '<div class="mtpick"><b>📋 메뉴판 모양 고르기</b><div>' + MT.map(function (x) { return '<button data-mt="' + x[0] + '" class="' + (x[0] === k ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>' : '';
+    var pr = !ED && m.length ? '<button class="mprint" data-hp-print>🖨️ 메뉴판 인쇄하기</button>' : '';
+    return '<section class="sec g fmsec' + (k ? ' has-mt' : '') + '" id="hp-menu" data-pg="menu"><div class="wrap"><h2 class="t"><small class="s">MENU</small>메뉴</h2>' + pick + body + pr + '</div></section>';
   }
   function fTimes() {
     var t = list('times');
@@ -388,6 +445,10 @@
   }
   function fHero() {
     var sk = D.skin;
+    if (sk === 'fe') return '<div data-pg="home"><section class="hero">' + fpic(0, 'big') + F('vt', 'b', 'vt') + '</section>' +
+      '<div class="eband"><a class="f" href="#hp-apply">예약하기</a><a class="o" href="#hp-menu">메뉴 보기</a></div>' +
+      '<div class="eintro">' + fpic(5, 's') + '<div>' + F('sub', 'p', '') + '<a class="more" href="#hp-gal">가게 더 알아보기 →</a></div></div>' +
+      fOpen() + (photo(4) || ED ? fpic(4, 'wide') : '') + '</div>';
     if (sk === 'fa') return '<div data-pg="home"><section class="hero">' + fpic(0, 'big') + '<div class="hh">' + F('kick', 'small', '') + F('title', 'h1', 'serif') + F('sub', 'p', '') + '</div>' + fOpen() + '</section></div>';
     if (sk === 'fb') return '<div data-pg="home"><section class="hero"><div class="bk">' + F('kick', 'small', '') + F('title', 'h1', '') + F('sub', 'p', '') + fpic(0, 'arch') + '</div>' + fOpen() + '</section></div>';
     if (sk === 'fc') return '<div data-pg="home"><section class="hero">' + fpic(0, 'big') + '<div class="in">' + F('en', 'small', '') + F('title', 'h1', 'serif') + F('sub', 'p', '') + '</div></section>' +
@@ -452,6 +513,9 @@
     el.addEventListener('click', function (e) {
       var g = e.target.closest('.goal');
       if (g && !el.classList.contains('edit')) { el.querySelectorAll('.goal').forEach(function (x) { x.classList.toggle('on', x === g); }); show(+g.dataset.i); return; }
+      var eg = e.target.closest('.etabs [data-eg]');
+      if (eg && !el.classList.contains('edit')) { var gv = eg.dataset.eg; el.querySelectorAll('.etabs button').forEach(function (x) { x.classList.toggle('on', x === eg); }); el.querySelectorAll('.ecards>div').forEach(function (x) { x.hidden = !!gv && (x.dataset.eg || '').indexOf(gv) < 0; }); return; }
+      if (e.target.closest('[data-hp-print]')) { document.body.classList.add('hp-print-menu'); setTimeout(function () { window.print(); setTimeout(function () { document.body.classList.remove('hp-print-menu'); }, 500); }, 50); return; }
       var c = e.target.closest('[data-copy]');
       if (c && !el.classList.contains('edit')) { copy(c.dataset.copy, c.textContent.indexOf('계좌') > -1 ? '계좌번호를 복사했어요' : '주소를 복사했어요'); return; }
     });
@@ -483,5 +547,5 @@
     });
   }
 
-  window.SavaHP = { SKINS: SKINS, SKINS_F: SKINS_F, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+  window.SavaHP = { MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
 })();

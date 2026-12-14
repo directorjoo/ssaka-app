@@ -1,0 +1,206 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>싸바 홈페이지 ☕ 먹는 곳 — 벤치마킹 표 (12-14)</title>
+<style>
+/* 싸바 홈페이지 2단계 ☕ 먹는 곳(카페·베이커리·식당) 디자인 4가지 — 벤치마킹 표: 원본 → 따온 점 → 시안 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECE7DF;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR",sans-serif;color:#1E1A17;word-break:keep-all;padding:30px}
+.sf{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif}
+h1.pg{font-size:30px;font-weight:900;letter-spacing:-.6px}
+p.pg{font-size:17px;color:#5C5049;font-weight:600;margin:6px 0 22px}
+.row{display:flex;gap:26px;align-items:flex-start}
+.col{width:390px;flex:none}
+.bm{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(60,30,10,.08);min-height:318px}
+.bm h2{font-size:22px;font-weight:900;letter-spacing:-.4px}
+.bm h2 small{display:block;font-size:14px;font-weight:800;color:#B3132B;margin-bottom:2px}
+.bm .k{display:inline-block;font-size:12.5px;font-weight:900;padding:3px 9px;border-radius:99px;background:#1E1A17;color:#fff;margin:12px 0 6px}
+.bm .src{font-size:14.5px;font-weight:700;line-height:1.5}
+.bm .src span{display:block;font-size:12.5px;color:#8A7C70;font-weight:600}
+.bm ul{list-style:none;display:grid;gap:5px}
+.bm li{font-size:14.5px;line-height:1.45;font-weight:600;padding-left:16px;position:relative}
+.bm li::before{content:"→";position:absolute;left:0;color:#B3132B;font-weight:900}
+.sw{display:flex;gap:5px;margin-top:10px}.sw i{width:30px;height:30px;border-radius:8px;border:1px solid rgba(0,0,0,.08)}
+.ph{width:390px;height:1180px;border-radius:44px;overflow:hidden;position:relative;border:10px solid #1D1B1A;box-shadow:0 20px 50px rgba(60,30,10,.25)}
+.pic{position:relative;background-size:cover;background-position:center;display:grid;place-items:center}
+.pic .ps{position:absolute;right:10px;bottom:10px;font-size:11.5px;font-weight:800;background:rgba(0,0,0,.45);color:#fff;padding:4px 9px;border-radius:99px}
+.fix{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;gap:8px;padding:10px 14px 18px}
+.fix a{display:block;text-align:center;font-weight:900;font-size:16px;padding:14px 0;border-radius:14px}
+.top{display:flex;align-items:center;justify-content:space-between;height:56px;padding:0 16px}
+.mn{width:22px;display:grid;gap:4px}.mn i{display:block;height:2px;border-radius:2px;background:currentColor}
+
+/* A 크림 미니멀 카페 */
+.a{background:#F4EFE6;color:#2B211B}
+.a .top{color:#2B211B}.a .top b{font-size:15px;letter-spacing:5px;font-weight:700}
+.a .hero{height:420px;margin:0 14px;border-radius:4px;background:linear-gradient(160deg,#B79A7E 0%,#7B5B43 55%,#3E2B1F 100%)}
+.a .hero em{font-style:normal;font-size:84px;opacity:.85}
+.a .hh{padding:26px 22px 0}
+.a .hh small{font-size:11px;letter-spacing:4px;font-weight:700;color:#7C8B6F}
+.a .hh h3{font-size:30px;line-height:1.32;font-weight:600;margin:8px 0 10px;letter-spacing:-.5px}
+.a .hh p{font-size:14.5px;color:#6E5E51;line-height:1.6}
+.a .open{display:flex;align-items:center;gap:8px;margin:18px 22px 0;padding:12px 0;border-top:1px solid #E2D8CA;border-bottom:1px solid #E2D8CA;font-size:14.5px;font-weight:700}
+.a .open i{width:8px;height:8px;border-radius:50%;background:#5E9B5A}
+.a .open span{margin-left:auto;color:#8A7A6C;font-weight:600;font-size:13.5px}
+.a .sig{padding:26px 22px 0}
+.a .sig h4{font-size:11px;letter-spacing:4px;color:#7C8B6F;font-weight:800;margin-bottom:12px}
+.a .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.a .cards div .pic{aspect-ratio:3/4;border-radius:2px}
+.a .cards b{display:block;font-size:13.5px;margin-top:7px}.a .cards span{font-size:12.5px;color:#8A7A6C}
+.a .menu{padding:22px 22px 0}
+.a .menu p{display:flex;font-size:14.5px;padding:7px 0}
+.a .menu p::after{content:"";order:2;flex:1;border-bottom:1px dotted #BFB2A3;margin:0 8px 5px}
+.a .menu p span{order:3;font-weight:700}
+.a .fix{background:linear-gradient(transparent,#F4EFE6 30%)}
+.a .fix a{background:#fff;border:1px solid #D8CCBC}.a .fix a+a{background:#2B211B;color:#F4EFE6;border-color:#2B211B}
+
+/* B 버터 옐로 베이커리 */
+.b{background:#FFF9EC;color:#4A2E1C}
+.b .top b{font-size:19px;font-weight:900}
+.b .ann{background:#6B4226;color:#FCE7A8;text-align:center;font-size:13.5px;font-weight:800;padding:9px}
+.b .hero{margin:4px 14px 0;border-radius:30px;background:#F6E2A6;padding:24px 22px 0;overflow:hidden}
+.b .hero small{font-size:13px;font-weight:900;color:#B5651D}
+.b .hero h3{font-size:31px;line-height:1.25;font-weight:900;letter-spacing:-.8px;margin:6px 0 8px}
+.b .hero p{font-size:14.5px;font-weight:600;color:#7A5A3E}
+.b .hero .pic{height:210px;margin:18px -22px 0;border-radius:120px 120px 0 0;background:radial-gradient(circle at 50% 70%,#E9B872,#C98B47 60%,#9A6232)}
+.b .hero .pic em{font-style:normal;font-size:96px}
+.b .time{margin:18px 14px 0;background:#fff;border-radius:22px;padding:16px 18px;box-shadow:0 6px 16px rgba(107,66,38,.08)}
+.b .time h4{font-size:17px;font-weight:900;margin-bottom:8px}
+.b .time p{display:flex;justify-content:space-between;font-size:14.5px;font-weight:700;padding:6px 0;border-top:1px dashed #F0DDB4}
+.b .time p b{color:#B5651D}
+.b .goods{padding:22px 14px 0}
+.b .goods h4{font-size:20px;font-weight:900;margin:0 4px 12px}
+.b .g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.b .g div{background:#fff;border-radius:20px;padding:10px;box-shadow:0 4px 12px rgba(107,66,38,.06)}
+.b .g .pic{aspect-ratio:1;border-radius:14px;background:#F6E2A6}.b .g .pic em{font-style:normal;font-size:44px}
+.b .g b{display:block;font-size:14.5px;margin-top:8px}.b .g span{font-size:14px;font-weight:900;color:#B5651D}
+.b .g small{float:right;font-size:11px;font-weight:900;background:#FFE3E3;color:#D0102B;padding:2px 7px;border-radius:99px;margin-top:2px}
+.b .fix{background:linear-gradient(transparent,#FFF9EC 30%)}
+.b .fix a{background:#fff;border:2px solid #F0DDB4}.b .fix a+a{background:#B5651D;color:#fff;border-color:#B5651D}
+
+/* C 먹빛 금테 한식당 */
+.c{background:#171513;color:#EFE6D6}
+.c .top b{font-size:17px;letter-spacing:3px;font-weight:700;color:#D9B77A}
+.c .hero{height:470px;background-image:linear-gradient(180deg,rgba(23,21,19,.1),rgba(23,21,19,.2) 50%,#171513),url(../../../img/ex/suncheon-jorim.jpg);display:block;padding:0 24px}
+.c .hero .in{position:absolute;left:24px;right:24px;bottom:22px}
+.c .hero small{font-size:11px;letter-spacing:5px;color:#D9B77A;font-weight:700}
+.c .hero h3{font-size:34px;line-height:1.3;font-weight:700;margin:8px 0 10px}
+.c .hero p{font-size:14.5px;color:#C9BDA8;line-height:1.6}
+.c .gl{height:1px;background:linear-gradient(90deg,transparent,#B8935A,transparent);margin:20px 24px}
+.c .info{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;padding:0 24px;font-size:14px}
+.c .info b{color:#D9B77A;font-weight:700;letter-spacing:1px}
+.c .sig{padding:6px 24px 0}
+.c .sig h4{text-align:center;font-size:21px;font-weight:700;margin-bottom:4px}
+.c .sig small{display:block;text-align:center;font-size:11px;letter-spacing:4px;color:#B8935A;margin-bottom:14px}
+.c .dish{display:flex;gap:14px;align-items:center;border-top:1px solid #3A332B;padding:12px 0}
+.c .dish .pic{width:86px;height:86px;flex:none;border:1px solid #B8935A}
+.c .dish b{display:block;font-size:16px}.c .dish p{font-size:13px;color:#A89C88;margin:3px 0}.c .dish span{font-size:14px;color:#D9B77A;font-weight:700}
+.c .fix{background:linear-gradient(transparent,#171513 30%)}
+.c .fix a{border:1px solid #B8935A;color:#E9D7A5}.c .fix a+a{background:#B8935A;color:#171513}
+
+/* D 딥 그린 브라스리 */
+.d{background:#F3EFE4;color:#1F3B2D}
+.d .top{background:#1F3B2D;color:#F3EFE4}.d .top b{font-size:16px;letter-spacing:2px;font-weight:700}
+.d .hero{background:#1F3B2D;color:#F3EFE4;padding:8px 18px 22px;text-align:center}
+.d .hero .pic{height:270px;border-radius:200px 200px 6px 6px;border:1.5px solid #C9A961;background-image:url(../../../img/ex/suncheon-banchan.jpg)}
+.d .hero small{display:block;font-size:11px;letter-spacing:4px;color:#C9A961;margin:18px 0 6px;font-weight:700}
+.d .hero h3{font-size:30px;line-height:1.3;font-weight:700}
+.d .hero p{font-size:14px;opacity:.8;margin-top:8px}
+.d .book{margin:-1px 0 0;background:#2C5240;color:#F3EFE4;display:flex;justify-content:space-around;padding:12px 6px;font-size:13.5px;font-weight:800}
+.d .menu{margin:22px 16px 0;border:1.5px solid #C9A961;padding:18px 16px;background:#FBF8F0}
+.d .menu h4{text-align:center;font-size:20px;font-weight:700;margin-bottom:2px}
+.d .menu small{display:block;text-align:center;font-size:11px;letter-spacing:4px;color:#9A7B34;margin-bottom:10px}
+.d .menu .ct{font-size:12px;font-weight:900;color:#9A7B34;letter-spacing:2px;margin:12px 0 2px}
+.d .menu p{display:flex;font-size:14.5px;padding:5px 0}
+.d .menu p::after{content:"";order:2;flex:1;border-bottom:1px dotted #B9AE8E;margin:0 8px 5px}
+.d .menu p span{order:3;font-weight:700}
+.d .fix{background:linear-gradient(transparent,#F3EFE4 30%)}
+.d .fix a{background:#fff;border:1.5px solid #1F3B2D}.d .fix a+a{background:#1F3B2D;color:#F3EFE4}
+.note{margin-top:22px;background:#FFF6D9;border:2px solid #EDC75E;border-radius:18px;padding:14px 18px;font-size:15.5px;font-weight:700;line-height:1.6;max-width:1640px}
+</style></head><body>
+<h1 class="pg">🏠 싸바 홈페이지 2단계 — ☕ 먹는 곳 디자인 4가지 (벤치마킹 표)</h1>
+<p class="pg">원본 → 따온 점 → 시안 · 내용은 하나, 디자인만 4가지(학원과 같은 방식) · 원본 그림은 쓰지 않고 배치·색·글씨 비율만 따옴</p>
+<div class="row">
+
+<!-- A -->
+<div class="col">
+<div class="bm"><h2><small>A · 카페</small>크림 미니멀</h2>
+<span class="k">원본</span>
+<div class="src">캔바 'Cafe Website in Grey White Bare Minimal Style'<span>canva.com/templates/s/restaurant · + 윅스 'Cafe (Earthy)'</span></div>
+<span class="k">따온 점</span>
+<ul><li>사진 한 장을 화면 반 넘게 크게, 글은 아래로</li><li>영어 작은 머리글(자간 넓게) + 명조 큰 제목</li><li>메뉴는 점선으로 이어진 가격표</li><li>오늘 영업 중 한 줄(초록 점)</li></ul>
+<div class="sw"><i style="background:#F4EFE6"></i><i style="background:#2B211B"></i><i style="background:#7C8B6F"></i><i style="background:#B79A7E"></i></div></div>
+<div class="ph a">
+<div class="top"><span class="mn"><i></i><i></i><i></i></span><b class="sf">CAFE SAVA</b><span>📞</span></div>
+<div class="pic hero"><em>☕</em><span class="ps">📷 대표 사진 자리</span></div>
+<div class="hh"><small>SINCE 2026 · SEONGSU</small><h3 class="sf">천천히 내린 한 잔,<br>오래 머무는 자리</h3><p>매일 아침 볶은 원두로 내립니다.<br>창가 자리는 노트북 환영이에요.</p></div>
+<div class="open"><i></i>지금 영업 중<span>오늘 08:00 – 21:00</span></div>
+<div class="sig"><h4>SIGNATURE</h4><div class="cards">
+<div><div class="pic" style="background:linear-gradient(#D9C3A5,#A47E58)"></div><b>크림 라떼</b><span>6,000원</span></div>
+<div><div class="pic" style="background:linear-gradient(#E8D9C2,#C2A27A)"></div><b>바닐라 빈</b><span>5,500원</span></div>
+<div><div class="pic" style="background:linear-gradient(#C9B49A,#7B5B43)"></div><b>핸드드립</b><span>7,000원</span></div></div></div>
+<div class="menu"><p>아메리카노<span>4,500</span></p><p>카페 라떼<span>5,000</span></p><p>밀크티<span>5,500</span></p><p>바스크 치즈케이크<span>6,500</span></p></div>
+<div class="fix"><a>📞 전화</a><a>🗺️ 네이버 길찾기</a></div>
+</div></div>
+
+<!-- B -->
+<div class="col">
+<div class="bm"><h2><small>B · 베이커리</small>버터 옐로</h2>
+<span class="k">원본</span>
+<div class="src">캔바 'Bakery Website in Pastel Yellow Brown Warm &amp; Elegant Style'<span>canva.com/templates/s/restaurant · + 윅스 'Bakery (Warm)'</span></div>
+<span class="k">따온 점</span>
+<ul><li>버터색 큰 판 + 둥근 아치 사진</li><li>'오늘 나오는 빵' 시간표 — 빵집만의 칸</li><li>상품 카드 2줄 · 가격 굵게 · 품절 빨간 딱지</li><li>맨 위 갈색 띠 공지(예약 마감 등)</li></ul>
+<div class="sw"><i style="background:#FFF9EC"></i><i style="background:#F6E2A6"></i><i style="background:#B5651D"></i><i style="background:#6B4226"></i></div></div>
+<div class="ph b">
+<div class="ann">🎄 크리스마스 케이크 예약 12/20까지</div>
+<div class="top"><span class="mn"><i></i><i></i><i></i></span><b>싸바 베이커리</b><span>📞</span></div>
+<div class="hero"><small>매일 새벽 4시에 굽는</small><h3>버터 향 가득한<br>우리 동네 빵집</h3><p>천연 발효종 · 프랑스산 버터</p>
+<div class="pic"><em>🥐</em><span class="ps">📷 대표 사진 자리</span></div></div>
+<div class="time"><h4>🕐 오늘 나오는 빵</h4><p>오전 8시<b>크루아상 · 소금빵</b></p><p>오전 11시<b>식빵 · 바게트</b></p><p>오후 3시<b>스콘 · 휘낭시에</b></p></div>
+<div class="goods"><h4>인기 빵</h4><div class="g">
+<div><div class="pic"><em>🥐</em></div><b>버터 크루아상</b><span>4,200원</span></div>
+<div><div class="pic"><em>🍞</em></div><b>우유 식빵<small>품절</small></b><span>5,800원</span></div>
+<div><div class="pic"><em>🥖</em></div><b>소금빵</b><span>3,000원</span></div>
+<div><div class="pic"><em>🎂</em></div><b>딸기 케이크</b><span>38,000원</span></div></div></div>
+<div class="fix"><a>📞 전화</a><a>🎂 케이크 예약</a></div>
+</div></div>
+
+<!-- C -->
+<div class="col">
+<div class="bm"><h2><small>C · 식당(한식·고급)</small>먹빛 금테</h2>
+<span class="k">원본</span>
+<div class="src">윅스 '일식 레스토랑 (미니멀)'<span>wix.com 레스토랑 템플릿 · + 캔바 'Black Gold Brown Luxury Vintage Decorative Cafe and Restaurant' 색</span></div>
+<span class="k">따온 점</span>
+<ul><li>어두운 바탕 위 음식 사진을 화면 가득</li><li>금빛 가는 선으로 칸 나누기, 굵게는 제목만</li><li>대표 요리는 사진 + 한 줄 설명 + 가격</li><li>영업시간·쉬는 시간·휴무를 표 없이 두 칸</li></ul>
+<div class="sw"><i style="background:#171513"></i><i style="background:#B8935A"></i><i style="background:#EFE6D6"></i><i style="background:#3A332B"></i></div></div>
+<div class="ph c">
+<div class="top"><span class="mn"><i></i><i></i><i></i></span><b class="sf">압구정 순천만</b><span>📞</span></div>
+<div class="pic hero"><div class="in"><small>SUNCHEON · SINSA</small><h3 class="sf">순천만 갯벌의 맛을<br>압구정에서</h3><p>짱뚱어탕 · 홍어삼합 · 생선찜<br>남도 손맛 그대로 차립니다</p></div></div>
+<div class="gl"></div>
+<div class="info"><b>영업</b><span>11:30 – 22:00 (15–17시 쉬는 시간)</span><b>휴무</b><span>일요일 · 공휴일</span><b>주소</b><span>신사동 609-1 지하1층</span></div>
+<div class="gl"></div>
+<div class="sig"><h4 class="sf">대표 요리</h4><small>SIGNATURE</small>
+<div class="dish"><div class="pic" style="background-image:url(../../../img/ex/suncheon-tang.jpg)"></div><div><b>짱뚱어탕</b><p>순천만 짱뚱어로 끓인 보양탕</p><span>15,000원</span></div></div>
+<div class="dish"><div class="pic" style="background-image:url(../../../img/ex/suncheon-gul.jpg)"></div><div><b>굴국밥</b><p>통영 생굴을 듬뿍</p><span>12,000원</span></div></div>
+<div class="dish"><div class="pic" style="background-image:url(../../../img/ex/suncheon-gui.jpg)"></div><div><b>생선구이</b><p>고등어 · 갈치 (점심)</p><span>13,000원</span></div></div></div>
+<div class="fix"><a>📞 02-541-2125</a><a>🗓️ 예약하기</a></div>
+</div></div>
+
+<!-- D -->
+<div class="col">
+<div class="bm"><h2><small>D · 식당·와인·브런치</small>딥 그린 아치</h2>
+<span class="k">원본</span>
+<div class="src">윅스 'Brasserie (Cool)'<span>wix.com 레스토랑 템플릿 · + 캔바 'Hotel Website in Dark Green Mint Green Gold Style' 색</span></div>
+<span class="k">따온 점</span>
+<ul><li>짙은 초록 머리 + 금테 아치 사진</li><li>바로 아래 한 줄 띠: 예약 · 길찾기 · 메뉴</li><li>메뉴판을 종이 카드처럼 금테 상자 안에</li><li>점심 · 저녁 갈래 이름(작은 금빛 글씨)</li></ul>
+<div class="sw"><i style="background:#1F3B2D"></i><i style="background:#2C5240"></i><i style="background:#C9A961"></i><i style="background:#F3EFE4"></i></div></div>
+<div class="ph d">
+<div class="top"><span class="mn"><i></i><i></i><i></i></span><b class="sf">압구정 순천만</b><span>📞</span></div>
+<div class="hero"><div class="pic"></div><small>NAMDO TABLE · SINCE SINSA</small><h3 class="sf">남도 한 상,<br>정성껏 차립니다</h3><p>11:30 – 22:00 · 일 · 공휴일 휴무</p></div>
+<div class="book"><span>🗓️ 예약</span><span>🗺️ 네이버 길찾기</span><span>📖 메뉴</span></div>
+<div class="menu"><h4 class="sf">메뉴</h4><small>MENU</small>
+<div class="ct">점심</div><p>짱뚱어탕<span>15,000</span></p><p>굴국밥 · 매생이 굴떡국<span>12,000</span></p><p>생선구이 (고등어 · 갈치)<span>13,000</span></p>
+<div class="ct">저녁</div><p>홍어삼합<span>시가</span></p><p>생선찜<span>시가</span></p></div>
+<div class="fix"><a>📞 전화</a><a>🗓️ 예약하기</a></div>
+</div></div>
+
+</div>
+<div class="note">💡 네 디자인 모두 같은 칸을 씁니다 — ☰ 메뉴(처음 화면·가게 소개·메뉴·오시는 길·예약·자유게시판) · 대표 사진 · 영업시간 · 대표 메뉴 · 메뉴판 · 네이버 길찾기 · 아래 고정 [전화][예약/길찾기]. 학원 홈페이지에 넣은 상담 저장·자유게시판·사장님 관리는 그대로 같이 씁니다. 카페·베이커리 사진은 사장님 사진이 들어갈 자리예요.</div>
+</body></html>

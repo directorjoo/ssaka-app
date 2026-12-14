@@ -1049,7 +1049,7 @@
     hero.appendChild(el('h2', '', '무엇이든 1분이면 완성!'));
     // 12-14 대표님: 홈페이지 만들기까지 4개 나란히 (이름은 두 줄)
     var t3 = el('div', 'al-t3 n4');
-    [['card', '카드\n만들기', '💌', ''], ['blog', '블로그\n쓰기', '✍️', '../survey/'], ['reel', '숏츠\n만들기', '🎬', '../reel/'], ['hp', '홈페이지\n만들기', '🏠', '../hp/']].forEach(function (t) {
+    [['card', '카드\n만들기', '💌', ''], ['blog', '블로그\n쓰기', '✍️', '../survey/'], ['reel', '숏츠\n만들기', '🎬', '../reel/?pick=1'], ['hp', '홈페이지\n만들기', '🏠', '../hp/']].forEach(function (t) {
       var b = el(t[3] ? 'a' : 'button', 't-' + t[0]);
       if (t[3]) b.href = t[3]; else { b.type = 'button'; b.addEventListener('click', function () { if (alimTab !== 'card') { alimTab = 'card'; renderAlim(); return; } var w = v.querySelector('.al-what'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
       if (alimTab === t[0] || (!t[3] && alimTab === 'card')) b.setAttribute('aria-current', 'true');

@@ -1,0 +1,135 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+/* 싸바 만들기 화면 개편 시안 (12-14) — 캔바 아래 탭 '템플릿' · 미리캔버스 템플릿 고르기 · 토스 큰 글씨 안내 상자 참고 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#E9E4DC;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:#1E1A17;word-break:keep-all;padding:28px}
+.row{display:flex;gap:26px;align-items:flex-start}
+.cap{width:390px;text-align:center;font-weight:900;font-size:20px;margin-bottom:12px;color:#3A2A20}
+.cap small{display:block;font-size:14px;font-weight:600;color:#7A6A5E;margin-top:2px}
+.ph{width:390px;height:844px;background:#FAF7F2;border-radius:44px;overflow:hidden;position:relative;box-shadow:0 20px 50px rgba(60,30,10,.25);border:10px solid #1D1B1A}
+.top{display:flex;align-items:center;gap:8px;padding:18px 18px 8px;font-weight:900;font-size:20px}
+.top img{width:30px}
+.hero{margin:6px 14px 0;border-radius:26px;padding:20px 20px 18px;background:linear-gradient(135deg,#F3EDC8,#E4E9DD)}
+.hero em{font-style:normal;font-weight:800;color:#6B5A1C;font-size:15px}
+.hero h1{font-size:27px;line-height:1.28;margin-top:4px;letter-spacing:-.6px}
+/* ① 두 큰 탭 */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 14px 0}
+.tab{background:#fff;border:2px solid #E6DCCF;border-radius:20px;padding:13px 14px 12px;box-shadow:0 6px 16px rgba(80,40,10,.07);position:relative}
+.tab small{display:block;font-size:14px;font-weight:800;color:#B3132B}
+.tab b{display:block;font-size:19px;font-weight:900;margin-top:2px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tab i{position:absolute;right:12px;top:14px;font-style:normal;width:28px;height:28px;border-radius:50%;background:#B3132B;color:#fff;display:grid;place-items:center;font-size:14px}
+.tab.on{border-color:#B3132B;box-shadow:0 0 0 3px rgba(179,19,43,.12)}
+/* 안내 상자 */
+.guide{margin:14px 14px 0;background:#FFF6D9;border:2px solid #EDC75E;border-radius:20px;padding:14px 16px}
+.guide h4{font-size:18px;font-weight:900;margin-bottom:6px}
+.guide ol{list-style:none;display:grid;gap:5px}
+.guide li{display:flex;gap:9px;align-items:flex-start;font-size:16.5px;font-weight:700;line-height:1.45}
+.guide li .n{font-style:normal;flex:none;width:24px;height:24px;border-radius:50%;background:#1E1A17;color:#fff;font-size:14px;display:grid;place-items:center;margin-top:1px}
+.guide .red{color:#D0102B;font-weight:900}
+.card{margin:14px 14px 0;border-radius:24px;overflow:hidden;background:#F6E6DA;padding:16px}
+.card .in{background:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.card .t{font-size:13px;letter-spacing:4px;font-weight:900;color:#B3132B}
+.card h2{font-size:24px;margin:8px 0;outline:3px solid #D0102B;outline-offset:4px;border-radius:6px;display:inline-block;padding:0 4px}
+.card p{font-size:15px;color:#6B5A4E}
+.bar{position:absolute;left:10px;right:10px;bottom:14px;display:grid;grid-template-columns:1fr 1fr .6fr 1.3fr;gap:7px;background:#2A2523;border-radius:24px;padding:8px}
+.bar span{background:#fff;border-radius:18px;text-align:center;padding:13px 0;font-weight:900;font-size:16px}
+.bar span:last-child{background:#B3132B;color:#fff}
+/* 아래 창 */
+.dim{position:absolute;inset:0;background:rgba(20,14,10,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:12px 16px 26px;max-height:86%;overflow:hidden}
+.grab{width:44px;height:5px;border-radius:9px;background:#D9D2CA;margin:0 auto 12px}
+.sheet h3{font-size:23px;font-weight:900;letter-spacing:-.5px}
+.sheet .sub{font-size:16px;color:#5C5049;font-weight:600;margin:3px 0 12px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F3EEE8;border-radius:14px;padding:4px;margin-bottom:12px}
+.seg span{text-align:center;padding:11px 0;border-radius:11px;font-weight:900;font-size:16px;color:#7A6A5E}
+.seg .on{background:#fff;color:#1E1A17;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.uses{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.use{border:2px solid #EEE6DC;border-radius:18px;padding:14px 12px;display:flex;gap:10px;align-items:center}
+.use i{font-style:normal;font-size:28px}
+.use b{display:block;font-size:17px;font-weight:900;letter-spacing:-.3px}
+.use small{display:block;font-size:13.5px;color:#7A6A5E;font-weight:600;margin-top:1px}
+.use.on{border-color:#B3132B;background:#FFF5F6}
+.use.hp{grid-column:1/-1;background:linear-gradient(100deg,#F4EBDD,#EADBC6);border-color:#D8C3A3}
+.use.hp .go{margin-left:auto;background:#1E1A17;color:#fff;font-size:14px;font-weight:900;padding:8px 12px;border-radius:99px}
+.chips{display:flex;gap:7px;overflow:hidden;margin-bottom:12px}
+.chips span{flex:none;padding:9px 13px;border-radius:99px;background:#F3EEE8;font-weight:800;font-size:15px}
+.chips .on{background:#1E1A17;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid figure{position:relative}
+.grid img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;border-radius:16px;border:2px solid #EEE6DC;display:block}
+.grid figure.on img{border:3px solid #B3132B}
+.grid figcaption{font-size:15px;font-weight:800;margin-top:5px}
+.grid .n{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.6);color:#fff;font-size:13px;font-weight:900;padding:3px 8px;border-radius:99px}
+.grid .ck{position:absolute;right:8px;top:8px;width:30px;height:30px;border-radius:50%;background:#B3132B;color:#fff;display:grid;place-items:center;font-weight:900}
+/* 더 넣을 것 */
+.more{margin:14px 14px 0}
+.more h4{font-size:20px;font-weight:900;margin-bottom:4px}
+.more p{font-size:16px;color:#5C5049;font-weight:600;margin-bottom:10px}
+.mb{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #EEE6DC;border-radius:18px;padding:13px 14px;margin-bottom:8px}
+.mb i{font-style:normal;font-size:26px;width:44px;height:44px;border-radius:14px;background:#FAF3EA;display:grid;place-items:center}
+.mb b{display:block;font-size:17.5px;font-weight:900}
+.mb small{display:block;font-size:14.5px;color:#6B5A4E;font-weight:600}
+.mb span{margin-left:auto;font-size:22px;color:#B9AEA4}
+</style></head><body>
+<div class="row">
+<!-- ① 새 첫 화면 -->
+<div><div class="cap">① 맨 위 큰 탭 둘<small>1·2·3 칩 → 누르면 펼쳐지는 탭 2개 · 완성 칩 뺌</small></div>
+<div class="ph">
+  <div class="top"><img src="../../../img/cherry.webp" alt="">싸바</div>
+  <div class="hero"><em>🍒 싸바카드</em><h1>우리 모임 소식도,<br>우리 영업장 자랑도</h1></div>
+  <div class="tabs">
+    <div class="tab"><small>🎯 용도</small><b>🥂 모임 공지 · 송년</b><i>▾</i></div>
+    <div class="tab"><small>🎨 디자인</small><b>왕실 초청장 · 1번</b><i>▾</i></div>
+  </div>
+  <div class="guide"><h4>✏️ 이렇게 만들어요</h4><ol>
+    <li><i class="n">1</i><span><span class="red">깜빡이는 빨간 칸</span>을 누르면 바로 써져요</span></li>
+    <li><i class="n">2</i><span>카드 아래 <b>➕ 더 넣을 것</b>으로 채워요</span></li>
+    <li><i class="n">3</i><span>다 쓰면 맨 아래 <b>✅ 완성</b></span></li></ol></div>
+  <div class="card"><div class="in"><div class="t">R · S · V · P</div><h2>2026 송년의 밤</h2><p>한 해 동안 고마웠습니다 · 12월 19일 (토) 오후 6시</p></div></div>
+  <div class="bar"><span>📷 사진</span><span>🔠 글씨</span><span>↩</span><span>✅ 완성</span></div>
+</div></div>
+<!-- ② 용도 펼침 -->
+<div><div class="cap">② 🎯 용도를 누르면<small>올릴 곳 + 용도가 한 화면에 쫙 · 홈페이지 만들기 추가</small></div>
+<div class="ph">
+  <div class="top"><img src="../../../img/cherry.webp" alt="">싸바</div>
+  <div class="dim"></div>
+  <div class="sheet"><div class="grab"></div><h3>무엇을 만들까요?</h3><p class="sub">고르면 맞는 디자인이 바로 나와요</p>
+    <div class="seg"><span class="on">💬 카톡으로 보내기</span><span>📱 SNS·인쇄</span></div>
+    <div class="uses">
+      <div class="use on"><i>🥂</i><div><b>모임 공지</b><small>송년회·동창회·산악회</small></div></div>
+      <div class="use"><i>🏪</i><div><b>영업장 홍보</b><small>카페·식당·학원·미용실</small></div></div>
+      <div class="use"><i>💌</i><div><b>인사 카드</b><small>새해·명절·감사</small></div></div>
+      <div class="use"><i>📰</i><div><b>소식 알림</b><small>개업·이벤트·공지</small></div></div>
+      <div class="use"><i>🎬</i><div><b>프로필</b><small>배우·강사·보험·영업</small></div></div>
+      <div class="use"><i>📝</i><div><b>회원 모집</b><small>동호회·시학회 가입</small></div></div>
+      <div class="use hp"><i>🏠</i><div><b>홈페이지 만들기</b><small>sava.kr/우리이름 · 상담·게시판까지</small></div><span class="go">만들기 ›</span></div>
+    </div></div>
+</div></div>
+<!-- ③ 디자인 펼침 -->
+<div><div class="cap">③ 🎨 디자인을 누르면<small>그 용도 템플릿이 크게 쫙 · 눌러서 바로 바꿈(쓴 글 그대로)</small></div>
+<div class="ph">
+  <div class="top"><img src="../../../img/cherry.webp" alt="">싸바</div>
+  <div class="dim"></div>
+  <div class="sheet"><div class="grab"></div><h3>디자인 고르기</h3><p class="sub">눌러 보세요 · 쓴 글은 그대로 옮겨 가요</p>
+    <div class="chips"><span class="on">🥂 송년·신년</span><span>🎓 동창회</span><span>⛰️ 산악회</span><span>⛳ 골프</span></div>
+    <div class="grid">
+      <figure class="on"><span class="n">1</span><span class="ck">✓</span><img src="../../../img/tpl/meet-7.jpg"><figcaption>왕실 초청장</figcaption></figure>
+      <figure><span class="n">2</span><img src="../../../img/tpl/meet-8.jpg"><figcaption>금빛 리본</figcaption></figure>
+      <figure><span class="n">3</span><img src="../../../img/tpl/meet-9.jpg"><figcaption>붉은 선화</figcaption></figure>
+      <figure><span class="n">4</span><img src="../../../img/tpl/meet-10.jpg"><figcaption>봉투 초대장</figcaption></figure>
+    </div></div>
+</div></div>
+<!-- ④ 더 넣을 것 -->
+<div><div class="cap">④ 카드 아래 '더 넣을 것'<small>작은 칩 → 한 줄 하나 큰 단추 + 쉬운 설명</small></div>
+<div class="ph">
+  <div class="top"><img src="../../../img/cherry.webp" alt="">싸바</div>
+  <div class="more"><h4>➕ 더 넣을 것</h4><p>필요한 것만 누르세요. 안 넣으면 카드에 안 나와요.</p>
+    <div class="mb"><i>📋</i><div><b>공지 글 붙여넣기</b><small>단톡방 공지를 붙이면 칸이 저절로 채워져요</small></div><span>›</span></div>
+    <div class="mb"><i>💰</i><div><b>회비 계좌</b><small>계좌 복사 단추 · 입금 체크</small></div><span>›</span></div>
+    <div class="mb"><i>🙋</i><div><b>참석 받기·명단</b><small>누가 오는지 한눈에</small></div><span>›</span></div>
+    <div class="mb"><i>🎒</i><div><b>준비물·당부</b><small>챙길 것, 꼭 알릴 말</small></div><span>›</span></div>
+    <div class="mb"><i>📞</i><div><b>모임 연 분</b><small>이름·전화 (문의받을 분)</small></div><span>›</span></div>
+  </div>
+  <div class="bar"><span>📷 사진</span><span>🔠 글씨</span><span>↩</span><span>✅ 완성</span></div>
+</div></div>
+</div></body></html>

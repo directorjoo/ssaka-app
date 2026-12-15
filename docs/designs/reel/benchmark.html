@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>싸바 숏츠 ① 자동 완성 — 벤치마킹 표 (12-15)</title>
+<style>
+/* 싸바 숏츠 강화 ①: 카드·홈페이지 내용으로 숏츠 자동 완성 — 벤치마킹 표 (원본 → 따온 점 → 시안). docs만, 사이트 안 바뀜 */
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECE7DF;font-family:-apple-system,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR",sans-serif;color:#1E1A17;word-break:keep-all;padding:30px;width:1700px}
+.sf{font-family:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo",serif}
+h1{font-size:32px;font-weight:900;letter-spacing:-.6px}
+p.pg{font-size:18px;color:#5C5049;font-weight:700;margin:6px 0 14px}
+.note{background:#FFF6D6;border:3px solid #E8C44A;border-radius:18px;padding:16px 20px;font-size:18px;font-weight:800;line-height:1.65;margin-bottom:22px}
+.note b{color:#97090E}
+h2.sec{font-size:24px;font-weight:900;margin:26px 0 12px;padding-left:12px;border-left:8px solid #97090E}
+.row{display:flex;gap:22px;align-items:stretch;margin-bottom:22px;background:#F7F3EC;border-radius:24px;padding:18px}
+.bm{width:430px;flex:none;background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(60,30,10,.08)}
+.bm h3{font-size:23px;font-weight:900;letter-spacing:-.4px}
+.bm h3 small{display:block;font-size:14px;font-weight:800;color:#97090E;margin-bottom:2px}
+.k{display:inline-block;font-size:13px;font-weight:900;padding:3px 10px;border-radius:99px;background:#1E1A17;color:#fff;margin:12px 0 6px}
+.src{font-size:15px;font-weight:700;line-height:1.5}.src span{display:block;font-size:13px;color:#8A7C70;font-weight:600}
+.refs{display:flex;gap:6px;margin-top:8px}.refs img{flex:1;min-width:0;height:190px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ddd}
+ul.got{list-style:none;display:grid;gap:6px}
+ul.got li{font-size:15.5px;line-height:1.45;font-weight:700;padding-left:18px;position:relative}
+ul.got li::before{content:"→";position:absolute;left:0;color:#97090E;font-weight:900}
+.from{margin-top:10px;font-size:14px;font-weight:800;background:#EEF6FF;border:2px solid #9CC6F2;border-radius:12px;padding:8px 10px;line-height:1.5}
+.sb{flex:1;display:flex;gap:12px;align-items:flex-start;flex-wrap:nowrap}
+.fr{width:190px;flex:none}
+.fr .t{font-size:13.5px;font-weight:900;color:#5C5049;margin-bottom:6px;text-align:center}
+.fr .t i{font-style:normal;color:#97090E}
+.ph{width:190px;height:338px;border-radius:18px;overflow:hidden;position:relative;background:#222 center/cover no-repeat;box-shadow:0 10px 24px rgba(60,30,10,.22);border:4px solid #1D1B1A;color:#fff}
+.ph .dim{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.05),rgba(0,0,0,.55))}
+.ph .in{position:absolute;inset:0;padding:16px 14px;display:flex;flex-direction:column}
+.ph .safe{position:absolute;left:0;right:0;bottom:0;height:22%;border-top:2px dashed rgba(255,255,255,.45)}
+.ph .safe span{position:absolute;right:6px;bottom:4px;font-size:9.5px;font-weight:800;color:rgba(255,255,255,.75)}
+.pop{display:inline-block;background:#FFE14D;color:#111;font-weight:900;padding:4px 9px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.chip{display:inline-block;font-size:11px;font-weight:900;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.92);color:#222}
+.pill{display:flex;justify-content:space-between;background:#FFF8EA;color:#5a1a10;border-radius:99px;padding:6px 10px;font-size:11.5px;font-weight:900;margin-top:6px}
+.bt{display:block;text-align:center;font-weight:900;font-size:13px;padding:9px 0;border-radius:10px;margin-top:6px}
+.bar{position:absolute;left:10px;right:10px;top:8px;height:3px;border-radius:3px;background:rgba(255,255,255,.35)}
+.bar b{display:block;height:100%;border-radius:3px;background:#fff}
+.common{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cm{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 6px 18px rgba(60,30,10,.06)}
+.cm h4{font-size:18px;font-weight:900;margin-bottom:6px}
+.cm p{font-size:15px;font-weight:700;line-height:1.55;color:#3d342e}
+table.pr{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(60,30,10,.06)}
+table.pr th,table.pr td{padding:11px 14px;font-size:15px;font-weight:700;text-align:left;border-bottom:1px solid #eee;vertical-align:top;line-height:1.5}
+table.pr th{background:#1E1A17;color:#fff;font-weight:900}
+table.pr td b{color:#97090E}
+</style></head><body>
+<h1>🎬 싸바 숏츠 ① 자동 완성 — 벤치마킹 표</h1>
+<p class="pg">캔바 릴스 템플릿과 캡컷 인기 템플릿을 직접 보고 → 따온 점 → 싸바 시안 4가지 (12-15)</p>
+<div class="note">
+👉 핵심 한 줄: <b>싸바카드·홈페이지를 만들면, 그 내용(사진·메뉴·가격·일시·전화)으로 15초 숏츠가 버튼 하나에 나온다.</b><br>
+누르는 곳 3군데: ① 카드 완성 화면 [🎬 이 카드로 숏츠] ② 홈페이지 완성·고치기 화면 [🎬 이 홈페이지로 숏츠] ③ 싸바알림 🎬 숏츠 칸 → '내가 만든 카드·홈페이지에서 고르기'<br>
+※ 시안 속 가격·날짜·주소는 모양을 보여 드리려는 예시 값이에요.<br>업종에 맞는 틀을 싸바가 먼저 골라 두고(아래 A~D), 대표님 손님은 [미리보기] → [영상 만들기] → [카톡으로 보내기]만 누르면 됩니다.
+</div>
+
+<h2 class="sec">모든 틀에 공통으로 넣을 것 (캡컷 인기 템플릿에서 따옴)</h2>
+<div class="row">
+ <div class="bm"><h3><small>원본</small>캡컷 인기 템플릿</h3>
+  <div class="src">capcut.com 템플릿 → 인기 템플릿 첫 줄 직접 봄<span>사용 1.5M·1.1M·972K회 — 길이 00:11~00:21</span></div>
+  <div class="refs"><img src="ref/capcut-trend.jpg"></div>
+ </div>
+ <div class="common" style="flex:1">
+  <div class="cm"><h4>⏱️ 15초 · 장면 6개</h4><p>인기 템플릿은 모두 11~21초. 지금 싸바는 약 20초에 사진 위주라 늘어짐 → 15초 안에 장면 6개로 짧고 빠르게.</p></div>
+  <div class="cm"><h4>⚡ 첫 1초 훅</h4><p>첫 장면은 사진 위 큰 질문 한 줄("압구정에서 남도 맛 찾으세요?"). 상호는 두 번째 장면에. AI 대본이 훅 한 줄을 같이 써 줌.</p></div>
+  <div class="cm"><h4>🥁 박자에 맞춘 장면 바뀜</h4><p>음악 박자에 맞춰 사진이 '툭' 바뀌고 살짝 튕김. 지금처럼 천천히 확대만 하는 슬라이드쇼 느낌을 없앰.</p></div>
+  <div class="cm"><h4>💬 자막 한 단어씩 '툭'</h4><p>노란 강조 박스 큰 자막이 한 단어씩 튀어나옴(대표님 규칙: 글씨 크게, 강조 박스). 소리 꺼 놓고 봐도 다 읽힘.</p></div>
+  <div class="cm"><h4>📱 아래 1/5은 비워 둠</h4><p>인스타·유튜브 아래쪽 글씨·단추에 가리지 않게 중요한 글은 위쪽에(시안의 점선 칸).</p></div>
+  <div class="cm"><h4>🗺️ 끝 장면 = 행동</h4><p>전화 · 네이버지도 길찾기 · <b>sava.kr/주소</b>를 크게. 영상 보고 바로 찾아오게. (모임은 '카드에서 참석 눌러 주세요')</p></div>
+ </div>
+</div>
+
+<h2 class="sec">시안 4가지 (업종에 따라 싸바가 먼저 고름 · 다른 틀로 바꾸기 가능)</h2>
+
+<!-- A 가게 소개 -->
+<div class="row">
+ <div class="bm"><h3><small>시안 A · ☕ 먹는 곳 · 💇 미용실</small>우리 가게 소개</h3>
+  <div class="src">캔바 '브라운 깔끔한 심플한 카페 추천 모음집 인스타그램 릴스'<span>캔바 검색 '릴스 카페' 첫 줄 · 슬라이드 5개 영상</span></div>
+  <div class="refs"><img src="ref/canva-cafe-reels.jpg"><img src="ref/canva-cafe-detail.jpg"></div>
+  <div class="k">따온 점</div>
+  <ul class="got"><li>첫 장면: 작은 질문 한 줄 + 큰 두 줄 제목 ("여기가 한국이라고? / 도심 속 이국적인 카페")</li><li>장면마다 사진 가득 + 왼쪽 아래 이름·주소 + 지역 칩</li><li>글자 적고 사진이 주인공</li></ul>
+  <div class="from">📥 자동으로 채움: 홈페이지 사진 6장 · 대표 메뉴(이름·가격) · 영업시간 · 전화 · 주소 / 카드 사진·제목·소개</div>
+ </div>
+ <div class="sb">
+  <div class="fr"><div class="t"><i>0~1초</i> 훅</div><div class="ph" style="background-image:url(../../../img/ex/suncheon-sunset.jpg)"><div class="dim"></div><div class="bar"><b style="width:8%"></b></div><div class="in" style="justify-content:center"><div style="font-size:14px;font-weight:800">압구정에서</div><div style="font-size:25px;font-weight:900;line-height:1.3;margin-top:4px">'남도 맛'<br>찾으세요?</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>1~4초</i> 가게 이름</div><div class="ph" style="background-image:url(../../../img/ex/suncheon-banchan.jpg)"><div class="dim"></div><div class="bar"><b style="width:25%"></b></div><div class="in" style="justify-content:flex-end;padding-bottom:84px"><div class="sf" style="font-size:27px;font-weight:900">압구정 순천만</div><div style="font-size:11.5px;font-weight:700;margin:4px 0 6px;opacity:.9">서울 강남구 압구정로</div><div><span class="chip">📍 압구정</span></div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>4~7초</i> 대표 메뉴</div><div class="ph" style="background-image:url(../../../img/ex/suncheon-kkomak.jpg)"><div class="dim"></div><div class="bar"><b style="width:45%"></b></div><div class="in" style="justify-content:center;align-items:flex-start"><span class="pop" style="font-size:22px">꼬막 비빔밥</span><div style="font-size:20px;font-weight:900;margin-top:10px;text-shadow:0 2px 6px rgba(0,0,0,.5)">15,000원</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>7~11초</i> 사진 + 자막 툭</div><div class="ph" style="background-image:url(../../../img/ex/suncheon-tang.jpg)"><div class="dim"></div><div class="bar"><b style="width:70%"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><span class="pop" style="font-size:20px">매일 아침</span><span class="pop" style="font-size:20px;margin-top:8px;background:#fff">순천에서 올라와요</span></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>11~15초</i> 끝 = 찾아오기</div><div class="ph" style="background:#70060E"><div class="bar"><b style="width:100%"></b></div><div class="in"><div class="sf" style="font-size:22px;font-weight:900;margin-top:16px">압구정 순천만</div><div style="font-size:12.5px;font-weight:800;margin:8px 0 2px;opacity:.9">🕚 11:30~22:00 · 일 쉼</div><span class="bt" style="background:#03C75A;color:#fff">🗺️ 네이버지도 길찾기</span><span class="bt" style="background:#fff;color:#70060E">📞 02-000-0000</span><div style="margin-top:10px;text-align:center;font-size:13px;font-weight:900;color:#FFE14D">sava.kr/suncheonman</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+ </div>
+</div>
+
+<!-- B 메뉴·상품 -->
+<div class="row">
+ <div class="bm"><h3><small>시안 B · 🛍️ 파는 곳 · ☕ 신메뉴</small>메뉴·상품 하나씩 + 할인</h3>
+  <div class="src">캔바 '노란색 깔끔한 음식점 신메뉴 소개' · '주황색 단순한 느낌 햄버거 메뉴 소개' · '레드와 아이보리 심플한 할인 세일 이벤트'<span>캔바 검색 '릴스 메뉴 소개' · '할인 이벤트 릴스'</span></div>
+  <div class="refs"><img src="ref/canva-menu-1.jpg"><img src="ref/canva-sale.jpg"></div>
+  <div class="k">따온 점</div>
+  <ul class="got"><li>진한 색면 + 둥근 사진, 굵은 두 줄 제목, NEW 배지</li><li>할인은 큰 숫자 '30% OFF' + 혜택 알약 3줄</li><li>마지막에 전화·주소 한 줄</li></ul>
+  <div class="from">📥 자동으로 채움: 홈페이지 상품·메뉴판(이름·가격·원래 가격 → 할인 % 자동) · 상품 사진 · 스토어 링크</div>
+ </div>
+ <div class="sb">
+  <div class="fr"><div class="t"><i>0~1초</i> 훅</div><div class="ph" style="background:#97090E"><div class="bar"><b style="width:8%"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><div style="font-size:12px;font-weight:900;border:1.5px solid #fff;border-radius:99px;padding:2px 10px">EVENT</div><div class="sf" style="font-size:52px;font-weight:900;line-height:1.05;margin-top:10px;color:#FFF3D6">30%</div><div style="font-size:18px;font-weight:900;letter-spacing:2px;color:#FFF3D6">OFF</div><div style="font-size:12px;font-weight:800;margin-top:8px">12.15 ~ 12.24</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>1~5초</i> 상품 ①</div><div class="ph" style="background:#FFC21F;color:#111"><div class="bar"><b style="width:30%"></b></div><div style="position:absolute;left:-30px;right:-30px;top:-40px;height:200px;border-radius:0 0 50% 50%;background:url(../../../img/ex/suncheon-gul.jpg) center/cover"></div><div class="in" style="justify-content:flex-end;padding-bottom:84px;text-align:center"><span class="chip" style="background:#111;color:#fff;align-self:center">NEW</span><div style="font-size:25px;font-weight:900;line-height:1.2;margin-top:6px">통영 굴전</div><div style="font-size:16px;font-weight:900;margin-top:4px"><s style="opacity:.5;font-size:12px">22,000</s> 15,400원</div></div><div class="safe" style="border-color:rgba(0,0,0,.3)"><span style="color:rgba(0,0,0,.5)">가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>5~9초</i> 상품 ②</div><div class="ph" style="background:#FFC21F;color:#111"><div class="bar"><b style="width:55%"></b></div><div style="position:absolute;left:-30px;right:-30px;top:-40px;height:200px;border-radius:0 0 50% 50%;background:url(../../../img/ex/suncheon-gui.jpg) center/cover"></div><div class="in" style="justify-content:flex-end;padding-bottom:84px;text-align:center"><span class="chip" style="background:#97090E;color:#fff;align-self:center">-20%</span><div style="font-size:25px;font-weight:900;line-height:1.2;margin-top:6px">생선구이 정식</div><div style="font-size:16px;font-weight:900;margin-top:4px">16,000원</div></div><div class="safe" style="border-color:rgba(0,0,0,.3)"><span style="color:rgba(0,0,0,.5)">가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>9~12초</i> 혜택 알약</div><div class="ph" style="background:#97090E"><div class="bar"><b style="width:80%"></b></div><div class="in" style="justify-content:center"><div style="font-size:17px;font-weight:900;margin-bottom:6px">이번 주만</div><div class="pill"><span>최대 1만 5천원</span><span>30% 할인</span></div><div class="pill"><span>알림받기 누르면</span><span>쿠폰</span></div><div class="pill"><span>포장 주문</span><span>음료 무료</span></div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>12~15초</i> 끝 = 사러 가기</div><div class="ph" style="background:#1E1A17"><div class="bar"><b style="width:100%"></b></div><div class="in"><div class="sf" style="font-size:22px;font-weight:900;margin-top:16px">압구정 순천만</div><span class="bt" style="background:#FFC21F;color:#111;margin-top:14px">🛒 주문·예약하기</span><span class="bt" style="background:#fff;color:#111">📞 문의하기</span><div style="margin-top:6px;font-size:11px;font-weight:700;opacity:.8;text-align:center">파는 곳은 [사러 가기] = 스토어 링크</div><div style="margin-top:6px;text-align:center;font-size:13px;font-weight:900;color:#FFE14D">sava.kr/suncheonman</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+ </div>
+</div>
+
+<!-- C 모임 -->
+<div class="row">
+ <div class="bm"><h3><small>시안 C · 🥂 모임 공지</small>모임 카운트다운</h3>
+  <div class="src">캔바 '흰색 및 파란색 단순 송년회 초대장' · '검정색 골드 모던 송년회 포스터'<span>캔바 검색 '릴스 송년회'</span></div>
+  <div class="refs"><img src="ref/canva-party.jpg"></div>
+  <div class="k">따온 점</div>
+  <ul class="got"><li>리본·금빛 장식 + 가운데 큰 명조 '송년의 밤'</li><li>일시·장소·행사를 알약 칩 3줄로</li><li>작은 위 글("빛나는 연말, 소중한 분들과의 만찬")</li></ul>
+  <div class="from">📥 자동으로 채움: 모임 카드 제목·날짜·시간·장소·회비 · 지난 모임 사진 · 참석 인원 수(명단 공개 설정 그대로)</div>
+ </div>
+ <div class="sb">
+  <div class="fr"><div class="t"><i>0~1초</i> 훅</div><div class="ph" style="background:#14204A"><div class="bar"><b style="width:8%"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><div style="font-size:13px;font-weight:800;color:#E9CF8A">송년의 밤까지</div><div class="sf" style="font-size:64px;font-weight:900;color:#E9CF8A;line-height:1.1">D-7</div><div style="font-size:13px;font-weight:800;margin-top:6px">자리 아직 있어요</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>1~5초</i> 모임 이름</div><div class="ph" style="background:#FBF6EA;color:#14204A"><div class="bar" style="background:rgba(0,0,0,.15)"><b style="width:30%;background:#14204A"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><div style="font-size:22px">🎀</div><div style="font-size:11.5px;font-weight:800;margin:6px 0">빛나는 연말, 반가운 얼굴들</div><div class="sf" style="font-size:30px;font-weight:900;line-height:1.2">송년의 밤</div><div style="font-size:12.5px;font-weight:900;margin-top:6px">싸바중고 동창회</div></div><div class="safe" style="border-color:rgba(0,0,0,.25)"><span style="color:rgba(0,0,0,.45)">가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>5~9초</i> 일시·장소·회비</div><div class="ph" style="background:#FBF6EA;color:#14204A"><div class="bar" style="background:rgba(0,0,0,.15)"><b style="width:55%;background:#14204A"></b></div><div class="in" style="justify-content:center"><div class="pill" style="background:#14204A;color:#fff"><span>일시</span><span>12.21(토) 오후 6시</span></div><div class="pill" style="background:#14204A;color:#fff"><span>장소</span><span>압구정 순천만</span></div><div class="pill" style="background:#14204A;color:#fff"><span>회비</span><span>5만원</span></div></div><div class="safe" style="border-color:rgba(0,0,0,.25)"><span style="color:rgba(0,0,0,.45)">가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>9~12초</i> 지난 모임 사진</div><div class="ph" style="background-image:url(../../../img/ex/party-cheers.jpg)"><div class="dim"></div><div class="bar"><b style="width:80%"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><span class="pop" style="font-size:19px">작년 그 자리</span><span class="pop" style="font-size:19px;margin-top:8px;background:#fff">올해도 함께!</span></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>12~15초</i> 끝 = 참석 누르기</div><div class="ph" style="background:#14204A"><div class="bar"><b style="width:100%"></b></div><div class="in" style="text-align:center"><div style="font-size:15px;font-weight:900;margin-top:18px;color:#E9CF8A">벌써 32명 참석!</div><div style="font-size:13px;font-weight:800;margin-top:10px;line-height:1.5">카톡으로 받은 카드에서<br>[참석] 눌러 주세요</div><span class="bt" style="background:#FEE500;color:#111;margin-top:12px">💬 카드 열어 참석하기</span></div><div class="safe"><span>가리는 자리</span></div></div></div>
+ </div>
+</div>
+
+<!-- D 학원 -->
+<div class="row">
+ <div class="bm"><h3><small>시안 D · 🏫 학원·교습소</small>원생 모집</h3>
+  <div class="src">캔바 '초록색 기하학 학원 홍보 모집 포스터' · '라라나 영어학원 원생모집'<span>캔바 검색 '학원 모집 릴스'</span></div>
+  <div class="refs"><img src="ref/canva-academy.jpg"></div>
+  <div class="k">따온 점</div>
+  <ul class="got"><li>노트(스프링) 그림 위 굵은 학원 이름 + 빨간 띠 한 줄</li><li>'수강기간' 검은 띠 · ▶ 화살표 소개 줄</li><li>맨 아래 [수강신청 하러가기] 단추</li></ul>
+  <div class="from">📥 자동으로 채움: 홈페이지 과정(과목·기간·수강료) · 원장 경력 · 학원 사진 · 상담 전화 · 상담 신청 주소</div>
+ </div>
+ <div class="sb">
+  <div class="fr"><div class="t"><i>0~1초</i> 훅</div><div class="ph" style="background-image:url(../../../img/ex/jok-class.jpg)"><div class="dim"></div><div class="bar"><b style="width:8%"></b></div><div class="in" style="justify-content:center"><div style="font-size:14px;font-weight:800">이번 겨울방학,</div><div style="font-size:24px;font-weight:900;line-height:1.3;margin-top:4px">토플 100점<br><span class="pop" style="font-size:22px">될까요?</span></div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>1~5초</i> 학원 이름</div><div class="ph" style="background:#1F5E46"><div class="bar"><b style="width:30%"></b></div><div style="position:absolute;left:14px;right:14px;top:24px;height:150px;background:#fff;border-radius:6px;border-left:10px dotted #333"></div><div class="in" style="padding-top:44px;color:#1E1A17;text-align:center"><div style="font-size:23px;font-weight:900">족집게어학원</div><div style="display:inline-block;background:#D62D2D;color:#fff;font-size:15px;font-weight:900;padding:3px 10px;margin:6px auto 0">겨울방학 특강</div><div style="font-size:11px;font-weight:900;background:#111;color:#fff;border-radius:99px;padding:3px 0;margin-top:8px">수강기간 1.5 ~ 2.27</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>5~9초</i> 과정 소개</div><div class="ph" style="background:#1F5E46"><div class="bar"><b style="width:55%"></b></div><div class="in" style="justify-content:center;gap:10px;font-size:14px;font-weight:900;line-height:1.4"><div>▶ 토플 실전반<br><small style="font-weight:700;opacity:.85">주 3회 · 소수 정예</small></div><div>▶ 스피킹 집중반<br><small style="font-weight:700;opacity:.85">매일 첨삭</small></div><div>▶ 무료 레벨 테스트</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>9~12초</i> 원장 · 교실</div><div class="ph" style="background-image:url(../../../img/ex/jok-room.jpg)"><div class="dim"></div><div class="bar"><b style="width:80%"></b></div><div class="in" style="justify-content:center;align-items:center;text-align:center"><span class="pop" style="font-size:18px">원장 직강</span><span class="pop" style="font-size:18px;margin-top:8px;background:#fff">소수 정예 수업</span></div><div class="safe"><span>가리는 자리</span></div></div></div>
+  <div class="fr"><div class="t"><i>12~15초</i> 끝 = 상담 신청</div><div class="ph" style="background:#1F5E46"><div class="bar"><b style="width:100%"></b></div><div class="in" style="text-align:center"><div style="font-size:20px;font-weight:900;margin-top:18px">족집게어학원</div><span class="bt" style="background:#FFE14D;color:#111;margin-top:14px">✍️ 상담 신청하기</span><span class="bt" style="background:#fff;color:#1F5E46">📞 전화 상담</span><div style="margin-top:10px;font-size:14px;font-weight:900;color:#FFE14D">sava.kr/jopjipgetoefl</div></div><div class="safe"><span>가리는 자리</span></div></div></div>
+ </div>
+</div>
+
+<h2 class="sec">②③ 시작 준비 (지금은 안 켬 · 대표님이 "켜자" 하시면 바로)</h2>
+<table class="pr">
+<tr><th style="width:230px">무엇</th><th>지금 상태</th><th>켜는 데 필요한 것</th><th style="width:330px">돈 (12-15 찾아본 값)</th></tr>
+<tr><td>🎙️ 성우 목소리<br>(네이버 클로바 보이스)</td><td>코드 끝. ①의 AI 대본을 성우가 읽어 영상에 넣음. 음악은 뒤로 작게</td><td>네이버 클라우드(이미 가입함) → CLOVA Voice 이용 신청 → 키 2개(CLOVA_ID·CLOVA_SECRET)를 Cloudflare에 넣고 다시 배포 → 제가 네 목소리 확인</td><td>월 기본료 + 글자 수만큼(1,000자 단위). 15초 대본은 한 편 80자 안팎이라 <b>편당 아주 적음</b>. 정확한 원 단위는 네이버 콘솔 요금표에서 확인</td></tr>
+<tr><td>🤖 AI 움직이는 장면<br>(클링)</td><td>코드 끝. 사진 한 장 → 5초 움직이는 장면, 영상 맨 앞에. 처음엔 대표님만 쓰게 막혀 있음</td><td>클링 API 키(KLING_API_KEY) 넣기 → 대표님 시험 → 괜찮으면 유료 대행 손님에게만 열기(KLING_OPEN), 하루 몇 편 제한 이미 있음</td><td>5초 한 장면 <b>약 0.21달러(300원 안팎)</b> — 같은 모델 중개 업체 fal.ai 표시값. 클링 직접 결제는 충전식</td></tr>
+<tr><td>☁️ 서버에서 영상 만들기<br>(Shotstack / Creatomate)</td><td>없음. 지금은 폰이 20초 동안 직접 녹화</td><td>①의 틀 4가지를 그대로 서버 틀로 옮기면 됨. 화면 켜 둘 필요 없고, 어느 폰이든 깔끔한 mp4</td><td>Shotstack 월 39달러에 200분(15초 영상 약 800편) · Creatomate 월 54달러(1080p 약 54분 = 약 200편). 둘 다 무료 시험 있음</td></tr>
+</table>
+<p class="pg" style="margin-top:10px">출처: fal.ai Kling 2.5 Turbo 가격 페이지 · wireflow.ai Shotstack·Creatomate 요금 정리(12월) · 네이버 클라우드 CLOVA Voice 상품 페이지(금액은 콘솔 표시)</p>
+</body></html>

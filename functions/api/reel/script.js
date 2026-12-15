@@ -30,7 +30,8 @@ const RULES = `너는 '싸바' 앱의 숏츠(세로 짧은 영상) 나레이션 
 - 받은 정보에 없는 가격·메뉴·수상·역사·숫자는 지어내지 않는다.
 - 손님 후기처럼 쓰지 않는다("먹어 보니 맛있어요" 같은 가짜 손님 말 금지). 영업장이 직접 건네는 말투(존댓말, 따뜻하고 또렷하게).
 - 별표·따옴표·이모티콘·해시태그 금지. 소리 내어 읽기 좋게 숫자는 읽기 쉬운 꼴로.
-답은 JSON 하나만, 코드블록 없이: {"lines":["첫 줄","둘째 줄","..."]}`;
+- 따로 "hook": 영상 첫 1초 화면에 크게 띄울 한 줄(8~16자). 손님 눈길을 잡는 질문이나 짧은 말. 받은 정보 안에서만.
+답은 JSON 하나만, 코드블록 없이: {"hook":"첫 화면 한 줄","lines":["첫 줄","둘째 줄","..."]}`;
 
 export async function onRequestPost({ request, env }) {
   const key = env.BLOG_AI_KEY || env.ANTHROPIC_API_KEY;
@@ -46,6 +47,7 @@ export async function onRequestPost({ request, env }) {
     if (e) return json({ error: e }, 429);
   }
   const info = ['상호·제목: ' + (title || '(없음)'), '한 줄 소개: ' + (sub || '(없음)'), '사진마다 나올 글(메뉴·특징): ' + (lines.join(' / ') || '(없음)'), '주소: ' + (addr || '(없음)'),
+    '영상 종류: ' + ({ shop: '가게 소개', menu: '메뉴·상품·할인 알림', meet: '모임 공지(참석을 부르는 말)', academy: '학원 원생 모집' }[clean(b.kind, 10)] || '가게 소개'),
     '분위기: ' + ({ calm: '차분하고 따뜻하게', bright: '밝고 경쾌하게' }[tone] || '밝고 따뜻하게')].join('\n');
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
@@ -58,5 +60,6 @@ export async function onRequestPost({ request, env }) {
   let o; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch (e) { return json({ error: 'parse' }, 502); }
   const out = (Array.isArray(o.lines) ? o.lines : []).map(x => clean(String(x).replace(/[*"“”#]/g, ''), 40)).filter(Boolean).slice(0, 6);
   if (!out.length) return json({ error: 'empty' }, 502);
-  return json({ lines: out });
+  const hook = clean(String(o.hook || '').replace(/[*"“”#]/g, ''), 24); // 640: 첫 1초 한 줄
+  return json({ lines: out, hook });
 }

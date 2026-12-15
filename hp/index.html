@@ -80,6 +80,7 @@ button{font:inherit;cursor:pointer}
 .done{text-align:center}
 .done .link{display:block;margin:14px 0 18px;padding:16px;border-radius:16px;background:#fff;border:2px solid #97090E;font-size:20px;font-weight:900;color:#97090E;word-break:break-all;text-decoration:none}
 .done button,.done a.b{display:flex;align-items:center;justify-content:center;width:100%;height:56px;margin-bottom:10px;border-radius:14px;border:1.5px solid #E0D6CA;background:#fff;font-weight:800;font-size:17px;color:#1A1A1A;text-decoration:none}
+.done .reel{background:linear-gradient(155deg,#6CC4FF,#42A5F5);color:#fff;border:0;gap:8px}.done .reel small{font-size:13px;font-weight:700;opacity:.92}
 .done .k{background:#FEE500;border:0;color:#3A1D1D}
 .done .r{background:linear-gradient(180deg,#C8213A,#97090E);border:0;color:#fff}
 .done p{color:#6B5A4A;font-size:14px}
@@ -122,6 +123,7 @@ button{font:inherit;cursor:pointer}
   <p>이 주소를 가진 사람 누구나 볼 수 있어요.</p>
   <a class="link" id="dLink" target="_blank"></a>
   <button class="k" id="dKakao">💬 카톡으로 보내기</button>
+  <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>15초 영상 자동 완성</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
   <button id="dEdit">✏️ 더 고치기</button>
@@ -136,6 +138,7 @@ button{font:inherit;cursor:pointer}
 
 <script src="/js/hp.js?v=6"></script>
 <script src="/js/share.js?v=24"></script>
+<script src="/js/reelfrom.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -358,6 +361,7 @@ button{font:inherit;cursor:pointer}
   $('dCopy').onclick = function () { H.copy(link(), '링크를 복사했어요'); };
   $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
   $('dEdit').onclick = function () { HIST = []; openEd(); };
+  $('dReel').onclick = function () { SavaReelFrom.go(SavaReelFrom.hp(D, ID)); }; // 640: 홈페이지 내용으로 숏츠
   $('dKakao').onclick = function () {
     var p = (D.photos || []).filter(function (x) { return x.u; })[0];
     var info = { url: link(), title: D.name + (D.kick ? ' — ' + D.kick : ''), description: String(D.sub || '').replace(/\n/g, ' '), imageUrl: p ? location.origin + p.u : location.origin + '/img/card-share-shop.jpg', buttonTitle: '홈페이지 보기', noButtons: true };

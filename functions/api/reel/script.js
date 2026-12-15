@@ -24,8 +24,10 @@ async function overLimit(db, keys) {
   return '';
 }
 
-const RULES = `너는 '싸바' 앱의 숏츠(세로 짧은 영상) 나레이션 작가다. 받은 정보로 15초 안팎에 읽을 나레이션 대본을 쓴다.
-- 4~5줄. 한 줄은 한 호흡(12~22자). 전체 합쳐 70~90자.
+// 12-16: 길이 15·30·60초에 맞춰 줄 수·글자 수를 바꿈
+const LEN = { 15: '4~5줄. 한 줄은 한 호흡(12~22자). 전체 합쳐 70~90자.', 30: '7~9줄. 한 줄은 한 호흡(12~22자). 전체 합쳐 140~170자.', 60: '13~16줄. 한 줄은 한 호흡(12~22자). 전체 합쳐 270~320자. 메뉴·특징을 하나씩 차례로 소개한다.' };
+const RULES = (sec) => `너는 '싸바' 앱의 숏츠(세로 짧은 영상) 나레이션 작가다. 받은 정보로 ${sec}초 안팎에 읽을 나레이션 대본을 쓴다.
+- ${LEN[sec]}
 - 첫 줄은 귀를 잡는 한마디, 가운데는 받은 정보(대표 메뉴·특징), 마지막 줄은 오라는 말이나 상호로 맺는다.
 - 받은 정보에 없는 가격·메뉴·수상·역사·숫자는 지어내지 않는다.
 - 손님 후기처럼 쓰지 않는다("먹어 보니 맛있어요" 같은 가짜 손님 말 금지). 영업장이 직접 건네는 말투(존댓말, 따뜻하고 또렷하게).
@@ -38,7 +40,8 @@ export async function onRequestPost({ request, env }) {
   if (!key) return json({ error: 'nokey' }, 503);
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad' }, 400); }
   const title = clean(b.title, 30), sub = clean(b.subtitle, 60), addr = clean(b.addr, 60);
-  const lines = (Array.isArray(b.lines) ? b.lines : []).slice(0, 10).map(x => clean(x, 40)).filter(Boolean);
+  const sec = [15, 30, 60].includes(+b.sec) ? +b.sec : 15;
+  const lines = (Array.isArray(b.lines) ? b.lines : []).slice(0, 24).map(x => clean(x, 40)).filter(Boolean);
   const tone = clean(b.tone, 10);
   if (!title && !sub && !lines.length) return json({ error: 'short' }, 400);
   if (env.DB) {
@@ -52,13 +55,13 @@ export async function onRequestPost({ request, env }) {
   const r = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
-    body: JSON.stringify({ model: env.REEL_MODEL || env.VOICE_MODEL || MODEL_DEFAULT, max_tokens: 400, system: RULES, messages: [{ role: 'user', content: info }] })
+    body: JSON.stringify({ model: env.REEL_MODEL || env.VOICE_MODEL || MODEL_DEFAULT, max_tokens: sec === 60 ? 1200 : 700, system: RULES(sec), messages: [{ role: 'user', content: info }] })
   });
   if (!r.ok) return json({ error: 'ai', status: r.status }, 502);
   const j = await r.json();
   const txt = ((j.content || []).map(c => c.text || '').join('')).trim();
   let o; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch (e) { return json({ error: 'parse' }, 502); }
-  const out = (Array.isArray(o.lines) ? o.lines : []).map(x => clean(String(x).replace(/[*"“”#]/g, ''), 40)).filter(Boolean).slice(0, 6);
+  const out = (Array.isArray(o.lines) ? o.lines : []).map(x => clean(String(x).replace(/[*"“”#]/g, ''), 40)).filter(Boolean).slice(0, sec === 60 ? 18 : sec === 30 ? 10 : 6);
   if (!out.length) return json({ error: 'empty' }, 502);
   const hook = clean(String(o.hook || '').replace(/[*"“”#]/g, ''), 24); // 640: 첫 1초 한 줄
   return json({ lines: out, hook });

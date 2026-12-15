@@ -1,0 +1,201 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>💰 사장님 매출 도우미 — 벤치마킹 표 (12-15)</title>
+<style>
+/* 홈 '사장님 매출 도우미' 탭 — 벤치마킹 표: 원본 → 따온 점 → 시안. docs만, 사이트 안 바뀜 */
+@font-face{font-family:"Pretendard";src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2");font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ECE7DF;font-family:"Pretendard",-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1E1A17;word-break:keep-all;padding:30px;width:2200px}
+h1.pg{font-size:32px;font-weight:900;letter-spacing:-.6px}
+p.pg{font-size:18px;color:#5C5049;font-weight:600;margin:6px 0 14px}
+.note{background:#FFF6D6;border:2px solid #E8C44A;border-radius:16px;padding:14px 18px;font-size:18px;font-weight:700;line-height:1.6;margin-bottom:22px}
+.note b{color:#97090E}
+.row{display:flex;gap:24px;align-items:flex-start}
+.col{width:410px;flex:none}
+.bm{background:#fff;border-radius:22px;padding:16px 18px;margin-bottom:16px;box-shadow:0 6px 18px rgba(60,30,10,.08);min-height:470px}
+.bm h2{font-size:23px;font-weight:900;letter-spacing:-.4px}
+.bm h2 small{display:block;font-size:15px;font-weight:800;color:#97090E;margin-bottom:2px}
+.bm .k{display:inline-block;font-size:13px;font-weight:900;padding:3px 10px;border-radius:99px;background:#1E1A17;color:#fff;margin:12px 0 6px}
+.bm .src{font-size:15px;font-weight:700;line-height:1.5}
+.bm .src span{display:block;font-size:13px;color:#8A7C70;font-weight:600}
+.bm ul{list-style:none;display:grid;gap:5px}
+.bm li{font-size:15px;line-height:1.45;font-weight:600;padding-left:16px;position:relative}
+.bm li::before{content:"→";position:absolute;left:0;color:#97090E;font-weight:900}
+.refs{display:flex;gap:6px;margin-top:10px}.refs img{flex:1;min-width:0;height:160px;object-fit:cover;object-position:top;border-radius:10px;border:1px solid #ddd}
+.ph{width:410px;height:960px;border-radius:44px;overflow:hidden;position:relative;border:10px solid #1D1B1A;box-shadow:0 20px 50px rgba(60,30,10,.25);background:#FAF7F3}
+.cap{font-size:16px;font-weight:800;text-align:center;margin:10px 0 0;color:#5C5049}
+/* 공통 */
+.top{height:54px;background:#97090E;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;position:relative}
+.top .bk{position:absolute;left:16px;font-size:22px}
+.pill{display:inline-block;border:2px solid #97090E;color:#97090E;border-radius:99px;padding:4px 14px;font-size:15px;font-weight:900}
+.bar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eee;display:flex;align-items:center;justify-content:space-between;padding:12px 16px 18px}
+.bar b{font-size:17px;font-weight:900}
+.bar a{background:#97090E;color:#fff;border-radius:12px;padding:12px 16px;font-size:17px;font-weight:900;text-decoration:none}
+/* 1 홈 칸 */
+.home{padding:14px}
+.hc{border-radius:22px;padding:16px;margin-bottom:12px;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.hc.dim{opacity:.45}
+.hc h3{font-size:19px;font-weight:900}
+.hc p{font-size:15px;color:#6b625a;font-weight:600;margin-top:4px}
+.mega{background:linear-gradient(150deg,#97090E,#70060E);color:#fff;border-radius:24px;padding:18px 18px 16px;margin-bottom:12px;position:relative;overflow:hidden}
+.mega .now{display:inline-block;background:#FFD43B;color:#70060E;font-size:14px;font-weight:900;border-radius:99px;padding:4px 12px}
+.mega h3{font-size:27px;font-weight:900;line-height:1.25;margin:10px 0 6px;letter-spacing:-.5px}
+.mega p{font-size:16px;font-weight:600;opacity:.92}
+.mega .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.mega .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:5px 10px;font-size:15px;font-weight:800}
+.mega .go{display:block;background:#fff;color:#97090E;text-align:center;border-radius:14px;padding:12px;font-size:18px;font-weight:900}
+.mega .big{position:absolute;right:-10px;top:4px;font-size:78px;opacity:.18}
+.hl{border:3px dashed #C8283A;border-radius:28px;padding:4px;margin:-4px -4px 8px}
+.tag{font-size:14px;font-weight:900;color:#C8283A;margin:0 0 4px 6px}
+/* 2 도우미 화면 */
+.hub{padding:12px 16px 110px}
+.hub .h{text-align:center;margin-bottom:14px}
+.hub .h h3{font-size:25px;font-weight:900;color:#70060E;margin-top:8px;letter-spacing:-.4px}
+.sec{font-size:17px;font-weight:900;margin:10px 0 6px;display:flex;align-items:center;gap:8px}
+.sec i{font-style:normal;background:#97090E;color:#fff;border-radius:8px;padding:2px 8px;font-size:14px}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:7px 12px;margin-bottom:6px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.it .e{width:40px;height:40px;border-radius:12px;background:#FCE8EB;display:grid;place-items:center;font-size:24px;flex:none}
+.it b{display:block;font-size:17px;font-weight:900}
+.it small{font-size:15px;color:#6b625a;font-weight:600}
+.it .n{margin-left:auto;font-size:20px;color:#97090E;font-weight:900}
+.it .new{font-size:12px;background:#FFD43B;color:#70060E;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:2px}
+/* 3 달력 */
+.cal{padding:18px 16px}
+.cal .hd{display:flex;justify-content:space-between;align-items:center}
+.cal .hd .pill{font-size:17px}
+.cal table{width:100%;table-layout:fixed;border-collapse:collapse;margin-top:12px}
+.cal th{font-size:15px;font-weight:800;padding:6px 0;border-bottom:1px solid #ddd}
+.cal td{height:62px;vertical-align:top;text-align:center;font-size:16px;font-weight:700;border-bottom:1px solid #e6e0da;position:relative;padding-top:4px}
+.cal .su{color:#C8283A}
+.cal .o{display:inline-block;width:30px;height:30px;line-height:26px;border:2px solid #C8283A;border-radius:50%}
+.cal .lb{display:block;font-size:12px;font-weight:800;color:#97090E;margin-top:2px}
+.cal .band{position:absolute;left:0;right:0;bottom:2px;height:18px;font-size:12px;font-weight:800;line-height:18px;white-space:nowrap;overflow:visible;text-align:left;padding-left:4px;z-index:1}
+.todo{background:#fff;border-radius:16px;padding:12px 14px;margin-top:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.todo b{font-size:17px;font-weight:900;display:block;margin-bottom:6px}
+.todo div{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:700;padding:6px 0;border-top:1px dashed #e5ddd5}
+.todo div a{background:#97090E;color:#fff;border-radius:10px;padding:6px 10px;font-size:15px;font-weight:900;text-decoration:none}
+/* 4 체크리스트 */
+.ck{padding:22px 18px;background:#EFE9E1;height:100%}
+.memo{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Cpath d='M16 0H0v16' fill='none' stroke='%23e8e2da'/%3E%3C/svg%3E");padding:30px 18px 18px;position:relative;box-shadow:6px 8px 0 #CDB9A4;transform:rotate(-.6deg)}
+.memo:before{content:"";position:absolute;top:-12px;left:50%;margin-left:-45px;width:90px;height:26px;background:rgba(214,196,140,.8)}
+.memo h3{font-size:25px;font-weight:900;margin-bottom:6px}
+.memo .pr{font-size:15px;font-weight:800;color:#97090E;margin-bottom:10px}
+.memo .pr i{display:block;height:10px;background:#eee;border-radius:9px;margin-top:4px;overflow:hidden}
+.memo .pr i:after{content:"";display:block;width:40%;height:100%;background:#C8283A}
+.cl{display:flex;gap:10px;align-items:flex-start;padding:9px 0;font-size:17px;font-weight:700;line-height:1.35;border-bottom:1px dashed #ddd}
+.cl .bx{width:24px;height:24px;border:2.5px solid #1E1A17;border-radius:5px;flex:none;display:grid;place-items:center;font-size:17px;color:#97090E;font-weight:900}
+.cl.on{color:#9a8f86;text-decoration:line-through}
+.cl small{display:block;font-size:14px;color:#8A7C70;text-decoration:none;font-weight:600}
+.cl a{margin-left:auto;font-size:14px;font-weight:900;color:#97090E;white-space:nowrap;text-decoration:none}
+/* 5 스탬프 */
+.st{padding:18px 16px}
+.stc{background:#70060E;color:#FCEFD9;border-radius:22px;padding:18px 16px;text-align:center}
+.stc h3{font-size:24px;font-weight:900}
+.stc p{font-size:15px;font-weight:700;opacity:.9;margin-top:4px}
+.dots{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:16px 4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:#FCEFD9;display:grid;place-items:center;font-style:normal;font-size:26px}
+.dots i.off{background:transparent;border:2px dashed rgba(252,239,217,.6);font-size:16px;color:rgba(252,239,217,.7);font-weight:800}
+.gift{background:#FFD43B;color:#70060E;border-radius:12px;padding:10px;font-size:17px;font-weight:900}
+.how{background:#FFF6D6;border:2px solid #E8C44A;border-radius:16px;padding:12px 14px;margin-top:12px;font-size:16px;font-weight:700;line-height:1.55}
+.how b{color:#97090E}
+</style></head><body>
+<h1 class="pg">💰 사장님 매출 도우미 — 벤치마킹 표 (원본 → 따온 점 → 시안)</h1>
+<p class="pg">아임웹·캔바 원본을 직접 열어 보고 따왔어요. 아직 사이트는 하나도 안 바뀌었습니다(docs만).</p>
+<div class="note">홈 칸 하나 → 누르면 <b>매출 도우미 화면(10가지)</b> → 새로 만드는 3가지(<b>8번 장사 달력 · 9번 손님 느는 체크리스트 · 10번 단골 스탬프 쿠폰</b>)는 화면을 따로 만들어요. 나머지 7가지는 이미 있는 기능으로 바로 갑니다. 색은 홈 어디야 체리색(#97090E · #70060E · #C8283A), 글씨는 15px 밑으로 안 씀.</div>
+<div class="row">
+
+<div class="col">
+ <div class="bm"><h2><small>시안 1 · 홈에 들어갈 칸</small>💰 매출 도우미 큰 칸</h2>
+  <span class="k">원본</span><p class="src">아임웹 'BRICK PIZZA' 템플릿 (직접 연 폰 화면)<span>docs/designs/ref/imweb-brick-1~3.jpg</span></p>
+  <div class="refs"><img src="../ref/imweb-brick-1.jpg"><img src="../ref/imweb-brick-2.jpg"></div>
+  <span class="k">따온 점</span><ul><li>노란 'NOW 매출 공개' 꼬리표 → 'NEW 사장님 전용' 딱지</li><li>진한 빨강 바탕 + 아주 굵은 두 줄 제목</li><li>숫자로 말하기 → '10가지 한곳에'</li></ul>
+ </div>
+ <div class="ph"><div class="home">
+  <div class="hc dim"><h3>🍒 싸바카드</h3><p>우리 모임 소식도, 우리 가게 자랑도</p></div>
+  <div class="hc dim"><h3>🏠 싸바 홈페이지</h3><p>디자인 고르고 화면 눌러 바로 쓰기</p></div>
+  <p class="tag">▼ 여기에 새 칸 (다른 칸은 그대로, 한 칸씩 아래로)</p>
+  <div class="hl"><div class="mega"><span class="big">💰</span><span class="now">NEW 사장님 전용</span>
+   <h3>사장님 매출 도우미<br>10가지 한곳에</h3><p>손님 부르기부터 단골 만들기까지</p>
+   <div class="chips"><span>🏪 홍보카드</span><span>🎬 숏츠</span><span>📅 장사 달력</span><span>🎟️ 스탬프</span><span>🔔 지원금</span></div>
+   <span class="go">매출 올리러 가기 ›</span></div></div>
+  <div class="hc dim"><h3>☀️ 싸바 브리핑</h3><p>모르면 손해, 아는 사람만 챙겨요!</p></div>
+ </div></div><p class="cap">홈 · 홈페이지 칸 바로 아래</p>
+</div>
+
+<div class="col">
+ <div class="bm"><h2><small>시안 2 · 누르면 열리는 화면</small>매출 도우미 10가지</h2>
+  <span class="k">원본</span><p class="src">아임웹 'BRICK PIZZA' — 'REAL SALES' 테 꼬리표 + 큰 제목, 아래 고정 띠 [창업 문의하기]<span>docs/designs/ref/imweb-brick-2·3.jpg</span></p>
+  <div class="refs"><img src="../ref/imweb-brick-2.jpg"><img src="../ref/imweb-brick-3.jpg"></div>
+  <span class="k">따온 점</span><ul><li>빨간 머리 띠 + 테두리 꼬리표 + 진한 큰 제목</li><li>아래 고정 띠 왼쪽 전화·오른쪽 빨간 단추 → [📣 홍보 대행 문의]</li><li>세 묶음: 손님 부르기 · 단골 만들기 · 돈 아끼기</li></ul>
+ </div>
+ <div class="ph"><div class="top"><span class="bk">‹</span>사장님 매출 도우미</div><div class="hub">
+  <div class="h"><span class="pill">10가지 · 모두 무료로 시작</span><h3>오늘 하나만 해도<br>손님이 달라져요</h3></div>
+  <div class="sec"><i>1</i>손님 부르기</div>
+  <div class="it"><span class="e">🏪</span><div><b>영업장 홍보카드</b><small>카톡으로 단골에게 오늘의 메뉴</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">🏠</span><div><b>싸바 홈페이지</b><small>가게 홈페이지 1분 만들기</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">🎬</span><div><b>숏츠 만들기</b><small>가게 소개 영상 자동 완성</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">✍️</span><div><b>블로그 글 쓰기</b><small>네이버 블로그에 올릴 가게 글</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">📋</span><div><b>메뉴판·전단 인쇄</b><small>A4 메뉴판과 전단 PDF</small></div><span class="n">›</span></div>
+  <div class="sec"><i>2</i>단골 만들기</div>
+  <div class="it"><span class="e">📅</span><div><b>이번 달 장사 달력<span class="new">NEW</span></b><small>12월엔 송년회 예약 카드 보낼 때</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">✅</span><div><b>손님 느는 체크리스트<span class="new">NEW</span></b><small>하나씩 체크하면 손님이 늘어요</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">🎟️</span><div><b>단골 스탬프 쿠폰<span class="new">NEW</span></b><small>10번 오면 한 잔 무료</small></div><span class="n">›</span></div>
+  <div class="sec"><i>3</i>돈 아끼기·맡기기</div>
+  <div class="it"><span class="e">🔔</span><div><b>사장님 지원금·혜택</b><small>놓친 지원금 매일 아침 골라 드려요</small></div><span class="n">›</span></div>
+  <div class="it"><span class="e">📣</span><div><b>싸바 홍보 대행</b><small>월 49,000원부터 대신 해 드려요</small></div><span class="n">›</span></div>
+ </div><div class="bar"><b>바쁘시면 맡기세요</b><a>📣 홍보 대행 문의</a></div></div><p class="cap">손님 부르기 5 · 단골 만들기 3 · 돈 아끼기 2</p>
+</div>
+
+<div class="col">
+ <div class="bm"><h2><small>시안 3 · 새로 8번</small>📅 이번 달 장사 달력</h2>
+  <span class="k">원본</span><p class="src">캔바 '파스텔 심플한 1월 마케팅 캘린더 인스타그램 포스트'<span>docs/designs/ref/canva-mkt-calendar.jpg</span></p>
+  <div class="refs"><img src="../ref/canva-mkt-calendar.jpg"></div>
+  <span class="k">따온 점</span><ul><li>둥근 테 제목 '마케팅 캘린더' + 오른쪽 '1월' 동그라미</li><li>중요한 날은 손으로 그린 동그라미</li><li>기간은 옅은 색 띠로 길게</li><li>+ 싸바: 날짜 아래 [카드 만들기] 바로 단추</li></ul>
+ </div>
+ <div class="ph"><div class="top"><span class="bk">‹</span>이번 달 장사 달력</div><div class="cal">
+  <div class="hd"><span class="pill">🍒 장사 달력</span><span class="pill" style="border-radius:50%;padding:8px 10px">12월</span></div>
+  <table><tr><th class="su">일</th><th>월</th><th>화</th><th>수</th><th>목</th><th>금</th><th>토</th></tr>
+  <tr><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+  <tr><td class="su">7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+  <tr><td class="su">14<div class="band" style="background:#FCE8EB;color:#97090E;right:auto;width:400%">송년회 예약 카드 보내기 (14~17일)</div></td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+  <tr><td class="su">21<span class="lb">동지</span></td><td>22</td><td>23</td><td><span class="o">24</span><span class="lb">이브</span></td><td class="su"><span class="o">25</span><span class="lb">성탄절</span></td><td>26</td><td>27</td></tr>
+  <tr><td class="su">28</td><td>29</td><td>30</td><td><span class="o">31</span><span class="lb">송년</span></td><td></td><td></td><td></td></tr></table>
+  <div class="todo"><b>📌 이번 주에 보내면 좋은 카드</b>
+   <div>🥂 송년회 단체 예약 받아요<a>카드 만들기</a></div>
+   <div>🎄 크리스마스 이벤트<a>카드 만들기</a></div>
+   <div>🌅 새해 첫 손님 할인<a>카드 만들기</a></div></div>
+ </div></div><p class="cap">달마다 날짜·할 일만 바꿔 씀 (1월 새해·설 준비)</p>
+</div>
+
+<div class="col">
+ <div class="bm"><h2><small>시안 4 · 새로 9번</small>✅ 손님 느는 체크리스트</h2>
+  <span class="k">원본</span><p class="src">캔바 '베이지색 흰색 심플한 할일 체크리스트 인스타그램 게시물'<span>docs/designs/ref/canva-checklist.jpg</span></p>
+  <div class="refs"><img src="../ref/canva-checklist.jpg"></div>
+  <span class="k">따온 점</span><ul><li>모눈 메모지 + 위 테이프 + 그림자</li><li>별 그림 + 손글씨 같은 큰 제목</li><li>네모 칸 체크 줄</li><li>+ 싸바: 몇 개 했는지 막대 · 줄마다 [하러 가기]</li></ul>
+ </div>
+ <div class="ph"><div class="top"><span class="bk">‹</span>손님 느는 체크리스트</div><div class="ck">
+  <div class="memo"><h3>✦ 사장님 체크리스트</h3><p class="pr">10개 중 4개 했어요<i></i></p>
+   <div class="cl on"><span class="bx">✓</span><div>네이버 플레이스 등록<small>지도에서 우리 가게가 나와요</small></div></div>
+   <div class="cl on"><span class="bx">✓</span><div>영업시간·쉬는 날 맞추기</div></div>
+   <div class="cl on"><span class="bx">✓</span><div>가게 사진 10장 올리기</div></div>
+   <div class="cl on"><span class="bx">✓</span><div>메뉴판 가격 최신으로</div></div>
+   <div class="cl"><span class="bx"></span><div>단골에게 홍보카드 보내기</div><a>하러 가기 ›</a></div>
+   <div class="cl"><span class="bx"></span><div>리뷰 부탁 카드 보내기<small>다녀간 손님에게 한 번</small></div><a>하러 가기 ›</a></div>
+   <div class="cl"><span class="bx"></span><div>가게 홈페이지 만들기</div><a>하러 가기 ›</a></div>
+   <div class="cl"><span class="bx"></span><div>숏츠 한 편 올리기</div><a>하러 가기 ›</a></div>
+  </div></div></div><p class="cap">체크한 것은 그 폰에 저장 (로그인 없이)</p>
+</div>
+
+<div class="col">
+ <div class="bm"><h2><small>시안 5 · 새로 10번 (대표님 10번째)</small>🎟️ 단골 스탬프 쿠폰</h2>
+  <span class="k">원본</span><p class="src">캔바 '초록색 배경 커피 원두 일러스트 카페 스탬프 적립 명함'<span>docs/designs/ref/canva-stamp.jpg</span></p>
+  <div class="refs"><img src="../ref/canva-stamp.jpg"></div>
+  <span class="k">따온 점</span><ul><li>진한 바탕 + 크림색 동그라미 10칸 (5×2)</li><li>가운데 가게 이름, 아래 한 줄 '10개 모으면 무료'</li><li>+ 싸바: 종이 대신 카톡 카드로, 사장님 폰에서 도장</li></ul>
+ </div>
+ <div class="ph"><div class="top"><span class="bk">‹</span>단골 스탬프 쿠폰</div><div class="st">
+  <div class="stc"><h3>카페 싸바</h3><p>스탬프 10개 모으면 아메리카노 1잔 무료</p>
+   <div class="dots"><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i>☕</i><i class="off">7</i><i class="off">8</i><i class="off">9</i><i class="off">🎁</i></div>
+   <div class="gift">4개만 더 모으면 무료!</div></div>
+  <div class="how"><b>이렇게 써요</b><br>1. 사장님이 쿠폰 카드를 만들어 카톡으로 보내요<br>2. 손님이 올 때마다 사장님 폰으로 도장 꾹<br>3. 10개 모이면 선물 · 종이 쿠폰 잃어버릴 일 없어요</div>
+ </div></div><p class="cap">10번 번째 제안 — 다시 오게 만드는 칸</p>
+</div>
+
+</div></body></html>

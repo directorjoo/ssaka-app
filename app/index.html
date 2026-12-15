@@ -735,6 +735,15 @@
     #v-home.v2 .v2-hp b { display: block; white-space: nowrap; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
     #v-home.v2 .v2-hp small { display: block; font-size: 15px; color: #573619; margin-top: 2px; word-break: keep-all; }
     #v-home.v2 .v2-hp .go { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(180deg, #C8213A, #97090E); color: #fff; font-size: 24px; font-weight: 800; }
+    /* 12-15 대표님: 사장님 매출 도우미 칸 — 진한 체리 바탕 + 노란 딱지 (아임웹 BRICK PIZZA 'NOW 매출 공개') */
+    #v-home.v2 .v2-sj { position: relative; display: block; overflow: hidden; padding: 18px 18px 16px; background: linear-gradient(150deg, #97090E, #70060E); color: #fff; text-decoration: none; }
+    #v-home.v2 .v2-sj .big { position: absolute; right: -6px; top: 2px; font-size: 80px; opacity: .18; line-height: 1; }
+    #v-home.v2 .v2-sj .now { display: inline-block; padding: 4px 12px; border-radius: 99px; background: #FFD43B; color: #70060E; font-size: 14px; font-weight: 900; }
+    #v-home.v2 .v2-sj b { display: block; margin: 10px 0 6px; font-size: 27px; line-height: 1.25; font-weight: 900; letter-spacing: -.03em; }
+    #v-home.v2 .v2-sj small { display: block; font-size: 16px; font-weight: 600; opacity: .92; }
+    #v-home.v2 .v2-sj .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0; }
+    #v-home.v2 .v2-sj .chips span { padding: 5px 10px; border-radius: 99px; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.3); font-size: 15px; font-weight: 800; }
+    #v-home.v2 .v2-sj .go { display: block; padding: 13px; border-radius: 14px; background: #fff; color: #97090E; text-align: center; font-size: 18px; font-weight: 900; }
     #v-home.v2 .v2-sv { min-height: 170px; background: #6E4C1E url(../img/savabien-dome.jpg) center 35%/cover; display: flex; align-items: flex-end; }
     #v-home.v2 .v2-sv .in { display: flex; align-items: center; gap: 12px; padding: 16px 18px; text-shadow: 0 0 2px rgba(0,0,0,.9), 0 2px 8px rgba(0,0,0,.75); }
     #v-home.v2 .v2-sv .k { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #97090E; font-size: 30px; text-shadow: none; box-shadow: 0 6px 14px rgba(0,0,0,.35); }
@@ -1251,6 +1260,12 @@
     var hpb = el('a', 'v2c v2-hp'); hpb.href = '../hp/'; hpb.setAttribute('aria-label', '홈페이지 만들기');
     hpb.innerHTML = '<i aria-hidden="true">🏠</i><span class="t"><em>NEW 싸바 홈페이지</em><b>홈페이지 만들기</b><small>디자인 고르고 화면 눌러 바로 쓰기</small></span><span class="go" aria-hidden="true">›</span>';
     v.appendChild(hpb);
+
+    // 2-2. 사장님 매출 도우미 (12-15 대표님 — 매출에 도움 되는 13가지 한곳에, 아임웹 BRICK PIZZA 벤치마킹)
+    var sj = el('a', 'v2c v2-sj'); sj.href = '../sajang/'; sj.setAttribute('aria-label', '사장님 매출 도우미');
+    sj.innerHTML = '<span class="big" aria-hidden="true">💰</span><span class="now">NEW 사장님 전용</span><b>사장님 매출 도우미<br>13가지 한곳에</b><small>손님 부르기부터 단골 만들기까지</small>' +
+      '<span class="chips"><span>💬 카톡</span><span>📸 인스타</span><span>🥕 당근</span><span>🎬 쇼츠</span><span>📅 장사 달력</span><span>🎟️ 스탬프</span><span>🔔 지원금</span></span><span class="go">매출 올리러 가기 ›</span>';
+    v.appendChild(sj);
 
     // 3. 싸바 브리핑 — 큰 카드 (11-21 대표님: 중요한데 너무 작음). 싸바카드 = 내가 만들어 보내는 것, 싸바 브리핑 = 싸바가 매일 갖다 주는 것
     var td = el('section', 'v2c v2-td');

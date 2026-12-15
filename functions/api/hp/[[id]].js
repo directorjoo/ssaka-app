@@ -78,6 +78,7 @@ export function cleanD(b) {
   d.amen = (Array.isArray(b.amen) ? b.amen : []).filter(x => AMEN.indexOf(x) > -1).slice(0, 20);
   const L = b.links || {}; d.links = {};
   for (const k of ['home', 'youtube', 'blog', 'insta', 'cafe', 'kakao']) d.links[k] = url(L[k]);
+  d.np = { url: url((b.np || {}).url) }; // 649 네이버 플레이스
   const P = b.pay || {}; d.pay = { link: url(P.link), store: url(P.store), book: url(P.book), bank: s(P.bank, 80) };
   d.ex = (Array.isArray(b.ex) ? b.ex : []).slice(0, 80).map(x => s(x, 20)).filter(x => /^[a-zA-Z0-9.]+$/.test(x));
   return d;

@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
-<link rel="stylesheet" href="/css/hpx.css?v=2">
+<link rel="stylesheet" href="/css/hpx.css?v=3">
 <link rel="stylesheet" href="/css/hpm.css?v=2">
 <style>
 body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
@@ -182,7 +182,8 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickN" accept="image/*" multiple hidden>
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
-<script src="/js/hp.js?v=10"></script>
+<script src="/js/nplace.js?v=1"></script>
+<script src="/js/hp.js?v=11"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=1"></script>
 <script>
@@ -518,11 +519,13 @@ button{font:inherit;cursor:pointer}
 
   // 바깥 주소 6칸 · 결제·예약
   var BOX = {
+    // 649 🟢 네이버 플레이스 연결 탭
+    np: { t: '🟢 네이버 플레이스', s: '네이버 지도에서 우리 가게를 눌러 → 공유 → 링크 복사 → 여기에 붙여 넣으세요. 홈페이지에 리뷰·메뉴·사진·지도 탭이 생겨요.', f: [['url', '플레이스 주소', 'https://naver.me/… 또는 m.place.naver.com/…']] },
     links: { t: '🔗 우리 학원 주소', s: '넣은 것만 홈페이지 아래에 동그라미 단추로 보여요. 비워 두면 안 보여요.', f: [['home', '🏠 홈페이지', 'https://'], ['youtube', '▶️ 유튜브', 'https://youtube.com/@…'], ['blog', '📝 블로그', 'https://blog.naver.com/…'], ['insta', '📷 인스타그램', 'https://instagram.com/…'], ['cafe', '☕ 카페', 'https://cafe.naver.com/…'], ['kakao', '💬 카톡채널', 'https://pf.kakao.com/…']] },
     pay: { t: '💳 수강료 결제·예약', s: '결제는 우리 학원 사업자로 바로 들어가요(싸바를 거치지 않아요). 있는 것만 넣으세요.', f: [['link', '💳 결제 링크', '토스·페이앱 등 결제 링크 https://…'], ['store', '🛍️ 스마트스토어', 'https://smartstore.naver.com/…'], ['book', '📅 예약 링크', '네이버 예약 등 https://…'], ['bank', '🏦 계좌번호', '은행 계좌번호 예금주']] }
   };
   function editBox(k) {
-    var B = BOX[k], cur = D[k] || {}, Wd = H.W(D.ind); B = { t: k === 'pay' ? Wd.pay : Wd.links, s: k === 'pay' ? Wd.payS : B.s, f: B.f }; // 648: 업종 말로
+    var B = BOX[k], cur = D[k] || {}, Wd = H.W(D.ind); if (k !== 'np') B = { t: k === 'pay' ? Wd.pay : Wd.links, s: k === 'pay' ? Wd.payS : B.s, f: B.f }; // 648: 업종 말로
     sheet('<h3>' + B.t + '</h3><p class="sub">' + B.s + '</p>' + B.f.map(function (x) { return '<label>' + x[1] + '</label><input data-k="' + x[0] + '" placeholder="' + esc(x[2]) + '"' + (x[0] === 'bank' ? '' : ' inputmode="url" autocapitalize="off"') + ' value="' + esc(cur[x[0]] || '') + '">'; }).join('') +
       '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
     $('tok').onclick = function () {
@@ -533,6 +536,10 @@ button{font:inherit;cursor:pointer}
         o[i.dataset.k] = v;
       });
       D[k] = o; closeSheet(); changed();
+      // 649: naver.me 짧은 주소는 플레이스 번호 주소로 바로잡기 (탭마다 바로 가기)
+      if (k === 'np' && o.url && window.SavaNPlace && !SavaNPlace.parse(o.url) && /^https:\/\/(naver\.me|me2\.do)\//.test(o.url)) {
+        fetch('/api/nplace?u=' + encodeURIComponent(o.url)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && D.np && D.np.url === o.url) { D.np.url = j.url; changed(); } }).catch(function () {});
+      }
     };
   }
 

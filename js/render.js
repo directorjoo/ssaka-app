@@ -647,7 +647,7 @@
       wrap.appendChild(cbx);
     }
     // 가게의 다른 곳: 당근 · 네이버 · 카톡 채널 · 인스타 (넣은 것만)
-    var LK = card.shopq ? [['nv', '🟢 네이버 플레이스'], ['dg', '🥕 당근'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']] : [['dg', '🥕 당근'], ['nv', '🟢 네이버'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']], lks = card.links || {};
+    var LK = card.shopq ? [['dg', '🥕 당근'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']] : [['dg', '🥕 당근'], ['nv', '🟢 네이버'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']], lks = card.links || {};
     var cbxEl = card.shopq && wrap.querySelector(':scope > .sk-copybox'); if (cbxEl) cbxEl.remove(); // 11-29 영업장: 복사 칸은 링크 아래로
     var lrow = el('div', 'sk-links');
     LK.forEach(function (x) {
@@ -670,6 +670,24 @@
       if (shInfo) wrap.appendChild(shInfo);
       if (rvNav && rvNav.parentNode) wrap.appendChild(rvNav);
       var nbEl = wrap.querySelector(':scope > .sk-nbook'); if (nbEl) wrap.appendChild(nbEl);
+      // 649 대표님 '아주 중요': 모든 영업장 카드에 🟢 네이버 플레이스 연결 탭 (리뷰·메뉴·사진·지도로 바로) — 플레이스 주소가 없으면 가게 이름으로 네이버 지도 찾기
+      var NP = window.SavaNPlace, ci = card.ind || '', npItem = /beauty|fitness/.test(ci) ? '가격' : /product|flower/.test(ci) ? '상품' : /academy|toefl|entrance|arts/.test(ci) ? '수업' : /stay/.test(ci) ? '객실' : '메뉴';
+      var npl = NP && NP.links(lks.nv, (card.contact && card.contact.name) || String(card.title || '').split(/\s+[—–-]\s+/)[0], card.place && card.place.name || '', npItem, lks.nb && /^https:\/\//.test(lks.nb) ? lks.nb : '');
+      if (npl) {
+        var np = el('section', 'sk-np' + (npl.exact ? '' : ' sk-np1'));
+        var nh = el(live ? 'a' : 'div', 'sk-np-h');
+        if (live) { nh.href = npl.home; nh.target = '_blank'; nh.rel = 'noopener nofollow'; }
+        nh.appendChild(el('i', 'sk-np-n', 'N'));
+        var nt = el('span', 'sk-np-t'); nt.appendChild(el('b', '', '네이버 플레이스')); nt.appendChild(el('small', '', npl.search ? '우리 가게 리뷰·사진 보기' : '리뷰 · ' + npItem + ' · 사진 · 지도'));
+        nh.appendChild(nt); nh.appendChild(el('em', '', '›')); np.appendChild(nh);
+        if (npl.tabs.length) {
+          var ng = el('div', 'sk-np-g');
+          npl.tabs.forEach(function (t) { var a = el(live ? 'a' : 'span', 'sk-np-b'); a.appendChild(el('i', '', t[1])); a.appendChild(el('span', '', t[0])); if (live) { a.href = t[2]; a.target = '_blank'; a.rel = 'noopener nofollow'; } ng.appendChild(a); });
+          np.appendChild(ng);
+        }
+        var nbx = wrap.querySelector(':scope > .sk-nbook'); if (nbx && npl.exact) nbx.remove(); // 예약은 탭 안으로
+        wrap.insertBefore(np, shInfo ? shInfo.nextSibling : null);
+      }
     }
 
     // 12-15 대표님(모든 카드 근본 원칙): 보내기 칸은 카톡 위주 한 줄 — [💬 카톡 전달(크게)][✉️ 문자][🟢 밴드][🔗 링크] · '싸바가 뭐지?'는 글씨 한 줄

@@ -88,7 +88,7 @@ button{font:inherit;cursor:pointer}
 </style>
 </head>
 <body>
-<div class="bar"><a href="/app/" aria-label="싸바 홈">‹</a><b>🏠 싸바 홈페이지 만들기</b></div>
+<div class="bar"><a href="/app/" id="bBack" aria-label="이전">‹</a><b>🏠 싸바 홈페이지 만들기</b></div>
 
 <!-- 1. 업종 고르기 -->
 <section class="step" id="s-ind">
@@ -147,7 +147,10 @@ button{font:inherit;cursor:pointer}
   var D = null, ID = '', KEY = '', HIST = [];
   var esc = H.esc;
 
-  function show(id) { ['s-ind', 's-skin', 's-ed', 's-done', 's-err'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  var CUR = 's-ind';
+  function show(id) { CUR = id; ['s-ind', 's-skin', 's-ed', 's-done', 's-err'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  // 643 12-15 대표님 '이전 누르면 한 단계만': 화면·창마다 뒤로가기 한 칸씩 (업종 → 디자인 → 고치기 → 완성)
+  function step(hp, x) { var st = { hp: hp }; for (var k in (x || {})) st[k] = x[k]; history.pushState(st, '', location.pathname + location.search + '#' + hp); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function set(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); return true; } catch (e) { return false; } }
   function keyOf(id) { return get('sava-hp-key-' + id) || ''; }
@@ -163,7 +166,7 @@ button{font:inherit;cursor:pointer}
   // ---- 1. 업종 ----
   var dr = draft();
   if (dr) { $('resume').hidden = false; $('resumeName').textContent = dr.name || '홈페이지'; }
-  $('resume').onclick = function () { D = draft(); if (D) openEd(); };
+  $('resume').onclick = function () { D = draft(); if (D) { openEd(); step('ed'); } };
   document.querySelectorAll('.ind[data-ind]').forEach(function (b) { b.onclick = function () { pickSkin(b.dataset.ind); }; });
 
   // ---- 2. 디자인 ----
@@ -172,11 +175,11 @@ button{font:inherit;cursor:pointer}
     box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : ind === 'shop' ? 'shop-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
-  function pickSkin(ind) {
-    show('s-skin');
+  function pickSkin(ind, back) {
+    show('s-skin'); if (!back) step('skin', { ind: ind });
     skinCards($('skins'), '', function (k) {
       D = H.fresh(ind, k); // 새로 고르면 늘 빈 템플릿부터
-      HIST = []; openEd(); saveDraft();
+      HIST = []; openEd(); saveDraft(); step('ed');
     }, ind);
   }
 
@@ -206,8 +209,20 @@ button{font:inherit;cursor:pointer}
   });
 
   // 시트
-  function sheet(h) { $('shIn').innerHTML = h; $('sh').hidden = false; }
-  function closeSheet() { $('sh').hidden = true; $('shIn').innerHTML = ''; }
+  var POPSKIP = 0;
+  function sheet(h) { var was = !$('sh').hidden; $('shIn').innerHTML = h; $('sh').hidden = false; if (!(history.state && history.state.sh)) { var st = {}; for (var k in (history.state || {})) st[k] = history.state[k]; st.sh = 1; history.pushState(st, '', location.href); } }
+  function closeSheet() { var was = !$('sh').hidden; $('sh').hidden = true; $('shIn').innerHTML = ''; if (was) setTimeout(function () { if ($('sh').hidden && history.state && history.state.sh) { POPSKIP++; history.back(); } }, 0); } // 바로 다음 창이 열리면 그 창이 같은 칸을 씀
+  window.addEventListener('popstate', function (e) {
+    var st = e.state || {};
+    if (POPSKIP) { POPSKIP--; return; }
+    if (!$('sh').hidden) { $('sh').hidden = true; $('shIn').innerHTML = ''; if (('s-' + (st.hp || 'ind')) === CUR) return; } // 열린 창만 닫기
+    if (st.hp === 'skin') pickSkin(st.ind || (D && D.ind) || 'academy', true);
+    else if (st.hp === 'ed' && D) openEd();
+    else if (st.hp === 'done' && ID) show('s-done');
+    else if (!st.hp && qm && D) openEd();
+    else if (!st.hp && !qm) { show('s-ind'); var d2 = draft(); $('resume').hidden = !d2; if (d2) $('resumeName').textContent = d2.name || '홈페이지'; }
+  });
+  $('bBack').onclick = function (e) { if (history.state && (history.state.hp || history.state.sh)) { e.preventDefault(); history.back(); } }; // 처음 화면에서만 싸바 홈으로
   $('sh').addEventListener('click', function (e) { if (e.target === $('sh') || e.target.closest('[data-x]')) closeSheet(); });
 
   // 글칸 하나
@@ -356,11 +371,12 @@ button{font:inherit;cursor:pointer}
   function done() {
     show('s-done');
     $('dLink').textContent = 'sava.kr/' + ID; $('dLink').href = $('dOpen').href = link();
-    history.replaceState(null, '', '/hp/?id=' + ID);
+    if (history.state && history.state.sh) history.replaceState({ hp: 'done' }, '', '/hp/?id=' + ID); // 주소 창 칸을 완성 칸으로
+    else history.pushState({ hp: 'done' }, '', '/hp/?id=' + ID);
   }
   $('dCopy').onclick = function () { H.copy(link(), '링크를 복사했어요'); };
   $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
-  $('dEdit').onclick = function () { HIST = []; openEd(); };
+  $('dEdit').onclick = function () { HIST = []; openEd(); step('ed'); };
   $('dReel').onclick = function () { SavaReelFrom.go(SavaReelFrom.hp(D, ID)); }; // 640: 홈페이지 내용으로 숏츠
   $('dKakao').onclick = function () {
     var p = (D.photos || []).filter(function (x) { return x.u; })[0];

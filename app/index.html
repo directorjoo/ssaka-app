@@ -496,6 +496,16 @@
     #v-alim .t-blog { background: linear-gradient(180deg, rgba(255,250,240,.45), rgba(255,250,240,.15) 50%, rgba(70,40,10,.35)), url(../img/library-blog.jpg) center/cover; }
     #v-alim .t-reel { background: linear-gradient(155deg, #A8E2FF 0%, #6CC4FF 55%, #42A5F5 100%); }
     #v-alim .t-hp { background: linear-gradient(155deg, #FFF0A0 0%, #FFD95A 55%, #FFC21F 100%); }
+    /* 643 12-15 대표님 '4칸이 산란하다 → 깔끔한 색·선명한 글씨': 흰 칸 넷 + 선명한 한 색 아이콘 + 검은 굵은 글씨 (캔바 분류 띠·아임웹 흰 바탕 벤치마킹) */
+    #v-alim .al-t3.n4 > * { background: #fff; border: 0; color: #111; min-height: 108px; gap: 9px; box-shadow: 0 4px 12px rgba(0,0,0,.22); }
+    #v-alim .al-t3.n4 i { width: 46px; height: 46px; border-radius: 14px; padding: 11px; box-sizing: border-box; box-shadow: none; }
+    #v-alim .al-t3.n4 i svg { display: block; width: 100%; height: 100%; }
+    #v-alim .al-t3.n4 .t-card i { background: #FF3D6E; }
+    #v-alim .al-t3.n4 .t-blog i { background: #00B26B; }
+    #v-alim .al-t3.n4 .t-reel i { background: #1E7BFF; }
+    #v-alim .al-t3.n4 .t-hp i { background: #FF9500; }
+    #v-alim .al-t3.n4 b { color: #111; text-shadow: none; font-size: 15px; font-weight: 900; }
+    #v-alim .al-t3.n4 [aria-current] { border: 0; box-shadow: 0 0 0 3px #FFD54A, 0 6px 14px rgba(0,0,0,.28); }
     #v-alim .al-t3 [aria-current] { border: 2px solid #E8C470; box-shadow: 0 0 0 3px rgba(232,196,112,.25), 0 8px 18px rgba(0,0,0,.3); }
     #v-alim .al-t3 > *:active { transform: scale(.97); }
     #v-alim .al-t3 > *:focus-visible { outline: 3px solid #F2D58E; outline-offset: 2px; }
@@ -1057,12 +1067,17 @@
     hero.appendChild(el('small', '', '모임 공지 · 영업장 홍보 · 블로그 · 숏츠 · 홈페이지'));
     hero.appendChild(el('h2', '', '무엇이든 1분이면 완성!'));
     // 12-14 대표님: 홈페이지 만들기까지 4개 나란히 (이름은 두 줄)
+    var AL_IC = { // 643 12-15 대표님 '산란하다' → 캔바식 단색 선 아이콘
+      card: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg>',
+      blog: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/><path d="M13 21h8"/></svg>',
+      reel: '<svg viewBox="0 0 24 24" fill="#fff"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>',
+      hp: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>' };
     var t3 = el('div', 'al-t3 n4');
     [['card', '카드\n만들기', '💌', ''], ['blog', '블로그\n쓰기', '✍️', '../survey/'], ['reel', '숏츠\n만들기', '🎬', '../reel/?pick=1'], ['hp', '홈페이지\n만들기', '🏠', '../hp/']].forEach(function (t) {
       var b = el(t[3] ? 'a' : 'button', 't-' + t[0]);
       if (t[3]) b.href = t[3]; else { b.type = 'button'; b.addEventListener('click', function () { if (alimTab !== 'card') { alimTab = 'card'; renderAlim(); return; } var w = v.querySelector('.al-what'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
       if (alimTab === t[0] || (!t[3] && alimTab === 'card')) b.setAttribute('aria-current', 'true');
-      var ic = el('i', '', t[2]); ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic);
+      var ic = el('i', ''); ic.innerHTML = AL_IC[t[0]]; ic.setAttribute('aria-hidden', 'true'); b.appendChild(ic); // 643: 흰 칸 + 선명한 한 색 아이콘
       var nb = el('b', ''); t[1].split('\n').forEach(function (w, k) { if (k) nb.appendChild(document.createElement('br')); nb.appendChild(document.createTextNode(w)); }); b.appendChild(nb);
       b.setAttribute('aria-label', t[1].replace('\n', ' '));
       t3.appendChild(b);

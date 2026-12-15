@@ -2847,6 +2847,8 @@
     return { card: card, isExample: isEmpty };
   }
 
+  // 643 12-15 대표님 '이전 누르면 한 단계만': 미리보기 창(iframe)을 다시 그릴 때 폰 뒤로가기 칸이 쌓이지 않게 (src 대신 location.replace)
+  function frSrc(fr, url) { try { var w = fr.contentWindow; if (w && fr.getAttribute('src')) { w.location.replace(url); return; } } catch (e) {} fr.src = url; }
   var timer = null, lastSrc = '', keepPv = false;
   // 11-26 대표님 폰에서 미리보기가 빈칸 → 3초 뒤에도 카드가 안 그려졌으면 한 번 더 불러오고, 그래도 안 되면 오류를 미리보기 안에 적음
   function pvWatch(fr, url) {
@@ -2857,7 +2859,7 @@
       var ok = app && app.children.length && !app.querySelector('.loading');
       if (ok) { fr._tries = 0; return; }
       fr._tries = (fr._tries || 0) + 1;
-      if (fr._tries <= 1) { fr.src = url + '&r=' + Date.now(); return; }
+      if (fr._tries <= 1) { frSrc(fr, url + '&r=' + Date.now()); return; }
       var why = (w && w.__savaErr && w.__savaErr.join(' / ')) || (d ? (d.body ? '화면이 비어 있음 (' + (d.body.innerText || '').slice(0, 40) + ')' : '문서 없음') : '열 수 없음(막힘)');
       toast('미리보기를 못 그렸어요: ' + why.slice(0, 120));
       try { console.warn('preview', why); } catch (e) {}
@@ -2889,7 +2891,7 @@
         var fr = $('frame'), y = 0;
         try { y = fr.contentWindow.scrollY || 0; } catch (e) {}
         fr.onload = function () { pvWatch(fr, url); if (!y) return; var go = function () { try { fr.contentWindow.scrollTo(0, y); } catch (e) {} }; go(); setTimeout(go, 120); setTimeout(go, 400); };
-        fr.src = url; lastSrc = url; pvWatch(fr, url);
+        frSrc(fr, url); lastSrc = url; pvWatch(fr, url);
       }
       // 긴 링크는 화면에 보이지 않게 (보낼 때·열어 볼 때 짧은 링크로 바뀜)
       $('link').textContent = r.isExample ? '예시 카드예요. 내용을 적으면 내 카드 링크가 생겨요.' : '🔗 보낼 때 sava.kr 짧은 링크로 바뀌어요';
@@ -3080,7 +3082,7 @@
     }
     // 11-26 대표님: 완성 뒤에도 카드 미리보기 + [✏️ 수정하기]로 바로 고치기
     $('doneCard').hidden = !!dd;
-    if (dd) $('doneFrame').src = 'about:blank'; else loadPv($('doneFrame'), buildCard().card);
+    if (dd) frSrc($('doneFrame'), 'about:blank'); else loadPv($('doneFrame'), buildCard().card);
     renderMoreDests();
   }
   function renderMoreDests() {
@@ -3409,11 +3411,11 @@
   var pvBase = new URL('../c/', location.href).href;
   function loadPv(fr, card) {
     var url = pvBase + '?d=' + SsakaCodec.encode(card);
-    fr.src = 'about:blank';
+    frSrc(fr, 'about:blank');
     setTimeout(function () {
-      fr.src = url;
+      frSrc(fr, url);
       setTimeout(function () {
-        try { var d = fr.contentDocument; if (!d || !d.body || !d.body.innerText.trim()) fr.src = url + '&r=' + Date.now(); } catch (e) {}
+        try { var d = fr.contentDocument; if (!d || !d.body || !d.body.innerText.trim()) frSrc(fr, url + '&r=' + Date.now()); } catch (e) {}
       }, 3000);
     }, 150);
   }
@@ -3441,8 +3443,8 @@
   }
   // 11-26 대표님: 미리보기·완성 화면의 [✏️ 수정하기] → 카드 미리보기에서 글자·사진을 바로 눌러 고치기
   function fixNow() {
-    $('pvModal').hidden = true; $('pvFrame').src = 'about:blank';
-    $('doneModal').hidden = true; $('doneFrame').src = 'about:blank';
+    $('pvModal').hidden = true; frSrc($('pvFrame'), 'about:blank');
+    $('doneModal').hidden = true; frSrc($('doneFrame'), 'about:blank');
     setFixing(true);
     if (destSns()) { var h = document.querySelector('#form .sec-h[data-sec="basic"]'); if (h) h.scrollIntoView({ behavior: 'smooth', block: 'start' }); toast('입력 칸에서 고치면 사진에 바로 들어가요. 다 고치면 [👀 고친 것 미리보기]'); return; }
     editMode(true);
@@ -3451,7 +3453,7 @@
   }
   $('pvFix').addEventListener('click', fixNow);
   $('doneFix').addEventListener('click', fixNow);
-  $('pvOk').addEventListener('click', function () { $('pvModal').hidden = true; $('pvFrame').src = 'about:blank'; setFixing(false); openDone(); });
+  $('pvOk').addEventListener('click', function () { $('pvModal').hidden = true; frSrc($('pvFrame'), 'about:blank'); setFixing(false); openDone(); });
   $('cmpModal').addEventListener('click', function (e) { if (e.target === this) closeCompare(); });
   // ---------- ✏️ 수정하기: 미리보기 카드에서 바로 고치는 모드 ----------
   function editMode(on) {
@@ -3605,7 +3607,7 @@
     document.querySelector('.preview').scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
   $('keepEdit').addEventListener('click', fixNow);
-  $('doneModal').addEventListener('click', function (e) { if (e.target === this) { this.hidden = true; $('doneFrame').src = 'about:blank'; } });
+  $('doneModal').addEventListener('click', function (e) { if (e.target === this) { this.hidden = true; frSrc($('doneFrame'), 'about:blank'); } });
   $('send2').addEventListener('click', function () { $('send').click(); });
   $('copy2').addEventListener('click', function () { $('copy').click(); });
 
@@ -5142,9 +5144,18 @@
       w.querySelector('.msh-x').addEventListener('click', function () { shClose(w); });
       return w;
     }
-    function shOpen(w) { [shU, shD].forEach(function (x) { if (x !== w) x.hidden = true; }); w.hidden = false; document.body.classList.add('msh-on'); w.querySelector('.msh-in').scrollTop = 0; }
-    function shClose(w) {
-      w.hidden = true; document.body.classList.remove('msh-on');
+    // 643 12-15 대표님 '이전 누르면 한 단계만': 창이 열리면 뒤로가기 한 칸 → 폰 뒤로 = 창만 닫기
+    var MSKIP = 0;
+    function shPush() { var ua = navigator.userActivation; if (ua && !ua.isActive) return; // 처음 저절로 열린 창은 칸을 안 쌓음(크롬이 건너뜀)
+      if (!(history.state && history.state.msh)) { try { history.pushState({ msh: 1 }, '', location.href); } catch (e) {} } }
+    function shGone() { setTimeout(function () { if (shU.hidden && shD.hidden && history.state && history.state.msh) { MSKIP++; history.back(); } }, 0); } // 바로 다른 창이 열리면 그 창이 같은 칸을 씀
+    window.addEventListener('popstate', function (e) {
+      if (MSKIP) { MSKIP--; return; }
+      if (!(e.state && e.state.msh)) { if (!shD.hidden) shClose(shD, true); else if (!shU.hidden) shClose(shU, true); }
+    });
+    function shOpen(w) { [shU, shD].forEach(function (x) { if (x !== w) x.hidden = true; }); w.hidden = false; document.body.classList.add('msh-on'); w.querySelector('.msh-in').scrollTop = 0; shPush(); }
+    function shClose(w, fromBack) {
+      w.hidden = true; document.body.classList.remove('msh-on'); if (!fromBack) shGone();
       // 디자인 창을 고르지 않고 닫으면 쓰던 카드 화면으로 그대로 (템플릿 고르기 상태로 남지 않게)
       if (w === shD && document.body.classList.contains('tpl-pick') && /-tpl-/.test(design || '') && TPLX) { tplMode(); try { editMode(true); } catch (e) {} }
     }
@@ -5179,7 +5190,7 @@
     var proBox = document.createElement('div'); proBox.className = 'msh-more'; proBox.hidden = true;
     proBox.innerHTML = '<div class="msh-pros"></div>';
     PROS.forEach(function (id) { var I = D.industry(id), b = document.createElement('button'); b.type = 'button'; b.textContent = I.emoji + ' ' + I.label; b.addEventListener('click', function () { go(function () { pickNew(id); }); }); proBox.firstChild.appendChild(b); });
-    function go(fn) { shU.hidden = true; document.body.classList.remove('msh-on'); fn(); paintTabs(); }
+    function go(fn) { shU.hidden = true; document.body.classList.remove('msh-on'); shGone(); fn(); paintTabs(); }
     var uBtn = {};
     U.forEach(function (u) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'msh-use'; b.dataset.u = u.k;
@@ -5203,7 +5214,7 @@
     moveShop();
     new MutationObserver(function () { if (document.querySelector('#inds .mk3-shop')) moveShop(); }).observe($('inds'), { childList: true, subtree: true });
     // 업종을 고르면(영업장 찾기 결과 등) 창 닫기
-    shU.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ind]'); if (t && shU.contains(t)) { shU.hidden = true; document.body.classList.remove('msh-on'); setTimeout(paintTabs, 0); } }, true);
+    shU.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-ind]'); if (t && shU.contains(t)) { shU.hidden = true; document.body.classList.remove('msh-on'); shGone(); setTimeout(paintTabs, 0); } }, true);
     // --- 디자인 창: 템플릿 고르기 칸을 이 창 안으로 ---
     shD.querySelector('.msh-body').appendChild($('tplPick'));
     var _show = tplShow;
@@ -5213,7 +5224,7 @@
       paintTabs();
     };
     var _use = tplUse;
-    tplUse = function (n) { shD.hidden = true; document.body.classList.remove('msh-on'); _use(n); paintTabs(); };
+    tplUse = function (n) { var was = !shD.hidden; shD.hidden = true; document.body.classList.remove('msh-on'); if (was) shGone(); _use(n); paintTabs(); };
     var _mode = tplMode;
     tplMode = function () { _mode(); paintTabs(); };
     // --- 탭 글씨 ---

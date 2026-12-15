@@ -35,10 +35,11 @@ export async function onRequest(ctx) {
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=1">
 <link rel="stylesheet" href="/css/hps.css?v=1">
+<link rel="stylesheet" href="/css/hpm.css?v=1">
 </head><body class="hp-pub">
 <div id="hp"></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
-<script src="/js/hp.js?v=6"></script>
+<script src="/js/hp.js?v=7"></script>
 <script src="/js/hpx.js?v=2"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

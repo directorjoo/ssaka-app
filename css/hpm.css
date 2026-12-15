@@ -1,0 +1,55 @@
+/* 644 (12-15 대표님 '다시 설계') — 모든 업종 공통 새 칸: 사진첩 · 메뉴판 사진 · 소식 · 영상 · 이용 안내 · 우리 이야기 + 크게 보기 + 메뉴판 글씨 크기 */
+.hp .xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.hp .xgrid figure{margin:0;position:relative;aspect-ratio:1;overflow:hidden;background:#eee;cursor:zoom-in}
+.hp .xgrid img{width:100%;height:100%;object-fit:cover;display:block}
+.hp .xgrid figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:12px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hp .xadd{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;aspect-ratio:1;border:2.5px dashed #C8283A;border-radius:10px;background:#FFF4F4;color:#97090E;font-weight:900;font-size:14.5px;line-height:1.3;text-align:center}
+.hp .xadd small{font-size:12px;font-weight:700;color:#70060E}
+.hp .xadd.wide{aspect-ratio:auto;width:100%;min-height:70px;flex-direction:row;font-size:16px;margin-top:8px}
+.hp .xalmini .xmh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.hp .xalmini .xmh b{font-size:18px}.hp .xalmini .xmh a{font-weight:800;font-size:14.5px;color:inherit;opacity:.8}
+.hp .xstrip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding-bottom:4px}
+.hp .xstrip i{flex:none;width:44%;aspect-ratio:4/5;border-radius:12px;background:#ddd center/cover;scroll-snap-align:start;cursor:zoom-in}
+.hp .xmpic figure{margin:0 0 12px;position:relative;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 6px 18px -12px rgba(0,0,0,.5);cursor:zoom-in}
+.hp .xmpic img{display:block;width:100%;height:auto}
+.hp .xmpic .zm{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.72);color:#fff;font-weight:800;font-size:14px;padding:7px 12px;border-radius:99px}
+.hp .xnewsbar{display:flex;align-items:center;gap:10px;margin:12px 16px;padding:14px 16px;border-radius:14px;background:#FFF3B0;color:#3A2E00;text-decoration:none;border:2px solid #F2C200}
+.hp .xnewsbar em{font-style:normal;font-weight:900;font-size:14px;flex:none;background:#97090E;color:#fff;padding:4px 9px;border-radius:99px}
+.hp .xnewsbar b{flex:1;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hp .xnewsbar i{font-style:normal;font-size:22px}
+.hp .xnews details{background:#fff;color:#1A1A1A;border-radius:14px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px -10px rgba(0,0,0,.4)}
+.hp .xnews summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:2px}
+.hp .xnews summary::-webkit-details-marker{display:none}
+.hp .xnews summary b{font-size:17px}.hp .xnews summary small{font-size:13.5px;color:#97090E;font-weight:800}
+.hp .xnews details p{margin:10px 0 0;font-size:15.5px;line-height:1.65;color:#333}
+.hp .xvideo .xv{margin-bottom:14px}.hp .xvideo .xv p{margin:8px 2px 0;font-size:15px}
+.hp .xvideo .yt{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111 center/cover}
+.hp .xvideo .yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hp .xvideo .yt i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:46px;border-radius:12px;background:#FF0033;color:#fff;font-style:normal;display:grid;place-items:center;font-size:22px}
+.hp .xam{display:flex;flex-wrap:wrap;gap:8px}
+.hp .xam span{background:#fff;color:#1A1A1A;border:1.5px solid rgba(0,0,0,.12);border-radius:99px;padding:9px 14px;font-weight:800;font-size:15px}
+.hp .xam[data-amen]{cursor:pointer;min-height:44px}
+.hp .xpark{margin-top:14px;font-size:15.5px;line-height:1.65}
+.hp .xstory .tx{font-size:16.5px;line-height:1.85;white-space:normal}
+/* 메뉴판 글씨 크기 (기본 '보통'도 예전보다 크게) */
+.hp .msz{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 12px}
+.hp .msz span{font-weight:800;font-size:14px;opacity:.75;margin-right:2px}
+.hp .msz button{border:1.5px solid rgba(0,0,0,.18);background:#fff;color:#1A1A1A;border-radius:99px;padding:7px 12px;font-weight:800;font-size:14px}
+.hp .msz button[data-msz="0"]{font-size:12.5px}.hp .msz button[data-msz="2"]{font-size:16px}
+.hp .msz [data-mzoom]{background:#97090E;color:#fff;border:0}
+.hp .fmsec[data-msz="0"] .msz [data-msz="0"],.hp .fmsec[data-msz="1"] .msz [data-msz="1"],.hp .fmsec[data-msz="2"] .msz [data-msz="2"]{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.hp .fmsec[data-msz="0"] .mbody{zoom:.92}.hp .fmsec[data-msz="1"] .mbody{zoom:1.12}.hp .fmsec[data-msz="2"] .mbody{zoom:1.38}
+.hp.edit .msz{display:none}
+/* 크게 보기 창 */
+.hpz{position:fixed;inset:0;z-index:300;background:rgba(10,10,12,.96);color:#fff;display:flex;flex-direction:column;touch-action:none}
+.hpz .tb{display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+.hpz .tb .n{flex:1;font-weight:800;font-size:15px}
+.hpz .tb button{width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;font-weight:900}
+.hpz .tb .x{background:#fff;color:#111}
+.hpz .st{flex:1;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hpz .st img{max-width:100%;max-height:100%;transform-origin:center;transition:transform .08s;user-select:none;-webkit-user-drag:none}
+.hpz .cp{margin:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));text-align:center;font-size:15px;min-height:20px}
+.hpz .pv,.hpz .nx{position:absolute;top:50%;width:46px;height:64px;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:32px;border-radius:12px}
+.hpz .pv{left:8px}.hpz .nx{right:8px}
+.hpzm{background:#F6F1EC;color:#1A1A1A;touch-action:auto}
+.hpzm .tb{background:#fff;border-bottom:1px solid #E6DED4}.hpzm .tb button{background:#F1ECE6;color:#1A1A1A}.hpzm .tb .x{background:#1A1A1A;color:#fff}
+.hpzm .mz{flex:1;overflow:auto;padding:16px;-webkit-overflow-scrolling:touch}

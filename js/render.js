@@ -399,7 +399,11 @@
       });
       return ul;
     }
-    var bodyAll = card.body || [], docAll = bodyAll.some(function (l) { return /^■/.test(l); });
+    // 649 대표님 캡처: '대표 메뉴:'·'주차:'처럼 이름만 있고 내용이 빈 줄은 손님 화면에서 뺌 (아래에 - 항목이 이어지는 머리줄은 그대로)
+    var bodyAll = (card.body || []).filter(function (l, i, a) {
+      if (!/^\s*[^:：\s■][^:：]{0,14}[:：]\s*$/.test(String(l || ''))) return true;
+      var nx = String(a[i + 1] || ''); return /^\s*([-·•*▸▶]|\d+[.)]|\s)/.test(nx) && nx.trim() !== '';
+    }), docAll = bodyAll.some(function (l) { return /^■/.test(l); });
     // 11-26 대표님: 초대·모임 카드는 사진 → 인사말 → 언제·어디서(길찾기·전화) → 참석 여부·참석자 명단 → 프로그램 등 자세한 안내 순서
     var cInfo = (Array.isArray(card.info) ? card.info : []).filter(function (r) { return r && r.k && String(r.v || '').trim(); }).slice(0, 8);
     var inv = !card.sos && !longGal && !!(card.roster || cInfo.length || card.meet || /초대|모십|함께해|invit/i.test(card.kick || ''));
@@ -707,7 +711,7 @@
       Array.prototype.forEach.call(root.querySelectorAll(sel), function (n) { n.remove(); });
     });
     // 11-29 모임 공지 템플릿: 아직 안 바꾼 예시 칸은 흐리게 (만들기 미리보기에서만 card.exk가 있음 — 보내는 카드엔 없음)
-    if (Array.isArray(card.exk) && card.exk.length) {
+    if (Array.isArray(card.exk) && card.exk.length && window.parent !== window) { // 649: 만들기 화면 안 미리보기에서만 (따로 열린 카드에선 흐림·'눌러서 내 사진으로' 없음)
       var EXS = card.shopq
         // 11-29 영업장 템플릿: 영업시간·전화·주소·메뉴·소식
         ? { title: '.sk-title', greet: '.sk-greet', image: '.sk-photo', subtitle: '.sk-info-r[data-k="영업시간"]', phone: '.sk-info-r[data-k="전화"]', place: '.sk-info-r[data-k="주소"]', menu: '.sk-menu', body: '.sk-main > ul.sk-list:not(.sk-greet)' }

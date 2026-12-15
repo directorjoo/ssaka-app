@@ -1427,6 +1427,38 @@
       y = title(y, { size: 88 * u, weight: 600 });
       ctx.fillStyle = C.acc; ctx.save(); ctx.translate(W / 2, y + 4 * u); ctx.rotate(Math.PI / 4); ctx.fillRect(-8 * u, -8 * u, 16 * u, 16 * u); ctx.restore(); y += 50 * u;
       txBody(ctx, Object.assign({}, D, { say: '' }), x, y, w, H - m - 20 * u, C, al);
+    } else if (lay === 'pop') { // 649 체리 팝: 밝은 체리 + 아주 큰 흰 제목(진한 그림자) + 노란 딱지 + 기울인 사진
+      y = m + ex;
+      if (D.hd) { ctx.font = '900 ' + Math.round(30 * u) + 'px ' + FONT; var hw = ctx.measureText(D.hd).width + 48 * u; ctx.fillStyle = C.acc; round(ctx, x, y, hw, 58 * u, 29 * u); ctx.fill(); ctx.fillStyle = C.bg; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; ctx.fillText(D.hd, x + 24 * u, y + 30 * u); y += 86 * u; }
+      var tw = w * (img ? 0.98 : 1);
+      tBlock(ctx, D.title, { x: x + 6 * u, y: y + 6 * u, w: tw, size: 128 * u, min: 60 * u, fam: fam, weight: 900, color: C.ink, lines: 3 });
+      y = tBlock(ctx, D.title, { x: x, y: y, w: tw, size: 128 * u, min: 60 * u, fam: fam, weight: 900, color: '#ffffff', lines: 3 }) + 30 * u;
+      if (img) {
+        var pw = w * 0.62, phh = Math.min(pw * 0.78, (H - y) * 0.42);
+        ctx.save(); ctx.translate(x + w - pw / 2, y + phh / 2); ctx.rotate(0.05); ctx.fillStyle = '#fff'; ctx.fillRect(-pw / 2 - 12 * u, -phh / 2 - 12 * u, pw + 24 * u, phh + 24 * u); cover(ctx, img, -pw / 2, -phh / 2, pw, phh, D.ip); ctx.restore();
+        var cr2 = 70 * u; ctx.save(); ctx.translate(x + cr2 + 10 * u, y + phh - 10 * u); ctx.rotate(-0.2); ctx.beginPath(); ctx.arc(0, 0, cr2, 0, Math.PI * 2); ctx.fillStyle = C.acc; ctx.fill(); ctx.fillStyle = C.bg; ctx.font = '900 ' + Math.round(64 * u) + 'px ' + FONT; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 0, 4 * u); ctx.restore(); ctx.textAlign = 'left';
+        y += phh + 54 * u;
+      }
+      txBody(ctx, Object.assign({}, D, { fam: FONT }), x, y, w, H - m, { ink: '#ffffff', sub: 'rgba(255,255,255,.9)', acc: C.acc, line: 'rgba(255,255,255,.3)' }, 'left');
+    } else if (lay === 'edit') { // 649 에디토리얼: 머리띠(글자 | 바코드) + 굵은 줄 + 사진 + 왼쪽 큰 제목
+      y = m * 0.8 + ex;
+      ctx.fillStyle = C.ink; ctx.textBaseline = 'top'; ctx.textAlign = 'left'; ctx.font = '800 ' + Math.round(24 * u) + 'px ' + FONT; ctx.fillText(String(D.hd || '').split('').join(String.fromCharCode(8202)), x, y);
+      for (var bi = 0, bx = x + w - 120 * u; bi < 26; bi++) { var bw = (bi % 3 === 0 ? 4 : 2) * u; ctx.fillRect(bx, y - 2 * u, bw, 30 * u); bx += bw + 2.6 * u; }
+      y += 44 * u; ctx.fillRect(x, y, w, 5 * u); y += 12 * u; ctx.fillRect(x, y, w, 1.5 * u); y += 26 * u;
+      if (img) { var eh = Math.min(w * 0.72, (H - y - ex) * 0.5); cover(ctx, img, x, y, w, eh, D.ip); y += eh + 36 * u; }
+      y = title(y, { size: 112 * u, align: 'left', weight: 900 });
+      ctx.fillStyle = C.acc; ctx.fillRect(x, y - 6 * u, 90 * u, 6 * u); y += 26 * u;
+      y = txBody(ctx, D, x, y, w, H - m - 30 * u, C, 'left');
+      ctx.fillStyle = C.ink; ctx.fillRect(x, H - m + 10 * u, w, 1.5 * u);
+    } else if (lay === 'cinema') { // 649 시네마 포스터: 사진 꽉 채움 + 아래로 어둡게 + 별점 + 큰 제목 + 크레딧 줄
+      var ch = img ? H * 0.62 : 0;
+      if (img) { cover(ctx, img, 0, 0, W, ch, D.ip); var gr = ctx.createLinearGradient(0, ch * 0.35, 0, ch); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, C.bg); ctx.fillStyle = gr; ctx.fillRect(0, 0, W, ch); }
+      y = img ? ch - 260 * u : m + 140 * u + ex;
+      ctx.font = '800 ' + Math.round(30 * u) + 'px ' + FONT; ctx.fillStyle = C.acc; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText('★ ★ ★ ★ ★', W / 2, y); y += 52 * u;
+      y = txEyebrow(ctx, D.hd, x, y, w, C.acc, u); y = title(y, { size: 120 * u, weight: 900, color: '#ffffff' });
+      y = txBody(ctx, D, x, y + 6 * u, w, H - m - 70 * u, C, al);
+      ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(x, H - m - 50 * u, w, 1.5 * u);
+      tBlock(ctx, '감독 사장님 · 주연 오늘의 손님 · 제작 싸바', { x: x, y: H - m - 34 * u, w: w, size: 22 * u, min: 16 * u, fam: FONT, weight: 600, color: C.sub, align: 'center', lines: 1 });
     } else { // frame
       txOrn(ctx, D, -30 * u, -30 * u, 340 * u, 340 * u); txOrn(ctx, D, W - 310 * u, H - 310 * u, 340 * u, 340 * u, .7, Math.PI);
       y = m + 220 * u + ex; if (img) { cover(ctx, img, x + w * 0.18, y, w * 0.64, w * 0.48, D.ip); y += w * 0.48 + 40 * u; }

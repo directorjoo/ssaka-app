@@ -1,0 +1,10 @@
+#v-alim .al-t3.n4 > *{display:flex!important;flex-direction:column;padding:0!important;gap:0!important;min-height:0!important;background:#fff!important;border:0!important;border-radius:16px!important;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.25)!important;color:#111!important;align-items:stretch!important;justify-content:flex-start!important}
+#v-alim .dtop{display:grid;place-items:center}
+#v-alim .t-card .dtop{background:#FF3D6E}#v-alim .t-blog .dtop{background:#00B26B}#v-alim .t-reel .dtop{background:#1E7BFF}#v-alim .t-hp .dtop{background:#FF9500}
+#v-alim .dbot{background:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#v-alim .dbot b{color:#111!important;text-shadow:none!important;font-weight:900;letter-spacing:-.03em;white-space:nowrap}
+#v-alim .dbot small{color:#555;font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+#v-alim .al-t3 [aria-current]{box-shadow:0 0 0 3px #FFD54A,0 4px 12px rgba(0,0,0,.25)!important}
+#v-alim .al-t3.n4{grid-template-columns:1fr 1fr!important;gap:10px!important}
+#v-alim .dtop{height:84px}#v-alim .dtop span{font-size:46px}
+#v-alim .dbot{padding:10px 6px 12px}#v-alim .dbot b{font-size:17px}#v-alim .dbot small{font-size:13.5px;margin-top:3px}

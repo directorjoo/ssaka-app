@@ -39,7 +39,7 @@ export async function onRequest(ctx) {
 </head><body class="hp-pub">
 <div id="hp"></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
-<script src="/js/hp.js?v=8"></script>
+<script src="/js/hp.js?v=9"></script>
 <script src="/js/hpx.js?v=2"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

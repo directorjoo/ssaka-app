@@ -46,12 +46,13 @@ const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours:
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
   news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)
-  items: [6, 30, [20, 40, 100, 20, 12, 300]], // 644 사진 메뉴 [묶음·이름·설명·가격·딱지·사진] // 635 미용실
+  items: [7, 30, [20, 40, 100, 20, 12, 300, 16]], // 7번째: 사진 맞춤 'w|50 30' // 644 사진 메뉴 [묶음·이름·설명·가격·딱지·사진] // 635 미용실
   goods: [6, 20, [20, 40, 60, 20, 20, 300]], bn: [3, 3, [30, 40, 300]] }; // 636 🛍️ 상품·기획전 배너
 const VIDRE = /^\/api\/hp\/[a-z0-9-]+\/v\/[0-9a-zA-Z]{12}\.(mp4|mov|webm)$/;
 const VMAX = 60 * 1024 * 1024; // 영상 한 개 60MB (폰 1분쯤)
 const PICRE = /^\/(img\/ex\/[a-z0-9-]+\.jpg|api\/hp\/[a-z0-9-]+\/p\/[0-9a-zA-Z]+\.jpg)$/;
 const AMEN = ['park', 'wifi', 'group', 'room', 'takeout', 'deliv', 'resv', 'pet', 'kids', 'wheel', 'card', 'zero', 'gift', 'shuttle', 'study', 'lounge'];
+function fit(o, p) { if (p.f === 'w') o.f = 'w'; if (/^\d{1,3} \d{1,3}$/.test(p.p || '')) o.p = p.p; const z = Math.round(+p.z); if (z >= 10 && z <= 300 && z !== 100) o.z = z; return o; } // 644 사진 맞춤
 export function cleanD(b) {
   b = b || {};
   const ind = b.ind === 'food' ? 'food' : b.ind === 'beauty' ? 'beauty' : b.ind === 'shop' ? 'shop' : 'academy'; // 629: ☕ 먹는 곳 (디자인 fa·fb·fc·fd) · 635: 💇 미용실 (ba·bb·bc·bd)
@@ -65,15 +66,15 @@ export function cleanD(b) {
   d.photos = (Array.isArray(b.photos) ? b.photos : []).slice(0, 6).map(p => {
     p = p || {}; let u = s(p.u, 300);
     if (!/^\/(img\/ex\/[a-z0-9-]+\.jpg|api\/hp\/[a-z0-9-]+\/p\/[0-9a-zA-Z]+\.jpg)$/.test(u)) u = '';
-    return { u, c: s(p.c, 30) };
+    return fit({ u, c: s(p.c, 30) }, p);
   });
   while (d.photos.length < 6) d.photos.push({ u: '', c: '' });
   // 644: 사진첩 40장 · 메뉴판 사진 6장 (빈 것은 버림)
-  const pic = p => { p = p || {}; let u = s(p.u, 300); if (!PICRE.test(u)) u = ''; return { u, c: s(p.c, 40) }; };
+  const pic = p => { p = p || {}; let u = s(p.u, 300); if (!PICRE.test(u)) u = ''; return fit({ u, c: s(p.c, 40) }, p); };
   d.album = (Array.isArray(b.album) ? b.album : []).slice(0, 100).map(pic); // 빈 칸은 새 사진 자리 — 올린 뒤 뺌
   d.mpic = (Array.isArray(b.mpic) ? b.mpic : []).slice(0, 6).map(pic);
   d.video = d.video.map(r => [VIDRE.test(r[0]) ? r[0] : /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url(r[0])) ? url(r[0]) : '', r[1]]).filter(r => r[0]);
-  d.items = d.items.map(r => { if (!PICRE.test(r[5])) r[5] = ''; return r; });
+  d.items = d.items.map(r => { if (!PICRE.test(r[5])) r[5] = ''; if (!/^w?(\|\d{1,3} \d{1,3}(\|\d{2,3})?)?$/.test(r[6])) r[6] = ''; return r; });
   d.amen = (Array.isArray(b.amen) ? b.amen : []).filter(x => AMEN.indexOf(x) > -1).slice(0, 20);
   const L = b.links || {}; d.links = {};
   for (const k of ['home', 'youtube', 'blog', 'insta', 'cafe', 'kakao']) d.links[k] = url(L[k]);

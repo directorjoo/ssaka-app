@@ -116,6 +116,17 @@ button{font:inherit;cursor:pointer}
 .fbot{position:sticky;bottom:-18px;background:#fff;padding:10px 0 4px;margin-top:10px}
 .fbot button{width:100%;height:56px;border:0;border-radius:14px;background:linear-gradient(180deg,#C8213A,#97090E);color:#fff;font-weight:900;font-size:17px}
 .big-hint{background:#FFF3B0;border:2px solid #F2C200;border-radius:14px;padding:12px 14px;font-size:15px;font-weight:800;color:#3A2E00;line-height:1.5;margin:4px 0 6px}
+.fit{margin:6px 0 10px;padding:12px;border-radius:16px;background:#F6F1EC}
+.fit>b{display:block;font-size:16px;margin-bottom:8px}
+.fpv{width:100%;max-height:44vh;border-radius:12px;background:#ddd center/cover no-repeat;touch-action:none;cursor:grab;box-shadow:inset 0 0 0 2px rgba(0,0,0,.08)}
+.fmo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.fmo button{border:2px solid #E0D6CA;background:#fff;border-radius:14px;padding:10px 6px;font-weight:900;font-size:15px;line-height:1.3}
+.fmo button small{display:block;font-size:12.5px;font-weight:700;color:#777}
+.fmo button.on{border-color:#97090E;background:#FFF0F0;color:#97090E}
+.fz{display:flex;align-items:center;gap:8px}
+.fz button{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#97090E;color:#fff;font-size:24px;font-weight:900}
+.fz input{flex:1;accent-color:#97090E;height:30px}
+.fzt{margin:6px 0 0;font-size:14px;font-weight:800;color:#5A4A00;text-align:center}
 .err{background:#fff;border-radius:18px;padding:22px;text-align:center;font-size:16px;line-height:1.6}
 </style>
 </head>
@@ -171,7 +182,7 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickN" accept="image/*" multiple hidden>
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
-<script src="/js/hp.js?v=8"></script>
+<script src="/js/hp.js?v=9"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=1"></script>
 <script>
@@ -352,13 +363,44 @@ button{font:inherit;cursor:pointer}
   }
   $('bFill').onclick = function () { openFill(); };
 
+  // 644 대표님 '간판 글씨 잘리면 안 돼 · 축소 확대 가능하게': 사진 맞추기 (전체 보이기 / 가득 채우기 + 확대·축소 + 손가락으로 옮기기)
+  function fitHTML() {
+    return '<div class="fit"><b>✂️ 사진 맞추기</b><div class="fpv" id="fpv"></div>' +
+      '<div class="fmo"><button data-fm="w">📐 사진 전체 보이기<small>간판·글씨 안 잘리게</small></button><button data-fm="">🖼️ 가득 채우기<small>손가락으로 밀어 옮겨요</small></button></div>' +
+      '<div class="fz"><button data-fz="-1" aria-label="축소">－</button><input type="range" id="fzr" min="10" max="300" step="5"><button data-fz="1" aria-label="확대">＋</button></div><p class="fzt" id="fzt"></p></div>';
+  }
+  function fitWire(o, ratio, save) { // o: {u,f,p,z} · save(o) 바뀔 때마다
+    var pv = $('fpv'), first = true; pv.style.aspectRatio = ratio || '4/3';
+    var xy = (o.p || '50 50').split(' ').map(Number), z = +o.z || 100;
+    function paint() {
+      pv.removeAttribute('style'); pv.style.aspectRatio = ratio || '4/3'; pv._fit = null;
+      pv.style.backgroundImage = 'url("' + o.u + '")'; pv.style.backgroundSize = 'cover';
+      H.fitOne(pv, o.u, o.f, xy.join(' '), z);
+      $('shIn').querySelectorAll('[data-fm]').forEach(function (b) { b.classList.toggle('on', (b.dataset.fm || '') === (o.f || '')); });
+      $('fzr').value = z; $('fzr').disabled = o.f === 'w';
+      $('fzt').textContent = o.f === 'w' ? '사진이 하나도 안 잘려요 (남는 곳은 같은 사진을 어둡게 깔아요)' : '크기 ' + z + '% · ' + (z < 100 ? '축소 — 사진 전체가 더 보여요' : z > 100 ? '확대 — 보이는 곳이 커져요' : '꽉 채움');
+    }
+    function commit() { if (first) { push(); first = false; } o.p = xy.map(Math.round).join(' '); o.z = z === 100 ? '' : z; save(o); draw(); saveDraft(); paint(); }
+    $('shIn').querySelectorAll('[data-fm]').forEach(function (b) { b.onclick = function () { o.f = b.dataset.fm; commit(); }; });
+    $('shIn').querySelectorAll('[data-fz]').forEach(function (b) { b.onclick = function () { o.f = ''; z = Math.max(10, Math.min(300, z + (+b.dataset.fz) * 10)); commit(); }; });
+    $('fzr').oninput = function () { o.f = ''; z = +this.value; commit(); };
+    var sx, sy, x0, y0, on = false;
+    pv.addEventListener('pointerdown', function (e) { if (o.f === 'w') return; on = true; sx = e.clientX; sy = e.clientY; x0 = xy[0]; y0 = xy[1]; pv.setPointerCapture(e.pointerId); });
+    pv.addEventListener('pointermove', function (e) { if (!on) return; var k = 160 / Math.max(1, z); xy[0] = Math.max(0, Math.min(100, x0 - (e.clientX - sx) / pv.clientWidth * 100 * k)); xy[1] = Math.max(0, Math.min(100, y0 - (e.clientY - sy) / pv.clientHeight * 100 * k)); o.p = xy.map(Math.round).join(' '); H.fitOne(pv, o.u, o.f, o.p, z); });
+    pv.addEventListener('pointerup', function () { if (on) { on = false; commit(); } });
+    paint();
+  }
+  function ratioOf(sel) { var el = $('ed').querySelector(sel); if (el && el.clientWidth && el.clientHeight) return el.clientWidth + '/' + el.clientHeight; return ''; }
+
   // 644: 사진 메뉴 한 칸 사진 (메뉴 하나 = 상품 하나)
   var IP = -1;
   function itemPhoto(i) {
     var r = (D.items || [])[i]; if (!r) return;
     sheet('<h3>📸 ' + H.esc(r[1] || '사진 메뉴') + '</h3><p class="sub">이 ' + ({ beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴') + ' 카드에 들어갈 사진이에요. 네모로 잘려 보여요.</p>' +
-      (r[5] ? '<img src="' + H.esc(r[5]) + '" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">' : '') +
-      '<button class="one ok" id="ipk">📷 사진 고르기</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" id="ied">✏️ 이름·가격·묶음 고치기</button><button class="one" data-x>닫기</button>');
+      (r[5] ? fitHTML() : '') +
+      '<button class="one ok" id="ipk">📷 ' + (r[5] ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" id="ied">✏️ 이름·가격·묶음 고치기</button><button class="one" data-x>✓ 됐어요</button>');
+    if (r[5]) { var m6 = String(r[6] || '').split('|'), io = { u: r[5], f: m6[0] || '', p: m6[1] || '', z: m6[2] || '' };
+      fitWire(io, '1/1', function (o) { var rr = D.items[i].slice(); while (rr.length < 7) rr.push(''); rr[6] = (o.f || '') + (o.p || o.z ? '|' + (o.p || '50 50') + (o.z ? '|' + o.z : '') : ''); D.items[i] = rr; unEx('items'); }); }
     $('ipk').onclick = function () { IP = i; $('pick').value = ''; $('pick').click(); };
     if ($('irm')) $('irm').onclick = function () { push(); D.items[i][5] = ''; unEx('items'); closeSheet(); changed(); };
     $('ied').onclick = function () { editList('items'); };
@@ -405,9 +447,10 @@ button{font:inherit;cursor:pointer}
   };
   function photoSheet(kind, i) {
     var a = (D[kind] || []).filter(function (p) { return p && p.u; }), p = a[i]; if (!p) return;
-    sheet('<h3>' + (kind === 'album' ? '📷 사진첩 ' : '📋 사진 ') + (i + 1) + '</h3><img src="' + H.esc(p.u) + '" alt="" style="width:100%;border-radius:12px;max-height:40vh;object-fit:contain;background:#eee">' +
+    sheet('<h3>' + (kind === 'album' ? '📷 사진첩 ' : '📋 사진 ') + (i + 1) + '</h3>' + fitHTML() +
       '<label>사진 설명 (안 써도 돼요)</label><input id="pc" maxlength="40" value="' + H.esc(p.c || '') + '">' +
       '<div class="ok2"><button id="pdel">🗑 빼기</button><button class="ok" id="tok">✓ 됐어요</button></div>' + (i ? '<button class="one" id="pfirst">⬆ 맨 앞으로</button>' : ''));
+    fitWire(p, kind === 'album' ? '1/1' : '3/4', function () { D[kind] = a; });
     $('tok').onclick = function () { push(); D[kind] = a; p.c = $('pc').value.trim(); closeSheet(); changed(); };
     $('pdel').onclick = function () { push(); a.splice(i, 1); D[kind] = a; closeSheet(); changed(); };
     if ($('pfirst')) $('pfirst').onclick = function () { push(); a.splice(i, 1); a.unshift(p); D[kind] = a; closeSheet(); changed(); };
@@ -497,7 +540,8 @@ button{font:inherit;cursor:pointer}
   function pickPhoto(i) {
     PI = i; IP = -1;
     sheet('<h3>📷 사진 ' + (i + 1) + '</h3><p class="sub">' + (i === 0 ? '맨 처음 사진은 카톡 말풍선에도 나와요.' : '홈페이지 둘러보기에 나와요.') + '</p>' +
-      '<button class="one ok" id="pk">📷 사진 고르기</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>닫기</button>');
+      (D.photos[i].u ? fitHTML() : '') + '<button class="one ok" id="pk">📷 ' + (D.photos[i].u ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>✓ 됐어요</button>');
+    if (D.photos[i].u) fitWire(D.photos[i], ratioOf('[data-p="' + i + '"]:not([hidden])'), function (o) { D.photos[i] = o; unEx('p' + i); });
     $('pk').onclick = function () { $('pick').value = ''; $('pick').click(); };
     if ($('prm')) $('prm').onclick = function () { push(); D.photos[i].u = ''; unEx('p' + i); closeSheet(); changed(); };
   }

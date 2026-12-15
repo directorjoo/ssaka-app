@@ -330,7 +330,7 @@
   function LA(k) { return ED ? ' data-l="' + k + '"' : ''; }
   function LX(k) { return isEx(k) ? ' hp-ex' : ''; }
   function photo(i) { var p = D.photos[i] || {}; return p.u || ''; }
-  function PA(i) { return (ED ? ' data-p="' + i + '"' : '') ; }
+  function PA(i) { return ' data-pi="' + i + '"' + (ED ? ' data-p="' + i + '"' : ''); }
   function PX(i) { return isEx('p' + i) ? ' hp-ex' : ''; }
   function list(k) { return D[k] || []; }
   function tel() { return 'tel:' + digits(D.phone); }
@@ -946,7 +946,7 @@
   function iDetail(d, i) { // 공개 화면: 카드 누르면 크게
     var r = (d.items || [])[i]; if (!r) return;
     var u = r[5] || '', w = document.createElement('div'); w.className = 'hpz hpzm hpi';
-    w.innerHTML = '<div class="tb"><span class="n">' + esc(r[0] || '') + '</span><button class="x">✕</button></div><div class="mz">' + (u ? '<img src="' + esc(u) + '" alt="" data-z>' : '') +
+    w.innerHTML = '<div class="tb"><span class="n">' + esc(r[0] || '') + '</span><button class="x">✕</button></div><div class="mz">' + (u ? '<img src="' + esc(u) + '" alt="" data-z' + (/^w/.test(r[6] || '') ? ' style="object-fit:contain;background:#1d1d1f"' : '') + '>' : '') +
       '<div class="ib">' + (r[4] ? '<span class="tg">' + esc(r[4]) + '</span>' : '') + '<h3>' + esc(r[1]) + '</h3>' + (r[3] ? '<em>' + esc(r[3]) + '</em>' : '') + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') +
       '<div class="ibt">' + (d.phone ? '<a href="tel:' + digits(d.phone) + '">📞 전화</a>' : '') + '<button data-go>' + ({ beauty: '🗓️ 이 시술 예약', academy: '✍️ 이 강좌 상담 신청', shop: '💬 이 상품 문의' }[d.ind] || '🗓️ 예약·주문') + '</button></div></div></div>';
     document.body.appendChild(w); document.body.classList.add('hpx-lock');
@@ -1080,9 +1080,46 @@
     });
   }
 
+  // 644 대표님 '간판 사진 글씨가 잘리면 안 되잖아': 사진마다 맞춤 — f 'w' = 사진 전체 보이기(남는 곳은 같은 사진을 어둡게 깔아 채움), p 'x y' = 가득 채울 때 보일 자리(%)
+  var NAT = {}, RO = window.ResizeObserver ? new ResizeObserver(function (es) { es.forEach(function (e) { if (e.target._fit) paintFit(e.target); }); }) : null;
+  function paintFit(el) { // 확대·축소: 크기를 알아야 해서 보일 때 그림 (숨은 탭은 열릴 때)
+    var o = el._fit, n = NAT[o.u], W = el.clientWidth, H = el.clientHeight; if (!n || !W || !H) return;
+    var sc = Math.max(W / n[0], H / n[1]) * o.z / 100, bw = Math.round(n[0] * sc), bh = Math.round(n[1] * sc), q = 'url("' + String(o.u).replace(/"/g, '%22') + '")';
+    var gap = bw < W - 1 || bh < H - 1;
+    el.style.backgroundImage = q + (gap ? ',linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),' + q : '');
+    el.style.backgroundSize = bw + 'px ' + bh + 'px' + (gap ? ',cover,cover' : '');
+    el.style.backgroundPosition = o.pos + (gap ? ',center,center' : ''); el.style.backgroundRepeat = 'no-repeat';
+  }
+  function fitOne(el, u, f, p, z) {
+    if (!el || !u) return;
+    var pos = /^\d{1,3} \d{1,3}$/.test(p || '') ? p.split(' ').join('% ') + '%' : '50% 50%';
+    z = +z || 100;
+    if (el.tagName === 'FIGURE') el = el.querySelector('img') || el;
+    if (el.tagName === 'IMG') {
+      el.style.objectPosition = pos;
+      if (f === 'w' || z < 100) { el.style.objectFit = 'contain'; el.style.background = '#1d1d1f'; el.style.transform = ''; }
+      else { el.style.objectFit = 'cover'; el.style.background = ''; el.style.transform = z > 100 ? 'scale(' + z / 100 + ')' : ''; el.style.transformOrigin = pos; if (el.parentNode) el.parentNode.style.overflow = 'hidden'; }
+      return;
+    }
+    var q = 'url("' + String(u).replace(/"/g, '%22') + '")';
+    if (f === 'w') { el.style.backgroundImage = q + ',linear-gradient(rgba(0,0,0,.78),rgba(0,0,0,.78)),' + q; el.style.backgroundSize = 'contain,cover,cover'; el.style.backgroundPosition = 'center,center,center'; el.style.backgroundRepeat = 'no-repeat'; return; }
+    el.style.backgroundPosition = pos;
+    if (z !== 100) {
+      el._fit = { u: u, z: z, pos: pos };
+      if (NAT[u]) paintFit(el); else { var im = new Image(); im.onload = function () { NAT[u] = [im.naturalWidth, im.naturalHeight]; paintFit(el); }; im.src = u; }
+      if (RO) RO.observe(el);
+    }
+  }
+  function fitPass(el, d) {
+    el.querySelectorAll('[data-pi]').forEach(function (x) { var ph = (d.photos || [])[+x.getAttribute('data-pi')]; if (ph) fitOne(x.tagName === 'IMG' || /background-image/.test(x.getAttribute('style') || '') ? x : x.querySelector('img') || x, ph.u, ph.f, ph.p, ph.z); });
+    var al = (d.album || []).filter(function (p) { return p && p.u; });
+    el.querySelectorAll('[data-lb="album"]').forEach(function (x) { var ph = al[+x.getAttribute('data-i')]; if (ph) fitOne(x, ph.u, ph.f, ph.p, ph.z); });
+    el.querySelectorAll('.isq').forEach(function (x) { var r = (d.items || [])[+(x.getAttribute('data-ii') || x.getAttribute('data-ip'))]; if (r && r[5]) { var m = String(r[6] || '').split('|'); fitOne(x, r[5], m[0], m[1], m[2]); } });
+  }
   function render(el, d, edit) {
     el.className = 'hp sk-' + d.skin + (edit ? ' edit' : '');
     el.innerHTML = html(d, edit);
+    fitPass(el, d);
     wire(el, d);
   }
 
@@ -1101,5 +1138,5 @@
     if (window.SavaHPX) window.SavaHPX.init({ root: el, id: id, name: d.name || '', phone: d.phone || '', boss: c.boss, keyName: KK, askW: c.askW, cLabel: c.cLabel, courses: c.courses, pages: c.pages, anchors: c.anchors });
   }
 
-  window.SavaHP = { cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+  window.SavaHP = { fitOne: fitOne, cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
 })();

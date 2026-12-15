@@ -172,7 +172,7 @@
   }
 
   // 뺄 수 있는 칸 (수정하기에서 ✕) — 참석 명단·회비·사진첩은 만들기 칸의 켜기/끄기로
-  var HIDE = { greet: '.sk-greet', info: '.sk-info', menu: '.sk-menu', gal: '.sk-gal', sched: '.sk-sched', more: '.sk-more-info', links: '.sk-links, .sk-nbook', cap: '.sk-cap', video: '.sk-video', copy: '.sk-copybox', acts: '.sk-actions', sms: '.sk-sms, .sk-more', make: '.sk-make' };
+  var HIDE = { greet: '.sk-greet', info: '.sk-info', menu: '.sk-menu', gal: '.sk-gal', sched: '.sk-sched', more: '.sk-more-info', links: '.sk-links, .sk-nbook', cap: '.sk-cap', video: '.sk-video', copy: '.sk-copybox', acts: '.sk-actions', sms: '.sk-more', make: '.sk-make' };
 
   function build(card, design, ctx) {
     var live = !!ctx;
@@ -654,35 +654,31 @@
       var nbEl = wrap.querySelector(':scope > .sk-nbook'); if (nbEl) wrap.appendChild(nbEl);
     }
 
+    // 12-15 대표님(모든 카드 근본 원칙): 보내기 칸은 카톡 위주 한 줄 — [💬 카톡 전달(크게)][✉️ 문자][🟢 밴드][🔗 링크] · '싸바가 뭐지?'는 글씨 한 줄
+    var sendRow = el('div', 'sk-sendrow sk-send1');
     var share = el('button', 'sk-share');
     share.type = 'button';
     share.appendChild(icon('talk'));
-    share.appendChild(el('span', '', '카톡으로 전달하기'));
+    share.appendChild(el('span', '', '카톡 전달'));
+    share.setAttribute('aria-label', '카톡으로 전달하기');
     if (live) on(share, ctx.onShare); else share.tabIndex = -1;
-    wrap.appendChild(share);
-    var sms = el('button', 'sk-sms');
-    sms.type = 'button';
-    sms.appendChild(icon('sms'));
-    sms.appendChild(el('span', '', '문자로 보내기'));
-    if (live && ctx.onSms) on(sms, ctx.onSms); else sms.tabIndex = -1;
-    if (card.meet || card.roster || card.shopq) {
-      // 11-29 대표님: 모임 카드는 [카톡으로 보내기(2/3)][문자(1/3)] 한 줄 — B3: 영업장 카톡 카드도 같게
-      var sendRow = el('div', 'sk-sendrow'); wrap.insertBefore(sendRow, share); sendRow.appendChild(share);
-      sms.lastChild.textContent = '문자'; sendRow.appendChild(sms);
-    } else wrap.appendChild(sms);
-    // 밴드 · 링크 복사 (카톡이 아니어도 보낼 수 있게)
-    var more = el('div', 'sk-more');
-    var band = el('button', 'sk-band', '밴드로 보내기'); band.type = 'button';
-    var cp = el('button', 'sk-link', '링크 복사'); cp.type = 'button';
-    if (live) { on(band, ctx.onBand); on(cp, ctx.onLink); } else { band.tabIndex = -1; cp.tabIndex = -1; }
-    more.appendChild(band); more.appendChild(cp);
-    wrap.appendChild(more);
-    // 11-29 대표님: 모든 싸바카드 맨 아래엔 늘 '싸바가 뭐지?' 탭 (너무 크지도 작지도 않게) + 한 줄 설명
-    var what = el(live ? 'a' : 'div', 'sk-what');
-    var wt = el('span', 'sk-what-t'); wt.appendChild(el('b', '', '🍒 싸바가 뭐지?')); wt.appendChild(el('small', '', '모임 공지 · 영업장 홍보 1분에 만들기!')); // 11-30 00:36 대표님: 두 줄만
-    what.appendChild(wt); what.appendChild(el('span', 'sk-what-go', '›'));
+    sendRow.appendChild(share);
+    var more = el('span', 'sk-more');
+    function mini(cls, emo, label, aria, fn) {
+      var b = el('button', 'sk-mini ' + cls); b.type = 'button'; b.setAttribute('aria-label', aria);
+      b.appendChild(el('i', '', emo)); b.appendChild(el('span', '', label));
+      if (live && fn) on(b, fn); else b.tabIndex = -1;
+      more.appendChild(b); return b;
+    }
+    var sms = mini('sk-sms', '✉️', '문자', '문자로 보내기', ctx && ctx.onSms);
+    mini('sk-band', '🟢', '밴드', '밴드로 보내기', ctx && ctx.onBand);
+    mini('sk-link', '🔗', '링크', '링크 복사', ctx && ctx.onLink);
+    sendRow.appendChild(more);
+    wrap.appendChild(sendRow);
+    var what = el(live ? 'a' : 'div', 'sk-what sk-what1');
+    what.appendChild(el('b', '', '🍒 싸바가 뭐지?')); what.appendChild(el('span', '', ' 1분에 만들기 ›'));
     if (live) { what.href = '/?story=1'; what.target = '_top'; } else what.tabIndex = -1;
-    wrap.appendChild(what);
+    if (live) wrap.appendChild(what); // 만들기 미리보기는 아래 띠에 '싸바가 뭐지?'가 이미 있어 숨김
 
     if (!(live && window.SAVA_QUIET)) { // 1차(조용히)에는 받은 카드에서 숨김
       var make = el(live ? 'a' : 'div', 'sk-make', '나도 10초 만에 싸바카드 만들기');

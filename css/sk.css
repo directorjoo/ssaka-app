@@ -992,3 +992,18 @@
 .sk-mt .mt-member span { font-size: 20px; font-weight: 900; color: #8A6040; white-space: nowrap; }
 .sk-mt .mt-member .ft { background: #9A7356; color: #fff; font-size: 12px; padding: 10px; margin: 10px -14px 0; }
 .sk .sk-menu.sk-mt::before, .sk .sk-menu.sk-mt::after { display: none !important; content: none !important; }
+
+/* 12-15 대표님(모든 카드 근본 원칙): 보내기 칸 한 줄 — 노란 카톡 크게 + 문자·밴드·링크 작은 네모(밝은 색) · '싸바가 뭐지?' 글씨 한 줄 */
+.sk .sk-sendrow.sk-send1 { display: flex !important; align-items: stretch; gap: 6px; margin-top: 20px; width: 100%; }
+.sk .sk-send1 .sk-share { flex: 1 1 auto !important; min-width: 0; width: auto !important; min-height: 58px; margin: 0 !important; padding: 0 8px !important; gap: 6px; font-size: 17px; white-space: nowrap; }
+.sk .sk-send1 .sk-more { display: flex !important; gap: 5px; margin: 0 !important; flex: none; }
+.sk .sk-send1 .sk-more .sk-mini { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 3px; width: 50px !important; min-width: 0; min-height: 58px !important; height: auto; margin: 0 !important; padding: 0 !important; border-radius: 14px; border: 1.5px solid !important; font: inherit; font-size: 13px !important; font-weight: 800 !important; line-height: 1 !important; opacity: 1 !important; cursor: pointer; white-space: nowrap; box-shadow: none !important; }
+.sk .sk-send1 .sk-mini i { font-style: normal; font-size: 19px; line-height: 1; }
+.sk .sk-send1 .sk-mini::before { content: none !important; }
+.sk .sk-send1 .sk-mini.sk-sms { background: #E8F1FF !important; border-color: #9EC3FF !important; color: #1E3A6B !important; }
+.sk .sk-send1 .sk-mini.sk-band { background: #E3F9E9 !important; border-color: #8FDEA6 !important; color: #145A2A !important; }
+.sk .sk-send1 .sk-mini.sk-link { background: #FFE9EC !important; border-color: #F3A7B1 !important; color: #70060E !important; }
+.sk a.sk-what.sk-what1, .sk div.sk-what.sk-what1 { display: flex !important; align-items: center; gap: 4px; width: fit-content; max-width: 100%; min-height: 0 !important; margin: 12px auto 0 !important; padding: 6px 14px !important; border: 1.5px solid #F3A7B1 !important; border-radius: 999px !important; background: #FFFFFF !important; box-shadow: none !important; font-size: 14.5px; line-height: 1.3; color: #4A3B36 !important; text-decoration: none; white-space: nowrap; }
+.sk .sk-what1 b { font-weight: 800; color: #97090E !important; }
+.sk .sk-what1 span { font-weight: 700; color: #4A3B36 !important; }
+@media (max-width: 340px) { .sk .sk-send1 .sk-more .sk-mini { width: 44px !important; } .sk .sk-send1 .sk-share { font-size: 15.5px; } }

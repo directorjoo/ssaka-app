@@ -45,8 +45,11 @@ const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours:
   park: 200, story: 1500, storyTitle: 30 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
-  news: [3, 10, [40, 30, 600]], video: [2, 3, [300, 60]], // 644 소식·영상 // 635 미용실
+  news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)
+  items: [6, 30, [20, 40, 100, 20, 12, 300]], // 644 사진 메뉴 [묶음·이름·설명·가격·딱지·사진] // 635 미용실
   goods: [6, 20, [20, 40, 60, 20, 20, 300]], bn: [3, 3, [30, 40, 300]] }; // 636 🛍️ 상품·기획전 배너
+const VIDRE = /^\/api\/hp\/[a-z0-9-]+\/v\/[0-9a-zA-Z]{12}\.(mp4|mov|webm)$/;
+const VMAX = 60 * 1024 * 1024; // 영상 한 개 60MB (폰 1분쯤)
 const PICRE = /^\/(img\/ex\/[a-z0-9-]+\.jpg|api\/hp\/[a-z0-9-]+\/p\/[0-9a-zA-Z]+\.jpg)$/;
 const AMEN = ['park', 'wifi', 'group', 'room', 'takeout', 'deliv', 'resv', 'pet', 'kids', 'wheel', 'card', 'zero', 'gift', 'shuttle', 'study', 'lounge'];
 export function cleanD(b) {
@@ -67,9 +70,10 @@ export function cleanD(b) {
   while (d.photos.length < 6) d.photos.push({ u: '', c: '' });
   // 644: 사진첩 40장 · 메뉴판 사진 6장 (빈 것은 버림)
   const pic = p => { p = p || {}; let u = s(p.u, 300); if (!PICRE.test(u)) u = ''; return { u, c: s(p.c, 40) }; };
-  d.album = (Array.isArray(b.album) ? b.album : []).slice(0, 40).map(pic); // 빈 칸은 새 사진 자리 — 올린 뒤 뺌
+  d.album = (Array.isArray(b.album) ? b.album : []).slice(0, 100).map(pic); // 빈 칸은 새 사진 자리 — 올린 뒤 뺌
   d.mpic = (Array.isArray(b.mpic) ? b.mpic : []).slice(0, 6).map(pic);
-  d.video = d.video.map(r => [/^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url(r[0])) ? url(r[0]) : '', r[1]]).filter(r => r[0]);
+  d.video = d.video.map(r => [VIDRE.test(r[0]) ? r[0] : /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url(r[0])) ? url(r[0]) : '', r[1]]).filter(r => r[0]);
+  d.items = d.items.map(r => { if (!PICRE.test(r[5])) r[5] = ''; return r; });
   d.amen = (Array.isArray(b.amen) ? b.amen : []).filter(x => AMEN.indexOf(x) > -1).slice(0, 20);
   const L = b.links || {}; d.links = {};
   for (const k of ['home', 'youtube', 'blog', 'insta', 'cafe', 'kakao']) d.links[k] = url(L[k]);
@@ -93,6 +97,22 @@ export async function onRequest({ request, env, params }) {
   if (!/^[a-z0-9-]{3,30}$/.test(id)) return json({ error: 'bad' }, 400);
 
   // 사진
+  // 644 영상 보내기 (아이폰 재생에 필요한 Range 지원)
+  if (parts[1] === 'v' && (request.method === 'GET' || request.method === 'HEAD')) {
+    const m = /^([0-9a-zA-Z]{12})\.(mp4|mov|webm)$/.exec(parts[2] || '');
+    if (!m || !env.VIDEO) return new Response('not found', { status: 404 });
+    const range = request.headers.get('range');
+    const obj = await env.VIDEO.get('hp/' + id + '/v/' + parts[2], range ? { range: request.headers } : undefined);
+    if (!obj) return new Response('not found', { status: 404 });
+    const h = new Headers(); obj.writeHttpMetadata(h); h.set('etag', obj.httpEtag); h.set('accept-ranges', 'bytes'); h.set('cache-control', 'public, max-age=31536000, immutable');
+    if (range && obj.range) {
+      const st = obj.range.offset || 0, len = obj.range.length != null ? obj.range.length : obj.size - st;
+      h.set('content-range', `bytes ${st}-${st + len - 1}/${obj.size}`); h.set('content-length', String(len));
+      return new Response(request.method === 'HEAD' ? null : obj.body, { status: 206, headers: h });
+    }
+    h.set('content-length', String(obj.size));
+    return new Response(request.method === 'HEAD' ? null : obj.body, { headers: h });
+  }
   if (parts[1] === 'p' && request.method === 'GET') {
     const m = /^([0-9a-zA-Z]{6,30})\.jpg$/.exec(parts[2] || '');
     if (!m || !env.VIDEO) return new Response('not found', { status: 404 });
@@ -103,6 +123,28 @@ export async function onRequest({ request, env, params }) {
 
   await table(db);
   const row = await db.prepare('SELECT hk, d, at FROM hp WHERE id = ?').bind(id).first();
+  // 644 사진·영상 한 개씩 올리기 (사진첩 100장 · 영상 20개 — 한 번에 몰아 보내면 폰에서 끊겨서 나눔). 주인 열쇠만.
+  if (parts[1] === 'up' && request.method === 'PUT') {
+    const key = String(request.headers.get('x-key') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
+    if (!row || !key || row.hk !== await sha(key)) return json({ error: 'key' }, 403);
+    if (!env.VIDEO) return json({ error: 'no-store' }, 503);
+    if (await tooMany(db, 'hpup:' + id, 300, 3600)) return json({ error: 'limit' }, 429);
+    const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase(), size = +request.headers.get('content-length') || 0;
+    const VT = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm', 'video/x-m4v': 'mp4' };
+    const k = rnd(12);
+    if (type === 'image/jpeg') {
+      if (!size || size > 3 * 1024 * 1024) return json({ error: 'big' }, 413);
+      await env.VIDEO.put('hp/' + id + '/' + k + '.jpg', request.body, { httpMetadata: { contentType: 'image/jpeg' } });
+      return json({ ok: 1, u: '/api/hp/' + id + '/p/' + k + '.jpg' });
+    }
+    if (VT[type]) {
+      if (!size || size > VMAX) return json({ error: 'big' }, 413);
+      const nm = k + '.' + VT[type];
+      await env.VIDEO.put('hp/' + id + '/v/' + nm, request.body, { httpMetadata: { contentType: type === 'video/x-m4v' ? 'video/mp4' : type } });
+      return json({ ok: 1, u: '/api/hp/' + id + '/v/' + nm });
+    }
+    return json({ error: 'type' }, 415);
+  }
   if (request.method === 'GET') {
     if (!row) return json({ none: 1, free: slugOk(id) });
     return json({ ok: 1, d: JSON.parse(row.d), at: row.at });
@@ -110,7 +152,7 @@ export async function onRequest({ request, env, params }) {
   if (request.method !== 'PUT') return json({ error: 'bad' }, 400);
 
   const ip = request.headers.get('cf-connecting-ip') || 'x';
-  if (await tooMany(db, 'hp:' + (await sha(ip)).slice(0, 24), 40, 3600)) return json({ error: 'limit' }, 429);
+  if (await tooMany(db, 'hp:' + (await sha(ip)).slice(0, 24), 80, 3600)) return json({ error: 'limit' }, 429); // 644: 저장 한 번에 두 번 보냄(사진 나눠 올리기)
   let b; try { b = JSON.parse(await request.text()); } catch (e) { return json({ error: 'bad' }, 400); }
   const key = String(request.headers.get('x-key') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
   if (!row && !slugOk(id)) return json({ error: 'taken' }, 409);
@@ -122,6 +164,13 @@ export async function onRequest({ request, env, params }) {
   // 새 사진 올리기 (폰에서 1280px로 줄여 옴)
   const ph = b.photos || {};
   for (const i of Object.keys(ph)) {
+    const it = /^i(\d{1,2})$/.exec(i);
+    if (it) { // 사진 메뉴 한 칸
+      const n2 = +it[1], m2 = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(ph[i] || ''));
+      if (!d.items[n2] || !m2 || m2[1].length > 1400000 || !env.VIDEO) continue;
+      const k2 = rnd(12); await env.VIDEO.put('hp/' + id + '/' + k2 + '.jpg', Uint8Array.from(atob(m2[1]), c => c.charCodeAt(0)), { httpMetadata: { contentType: 'image/jpeg' } });
+      d.items[n2][5] = '/api/hp/' + id + '/p/' + k2 + '.jpg'; continue;
+    }
     const am = /^([am])(\d{1,2})$/.exec(i), arr = am ? (am[1] === 'a' ? d.album : d.mpic) : d.photos;
     const n = am ? +am[2] : +i; if (!(n >= 0 && n < arr.length)) continue;
     const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(ph[i] || ''));
@@ -135,8 +184,10 @@ export async function onRequest({ request, env, params }) {
   // 더 안 쓰는 예전 사진 지우기
   if (row && env.VIDEO) {
     try {
-      const keep = new Set(d.photos.concat(d.album, d.mpic).map(p => p.u)), od = JSON.parse(row.d);
-      for (const p of (od.photos || []).concat(od.album || [], od.mpic || [])) if (p && p.u && p.u.indexOf('/api/hp/' + id + '/p/') === 0 && !keep.has(p.u)) await env.VIDEO.delete('hp/' + id + '/' + p.u.split('/').pop());
+      const keep = new Set(d.photos.concat(d.album, d.mpic).map(p => p.u).concat(d.items.map(r => r[5]))), od = JSON.parse(row.d);
+      for (const p of (od.photos || []).concat(od.album || [], od.mpic || [], (od.items || []).map(r => ({ u: r && r[5] })))) if (p && p.u && p.u.indexOf('/api/hp/' + id + '/p/') === 0 && !keep.has(p.u)) await env.VIDEO.delete('hp/' + id + '/' + p.u.split('/').pop());
+      const kv = new Set(d.video.map(r => r[0]));
+      for (const r of (od.video || [])) if (r && VIDRE.test(r[0]) && !kv.has(r[0])) await env.VIDEO.delete('hp/' + id + '/v/' + r[0].split('/').pop());
     } catch (e) {}
   }
 

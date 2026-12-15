@@ -15,7 +15,7 @@
 <link rel="stylesheet" href="/css/hpb.css?v=1">
 <link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpx.css?v=2">
-<link rel="stylesheet" href="/css/hpm.css?v=1">
+<link rel="stylesheet" href="/css/hpm.css?v=2">
 <style>
 body{margin:0;background:#F6F1EC;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#1A1A1A;word-break:keep-all}
 *{box-sizing:border-box}
@@ -169,8 +169,9 @@ button{font:inherit;cursor:pointer}
 <div class="sh" id="sh" hidden><div class="in" id="shIn"></div></div>
 <input type="file" id="pick" accept="image/*" hidden>
 <input type="file" id="pickN" accept="image/*" multiple hidden>
+<input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
-<script src="/js/hp.js?v=7"></script>
+<script src="/js/hp.js?v=8"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=1"></script>
 <script>
@@ -192,8 +193,8 @@ button{font:inherit;cursor:pointer}
   // ---- 저장해 둔 초안 (새로 만드는 것만; 사진까지 안 들어가면 글만) ----
   function saveDraft() {
     if (ID) return;
-    var s = JSON.stringify(D);
-    if (!set(DK, s)) { var c = JSON.parse(s); c.photos.forEach(function (p) { if (/^data:/.test(p.u)) p.u = ''; }); ['album', 'mpic'].forEach(function (k) { c[k] = (c[k] || []).filter(function (p) { return !/^data:/.test(p.u); }); }); set(DK, JSON.stringify(c)); }
+    var s = JSON.stringify(D, function (k, v) { return typeof v === 'string' && /^blob:/.test(v) ? '' : v; });
+    if (!set(DK, s)) { var c = JSON.parse(s); c.photos.forEach(function (p) { if (/^data:/.test(p.u)) p.u = ''; }); ['album', 'mpic'].forEach(function (k) { c[k] = (c[k] || []).filter(function (p) { return !/^data:/.test(p.u); }); }); (c.items || []).forEach(function (r) { if (/^data:/.test(r[5] || '')) r[5] = ''; }); c.video = (c.video || []).filter(function (r) { return !/^blob:/.test(r[0]); }); set(DK, JSON.stringify(c)); }
   }
   function draft() { try { var d = JSON.parse(get(DK) || 'null'); return d && d.skin ? d : null; } catch (e) { return null; } }
 
@@ -260,6 +261,7 @@ button{font:inherit;cursor:pointer}
     if (e.target.closest('[data-album-add]')) { e.preventDefault(); addMany('album'); return; }
     if (e.target.closest('[data-mpic-add]')) { e.preventDefault(); addMany('mpic'); return; }
     var ap = e.target.closest('[data-ap]'); if (ap) { e.preventDefault(); photoSheet('album', +ap.dataset.ap); return; }
+    var ip = e.target.closest('[data-ip]'); if (ip) { e.preventDefault(); itemPhoto(+ip.dataset.ip); return; }
     var mp = e.target.closest('[data-mp]'); if (mp) { e.preventDefault(); photoSheet('mpic', +mp.dataset.mp); return; }
     if (e.target.closest('[data-amen]')) { e.preventDefault(); openFill('info'); return; }
     var t = e.target.closest('[data-f],[data-l],[data-p],[data-box]');
@@ -296,21 +298,26 @@ button{font:inherit;cursor:pointer}
   }
   function openFill(focus) {
     var U = used(), LBL = (H.LABELS || {})[D.ind] || H.LABEL, nEx = (D.ex || []).length, w = D.ind === 'academy' ? '학원' : '가게';
+    var iw = { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴';
     var mw = D.ind === 'academy' ? '시간표·안내문' : D.ind === 'beauty' ? '가격표' : D.ind === 'shop' ? '상품 안내' : '메뉴판';
     var basic = BASIC.filter(function (k) { return U.f[k] || k === 'name' || k === 'phone' || k === 'addr'; });
     var first = Object.keys(LBL).filter(function (k) { return U.f[k] && basic.indexOf(k) < 0 && MORE_T.indexOf(k) < 0; });
-    var lists = Object.keys(H.LISTS).filter(function (k) { return U.l[k] && ['news', 'video', 'rv'].indexOf(k) < 0; });
+    var lists = Object.keys(H.LISTS).filter(function (k) { return U.l[k] && ['news', 'video', 'rv', 'items'].indexOf(k) < 0; });
     var am = D.amen || [];
     var h = '<h3>📝 칸 채우기</h3><div class="big-hint">여기에 쓰면 바로 홈페이지에 들어가요.<br>안 쓰는 칸은 비워 두세요 — 홈페이지에서 저절로 빠져요.</div>' +
       (nEx ? '<button class="fclr" id="fClr">🧹 예시 글 ' + nEx + '칸 한꺼번에 지우고 새로 쓰기</button>' : '') +
       '<div class="fg" id="fg-basic">① 기본 정보<small>' + w + ' 이름 · 전화 · 주소 · 시간</small></div>' + basic.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
       (first.length ? '<div class="fg" id="fg-first">② 첫 화면 글<small>큰 제목 · 소개 · 알림 띠</small></div>' + first.map(function (k) { return inp(k, LBL[k] || k); }).join('') : '') +
       '<div class="fg" id="fg-list">③ 메뉴 · 목록<small>' + (D.ind === 'academy' ? '과목 · 원장 · 선생님 · 질문' : D.ind === 'shop' ? '상품 · 기획전 · 질문' : D.ind === 'beauty' ? '시술 · 가격 · 디자이너 · 질문' : '대표 메뉴 · 메뉴판 · 질문') + '</small></div>' + lists.map(lb).join('') +
-      '<div class="fg" id="fg-photo">④ 사진 (많이 넣을수록 좋아요)<small>디자인 사진 6장 + 사진첩 40장 + ' + mw + ' 사진 6장</small></div>' +
+      '<div class="fg" id="fg-items">📸 사진으로 ' + iw + ' 보기<small>' + iw + ' 하나하나가 상품 카드 · 점심 특선·계절 메뉴처럼 묶어요</small></div>' + lb('items') +
+      '<label>카드마다 사진 넣기 (눌러서)</label><div class="fph">' + (D.items || []).map(function (r, i) { return '<button class="' + (r[5] ? 'has' : '') + '" data-fip="' + i + '"' + (r[5] ? ' style="background-image:url(' + H.esc(r[5]) + ')"' : '') + '><b>' + H.esc((r[1] || '').slice(0, 7)) + '</b>' + (r[5] ? '' : '📷') + '</button>'; }).join('') + '</div>' +
+      '<div class="fg" id="fg-photo">④ 사진 (많이 넣을수록 좋아요)<small>디자인 사진 6장 + 사진첩 100장 + ' + mw + ' 사진 6장</small></div>' +
       '<label>🖼️ 디자인 사진 (화면 곳곳에 들어가요)</label><div class="fph">' + D.photos.map(function (p, i) { return '<button class="' + (p.u ? 'has' : '') + '" data-fp="' + i + '"' + (p.u ? ' style="background-image:url(' + H.esc(p.u) + ')"' : '') + '><b>' + (i + 1) + (i === 0 ? ' 대표' : '') + '</b>' + (p.u ? '' : '📷') + '</button>'; }).join('') + '</div>' +
-      '<label>📷 사진첩 — 한꺼번에 여러 장 골라도 돼요</label>' + thumbs('album', 40) +
+      '<label>📷 사진첩 — 한꺼번에 여러 장 골라도 돼요</label>' + thumbs('album', 100) +
       '<label>📋 ' + mw + ' 사진 — 종이 ' + mw + '을 찍어 올리면 손님이 크게 늘려 봐요</label>' + thumbs('mpic', 6) +
-      '<div class="fg" id="fg-news">⑤ 소식 · 후기 · 영상</div>' + lb('news') + lb('rv') + lb('video') +
+      '<div class="fg" id="fg-news">⑤ 소식 · 후기 · 영상</div>' + lb('news') + lb('rv') +
+      '<label>🎬 영상 (20개까지) — 내 폰 영상은 한 개 60MB(1분쯤)까지, 더 긴 영상은 유튜브 주소로</label>' + vids() +
+      '<button class="fb" data-fvid><span>🎬 내 폰 영상 올리기 (여러 개)</span><small>' + (D.video || []).length + ' / 20</small></button>' + lb('video') +
       '<div class="fg" id="fg-info">⑥ 이용 안내 · 우리 이야기</div><label>눌러서 고르기</label><div class="fam">' + H.AMEN.map(function (x) { return '<button data-am="' + x[0] + '" class="' + (am.indexOf(x[0]) > -1 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       MORE_T.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
       '<div class="fg" id="fg-link">⑦ 링크 · 결제<small>인스타 · 블로그 · 유튜브 · 예약 · 스토어 · 계좌</small></div><button class="fb" data-fbox="links"><span>🔗 SNS · 바깥 주소 6칸</span><small>' + Object.keys(D.links || {}).filter(function (k) { return D.links[k]; }).length + '개</small></button>' +
@@ -329,6 +336,9 @@ button{font:inherit;cursor:pointer}
       if ((x = e.target.closest('[data-am]'))) { push(); var a = (D.amen || []).slice(), i = a.indexOf(x.dataset.am); if (i > -1) a.splice(i, 1); else a.push(x.dataset.am); D.amen = a; x.classList.toggle('on', i < 0); changed(); return; }
       if ((x = e.target.closest('[data-fl]'))) { BACKFILL = 'fg-list'; editList(x.dataset.fl); return; }
       if ((x = e.target.closest('[data-fbox]'))) { BACKFILL = 'fg-link'; editBox(x.dataset.fbox); return; }
+      if ((x = e.target.closest('[data-fvid]'))) { BACKFILL = 'fg-news'; $('pickV').value = ''; $('pickV').click(); return; }
+      if ((x = e.target.closest('[data-fvdel]'))) { push(); D.video.splice(+x.dataset.fvdel, 1); changed(); openFill('fg-news'); return; }
+      if ((x = e.target.closest('[data-fip]'))) { BACKFILL = 'fg-items'; itemPhoto(+x.dataset.fip); return; }
       if ((x = e.target.closest('[data-fp]'))) { BACKFILL = 'fg-photo'; pickPhoto(+x.dataset.fp); return; }
       if ((x = e.target.closest('[data-fadd]'))) { BACKFILL = 'fg-photo'; addMany(x.dataset.fadd); return; }
       if ((x = e.target.closest('[data-fpk]'))) { BACKFILL = 'fg-photo'; photoSheet(x.dataset.fpk, +x.dataset.i); return; }
@@ -342,6 +352,36 @@ button{font:inherit;cursor:pointer}
   }
   $('bFill').onclick = function () { openFill(); };
 
+  // 644: 사진 메뉴 한 칸 사진 (메뉴 하나 = 상품 하나)
+  var IP = -1;
+  function itemPhoto(i) {
+    var r = (D.items || [])[i]; if (!r) return;
+    sheet('<h3>📸 ' + H.esc(r[1] || '사진 메뉴') + '</h3><p class="sub">이 ' + ({ beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴') + ' 카드에 들어갈 사진이에요. 네모로 잘려 보여요.</p>' +
+      (r[5] ? '<img src="' + H.esc(r[5]) + '" alt="" style="width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px">' : '') +
+      '<button class="one ok" id="ipk">📷 사진 고르기</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" id="ied">✏️ 이름·가격·묶음 고치기</button><button class="one" data-x>닫기</button>');
+    $('ipk').onclick = function () { IP = i; $('pick').value = ''; $('pick').click(); };
+    if ($('irm')) $('irm').onclick = function () { push(); D.items[i][5] = ''; unEx('items'); closeSheet(); changed(); };
+    $('ied').onclick = function () { editList('items'); };
+  }
+  // 644 대표님 '동영상도 10개 20개': 내 폰 영상 (한 개 60MB까지) — 완성할 때 한 개씩 올림
+  var VFILE = {}, VMAX = 60 * 1024 * 1024;
+  function vids() {
+    return (D.video || []).map(function (r, i) { var yt = H.ytId(r[0]); return '<div class="fb"><span>' + (yt ? '▶️ 유튜브' : /^blob:/.test(r[0]) ? '🎬 내 폰 영상 (완성하면 올라가요)' : '🎬 올린 영상') + (r[1] ? ' · ' + H.esc(r[1]) : '') + '</span><button data-fvdel="' + i + '" style="border:0;background:#EEE;border-radius:10px;padding:6px 10px;font-weight:800">빼기</button></div>'; }).join('');
+  }
+  $('pickV').onchange = function () {
+    var fs = Array.prototype.slice.call(this.files || []); if (!fs.length) return;
+    D.video = D.video || []; var room = 20 - D.video.length, big = 0, n = 0;
+    push();
+    fs.forEach(function (f) {
+      if (n >= room) return;
+      if (f.size > VMAX) { big++; return; }
+      var u = URL.createObjectURL(f); VFILE[u] = f; D.video.push([u, '']); n++;
+    });
+    closeSheet(); changed();
+    H.toast((n ? '영상 ' + n + '개 넣었어요' : '') + (big ? (n ? ' · ' : '') + big + '개는 60MB가 넘어 못 넣었어요 (유튜브 주소로 넣어 주세요)' : '') + (fs.length - n - big > 0 ? ' · 20개까지만 돼요' : ''));
+    if (!BACKFILL) goTab('video', 'hp-video');
+  };
+
   // 사진 여러 장 한꺼번에 (사진첩 1280px · 메뉴판 사진은 글씨가 읽히게 1800px)
   var MK = 'album';
   function addMany(kind) { MK = kind; $('pickN').value = ''; $('pickN').click(); }
@@ -353,7 +393,7 @@ button{font:inherit;cursor:pointer}
     });
   }
   $('pickN').onchange = function () {
-    var fs = Array.prototype.slice.call(this.files || []), kind = MK, max = kind === 'mpic' ? 6 : 40;
+    var fs = Array.prototype.slice.call(this.files || []), kind = MK, max = kind === 'mpic' ? 6 : 100;
     D[kind] = (D[kind] || []).filter(function (p) { return p && p.u; });
     var room = max - D[kind].length; if (!fs.length) return;
     if (fs.length > room) H.toast('남은 자리 ' + room + '장만 넣을게요');
@@ -455,7 +495,7 @@ button{font:inherit;cursor:pointer}
   // 사진 — 폰에서 1280px로 줄여 둠(완성할 때 올림)
   var PI = 0;
   function pickPhoto(i) {
-    PI = i;
+    PI = i; IP = -1;
     sheet('<h3>📷 사진 ' + (i + 1) + '</h3><p class="sub">' + (i === 0 ? '맨 처음 사진은 카톡 말풍선에도 나와요.' : '홈페이지 둘러보기에 나와요.') + '</p>' +
       '<button class="one ok" id="pk">📷 사진 고르기</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>닫기</button>');
     $('pk').onclick = function () { $('pick').value = ''; $('pick').click(); };
@@ -469,7 +509,9 @@ button{font:inherit;cursor:pointer}
       var c = document.createElement('canvas'); c.width = Math.round(w * r); c.height = Math.round(h * r);
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
       URL.revokeObjectURL(url);
-      push(); D.photos[PI].u = c.toDataURL('image/jpeg', 0.82); unEx('p' + PI);
+      push();
+      if (IP > -1 && D.items && D.items[IP]) { var r = D.items[IP].slice(); while (r.length < 6) r.push(''); r[5] = c.toDataURL('image/jpeg', 0.82); D.items[IP] = r; IP = -1; unEx('items'); }
+      else { D.photos[PI].u = c.toDataURL('image/jpeg', 0.82); unEx('p' + PI); }
       closeSheet(); changed();
     };
     img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); };
@@ -513,25 +555,58 @@ button{font:inherit;cursor:pointer}
     sl.addEventListener('input', check); check();
     $('tok').onclick = function () { if (!ok) { check(); sl.focus(); return; } save(sl.value); };
   }
+  // 644: 사진첩 100장·영상 20개는 한 개씩 나눠 올림 (한 번에 몰면 폰에서 끊김) — ① 글·디자인 사진 저장 ② 하나씩 올리기 ③ 마지막 저장
+  function dataBlob(u) { var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/jpeg' }); }
+  function put(id, body) {
+    return fetch('/api/hp/' + id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-key': keyOf(id) }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); });
+  }
   function save(id) {
-    var d = JSON.parse(JSON.stringify(D)), photos = {};
+    var d = JSON.parse(JSON.stringify(D)), photos = {}, pend = [];
     d.photos.forEach(function (p, i) { if (/^data:image\/jpeg/.test(p.u)) { photos[i] = p.u; p.u = ''; } });
-    ['album', 'mpic'].forEach(function (k) { d[k] = (d[k] || []).filter(function (p) { return p && p.u; }); d[k].forEach(function (p, i) { if (/^data:image\/jpeg/.test(p.u)) { photos[k.charAt(0) + i] = p.u; p.u = ''; } }); });
-    var tok = $('tok'); if (tok) { tok.disabled = true; tok.textContent = '올리는 중…'; }
-    var key = keyOf(id);
-    fetch('/api/hp/' + id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-key': key }, body: JSON.stringify({ d: d, photos: photos }) })
-      .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); })
-      .then(function (x) {
-        var st = x[0], j = x[1];
-        if (tok) { tok.disabled = false; tok.textContent = '✓ 다시 해 보기'; }
-        if (st === 409) { alert('방금 다른 분이 이 주소를 가져갔어요. 다른 이름을 써 주세요.'); return; }
-        if (st === 403) { alert('이 폰에는 고칠 수 있는 열쇠가 없어요. 처음 만든 폰에서 고치거나 [🔑 고치기 링크]로 열어 주세요.'); return; }
-        if (st === 400 && j.error === 'bad-words') { alert('쓸 수 없는 말이 들어 있어요. 글을 고쳐 주세요.'); return; }
-        if (!j.ok) { alert('저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요.'); return; }
-        if (j.key) set('sava-hp-key-' + id, j.key);
-        ID = id; D = j.d; set(DK, null);
-        closeSheet(); done();
-      }).catch(function () { if (tok) { tok.disabled = false; tok.textContent = '✓ 다시 해 보기'; } alert('인터넷 연결을 확인해 주세요.'); });
+    (d.items || []).forEach(function (r, i) { if (/^data:image\/jpeg/.test(r[5] || '')) { photos['i' + i] = r[5]; r[5] = ''; } });
+    ['album', 'mpic'].forEach(function (k) { d[k] = (d[k] || []).filter(function (p) { return p && p.u; }); d[k].forEach(function (p) { if (/^data:image\/jpeg/.test(p.u)) pend.push({ o: p, b: function () { return dataBlob(p.u); } }); }); });
+    d.video = (d.video || []).filter(function (r) { return r[0]; });
+    d.video.forEach(function (r) { if (/^blob:/.test(r[0]) && VFILE[r[0]]) { var f = VFILE[r[0]]; pend.push({ v: r, b: function () { return f; } }); } });
+    var full = { album: d.album, mpic: d.mpic, video: d.video };
+    var d1 = JSON.parse(JSON.stringify(d)); // ① 아직 안 올린 것은 빼고 먼저 저장
+    d1.album = d.album.filter(function (p) { return !/^data:/.test(p.u); }); d1.mpic = d.mpic.filter(function (p) { return !/^data:/.test(p.u); }); d1.video = d.video.filter(function (r) { return !/^blob:/.test(r[0]); });
+    var tok = $('tok'); function say(t) { if (tok) { tok.disabled = true; tok.textContent = t; } }
+    say('올리는 중…');
+    function fail(m) { if (tok) { tok.disabled = false; tok.textContent = '✓ 다시 해 보기'; } if (m) alert(m); }
+    function chk(x) {
+      var st = x[0], j = x[1];
+      if (st === 409) { fail('방금 다른 분이 이 주소를 가져갔어요. 다른 이름을 써 주세요.'); return null; }
+      if (st === 403) { fail('이 폰에는 고칠 수 있는 열쇠가 없어요. 처음 만든 폰에서 고치거나 [🔑 고치기 링크]로 열어 주세요.'); return null; }
+      if (st === 400 && j.error === 'bad-words') { fail('쓸 수 없는 말이 들어 있어요. 글을 고쳐 주세요.'); return null; }
+      if (st === 429) { fail('한 시간에 너무 많이 저장했어요. 조금 뒤 다시 눌러 주세요.'); return null; }
+      if (!j.ok) { fail('저장이 안 됐어요. 잠시 뒤 다시 눌러 주세요.'); return null; }
+      return j;
+    }
+    put(id, { d: d1, photos: photos }).then(function (x) {
+      var j = chk(x); if (!j) return;
+      if (j.key) set('sava-hp-key-' + id, j.key);
+      ID = id;
+      if (!pend.length) { D = j.d; set(DK, null); closeSheet(); done(); return; }
+      var n = 0, bad = 0;
+      return pend.reduce(function (pr, it) {
+        return pr.then(function () {
+          n++; say((it.v ? '🎬 영상' : '📷 사진') + ' 올리는 중 ' + n + ' / ' + pend.length);
+          var blob = it.b();
+          return fetch('/api/hp/' + id + '/up', { method: 'PUT', headers: { 'content-type': blob.type || 'video/mp4', 'x-key': keyOf(id) }, body: blob })
+            .then(function (r) { return r.json(); }).then(function (u) { if (u.ok) { if (it.v) { delete VFILE[it.v[0]]; it.v[0] = u.u; } else it.o.u = u.u; } else bad++; }, function () { bad++; });
+        });
+      }, Promise.resolve()).then(function () {
+        var d2 = j.d; // ③ 서버가 정리한 글 + 올린 사진·영상 주소
+        d2.album = full.album.filter(function (p) { return !/^data:/.test(p.u); }); d2.mpic = full.mpic.filter(function (p) { return !/^data:/.test(p.u); }); d2.video = full.video.filter(function (r) { return !/^blob:/.test(r[0]); });
+        say('마지막 저장 중…');
+        return put(id, { d: d2, photos: {} }).then(function (x2) {
+          var j2 = chk(x2); if (!j2) return;
+          D = j2.d; set(DK, null); closeSheet(); done();
+          if (bad) alert(bad + '개는 올리지 못했어요. [✏️ 더 고치기]에서 다시 넣어 주세요. (인터넷이 약하거나 너무 큰 파일)');
+        });
+      });
+    }).catch(function () { fail('인터넷 연결을 확인해 주세요.'); });
   }
   function link() { return location.origin + '/' + ID; }
   function done() {

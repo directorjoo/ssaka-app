@@ -56,6 +56,9 @@
         { u: '/img/ex/jok-books.jpg', c: '교재 · 자료실' }, { u: '/img/ex/jok-lounge.jpg', c: '라운지' }, { u: '/img/ex/jok-sign.jpg', c: '1관 · 2관 간판' }],
       promo: '지금 상담 신청하면\n레벨 테스트 무료\n내게 맞는 반을 알려 드려요',
       askSub: '수업, 반 편성, 시간표 등 궁금한 점을 남겨 주시면 하루 안에 연락드려요.',
+      items: [['겨울방학 특강', '개정 TOEFL 4주 완성', '원장 직강 · 4영역 · 주 5회', '모집 중', '선착순', '/img/ex/jok-class.jpg'], ['겨울방학 특강', 'SAT 기초 & 실전', '미국 대학 입시 준비 · 주 3회', '모집 중', '', '/img/ex/jok-books.jpg'],
+        ['정규반', 'IELTS', '영국·호주·캐나다 유학·이민', '상담 후 안내', '', ''], ['정규반', '내신 · 수능영어', '중·고등 방학 동안 다지기', '상담 후 안내', '', ''],
+        ['1:1 맞춤', '말하기·쓰기 1:1 첨삭', '시험 날짜에 맞춘 개인 수업', '상담 후 안내', '소수정예', '/img/ex/jok-room.jpg']],
       teach: [['○○○ 선생님', 'IELTS · 듀오링고', '말하기·쓰기 1:1 첨삭'], ['○○○ 선생님', '내신 · 수능영어', '중·고등 내신 10년']],
       faq: [['누가 가르치나요?', 'EBS 토플 교재를 쓴 원장이 직접 가르칩니다.'], ['대학생·대학원 준비생도 들을 수 있나요?', '네. 중·고생부터 대학생, 해외 대학원 준비생까지 목표 점수에 맞춰 수업합니다.'],
         ['수업은 몇 시까지 하나요?', '밤 10시까지 합니다. 학교·학원 일정에 맞춰 반을 정해요.']],
@@ -74,6 +77,15 @@
     sig: [['짱뚱어탕', '순천만 짱뚱어로 끓인 보양탕', '15,000원'], ['굴국밥', '생굴을 듬뿍 넣은 국밥', '12,000원'], ['생선구이', '고등어 · 갈치 (점심)', '13,000원']],
     menu: [['점심', '짱뚱어탕', '15,000'], ['점심', '굴국밥 · 매생이 굴떡국', '12,000'], ['점심', '생선구이 (고등어 · 갈치)', '13,000'], ['저녁', '홍어삼합', '시가'], ['저녁', '생선찜', '시가']],
     times: [],
+    // 644 대표님 '메뉴 하나가 하나의 상품' — 사진으로 메뉴 보기 [묶음·이름·설명·가격·딱지·사진]
+    items: [['점심 특선', '짱뚱어탕 정식', '순천만 짱뚱어 보양탕에 남도 반찬 일곱 가지', '15,000원', '인기', '/img/ex/suncheon-tang.jpg'],
+      ['점심 특선', '굴국밥', '생굴을 듬뿍 넣고 맑게 끓인 국밥', '12,000원', '', '/img/ex/suncheon-gul.jpg'],
+      ['점심 특선', '생선구이 정식', '고등어 · 갈치 중 하나, 밥과 국 포함', '13,000원', '', '/img/ex/suncheon-gui.jpg'],
+      ['계절 메뉴', '겨울 생굴 보쌈', '12월부터 2월까지만 나와요', '38,000원', '계절 한정', ''],
+      ['계절 메뉴', '매생이 굴떡국', '겨울 남도 별미', '13,000원', '신메뉴', ''],
+      ['저녁 상차림', '생선조림', '제철 생선을 칼칼하게 (2~3인)', '45,000원', '', '/img/ex/suncheon-jorim.jpg'],
+      ['저녁 상차림', '홍어삼합', '국내산 홍어 · 묵은지 · 수육', '시가', '', ''],
+      ['포장', '남도 반찬 세트', '반찬 다섯 가지 포장', '20,000원', '포장', '/img/ex/suncheon-banchan.jpg']],
     galTitle: '가게 둘러보기', galSub: '',
     askSub: '단체 예약·대관·포장 문의를 남겨 주시면 연락드려요.',
     photos: [{ u: '/img/ex/suncheon-jorim.jpg', c: '대표 사진' }, { u: '/img/ex/suncheon-tang.jpg', c: '짱뚱어탕' }, { u: '/img/ex/suncheon-gul.jpg', c: '굴국밥' },
@@ -92,6 +104,9 @@
       d.menu = [['커피', '아메리카노', '4,500'], ['커피', '카페 라떼', '5,000'], ['티', '밀크티', '5,500'], ['디저트', '바스크 치즈케이크', '6,500']];
       d.faq = [['주차할 수 있나요?', '가게 앞 2대까지 돼요.'], ['단체 주문 되나요?', '10잔 이상은 하루 전에 문의해 주세요.']];
       d.askSub = '단체 주문·대관 문의를 남겨 주시면 연락드려요.'; d.photos = none;
+      d.items = [['시그니처', '크림 라떼', '부드러운 크림을 얹은 라떼', '6,000원', '인기', ''], ['시그니처', '바닐라 빈 라떼', '마다가스카르 바닐라', '5,500원', '', ''],
+        ['계절 메뉴', '겨울 딸기 라떼', '생딸기를 갈아 넣은 겨울 한정', '6,500원', '계절 한정', ''], ['계절 메뉴', '뱅쇼', '과일과 계피로 따뜻하게', '6,000원', '신메뉴', ''],
+        ['디저트', '바스크 치즈케이크', '매일 아침 굽는 케이크', '6,500원', '', ''], ['디저트', '휘낭시에 세트', '세 가지 맛 한 상자', '9,000원', '선물', '']];
     } else if (skin === 'fb') {
       d.name = '싸바 베이커리'; d.en = 'SAVA BAKERY'; d.phone = '010-0000-0000'; d.addr = '서울 마포구 연남동'; d.addr2 = '1층'; d.hours = '08:00 – 20:00 (빵 떨어지면 마감)'; d.off = '월요일';
       d.ann = '🎄 크리스마스 케이크 예약 12/20까지'; d.kick = '매일 새벽 4시에 굽는'; d.title = '버터 향 가득한\n우리 동네 빵집'; d.sub = '천연 발효종 · 프랑스산 버터';
@@ -100,6 +115,9 @@
       d.menu = [['빵', '버터 크루아상', '4,200'], ['빵', '소금빵', '3,000'], ['케이크', '딸기 케이크 (1호)', '38,000'], ['음료', '아메리카노', '3,500']];
       d.faq = [['케이크 예약은 언제까지요?', '받으시기 3일 전까지 해 주세요.'], ['빵은 몇 시에 나와요?', '위 [오늘 나오는 빵] 시간표를 봐 주세요.']];
       d.askSub = '케이크 예약·단체 주문을 남겨 주시면 연락드려요.'; d.photos = none;
+      d.items = [['오늘의 빵', '버터 크루아상', '프랑스산 버터 결결이', '4,200원', '인기', ''], ['오늘의 빵', '소금빵', '오전 8시·오후 3시에 나와요', '3,000원', '', ''],
+        ['계절 메뉴', '슈톨렌', '크리스마스까지 한정', '28,000원', '계절 한정', ''], ['계절 메뉴', '딸기 생크림 케이크', '겨울 딸기 듬뿍 (1호)', '38,000원', '예약 주문', ''],
+        ['선물 세트', '구움과자 선물 상자', '휘낭시에 · 마들렌 8개', '18,000원', '선물', '']];
     } else if (skin === 'fe') {
       d.vt = '順天灣'; d.en = 'NAMDO TABLE · SINSA'; d.kick = ''; d.title = '남도 한 상,\n정성껏 차립니다';
       d.sub = '순천만 갯벌에서 나는 것들로\n남도의 한 상을 차립니다.\n짱뚱어탕과 홍어삼합, 생선찜까지\n— 고향의 손맛을 압구정에서';
@@ -127,6 +145,8 @@
     svc: [['펌', '볼륨 매직', '뿌리부터 자연스럽게 살아나는 볼륨', '120,000원~'], ['커트', '레이어드 컷', '얼굴형에 맞춘 가벼운 층', '25,000원'],
       ['염색', '뿌리 염색', '자라난 뿌리만 자연스럽게', '60,000원~'], ['클리닉', '수분 클리닉', '상한 머릿결 집중 관리', '50,000원']],
     menu: [['커트', '여성 커트', '25,000'], ['커트', '남성 커트', '18,000'], ['펌', '볼륨 매직', '120,000~'], ['펌', '디지털 펌', '100,000~'], ['염색', '전체 염색', '80,000~'], ['클리닉', '수분 클리닉', '50,000']],
+    items: [['이번 달 이벤트', '볼륨 매직 + 수분 클리닉', '처음 오신 분 20% 할인', '150,000원', '20% 할인', ''], ['베스트 시술', '레이어드 컷', '얼굴형에 맞춘 가벼운 층', '25,000원', '인기', ''],
+      ['베스트 시술', '뿌리 염색', '자라난 뿌리만 자연스럽게', '60,000원~', '', ''], ['남성', '다운펌 + 커트', '옆머리 차분하게', '45,000원', '', '']],
     staff: [['대표 원장', '경력 15년', '펌 · 매직'], ['실장', '경력 8년', '염색 · 탈색'], ['디자이너', '경력 4년', '커트 · 남성 펌']],
     rv: [['머릿결이 정말 부드러워졌어요. 한 달이 지나도 그대로예요.', '김○○ 님'], ['예약 시간에 딱 맞춰 기다림 없이 받았어요.', '이○○ 님'], ['원하는 느낌을 잘 알아주셔서 다음에도 올게요.', '박○○ 님']],
     faq: [['예약 없이 가도 되나요?', '예약 손님을 먼저 해 드려요. 전화나 [예약·문의]로 먼저 남겨 주세요.'], ['주차할 수 있나요?', '건물 뒤 주차장 1시간 무료예요.']],
@@ -145,6 +165,7 @@
       d.staff = [['원장', '경력 10년', '젤 · 아트'], ['실장', '경력 6년', '속눈썹 연장']];
       d.rv = [['색이 사진보다 예뻐요. 한 달 넘게 안 떨어졌어요.', '김○○ 님'], ['예약 시간에 딱 맞춰 기다림 없이 받았어요.', '이○○ 님'], ['속눈썹이 자연스러워서 다들 물어봐요.', '박○○ 님']];
       d.faq = [['제거만 해도 되나요?', '네. 제거만 하셔도 돼요(10,000원).'], ['아트는 미리 정해 가야 하나요?', '사진을 가져오시거나, 오셔서 같이 골라도 돼요.']];
+      d.items = [['이번 달 아트', '겨울 눈꽃 아트', '손톱 2개 + 원컬러', '55,000원', '이달 한정', ''], ['이번 달 아트', '체리 레드 원컬러', '연말 데일리 컬러', '40,000원', '인기', ''], ['속눈썹', 'C컬 연장', '자연스럽게 4주', '60,000원', '', ''], ['풋', '풋 젤 + 각질', '발끝까지 깔끔하게', '60,000원', '', '']];
     } else if (skin === 'bc') {
       d.name = 'Sava Skin'; d.en = 'SKIN CARE'; d.kick = ''; d.title = '오늘도 내일도,\n더 편안한\n나를 위해'; d.sub = '1:1 맞춤 피부관리'; d.off = '일요일';
       d.lead = '피부 결을 먼저 보고, 꼭 필요한 관리만'; d.svcTitle = '관리 코스';
@@ -154,6 +175,7 @@
       d.staff = [['원장', '경력 12년', '피부관리사 1급'], ['관리사', '경력 5년', '예민 피부 관리']];
       d.rv = [['관리 받고 나면 얼굴이 한결 편해져요.', '김○○ 님'], ['조용하고 깨끗해서 쉬러 오는 느낌이에요.', '이○○ 님'], ['억지로 권하지 않아서 마음 편히 다녀요.', '박○○ 님']];
       d.faq = [['처음인데 무엇을 받으면 되나요?', '오시면 피부 상태를 먼저 보고 맞는 관리를 알려 드려요.'], ['남자도 받을 수 있나요?', '네. 남성분도 많이 오세요.']];
+      d.items = [['겨울 집중 관리', '수분 집중 관리', '70분 · 건조·당김 피부', '90,000원', '계절 추천', ''], ['겨울 집중 관리', '진정 리커버리', '60분 · 붉은기 피부', '80,000원', '', ''], ['회원권', '10회 관리권', '한 번에 1회 더 드려요', '800,000원', '1회 더', '']];
     } else if (skin === 'bd') {
       d.name = '싸바 바버'; d.en = 'SAVA BARBER'; d.kick = ''; d.title = ''; d.sub = '깔끔한 남자 머리,\n예약제로 기다림 없이.'; d.off = '월요일';
       d.lead = '깔끔한 남자 머리'; d.svcTitle = '시술 안내';
@@ -163,6 +185,7 @@
       d.staff = [['대표 원장', '경력 15년', '클래식 컷'], ['실장', '경력 8년', '페이드 컷'], ['디자이너', '경력 4년', '다운펌']];
       d.rv = [['예약 시간에 바로 앉았어요. 깔끔하게 잘 잘라 주세요.', '김○○ 님'], ['다운펌 하고 아침이 편해졌어요.', '이○○ 님'], ['면도까지 받으니 개운해요.', '박○○ 님']];
       d.faq = [['예약 없이 가도 되나요?', '예약제라 먼저 예약해 주시면 기다림 없이 해 드려요.'], ['카드 되나요?', '네. 카드·계좌이체 다 돼요.']];
+      d.items = [['베스트', '클래식 컷', '두피 샴푸 · 드라이', '22,000원', '인기', ''], ['베스트', '다운펌 + 커트', '옆머리 차분하게', '50,000원', '', ''], ['면도', '뜨거운 수건 면도', '커트와 같이 하면 5,000원 빼 드려요', '15,000원', '', '']];
     }
     return d;
   }
@@ -178,6 +201,8 @@
     goods: [['스킨케어', '수분 앰플', '가볍게 스며드는 촉촉함', '22,000원', '', ''], ['메이크업', '립 틴트', '맑게 물드는 데일리 컬러', '18,000원', '', ''],
       ['스킨케어', '클렌징 오일', '메이크업까지 한 번에', '24,000원', '30,000원', ''], ['메이크업', '블러셔', '자연스러운 볼 혈색', '16,000원', '', '']],
     bn: [['NEW', '내추럴 비건 아이섀도', ''], ['GIFT', '연말 선물 세트', '']],
+    items: [['시즌 컬렉션', '겨울 보습 크림', '건조한 겨울 피부를 촉촉하게', '28,000원', '신상품', ''], ['시즌 컬렉션', '립 & 치크 세트', '연말 데일리 컬러 두 가지', '32,000원', '한정', ''],
+      ['선물 세트', '클렌징 선물 상자', '오일 · 폼 · 리본 포장', '45,000원', '선물', ''], ['베스트', '수분 앰플', '가볍게 스며드는 촉촉함', '22,000원', '인기', ''], ['세일', '선크림 2개 묶음', '여름 재고 30% 세일', '25,200원', '30% 할인', '']],
     rv: [['순해서 예민한 피부에도 잘 맞아요.', '김○○ 님'], ['포장이 예뻐서 선물로 좋았어요.', '이○○ 님']],
     askSub: '상품·단체 주문·입점 문의를 남겨 주시면 연락드려요.',
     faq: [['어디서 살 수 있나요?', '아래 [사러 가기]를 누르면 온라인 스토어로 가요. 쇼룸에서도 살 수 있어요.'], ['교환·반품 되나요?', '받으신 뒤 7일 안에, 뜯지 않은 상품은 돼요.']],
@@ -194,6 +219,7 @@
       d.bn = [['SHOP NOW ›', 'NEW WINTER|collection', ''], ['SHOP NOW ›', 'GIFT FOR|you', ''], ['연말 선물 기획전', 'SEASON|OFF 30%', '']];
       d.rv = [['사진보다 실물이 더 반짝여요.', '김○○ 님'], ['선물 포장이 정말 예뻐요.', '이○○ 님']];
       d.faq = [['선물 포장 되나요?', '네. 모든 상품 무료로 포장해 드려요.'], ['사이즈 조절 되나요?', '반지는 한 번 무료로 조절해 드려요.']];
+      d.items = [['시즌 컬렉션', '눈꽃 진주 귀걸이', '겨울 한정 디자인', '48,000원', '신상품', ''], ['선물 세트', '목걸이 + 귀걸이 세트', '선물 상자 무료 포장', '98,000원', '선물', ''], ['베스트', '실버 데일리 반지', '매일 하기 좋은 가는 반지', '39,000원', '인기', '']];
     } else if (skin === 'sc') {
       d.name = 'SAVA'; d.en = 'DAILY CASUAL'; d.kick = '이번 주 단골 할인'; d.title = '겨울 베스트 컬렉션'; d.sub = '단골 손님께 최대 30% 할인 혜택으로 만날 수 있어요.';
       d.lead = '일상에 자연스럽게 스며드는 옷을 골라요. 과한 장식 없이 편안한 매일을 만나 보세요.'; d.goodsTitle = 'Unisex Casual';
@@ -201,6 +227,7 @@
       d.bn = [['주말 동안 시크릿 할인을 만나 보세요', '단골 손님에게만, 최대 30% 세일', '']];
       d.rv = [['핏이 예쁘고 편해요. 색 하나 더 샀어요.', '김○○ 님'], ['배송이 빨라서 좋았어요.', '이○○ 님']];
       d.faq = [['사이즈는 어떻게 골라요?', '상품마다 실측 사이즈를 적어 두었어요. 문의 주시면 골라 드려요.'], ['교환·반품 되나요?', '받으신 뒤 7일 안에 돼요.']];
+      d.items = [['시즌 컬렉션', '울 블렌드 코트', '겨울 베스트 · 3색', '189,000원', '20% 할인', ''], ['시즌 컬렉션', '기모 맨투맨', '안쪽까지 따뜻하게', '49,000원', '신상품', ''], ['세일', '와이드 카고 팬츠', '단골 손님 20% 세일', '135,200원', '세일', '']];
     } else if (skin === 'sd') {
       d.name = '싸바 셀렉트'; d.en = 'SAVA SELECT'; d.kick = ''; d.title = '오래 입을 옷만 골라 둡니다.'; d.sub = '고르고 고른 옷과 소품, 동네 편집숍';
       d.lead = '매주 금요일 새 물건이 들어와요 · 매장에서도 볼 수 있어요'; d.goodsTitle = '신상품';
@@ -208,30 +235,31 @@
       d.bn = [['이번 주', '겨울 빈티지 입고', ''], ['매장 행사', '금요일 저녁 7시 신상 공개', '']];
       d.rv = [['사진보다 실물이 더 예뻐요. 머플러 색이 딱 좋아요.', '박○○ 님'], ['사장님이 잘 골라 주셔서 믿고 사요.', '이○○ 님']];
       d.faq = [['매장에서도 살 수 있나요?', '네. 온라인에 올린 물건은 매장에도 있어요. 하나뿐인 물건은 먼저 오신 분께 드려요.'], ['택배 되나요?', '네. 3만 원 이상 무료 배송이에요.']];
+      d.items = [['이번 주 입고', '빈티지 울 니트', '하나뿐인 물건', '58,000원', '하나뿐', ''], ['이번 주 입고', '가죽 숄더백', '부드러운 소가죽', '89,000원', '', ''], ['선물', '은 귀걸이 선물 상자', '포장 무료', '29,000원', '선물', '']];
     }
     return d;
   }
   // 예시로 남은 칸 이름(처음엔 모두)
   function allEx(d) {
     var ex = [];
-    ['name', 'en', 'phone', 'addr', 'addr2', 'way', 'hours', 'ann', 'kick', 'title', 'sub', 'tileBig', 'tileSmall', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'bossTitle', 'bossSub', 'band', 'bandSub', 'subjTitle', 'galTitle', 'galSub', 'promo', 'askSub', 'boss', 'subj', 'teach', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
+    ['name', 'en', 'phone', 'addr', 'addr2', 'way', 'hours', 'ann', 'kick', 'title', 'sub', 'tileBig', 'tileSmall', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'bossTitle', 'bossSub', 'band', 'bandSub', 'subjTitle', 'galTitle', 'galSub', 'promo', 'askSub', 'boss', 'subj', 'teach', 'faq', 'items'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
     for (var i = 0; i < 6; i++) ex.push('p' + i);
     return ex;
   }
   function allExF(d) {
-    var ex = ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'sigTitle', 'galTitle', 'askSub', 'sig', 'menu', 'times', 'faq'];
+    var ex = ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'sigTitle', 'galTitle', 'askSub', 'sig', 'menu', 'times', 'faq', 'items'];
     ['vt', 'sigSub'].forEach(function (k) { if (d[k]) ex.push(k); });
     for (var i = 0; i < 6; i++) if (d.photos[i] && d.photos[i].u) ex.push('p' + i);
     return ex;
   }
   function allExB(d) {
     var ex = [];
-    ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'stat3n', 'stat3t', 'svcTitle', 'galTitle', 'askSub', 'svc', 'menu', 'staff', 'rv', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
+    ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'stat1n', 'stat1t', 'stat2n', 'stat2t', 'stat3n', 'stat3t', 'svcTitle', 'galTitle', 'askSub', 'svc', 'menu', 'staff', 'rv', 'faq', 'items'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
     return ex;
   }
   function allExS(d) {
     var ex = [];
-    ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'goodsTitle', 'askSub', 'goods', 'bn', 'rv', 'faq'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
+    ['name', 'en', 'phone', 'addr', 'addr2', 'hours', 'off', 'ann', 'kick', 'title', 'sub', 'lead', 'goodsTitle', 'askSub', 'goods', 'bn', 'rv', 'faq', 'items'].forEach(function (k) { if (d[k] && (d[k].length || typeof d[k] === 'string')) ex.push(k); });
     return ex;
   }
   function fresh(ind, skin) {
@@ -274,8 +302,9 @@
     svc: { n: '시술 안내', cols: ['갈래 (커트·펌·네일…)', '시술 이름', '한 줄 설명 (시간·대상)', '가격'], max: 10 },
     staff: { n: '디자이너', cols: ['직함 (대표 원장·실장…)', '경력', '잘하는 것'], max: 6 },
     rv: { n: '손님 후기', cols: ['후기 글', '이름 (김○○ 님)'], max: 12 },
+    items: { n: '사진 메뉴 (메뉴 하나하나 상품 카드)', cols: ['묶음 (점심 특선·계절 메뉴·대표…)', '메뉴 이름', '한 줄 설명', '가격', '딱지 (인기·신메뉴·품절·계절 한정)'], max: 30 },
     news: { n: '소식·이벤트', cols: ['제목 (예: 12월 할인, 방학 특강)', '날짜·기간 (예: 12/20까지)', '내용'], max: 10 },
-    video: { n: '영상', cols: ['유튜브 주소 (붙여 넣기)', '한 줄 설명'], max: 3 },
+    video: { n: '영상', cols: ['유튜브 주소 (붙여 넣기)', '한 줄 설명'], max: 20 },
     sig: { n: '대표 메뉴', cols: ['이름', '한 줄 설명 (품절이라고 쓰면 빨간 딱지)', '가격'], max: 6 },
     menu: { n: '메뉴판', cols: ['갈래 (커피·점심·케이크…)', '메뉴 이름', '가격'], max: 30 },
     times: { n: '오늘 나오는 시간', cols: ['시각', '나오는 것'], max: 8 },
@@ -824,9 +853,9 @@
     var body = a.map(function (p, i) {
       return '<figure data-lb="album" data-i="' + i + '"' + (ED ? ' data-ap="' + i + '"' : '') + '><img src="' + esc(p.u) + '" alt="" loading="lazy">' + (p.c ? '<figcaption>' + esc(p.c) + '</figcaption>' : '') + '</figure>';
     }).join('');
-    if (ED && a.length < 40) body += '<button class="xadd" data-album-add>📷 사진 여러 장<br>한꺼번에 넣기<small>' + a.length + ' / 40장</small></button>';
+    if (ED && a.length < 100) body += '<button class="xadd" data-album-add>📷 사진 여러 장<br>한꺼번에 넣기<small>' + a.length + ' / 100장</small></button>';
     return '<section class="sec xalbum" id="hp-album" data-pg="photo"><div class="wrap"><h2 class="t"><small class="s">GALLERY</small>사진첩</h2>' +
-      (a.length ? '<p class="d">사진 ' + a.length + '장 · 누르면 크게 봐요</p>' : '<p class="d">가게·학원 사진을 40장까지 넣을 수 있어요</p>') + '<div class="xgrid">' + body + '</div></div></section>';
+      (a.length ? '<p class="d">사진 ' + a.length + '장 · 누르면 크게 봐요</p>' : '<p class="d">사진을 100장까지 넣을 수 있어요 · 여러 장 한꺼번에 골라도 돼요</p>') + '<div class="xgrid">' + body + '</div></div></section>';
   }
   function xAlbumMini() { // 처음 화면: 사진첩 앞 6장 띠
     var a = arr('album').filter(function (p) { return p && p.u; });
@@ -862,15 +891,17 @@
       '</div></div></section>';
   }
   function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([A-Za-z0-9_-]{11})/.exec(String(u || '')); return m ? m[1] : ''; }
+  function upV(u) { return /^(blob:|\/api\/hp\/[a-z0-9-]+\/v\/)/.test(String(u || '')); }
   function xVideo() {
-    var v = arr('video').filter(function (r) { return ytId(r[0]); });
+    var v = arr('video').filter(function (r) { return ytId(r[0]) || upV(r[0]); });
     if (!v.length && !ED) return '';
     return '<section class="sec xvideo" id="hp-video" data-pg="video"><div class="wrap' + LX('video') + '"' + LA('video') + '><h2 class="t"><small class="s">VIDEO</small>영상</h2>' +
       (v.length ? v.map(function (r) {
         var id = ytId(r[0]);
+        if (!id) return '<div class="xv"><div class="yt"><video src="' + esc(r[0]) + (ED ? '' : '#t=0.1') + '" controls playsinline preload="metadata"></video></div>' + (r[1] ? '<p>' + esc(r[1]) + '</p>' : '') + '</div>';
         return '<div class="xv">' + (ED ? '<div class="yt" style="background-image:url(https://i.ytimg.com/vi/' + id + '/hqdefault.jpg)"><i>▶</i></div>' :
           '<div class="yt"><iframe src="https://www.youtube-nocookie.com/embed/' + id + '" title="영상" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>') + (r[1] ? '<p>' + esc(r[1]) + '</p>' : '') + '</div>';
-      }).join('') : '<div class="empty">➕ 유튜브 영상 넣기 (주소만 붙여 넣으면 돼요)</div>') + '</div></section>';
+      }).join('') : '<div class="empty">➕ 영상 넣기 — 내 폰 영상 올리기 · 유튜브 주소 (20개까지)</div>') + (ED && v.length ? '<p class="d">✏️ 눌러서 영상 더하기·빼기 (' + v.length + ' / 20)</p>' : '') + '</div></section>';
   }
   function xInfo() {
     var am = arr('amen'), has = AMEN.filter(function (x) { return am.indexOf(x[0]) > -1; });
@@ -885,7 +916,46 @@
     return '<section class="sec xstory" id="hp-story" data-pg="story"><div class="wrap"><h2 class="t"><small class="s">OUR STORY</small>' + (F('storyTitle', 'span', '') || '우리 이야기') + '</h2>' +
       F('story', 'div', 'tx', D.story ? br(D.story) : '<span class="ph">✏️ 처음 문을 연 이야기, 지키는 약속, 손님께 드리는 말 — 길게 써도 돼요</span>') + '</div></section>';
   }
-  function more() { return xAlbumMini() + xNewsMini() + xMpic() + xAlbum() + xNews() + (D.ind === 'academy' || D.ind === 'food' ? xRv() : '') + xVideo() + xInfo() + xStory(); }
+
+  // ===== 644 대표님 '사진으로 메뉴 보기 · 계절 메뉴 · 점심 특선 · 메뉴 하나가 하나의 상품' (싸바비앙 명인 작품 카드 참고: 1:1 사진 + 왼쪽 위 딱지 + 굵은 이름 + 두 줄 설명 + 알약) =====
+  var IGRAD = ['#F6C9A8,#EFA77F', '#BFE3C9,#8FCBA2', '#F7D774,#EFB93A', '#C9D8F5,#94B2EA', '#F4B8C8,#E98AA6', '#D9C7F2,#B79BE6', '#F2D4B0,#E2B07A', '#B8E6E3,#7FCFC9'];
+  var IEMO = { food: ['🍲', '🍚', '🐟', '🥘', '🍜', '🥗', '🍱', '🍵'], beauty: ['💇‍♀️', '✂️', '🎨', '💆', '💅', '✨', '🧴', '💈'], academy: ['📘', '🎓', '✏️', '🗣️', '📚', '🏆', '🧮', '🌏'], shop: ['🧴', '💍', '👜', '🧥', '🎁', '✨', '👟', '🕶️'] };
+  function iWord() { return { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴'; }
+  function iGroups() { var g = []; list('items').forEach(function (r) { var x = r[0] || '기타'; if (g.indexOf(x) < 0) g.push(x); }); return g; }
+  function iCard(r, i) {
+    var u = r[5] || '', E = IEMO[D.ind] || IEMO.food, so = /품절/.test(r[4] || '');
+    var sq = '<div class="isq' + (u ? '' : ' none') + '"' + (ED ? ' data-ip="' + i + '"' : ' data-ii="' + i + '"') + ' style="' + (u ? 'background-image:url(' + esc(u) + ')' : 'background:linear-gradient(150deg,' + IGRAD[i % IGRAD.length] + ')') + '">' +
+      (r[4] ? '<span class="tg' + (so ? ' so' : /할인|계절|한정/.test(r[4]) ? ' hot' : '') + '">' + esc(r[4]) + '</span>' : '') + (u ? '' : '<i>' + E[i % E.length] + '</i>' + (ED ? '<span class="ps">📷 사진 넣기</span>' : '')) + '</div>';
+    return '<div class="ic" data-ig="' + esc(r[0] || '기타') + '">' + sq + '<b>' + esc(r[1]) + '</b>' + (r[3] ? '<em>' + esc(r[3]) + '</em>' : '') + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') +
+      (ED ? '' : '<button class="io" data-hpx-ask data-c="' + esc(r[1]) + '">' + ({ beauty: '예약하기 ›', academy: '상담 신청 ›', shop: '문의하기 ›' }[D.ind] || '예약·주문 ›') + '</button>') + '</div>';
+  }
+  function xItems() {
+    var it = list('items');
+    if (!it.length && !ED) return '';
+    var gs = iGroups(), GE = { '점심 특선': '🍱', '계절 메뉴': '🍂', '대표': '⭐', '시그니처': '⭐', '디저트': '🍰', '포장': '🥡', '저녁 상차림': '🌙', '오늘의 빵': '🥐', '선물 세트': '🎁', '이번 달 이벤트': '🎉', '베스트 시술': '⭐', '남성': '💈', '겨울방학 특강': '❄️', '정규반': '📘', '1:1 맞춤': '🎯', '시즌 컬렉션': '❄️', '베스트': '⭐', '세일': '🏷️' };
+    var body = it.length ? (gs.length > 1 ? '<div class="ichips"><button class="on" data-igc="">전체 ' + it.length + '</button>' + gs.map(function (g) { return '<button data-igc="' + esc(g) + '">' + (GE[g] || '•') + ' ' + esc(g) + '</button>'; }).join('') + '</div>' : '') +
+      gs.map(function (g) { return '<div class="igrp" data-ig="' + esc(g) + '"><h3>' + (GE[g] || '•') + ' ' + esc(g) + '</h3><div class="igrid' + LX('items') + '">' + it.map(function (r, i) { return (r[0] || '기타') === g ? iCard(r, i) : ''; }).join('') + '</div></div>'; }).join('') :
+      '<div class="empty">➕ 사진 ' + iWord() + ' 넣기 — 점심 특선 · 계절 메뉴처럼 묶어서</div>';
+    return '<section class="sec xitems" id="hp-items" data-pg="pmenu"><div class="wrap"><h2 class="t"><small class="s">PHOTO MENU</small>사진으로 ' + iWord() + ' 보기</h2>' +
+      (ED ? '<button class="iedit"' + LA('items') + '>✏️ ' + iWord() + ' 이름·가격·묶음 고치기 · 더하기</button>' : '<p class="d">👆 사진을 누르면 크게 봐요</p>') + body + '</div></section>';
+  }
+  function xItemsMini() { // 처음 화면: 추천 4개 (싸바비앙처럼 두 개씩)
+    var it = list('items'); if (!it.length) return '';
+    return '<section class="sec xitmini" data-pg="home"><div class="wrap"><div class="xmh"><b>📸 ' + (D.ind === 'beauty' ? '추천 시술' : '오늘의 추천 메뉴') + '</b><a href="#hp-items">' + it.length + '가지 모두 보기 ›</a></div><div class="igrid">' + it.slice(0, 4).map(iCard).join('') + '</div></div></section>';
+  }
+  function iDetail(d, i) { // 공개 화면: 카드 누르면 크게
+    var r = (d.items || [])[i]; if (!r) return;
+    var u = r[5] || '', w = document.createElement('div'); w.className = 'hpz hpzm hpi';
+    w.innerHTML = '<div class="tb"><span class="n">' + esc(r[0] || '') + '</span><button class="x">✕</button></div><div class="mz">' + (u ? '<img src="' + esc(u) + '" alt="" data-z>' : '') +
+      '<div class="ib">' + (r[4] ? '<span class="tg">' + esc(r[4]) + '</span>' : '') + '<h3>' + esc(r[1]) + '</h3>' + (r[3] ? '<em>' + esc(r[3]) + '</em>' : '') + (r[2] ? '<p>' + esc(r[2]) + '</p>' : '') +
+      '<div class="ibt">' + (d.phone ? '<a href="tel:' + digits(d.phone) + '">📞 전화</a>' : '') + '<button data-go>' + ({ beauty: '🗓️ 이 시술 예약', academy: '✍️ 이 강좌 상담 신청', shop: '💬 이 상품 문의' }[d.ind] || '🗓️ 예약·주문') + '</button></div></div></div>';
+    document.body.appendChild(w); document.body.classList.add('hpx-lock');
+    function close() { w.remove(); document.body.classList.remove('hpx-lock'); }
+    w.querySelector('.x').onclick = close;
+    var z = w.querySelector('[data-z]'); if (z) z.onclick = function () { lightbox([{ u: u, c: r[1] }], 0); };
+    w.querySelector('[data-go]').onclick = function () { close(); if (window.SavaHPX && SavaHPX.ask) SavaHPX.ask(r[1]); };
+  }
+  function more() { return xItemsMini() + xItems() + xAlbumMini() + xNewsMini() + xMpic() + xAlbum() + xNews() + (D.ind === 'academy' || D.ind === 'food' ? xRv() : '') + xVideo() + xInfo() + xStory(); }
 
   // 탭·주소 설정 (공개 화면과 고치기 화면이 같이 씀)
   function cfgOf(d) {
@@ -907,6 +977,8 @@
       base = [['home', '처음 화면', '🏠'], ['about', '학원 소개', '🏫'], ['course', '과정 안내', '📚'], ['teach', '강사진', '👩‍🏫'], ['ask', '상담 예약', '🎧'], ['board', '자유게시판', '💬']];
       anchors = { 'hp-apply': 'ask', 'hp-subj': 'course', 'hp-pay': 'course', 'hp-boss': 'teach', 'hp-teach': 'teach', 'hp-gal': 'about', 'hp-where': 'about', 'hp-faq': 'ask', 'hp-board': 'board' };
     }
+    var mi = base.map(function (p) { return p[0]; }).indexOf(d.ind === 'academy' ? 'course' : d.ind === 'shop' ? 'goods' : 'menu'); // 644: 모든 업종 '사진으로 ○○ 보기'
+    base.splice(mi + 1, 0, ['pmenu', '사진으로 ' + ({ beauty: '시술', academy: '강좌', shop: '상품' }[d.ind] || '메뉴') + ' 보기', '📸']); anchors['hp-items'] = 'pmenu';
     var at = base.length - 2; // 예약·문의 · 게시판 앞에 새 탭
     var more2 = MORE_PG.map(function (p) { return p[0] === 'review' && d.ind === 'academy' ? ['review', '수강 후기', '⭐'] : p; });
     c.pages = base.slice(0, at).concat(more2, base.slice(at));
@@ -990,6 +1062,8 @@
       d = el._hpD; s = d.subj || [];
       var lb = e.target.closest('[data-lb]');
       if (lb && !el.classList.contains('edit')) { var L = (d[lb.dataset.lb] || []).filter(function (p) { return p && p.u; }); if (L.length) lightbox(L, +lb.dataset.i || 0); return; }
+      var igc = e.target.closest('.ichips [data-igc]'); if (igc) { var gv2 = igc.dataset.igc; el.querySelectorAll('.ichips button').forEach(function (x) { x.classList.toggle('on', x === igc); }); el.querySelectorAll('.xitems .igrp').forEach(function (x) { x.hidden = !!gv2 && x.dataset.ig !== gv2; }); return; }
+      var ii = e.target.closest('[data-ii]'); if (ii && !el.classList.contains('edit')) { iDetail(d, +ii.dataset.ii); return; }
       var mz = e.target.closest('.msz [data-msz]'); if (mz) { msz(el, +mz.dataset.msz); return; }
       if (e.target.closest('[data-mzoom]')) { var sec = e.target.closest('.fmsec'), w = document.createElement('div'); w.className = 'hpz hpzm'; w.innerHTML = '<div class="tb"><span class="n">' + esc(d.name || '') + ' 메뉴판</span><button class="mi">−</button><button class="pl">＋</button><button class="x">✕</button></div><div class="mz hp sk-' + d.skin + '"><div class="mzi">' + sec.querySelector('.mbody').innerHTML + '</div></div>'; document.body.appendChild(w); document.body.classList.add('hpx-lock'); var zz = 1.25, mzi = w.querySelector('.mzi'); mzi.style.zoom = zz; w.querySelector('.pl').onclick = function () { zz = Math.min(3, zz + .25); mzi.style.zoom = zz; }; w.querySelector('.mi').onclick = function () { zz = Math.max(.75, zz - .25); mzi.style.zoom = zz; }; w.querySelector('.x').onclick = function () { w.remove(); document.body.classList.remove('hpx-lock'); }; return; }
       var g = e.target.closest('.goal');

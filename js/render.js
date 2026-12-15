@@ -345,6 +345,17 @@
       main.appendChild(sos);
     }
 
+    function dDay(t) { // '12월 19일 (토) 오후 6시' · '12/19' → {n: 남은 날, t: 'D-4'} (올해 기준, 두 달 넘게 지난 달이면 다음 해)
+      var m = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(String(t || '')) || /(?:^|[^0-9])(\d{1,2})[.\/](\d{1,2})(?![0-9])/.exec(String(t || ''));
+      if (!m) return null;
+      var mo = +m[1] - 1, dd = +m[2]; if (mo < 0 || mo > 11 || dd < 1 || dd > 31) return null;
+      var y4 = /(20\d{2})\s*[년.\/-]/.exec(String(t)), now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var y = y4 ? +y4[1] : now.getFullYear(), d = new Date(y, mo, dd);
+      if (!y4 && (today - d) / 864e5 > 60) d = new Date(y + 1, mo, dd);
+      var n = Math.round((d - today) / 864e5);
+      if (n < 0 || n > 365) return null;
+      return { n: n, t: n === 0 ? '오늘이에요!' : n === 1 ? '내일이에요' : 'D-' + n };
+    }
     function dateLock(t) {
       t = String(t || '');
       var m = /(\d{1,2})\s*월\s*(\d{1,2})\s*일/.exec(t) || /(?:^|[^0-9])(\d{1,2})[.\/](\d{1,2})(?![0-9])/.exec(t);
@@ -439,6 +450,8 @@
             var atx = el('div', 'sk-info-t'); atx.appendChild(el('b', '', '주소')); atx.appendChild(el('span', 'sk-info-v', adt)); adRow.appendChild(atx);
           }
         } else if (r.sub || plAddr) tx.appendChild(el('small', plAddr ? 'sk-info-addr' : '', r.sub || plAddr));
+        // 646 벤치마킹(모바일 초대장 공통 'D-day'): 모임 일시 옆에 'D-4 · 오늘 · 내일' 밝은 딱지 — 지난 날짜면 안 보임
+        if (card.meet && /^(일시|날짜)$/.test(r.k)) { var ddc = dDay(r.v); if (ddc) { var ddw = el('div', 'sk-ddw'), ddb = el('span', 'sk-dday' + (ddc.n <= 1 ? ' hot' : ''), ddc.t); ddb.setAttribute('aria-label', '모임까지 ' + ddc.t); ddw.appendChild(ddb); tx.appendChild(ddw); } }
         if (r.fsub) { var fsm = tx.querySelector('small'); if (fsm) fsm.className = 'sk-info-fsub'; } // 12-09 가입 카드 회비 포함 내역: 늘 아래 작은 줄
         row.appendChild(tx);
         if (adRow) { info.appendChild(row); info.appendChild(adRow); return; }

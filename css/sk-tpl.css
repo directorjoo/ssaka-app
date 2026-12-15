@@ -94,7 +94,7 @@
 .sk[data-style="tinvite"] .sk-info-r { justify-content: center; padding: 5px 0; }
 .sk[data-style="tinvite"] .sk-info-i { display: none; }
 .sk[data-style="tinvite"] .sk-info-t { align-items: center; flex: 0 1 auto; }
-.sk[data-style="tinvite"] .sk-info-t > b { font-family: var(--f-title); color: #B88A5E; font-size: 12px; letter-spacing: .3em; font-weight: 600; }
+.sk[data-style="tinvite"] .sk-info-t > b { font-family: var(--f-title); color: #8A5A2B; font-size: 13px; letter-spacing: .3em; font-weight: 600; }
 .sk[data-style="tinvite"] .sk-info-v { font-family: var(--f-title); font-size: 17px; font-weight: 600; color: #3b2614; }
 .sk[data-style="tinvite"] .sk-info-cp { background: #8A5A2E; }
 
@@ -733,3 +733,24 @@
 .sk[data-lay="poster"] .sk-hero .sk-sub { color: var(--tx-sub); }
 .sk[data-lay="poster"] .sk-main > :not(.sk-hero) { --tx-ink: #1a1a1a; --tx-sub: #555555; --tx-acc: var(--tx-bg); --tx-on: #ffffff; }
 .sk[data-lay="poster"] .sk-main > :not(.sk-hero) .sk-greet li { color: #555555; }
+
+/* ===== 646 헤드리스 글씨 대비 점검(템플릿 60장)에서 찾은 것 고침 ===== */
+/* ① 사진 자리: 예시 안내('📷 눌러서 내 사진으로')와 '📷 사진을 넣으면 여기에'가 겹치던 것 → 누르는 안내 하나만 */
+.sk .sk-photo.sk-ex.sk-phhold > .sk-phhold-t { display: none !important; }
+/* ② 포스터형(에너지 블랙·샴페인·시네마 등): 흰 종이 위 영업시간·전화·주소가 흰 글씨라 안 보이던 것 */
+.sk[data-lay="poster"] .sk-wrap > :not(.sk-main):not(.sk-sendrow):not(.sk-what) { --tx-ink: #1a1a1a; --tx-sub: #555555; --tx-acc: var(--tx-bg); --tx-on: #ffffff; color: #1a1a1a; }
+.sk[data-lay="poster"] .sk-wrap > :not(.sk-main):not(.sk-sendrow):not(.sk-what) .sk-info-cp { color: #1a1a1a; border-color: #1a1a1a; }
+.sk[data-lay="poster"] .sk-wrap > :not(.sk-main):not(.sk-sendrow):not(.sk-what) .sk-lab { color: #1a1a1a; }
+/* 포스터형 메뉴 가격: 흰 종이 위 노란 글씨(대비 1.6) → 포스터 바탕색(진한 색)으로 */
+.sk[data-lay="poster"] .sk-menu-p { color: var(--tx-bg, #1a1a1a); }
+/* ③ 어두운 카드(와인 장미 등)의 참석 명단 공개 고르기: 어두운 바탕에 어두운 글씨 → 흰 글씨, 고른 칸은 강조색 채움 */
+.sk .sk-ro-mode { background: rgba(128, 128, 128, .14); }
+.sk .sk-ro-mode button { color: inherit; }
+.sk .sk-ro-mode button.on { background: var(--accent); color: var(--on-accent, #fff); }
+/* ④ 빛 민트: 민트 바탕 위 흰 글씨 소식 칸(대비 2.3) → 진한 숲색 칸으로 (흰 글씨 그대로, 또렷하게) */
+.sk[data-style="smint"] .sk-main > ul.sk-list:not(.sk-greet) { background: rgba(28, 74, 38, .62); border-color: rgba(255, 255, 255, .85); }
+/* 646 벤치마킹(모바일 초대장 D-day): 모임 일시 옆 밝은 딱지 — 대표님 선호 '밝고 선명' */
+.sk .sk-info-t:has(> .sk-ddw) { flex-wrap: wrap; }
+.sk .sk-ddw { flex: 1 0 100%; width: 100%; position: static; }
+.sk .sk-dday { display: inline-block; position: static; margin: 5px 0 0; padding: 3px 10px; border-radius: 999px; background: #FF3D6E; color: #fff; font: 800 13.5px/1.35 var(--f-body, sans-serif); letter-spacing: 0; vertical-align: middle; white-space: nowrap; box-shadow: 0 2px 6px rgba(255, 61, 110, .35); text-shadow: none; }
+.sk .sk-dday.hot { background: #FF9500; box-shadow: 0 2px 6px rgba(255, 149, 0, .4); }

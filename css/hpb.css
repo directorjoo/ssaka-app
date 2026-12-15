@@ -170,3 +170,7 @@ body.hp-sk-ba{--xac:#5E83A6;--xac2:#26292D;--xhl:#8FB0CC}
 body.hp-sk-bb{--xac:#8E3A46;--xac2:#B07A82;--xhl:#E7D6D6}
 body.hp-sk-bc{--xac:#4A3426;--xac2:#8C7A5E;--xhl:#D9CAB5}
 body.hp-sk-bd{--xac:#111;--xac2:#9A9A9A;--xhl:#9A9A9A}
+/* 646: 네일(로즈 살롱) 첫 사진 '📷 사진 넣기'가 가운데 글씨 칸에 가려 안 눌리던 것 */
+.sk-bb .hero .tx { pointer-events: none; }
+.sk-bb .hero .tx > * { pointer-events: auto; }
+.sk-bb .hero .fp .ps { z-index: 3; }

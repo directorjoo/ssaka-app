@@ -12,7 +12,7 @@
 <link rel="icon" href="../img/favicon.png?v=4">
 <link rel="stylesheet" href="/css/hp.css?v=4">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
-<link rel="stylesheet" href="/css/hpb.css?v=1">
+<link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpx.css?v=2">
 <link rel="stylesheet" href="/css/hpm.css?v=2">
@@ -288,6 +288,7 @@ button{font:inherit;cursor:pointer}
     var g = e.target.closest('[data-hpx-go]'); if (g) { e.preventDefault(); goTab(g.getAttribute('data-hpx-go')); return; }
     var l = e.target.closest('a[href^="#"]');
     if (l) { e.preventDefault(); var h = l.getAttribute('href').slice(1), c = cfg(); if (c.pages.some(function (p) { return p[0] === h; })) goTab(h); else if (c.anchors[h]) goTab(c.anchors[h], h); else { var el = document.getElementById(h); if (el) el.scrollIntoView({ block: 'start' }); } return; }
+    if (e.target.closest('[data-copy]')) { e.preventDefault(); H.toast('주소·계좌 복사는 완성하면 손님 화면에서 눌러져요'); return; }
     if (e.target.closest('[data-hpx-ask]')) { e.preventDefault(); H.toast('완성하면 손님이 여기서 ' + (cfg().askW || '상담 신청') + '을 남겨요 (지금은 미리 보기)'); return; }
     var a = e.target.closest('a'); if (a) { e.preventDefault(); H.toast('전화·지도·바깥 주소는 완성하면 눌러져요'); return; }
   });

@@ -14,9 +14,21 @@ export async function onRequest(ctx) {
 
   const origin = 'https://sava.kr';
   const p0 = (d.photos || []).find(p => p && p.u);
-  const img = p0 ? origin + p0.u : origin + '/img/card-share-shop.jpg';
+  const img = p0 && !/^(data|blob):/.test(p0.u) ? (/^https?:/.test(p0.u) ? p0.u : origin + p0.u) : origin + '/img/card-share-shop.jpg';
   const title = (d.name || '싸바 홈페이지') + (d.kick ? ' — ' + d.kick : '');
-  const desc = String(d.sub || d.band || '').replace(/\n/g, ' ');
+  // 646 벤치마킹(윅스 SEO·구글 비즈니스 프로필): 소개 글이 비어도 검색에 이름·주소·전화가 잡히게
+  const addr = [d.addr, d.addr2].filter(Boolean).join(' ');
+  const desc = (String(d.sub || d.band || '').replace(/\s+/g, ' ').trim() || [d.name, addr, d.hours, d.phone].filter(Boolean).join(' · ')).slice(0, 160);
+  const TYPE = { food: 'Restaurant', beauty: 'BeautySalon', shop: 'Store', academy: 'EducationalOrganization' }[d.ind] || 'LocalBusiness';
+  const abs = u => !u ? '' : /^https?:/.test(u) ? u : origin + u;
+  const ld = { '@context': 'https://schema.org', '@type': TYPE, name: d.name || '', url: origin + '/' + slug, image: (d.photos || []).filter(p => p && p.u && !/^(data|blob):/.test(p.u)).slice(0, 6).map(p => abs(p.u)) };
+  if (desc) ld.description = desc;
+  if (d.phone) ld.telephone = String(d.phone);
+  if (addr) ld.address = { '@type': 'PostalAddress', streetAddress: addr, addressCountry: 'KR' };
+  if (d.hours) ld.openingHours = String(d.hours).replace(/\s+/g, ' ').slice(0, 120);
+  const sameAs = Object.values(d.links || {}).filter(v => /^https?:\/\//.test(String(v || '')));
+  if (sameAs.length) ld.sameAs = sameAs;
+  const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
   const data = JSON.stringify(d).replace(/</g, '\\u003c');
   const html = `<!DOCTYPE html>
 <html lang="ko"><head>
@@ -29,15 +41,17 @@ export async function onRequest(ctx) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(img)}">
+<link rel="canonical" href="${origin}/${slug}">
 <meta name="theme-color" content="#ffffff">
+<script type="application/ld+json">${ldJson}</script>
 <link rel="stylesheet" href="/css/hp.css?v=4">
 <link rel="stylesheet" href="/css/hpx.css?v=2">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
-<link rel="stylesheet" href="/css/hpb.css?v=1">
+<link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpm.css?v=2">
 </head><body class="hp-pub">
-<div id="hp"></div>
+<div id="hp"><noscript><h1>${esc(d.name || '')}</h1><p>${esc(desc)}</p>${d.phone ? '<p>전화 ' + esc(d.phone) + '</p>' : ''}${addr ? '<p>주소 ' + esc(addr) + '</p>' : ''}</noscript></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/hp.js?v=9"></script>
 <script src="/js/hpx.js?v=2"></script>

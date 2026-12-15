@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="../css/brand.css?v=3">
   <link rel="stylesheet" href="../css/sk.css?v=128">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
-  <link rel="stylesheet" href="../css/sk-tpl.css?v=13">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=14">
   <link rel="stylesheet" href="../css/cherry.css?v=3">
   <link rel="stylesheet" href="../css/steps.css?v=7">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -1606,13 +1606,13 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=109"></script>
+<script src="../js/designs.js?v=110"></script>
 <script src="../js/mkfun.js?v=2"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
 <script src="../js/menuboard.js?v=1"></script>
-<script src="../js/render.js?v=117"></script>
+<script src="../js/render.js?v=118"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
@@ -3517,7 +3517,7 @@
     var ns = Array.isArray(n) ? n : [n];
     peHome = ns.map(function (x) { var c = document.createComment('pe'); x.parentNode.insertBefore(c, x); return c; }); peNode = ns;
     ns.forEach(function (x) { $('peSheetBody').appendChild(x); });
-    $('peSheetT').textContent = PE_T[k];
+    $('peSheetT').textContent = k === 'contact' && industry !== 'meet' && type !== 'club' ? '📞 연락처 · 받는 분이 바로 전화를 걸어요' : PE_T[k]; // 646: 프로필·영업장 카드에 '모임 연 분'이라 나오던 것
     $('peSheet').hidden = false; $('peBar').hidden = true;
     if (k === 'zoom') { try { showThumb($('image').value); } catch (e) {} }
     if (k === 'pre') setTimeout(function () { try { $('pre').focus(); } catch (e) {} }, 200);

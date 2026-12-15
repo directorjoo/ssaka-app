@@ -899,6 +899,28 @@
   .msh-x { position: absolute; right: 12px; top: 12px; width: 38px; height: 38px; border-radius: 50%; border: 0; background: #F3EEE8; font-size: 18px; font-weight: 900; color: #5C5049; cursor: pointer; }
   .msh h3 { font-size: 23px; font-weight: 900; letter-spacing: -.5px; color: #1E1A17; }
   .msh .msh-sub { font-size: 16px; color: #5C5049; font-weight: 600; margin: 3px 0 12px; }
+  /* 648 대표님 '어디에 쓸지가 제일 중요 — 박스로 확실히, 고르면 그 크기 디자인이 쭉' (캔바·미리캔버스: 크기(형식) 먼저 → 그 크기 템플릿만) */
+  .mw { margin: 2px 0 16px; padding: 14px 12px 12px; border-radius: 20px; background: linear-gradient(160deg, #FFF6C9 0%, #FFE9A8 100%); border: 2.5px solid #FFC21F; box-shadow: 0 8px 20px -14px rgba(160, 110, 0, .6); }
+  .mw h4, .msh-h2 { margin: 0 0 10px; font-size: 19px; font-weight: 900; color: #1E1A17; letter-spacing: -.02em; }
+  .mw h4 small, .msh-h2 small { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 700; color: #6B4A00; letter-spacing: 0; }
+  .msh-h2 small { color: #7A6A5E; }
+  .mw-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mw-b { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px 9px; border: 2.5px solid #fff; border-radius: 16px; background: #fff; font: inherit; color: #1E1A17; cursor: pointer; box-shadow: 0 3px 8px -4px rgba(0, 0, 0, .18); }
+  .mw-b .mw-s { height: 58px; display: flex; align-items: flex-end; justify-content: center; }
+  .mw-b .mw-s i { display: flex; align-items: center; justify-content: center; height: 100%; border-radius: 7px; background: var(--c); font-style: normal; font-size: 19px; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .5); }
+  .mw-b b { font-size: 14.5px; font-weight: 900; line-height: 1.2; word-break: keep-all; text-align: center; }
+  .mw-b small { font-size: 12.5px; font-weight: 800; color: #fff; background: var(--c); padding: 1px 8px; border-radius: 99px; white-space: nowrap; }
+  .mw-b[aria-pressed="true"] { border-color: #97090E; box-shadow: 0 0 0 3px rgba(151, 9, 14, .18), 0 6px 14px -6px rgba(151, 9, 14, .5); }
+  .mw-b[aria-pressed="true"]::after { content: "✓"; position: absolute; top: -8px; right: -6px; width: 24px; height: 24px; border-radius: 50%; background: #97090E; color: #fff; font-size: 14px; font-weight: 900; line-height: 24px; text-align: center; }
+  .msh-h2 { margin-top: 2px; }
+  /* 디자인 창 맨 위 크기 띠 — 바꾸면 아래 디자인이 그 크기로 다시 그려짐 */
+  .tpl-size { display: flex; gap: 6px; overflow-x: auto; margin: 0 -2px 12px; padding: 2px 2px 4px; scrollbar-width: none; }
+  .tpl-size button { flex: none; display: flex; align-items: center; gap: 6px; border: 2px solid #EEE6DC; background: #fff; border-radius: 99px; padding: 7px 12px 7px 8px; font: inherit; font-size: 14.5px; font-weight: 900; color: #3a2a24; cursor: pointer; }
+  .tpl-size button i { display: inline-block; height: 20px; border-radius: 3px; background: var(--c); }
+  .tpl-size button[aria-pressed="true"] { background: #97090E; border-color: #97090E; color: #fff; }
+  .tpl-b .tpl-im.sns { background: #F3EEE8; display: flex; align-items: center; justify-content: center; }
+  .tpl-b .tpl-im.sns img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tpl-b .tpl-im.sns em { font-style: normal; font-size: 13px; font-weight: 800; color: #8a7a72; }
   .msh-seg { display: grid; grid-template-columns: 1fr 1fr; background: #F3EEE8; border-radius: 14px; padding: 4px; margin-bottom: 8px; }
   .msh-seg button { border: 0; background: none; padding: 11px 0; border-radius: 11px; font: inherit; font-weight: 900; font-size: 16px; color: #7A6A5E; cursor: pointer; }
   .msh-seg button[aria-pressed="true"] { background: #fff; color: #1E1A17; box-shadow: 0 2px 6px rgba(0,0,0,.08); }
@@ -1611,13 +1633,13 @@
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
-<script src="../js/menuboard.js?v=1"></script>
-<script src="../js/render.js?v=118"></script>
+<script src="../js/menuboard.js?v=2"></script>
+<script src="../js/render.js?v=119"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
 <script src="../js/share.js?v=24"></script>
-<script src="../js/export.js?v=99"></script>
+<script src="../js/export.js?v=100"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
 <script src="../js/reelfrom.js?v=1"></script>
@@ -2646,6 +2668,21 @@
   }
 
   // ---------- 12-14 메뉴판 모양 고르기 (영업장 카톡·인쇄 전단) — js/menuboard.js ----------
+  // 648 대표님 '모든 카드·단추를 업종에 맞는 말로': 메뉴판/가격표/수강료 표… 와 메뉴/시술/과정…
+  function mw() {
+    var A = { restaurant: ['메뉴판', '메뉴', '🍽️'], cafe: ['메뉴판', '메뉴', '🍽️'], beauty: ['가격표', '시술', '💇'], fitness: ['가격표', '이용권', '💪'], flower: ['가격표', '상품', '💐'], product: ['가격표', '상품', '🛍️'], stay: ['요금표', '객실', '🛏️'], realty: ['매물표', '매물', '🏠'] }[industry];
+    if (!A && /toefl|academy|entrance|arts/.test(industry || '')) A = ['수강료 표', '과정', '📚'];
+    A = A || ['메뉴판', '메뉴', '🍽️'];
+    return { board: A[0], item: A[1], e: A[2] };
+  }
+  function mwRelabel() {
+    var w = mw(), b = document.querySelector('#tplChips [data-tc="smenu"] b'); if (b) b.textContent = w.board + ' 사진으로 채우기';
+    var d = document.querySelector('#tplChips [data-tc="smenu"] span small, #tplChips [data-tc="smenu"] span em'); if (d) d.textContent = w.board + ' 사진을 찍으면 ' + w.item + '가 채워져요';
+    var h = document.querySelector('#mtPick > b'); if (h) h.textContent = '📋 ' + w.board + ' 모양 고르기';
+    var sm = document.querySelector('#mtPick > small'); if (sm) sm.textContent = w.item + '를 적으면 카드와 인쇄 전단에 이 모양으로 나와요';
+    var nd = document.querySelector('#tplChips [data-tc="snews"] span small'); if (nd) nd.textContent = w.item === '메뉴' ? '할인·새 메뉴 같은 오늘 소식 한 줄' : '할인·새 ' + w.item + ' 같은 오늘 소식 한 줄';
+    var ic = document.querySelector('#tplChips [data-tc="smenu"] > i'); if (ic) ic.textContent = '📷';
+  }
   function mtPics() { try { var o = JSON.parse($('mpics').value || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
   var mtFor = '';
   function mtPaint() {
@@ -2655,13 +2692,14 @@
     var k = $('mt').value || '', bt = $('mtBtns');
     var sig = k + '|' + $('menu').value + '|' + $('mpics').value;
     if (bt.childNodes.length && sig === mtFor) return; mtFor = sig;
-    bt.innerHTML = SavaMenuBoard.MT.map(function (x) { return '<button type="button" data-mt="' + x[0] + '" class="' + (x[0] === k ? 'on' : '') + '">' + x[1] + '</button>'; }).join('');
+    var W8 = mw(); mwRelabel();
+    bt.innerHTML = SavaMenuBoard.MT.map(function (x) { return '<button type="button" data-mt="' + x[0] + '" class="' + (x[0] === k ? 'on' : '') + '">' + x[1].replace('메뉴판', W8.board) + '</button>'; }).join('');
     var ph = $('mtPhotos'), ms = SsakaReserve.parseMenu($('menu').value).slice(0, 6), pics = mtPics();
     ph.hidden = k !== 'photo';
-    if (k === 'photo') ph.innerHTML = ms.length ? '<p>📷 메뉴마다 사진 한 장 (앞 6개까지, 없으면 그림만 나와요)</p>' + ms.map(function (m, i) {
+    if (k === 'photo') ph.innerHTML = ms.length ? '<p>📷 ' + W8.item + '마다 사진 한 장 (앞 6개까지, 없으면 그림만 나와요)</p>' + ms.map(function (m, i) {
       var u = pics[m.n] || '';
-      return '<div class="r"><i style="' + (u ? 'background-image:url(\'' + u.replace(/'/g, '') + '\')' : '') + '">' + (u ? '' : '🍽️') + '</i><span>' + m.n.replace(/[<>&]/g, '') + '</span><button type="button" data-mtp="' + i + '">' + (u ? '사진 바꾸기' : '📷 사진 넣기') + '</button></div>';
-    }).join('') : '<p>메뉴를 먼저 적으면 메뉴마다 사진을 넣을 수 있어요</p>';
+      return '<div class="r"><i style="' + (u ? 'background-image:url(\'' + u.replace(/'/g, '') + '\')' : '') + '">' + (u ? '' : W8.e) + '</i><span>' + m.n.replace(/[<>&]/g, '') + '</span><button type="button" data-mtp="' + i + '">' + (u ? '사진 바꾸기' : '📷 사진 넣기') + '</button></div>';
+    }).join('') : '<p>' + W8.item + '를 먼저 적으면 ' + W8.item + '마다 사진을 넣을 수 있어요</p>';
   }
   var mtWho = -1;
   document.addEventListener('click', function (e) {
@@ -2844,6 +2882,7 @@
     }
     // 11-29 모임 공지 템플릿: 아직 예시 그대로인 칸 (미리보기에서만 흐리게 — 보낼 땐 current()에서 뺌)
     if (TPLX && (industry === 'meet' || /^(shop|greet|news|prof|sns)-tpl-/.test(design))) { var exk = Object.keys(TPLX).filter(function (f) { return $(f) && $(f).value === TPLX[f]; }); if (exk.length) card.exk = exk; }
+    if (type === 'shop' && card.mt) card.ind = industry; // 648: 메뉴판 모양 머리말(MENU·CLASS·PRICE)을 업종에 맞게
     return { card: card, isExample: isEmpty };
   }
 
@@ -3198,7 +3237,7 @@
     $('mtPrintT').textContent = '고른 메뉴판 모양(' + ((SavaMenuBoard.MT.filter(function (x) { return x[0] === k; })[0] || [])[1] || '') + ')으로 따로 한 장 — 저장하면 전단과 함께 받아요';
     if (MTP.key === key && MTP.jpg) { mtPrintPdf(); return; }
     MTP.key = key; MTP.jpg = null; MTP.pdf = null; $('mtPrintImg').removeAttribute('src');
-    SavaMenuBoard.draw(k, ms, { name: v('title'), hours: v('subtitle'), phone: v('phone') }).then(function (r) {
+    SavaMenuBoard.draw(k, ms, { name: v('title'), hours: v('subtitle'), phone: v('phone'), en: /restaurant|cafe/.test(industry) ? 'MENU' : /toefl|academy|entrance|arts/.test(industry) ? 'CLASS' : industry === 'stay' ? 'ROOM' : 'PRICE' }).then(function (r) {
       if (!r || MTP.key !== key) return;
       MTP.jpg = r.blob; MTP.w = r.w; MTP.h = r.h; $('mtPrintImg').src = URL.createObjectURL(r.blob); mtPrintPdf();
     });
@@ -3517,7 +3556,7 @@
     var ns = Array.isArray(n) ? n : [n];
     peHome = ns.map(function (x) { var c = document.createComment('pe'); x.parentNode.insertBefore(c, x); return c; }); peNode = ns;
     ns.forEach(function (x) { $('peSheetBody').appendChild(x); });
-    $('peSheetT').textContent = k === 'contact' && industry !== 'meet' && type !== 'club' ? '📞 연락처 · 받는 분이 바로 전화를 걸어요' : PE_T[k]; // 646: 프로필·영업장 카드에 '모임 연 분'이라 나오던 것
+    var w9 = mw(); $('peSheetT').textContent = k === 'contact' && industry !== 'meet' && type !== 'club' ? '📞 연락처 · 받는 분이 바로 전화를 걸어요' : k === 'smenu' ? w9.e + ' 대표 ' + w9.item + '·가격 · 📷 ' + w9.board + ' 사진으로 채우기' : PE_T[k]; // 648 업종 말 // 646: 프로필·영업장 카드에 '모임 연 분'이라 나오던 것
     $('peSheet').hidden = false; $('peBar').hidden = true;
     if (k === 'zoom') { try { showThumb($('image').value); } catch (e) {} }
     if (k === 'pre') setTimeout(function () { try { $('pre').focus(); } catch (e) {} }, 200);
@@ -4759,12 +4798,12 @@
   });
   // ---------- ① 용도 → ② 디자인 → ③ 필요한 칸만 (한 단계씩 열기) ----------
   var DESTS = [
-    { id: 'kakao', i: '💬', b: '카톡으로 보내기', s: '톡 열리는 카드' },
-    { id: 'feed', i: '📷', b: '인스타 피드', s: '세로 4:5' },
-    { id: 'kch', i: '🟡', b: '카톡채널 소식', s: '세로 3:4' },
-    { id: 'story', i: '📱', b: '스토리·릴스', s: '세로 9:16' },
-    { id: 'square', i: '🖼️', b: '네이버·당근', s: '정사각 1:1' },
-    { id: 'print', i: '🖨️', b: '인쇄 전단·포스터', s: 'A4·A3·A5' }
+    { id: 'kakao', i: '💬', b: '카톡으로 보내기', s: '톡 열리는 카드', r: '카드', w: .56, c: '#FFD400' },
+    { id: 'feed', i: '📷', b: '인스타 피드', s: '세로 4:5', r: '4:5', w: .8, c: '#E1306C' },
+    { id: 'kch', i: '🟡', b: '카톡채널 소식', s: '세로 3:4', r: '3:4', w: .75, c: '#F2A900' },
+    { id: 'story', i: '📱', b: '스토리·릴스', s: '세로 9:16', r: '9:16', w: .5625, c: '#8A3AB9' },
+    { id: 'square', i: '🖼️', b: '네이버·당근', s: '정사각 1:1', r: '1:1', w: 1, c: '#03A94D' },
+    { id: 'print', i: '🖨️', b: '인쇄 전단·포스터', s: 'A4·A3·A5', r: 'A4', w: .707, c: '#1E7BFF' }
   ];
   var DEST_BY = {}; DESTS.forEach(function (d) { DEST_BY[d.id] = d; });
   var dest = 'kakao';
@@ -4856,7 +4895,7 @@
   function startUse(id, fresh) {
     var ind = D.industry(id) || {};
     tplOff();
-    if (ind.type === 'club' && dest !== 'kakao') setDest('kakao');
+    // 648: 모임 공지도 인스타·스토리·인쇄로 (예전엔 모임을 고르면 말없이 카톡으로 돌아갔음)
     if (fresh) { pubTouched = false; joinMode = false; }
     if (industry !== id || type !== ind.type) setIndustry(id, true); else applyIndustry(ind);
     if (fresh) { clearForNew(); applyIndustry(ind); }
@@ -4933,9 +4972,22 @@
       g.parentNode.insertBefore(useC, g);
       listNow = U.list.map(function (n) { return D.TPL[n - 1]; }).filter(Boolean);
     }
+    // 648 대표님 '고르면 디자인이 사이즈별로 쭈욱': 맨 위 크기 띠 + SNS·인쇄면 디자인마다 그 크기 사진을 실제로 그려서 보여 줌
+    var szB = $('tplSize'); if (szB) szB.remove();
+    szB = document.createElement('div'); szB.id = 'tplSize'; szB.className = 'tpl-size'; szB.setAttribute('role', 'group'); szB.setAttribute('aria-label', '크기');
+    DESTS.forEach(function (d) {
+      var c = document.createElement('button'); c.type = 'button'; c.style.setProperty('--c', d.c); c.setAttribute('aria-pressed', dest === d.id ? 'true' : 'false');
+      c.innerHTML = '<i style="width:' + Math.round(20 * d.w) + 'px"></i>' + d.b + (d.id === 'kakao' ? '' : ' ' + d.r);
+      c.addEventListener('click', function () { if (dest === d.id) return; setDest(d.id); tplThumbGen++; if (tplKind === 'sns' || tplKind === 'shop') tplKind = destSns() && type === 'shop' ? 'sns' : 'shop'; try { update(); } catch (e) {} tplShow(true); });
+      szB.appendChild(c);
+    });
+    g.parentNode.insertBefore(szB, $('tplUseC') || g);
+    var sDD = destSns(), sDS = DEST_BY[dest];
+    if (sDD) $('tplP').textContent = sDS.i + ' ' + sDS.b + ' ' + sDS.r + ' 크기로 그린 디자인이에요. 고르면 이 크기 사진으로 바로 쓰기 시작해요. 위 띠에서 크기를 바꾸면 모두 그 크기로 다시 그려요.';
     listNow.forEach(function (t, ix) {
       var b = document.createElement('button'); b.type = 'button'; b.className = 'tpl-b'; b.setAttribute('aria-pressed', design === t.id ? 'true' : 'false');
-      var im = document.createElement('span'); im.className = 'tpl-im'; im.style.backgroundImage = 'url(' + t.thumb + ')'; b.appendChild(im);
+      var im = document.createElement('span'); im.className = 'tpl-im'; b.appendChild(im);
+      if (sDD) tplThumbSns(im, t); else im.style.backgroundImage = 'url(' + t.thumb + ')';
       var bb = document.createElement('b'), ii = document.createElement('i'); ii.textContent = tplKind === 'meet' && D.TPL_USES ? ix + 1 : t.n; bb.appendChild(ii); bb.appendChild(document.createTextNode(t.name)); b.appendChild(bb);
       var sm = document.createElement('small'); sm.textContent = t.sub; b.appendChild(sm);
       b.addEventListener('click', function () { tplUse(t.n); });
@@ -4943,6 +4995,32 @@
     });
     if (!useC || !tplShow.again) setTimeout(function () { $('tplPick').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60);
     tplShow.again = !!useC;
+  }
+  // 648: 템플릿 고르기 그림을 고른 크기(4:5·9:16·1:1·A4·3:4) 사진으로 — 한 장씩 차례로 그림(폰이 버벅이지 않게)
+  var tplThumbQ = [], tplThumbBusy = false, tplThumbGen = 0, tplThumbCache = {};
+  function tplThumbSns(im, t) {
+    var dd = destSns(), ds = DEST_BY[dest]; if (!dd || !window.SsakaExport || !SsakaExport.sns) { im.style.backgroundImage = 'url(' + t.thumb + ')'; return; }
+    im.classList.add('sns'); im.style.aspectRatio = String(ds.w); im.innerHTML = '<em>🍒 그리는 중</em>';
+    var dsn = D.get(t.id); if (!dsn) { im.style.backgroundImage = 'url(' + t.thumb + ')'; im.innerHTML = ''; return; }
+    var card = JSON.parse(JSON.stringify(buildCard().card));
+    if (!$('image').value && t.img) card.image = t.img; // 내 사진이 없으면 그 템플릿 사진으로
+    var key = dest + '|' + t.id + '|' + JSON.stringify(card) + '|' + fitSig();
+    if (tplThumbCache[key]) { tplThumbPut(im, tplThumbCache[key]); return; }
+    tplThumbQ.push({ im: im, t: t, d: dsn, card: card, key: key, sz: dd.sz, gen: tplThumbGen });
+    setTimeout(tplThumbRun, 0);
+  }
+  function tplThumbPut(im, url) { im.innerHTML = ''; var i = document.createElement('img'); i.alt = ''; i.src = url; im.appendChild(i); }
+  function tplThumbRun() {
+    if (tplThumbBusy) return;
+    var j; while ((j = tplThumbQ.shift()) && (j.gen !== tplThumbGen || !j.im.isConnected)) {}
+    if (!j) return;
+    if (tplThumbCache[j.key]) { tplThumbPut(j.im, tplThumbCache[j.key]); return tplThumbRun(); }
+    tplThumbBusy = true;
+    SsakaExport.sns(fitCard(j.card), j.d, snsOpts({ sizes: [j.sz], lo: true })).then(function (list) {
+      if (list && list[0]) { var u = URL.createObjectURL(list[0].blob); tplThumbCache[j.key] = u; if (j.im.isConnected) tplThumbPut(j.im, u); }
+      else throw 0;
+    }).catch(function () { if (j.im.isConnected) { j.im.innerHTML = ''; j.im.classList.remove('sns'); j.im.style.aspectRatio = ''; j.im.style.backgroundImage = 'url(' + j.t.thumb + ')'; } })
+      .then(function () { tplThumbBusy = false; setTimeout(tplThumbRun, 0); });
   }
   function tplUse(n) {
     var t = tplList()[n - 1]; if (!t) return;
@@ -5163,20 +5241,19 @@
     var shD = sheet('desSh', '디자인 고르기', '눌러 보세요 · 쓴 글은 그대로 옮겨 가요');
     // --- 용도 창 ---
     var ub = shU.querySelector('.msh-body');
-    ub.innerHTML = '<div class="msh-uses"></div><div class="msh-seg"><button type="button" data-g="0">💬 카톡으로 보내기</button><button type="button" data-g="1">📱 SNS·인쇄</button></div><div class="msh-dest"></div>'; // ⑧ 12-15 대표님 ㅇㅋ: 무엇을 알릴까요(용도) 먼저 → 어디에 쓸까요(올릴 곳)
-    var segB = ub.querySelectorAll('.msh-seg button'), dRow = ub.querySelector('.msh-dest'), uses = ub.querySelector('.msh-uses');
-    var segG = DEST_GROUPS[1][1].indexOf(dest) >= 0 ? 1 : 0;
+    // 648 대표님(12-16): '어디에 쓸까요'를 맨 위 노란 큰 상자로 — 6곳을 실제 크기 모양으로, 그다음 '무엇을 알릴까요'
+    ub.innerHTML = '<section class="mw" aria-label="어디에 쓸까요"><h4>① 어디에 쓸까요?<small>고르면 그 크기 그대로 디자인이 쭉 나와요</small></h4><div class="mw-g"></div></section><h4 class="msh-h2">② 무엇을 알릴까요?<small>고르면 맞는 디자인이 바로 나와요</small></h4><div class="msh-uses"></div><div class="msh-seg" hidden></div><div class="msh-dest" hidden></div>';
+    var uses = ub.querySelector('.msh-uses'), mwG = ub.querySelector('.mw-g');
     function paintSeg() {
-      segB.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.g === segG ? 'true' : 'false'); });
-      dRow.innerHTML = '';
-      DEST_GROUPS[segG][1].forEach(function (id) {
-        var d = DEST_BY[id]; if (!d) return;
-        var b = document.createElement('button'); b.type = 'button'; b.textContent = d.i + ' ' + d.b; b.setAttribute('aria-pressed', dest === id ? 'true' : 'false');
-        b.addEventListener('click', function () { setDest(id); paintSeg(); });
-        dRow.appendChild(b);
+      mwG.innerHTML = '';
+      DESTS.forEach(function (d) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'mw-b'; b.dataset.dest = d.id; b.style.setProperty('--c', d.c);
+        b.innerHTML = '<span class="mw-s"><i style="width:' + Math.round(58 * d.w) + 'px">' + d.i + '</i></span><b>' + d.b + '</b><small>' + d.r + '</small>';
+        b.setAttribute('aria-pressed', dest === d.id ? 'true' : 'false');
+        b.addEventListener('click', function () { setDest(d.id); paintSeg(); });
+        mwG.appendChild(b);
       });
     }
-    segB.forEach(function (b) { b.addEventListener('click', function () { segG = +b.dataset.g; if (DEST_GROUPS[segG][1].indexOf(dest) < 0) setDest(DEST_GROUPS[segG][1][0]); paintSeg(); }); });
     var PROS = ['actor', 'freelancer', 'insurance'].filter(function (id) { return D.industry(id) && (!D.isOpen || D.isOpen(id)); });
     var U = [
       { k: 'meet', i: '🥂', b: '모임 공지', s: '송년회·동창회·산악회' },
@@ -5244,6 +5321,7 @@
       return t.name + ' · ' + (ix + 1) + '번';
     }
     function paintTabs() {
+      try { mwRelabel(); } catch (e) {} // 648 업종 말
       var a = useLabel(), d = desLabel(), ba = $('tabUse').querySelector('b'), bd = $('tabDes').querySelector('b');
       ba.textContent = a || '골라 주세요'; ba.className = a ? '' : 'none';
       bd.textContent = d || (a ? '골라 주세요' : '용도 먼저'); bd.className = d ? '' : 'none';

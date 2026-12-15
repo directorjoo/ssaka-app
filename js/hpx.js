@@ -5,6 +5,7 @@
 (function () {
   'use strict';
   function BS() { return esc((C && C.boss) || '원장님'); }
+  function TK() { return esc((C && C.talk) || '상담'); } // 648 업종 말: 상담·문의·예약 문의
   function AW() { return esc((C && C.askW) || '상담 신청'); }
   var C, R, OWN = false, BOARD_ON = true, STAT = { ask: 0, bd: 0 }, CUR = 'home';
   var API = function (p) { return '/api/hpx/' + encodeURIComponent(C.id) + p; };
@@ -82,7 +83,7 @@
   function menu() {
     var top = OWN ?
       '<button class="own" data-hpx-admin><small>🔑 ' + BS() + ' 관리</small><b>' + AW() + ' <em>' + STAT.ask + '</em>건 · 새 글 <em>' + STAT.bd + '</em>건</b><span>눌러서 보기 ›</span></button>' :
-      '<div class="gst"><b>' + esc(C.name) + '</b><span>상담은 언제든 남겨 주세요</span></div>';
+      '<div class="gst"><b>' + esc(C.name) + '</b><span>' + TK() + '은 언제든 남겨 주세요</span></div>';
     var w = sheet('<div class="hd">' + top + '</div><nav>' + pagesHere().map(function (p) {
       return '<button data-hpx-go="' + p[0] + '"' + (p[0] === CUR ? ' class="on"' : '') + '><i>' + p[2] + '</i>' + esc(p[1]) + (p[0] === 'board' && !BOARD_ON ? ' <small>(꺼짐)</small>' : '') + '</button>';
     }).join('') + '</nav>' + (C.phone ? '<a class="call" href="tel:' + digits(C.phone) + '">📞 ' + esc(C.phone) + '</a>' : ''), 'hpx-dr');
@@ -101,11 +102,11 @@
   function ask(course) {
     var cs = C.courses || [];
     var w = sheet('<div class="frm"><small>온라인 문의</small><h3>' + AW() + '</h3><p class="d">남겨 주시면 ' + esc(C.name) + '에서 확인하고 연락드려요.</p>' +
-      '<label>이름</label><input id="xa-n" maxlength="30" placeholder="학생 또는 학부모 이름" autocomplete="name">' +
+      '<label>이름</label><input id="xa-n" maxlength="30" placeholder="' + esc(C.nameP || '이름') + '" autocomplete="name">' +
       '<label>연락처</label><input id="xa-p" type="tel" inputmode="tel" maxlength="30" placeholder="010-0000-0000" autocomplete="tel">' +
       (cs.length ? '<label>' + esc(C.cLabel || '관심 과정') + '</label><select id="xa-c">' + cs.map(function (c) { return '<option' + (c === course ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') + '<option>기타 · 잘 모르겠어요</option></select>' : '') +
-      '<label>내용 <small>(선택)</small></label><textarea id="xa-m" maxlength="1000" placeholder="학년, 목표, 시작하고 싶은 때 등"></textarea>' +
-      '<label class="agree"><input type="checkbox" id="xa-a"><span>상담을 위한 개인정보(이름·연락처) 수집 및 이용에 동의합니다. 상담이 끝나면 지워요.</span></label>' +
+      '<label>내용 <small>(선택)</small></label><textarea id="xa-m" maxlength="1000" placeholder="' + esc(C.msgP || '궁금한 점') + '"></textarea>' +
+      '<label class="agree"><input type="checkbox" id="xa-a"><span>' + TK() + '을 위한 개인정보(이름·연락처) 수집 및 이용에 동의합니다. ' + TK() + '이 끝나면 지워요.</span></label>' +
       '<button class="go" id="xa-go">✉️ ' + AW() + ' 보내기</button></div>', 'hpx-ask');
     var n0 = ls('sava-hpx-me'); if (n0) { try { var o = JSON.parse(n0); w.querySelector('#xa-n').value = o.n || ''; w.querySelector('#xa-p').value = o.p || ''; } catch (e) {} }
     w.querySelector('#xa-go').onclick = function () {
@@ -235,10 +236,10 @@
     function drawAsk() {
       if (!LIST.length) { body.innerHTML = '<div class="none">아직 ' + AW() + '이 없어요.<br>손님이 [' + AW() + ']을 보내면 여기 모여요.</div>'; return; }
       var open = LIST.filter(function (a) { return !a.done; }).length;
-      body.innerHTML = '<p class="cnt">모두 ' + LIST.length + '건 · 상담 전 <b>' + open + '</b>건</p>' + LIST.map(function (a) {
-        return '<div class="ask' + (a.done ? ' dn' : '') + (a.seen ? '' : ' nw') + '" data-k="' + a.k + '"><div class="h"><b>' + esc(a.n) + '</b>' + (a.seen ? '' : '<span class="new">새 신청</span>') + (a.done ? '<span class="fin">상담 끝</span>' : '') + '<time>' + when(a.at) + '</time></div>' +
+      body.innerHTML = '<p class="cnt">모두 ' + LIST.length + '건 · ' + TK() + ' 전 <b>' + open + '</b>건</p>' + LIST.map(function (a) {
+        return '<div class="ask' + (a.done ? ' dn' : '') + (a.seen ? '' : ' nw') + '" data-k="' + a.k + '"><div class="h"><b>' + esc(a.n) + '</b>' + (a.seen ? '' : '<span class="new">새 신청</span>') + (a.done ? '<span class="fin">' + TK() + ' 끝</span>' : '') + '<time>' + when(a.at) + '</time></div>' +
           '<div class="p">📱 ' + esc(a.p) + (a.c ? ' · ' + esc(a.c) : '') + '</div>' + (a.m ? '<p>' + br(a.m) + '</p>' : '') +
-          '<div class="b"><a href="tel:' + digits(a.p) + '">📞 전화</a><a href="sms:' + digits(a.p) + '">💬 문자</a><button data-a="done">' + (a.done ? '↩ 다시 상담 전' : '✅ 상담 끝') + '</button><button data-a="del" class="r">🗑</button></div></div>';
+          '<div class="b"><a href="tel:' + digits(a.p) + '">📞 전화</a><a href="sms:' + digits(a.p) + '">💬 문자</a><button data-a="done">' + (a.done ? '↩ 다시 ' + TK() + ' 전' : '✅ ' + TK() + ' 끝') + '</button><button data-a="del" class="r">🗑</button></div></div>';
       }).join('');
     }
     function loadAsk() {

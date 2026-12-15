@@ -53,8 +53,8 @@ export async function onRequest(ctx) {
 </head><body class="hp-pub">
 <div id="hp"><noscript><h1>${esc(d.name || '')}</h1><p>${esc(desc)}</p>${d.phone ? '<p>전화 ' + esc(d.phone) + '</p>' : ''}${addr ? '<p>주소 ' + esc(addr) + '</p>' : ''}</noscript></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
-<script src="/js/hp.js?v=9"></script>
-<script src="/js/hpx.js?v=2"></script>
+<script src="/js/hp.js?v=10"></script>
+<script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;
   return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });

@@ -1481,12 +1481,24 @@
       lay: design.lay || '', tx: design.tx || null, hd: design.hd || '', dm: design.dm || null, ornImg: design._ornImg || null // 609 템플릿(tx)
     };
   }
+  // 648: 카드 전용 모임 템플릿(tgala·troyal…) → 같은 색으로 tx 모양에 옮겨 그림 (글씨는 바탕과 대비 맞춤)
+  var MEET_LAY = { tgala: 'dark', tgold: 'frame', tarch: 'arch', tinvite: 'paper', tticket: 'ticket', tred: 'poster', troyal: 'formal', tribbon: 'frame', tline: 'paper', tenvel: 'arch' };
+  function meetTx(D, design) {
+    var P = design.colors || {}, bg = P.bg || '#fff', light = lumOf(bg) > 0.5;
+    var cr = function (a, b) { var x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+    var ink = light ? (P.ink || '#1a1a1a') : '#ffffff', acc = P.accent || ink;
+    if (cr(acc, bg) < 3) acc = light ? (P.subBg && cr(P.subBg, bg) >= 3 ? P.subBg : ink) : (P.subBg && cr(P.subBg, bg) >= 3 ? P.subBg : '#ffffff');
+    D.lay = MEET_LAY[design.style];
+    D.tx = { bg: bg, ink: ink, acc: acc, sub: light ? (P.sub || '#555') : 'rgba(255,255,255,.85)', paper: P.paper || '#fff', on: cr('#ffffff', acc) >= 3 ? '#ffffff' : '#1a1a1a' };
+    if (!D.hd) D.hd = '초대합니다';
+  }
   function drawSns(card, design, opts, imgs, size) {
     var W = size.w, H = size.h, hi = !!(size.print && !opts.lo), k = hi ? size.print.px[0] / W : 1;
     var c = hi ? canvas(size.print.px[0], size.print.px[1]) : canvas(W, H), ctx = c.getContext('2d');
     if (hi) { ctx.scale(k, size.print.px[1] / H); ctx.__s = k; ctx.imageSmoothingQuality = 'high'; } // 인쇄용: 같은 디자인을 그대로 크게(글씨·무늬는 선명하게 다시 그림)
-    var D = snsData(card, design, opts, imgs, size.id), P = design.colors;
-    (LAYS[design.style] || LAYS.minimal)(ctx, W, H, D, P);
+    var D = snsData(card, design, opts, imgs, size.id), P = design.colors, lay = LAYS[design.style];
+    if (!lay && MEET_LAY[design.style]) { meetTx(D, design); lay = LAYS.tx; } // 648 모임 템플릿 10가지도 크기별 그림으로(전엔 흰 글씨가 미색 위에 묻힘)
+    (lay || LAYS.minimal)(ctx, W, H, D, P);
     mark(ctx, W, H, lumOf(P.bg) > 0.5);
     c._fit = { pf: D.pf, shown: D.items.shown == null ? D.items.length : D.items.shown, total: D.items.length + (D.items.more || 0) + (D.items.pfCut || 0) };
     return c;

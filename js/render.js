@@ -517,7 +517,8 @@
         var MB = global.SavaMenuBoard;
         if (mns.length && MB && MB.ok(card.mt)) { // 12-14 메뉴판 모양 (js/menuboard.js, 홈페이지 메뉴판과 같은 모양)
           var mbx = el('section', 'sk-menu sk-mt'); mbx.setAttribute('aria-label', '메뉴판');
-          mbx.innerHTML = MB.html(card.mt, mns, { name: card.title, hours: card.subtitle, phone: c.phone });
+          var mbi = String(card.ind || (design && design.industry) || ''); // 648 업종 말: 학원 CLASS · 미용·헬스·꽃집 PRICE · 숙박 ROOM · 먹는 곳 MENU
+          mbx.innerHTML = MB.html(card.mt, mns, { name: card.title, hours: card.subtitle, phone: c.phone, en: /restaurant|cafe|food|bakery/.test(mbi) || !mbi ? 'MENU' : /toefl|academy|entrance|arts/.test(mbi) ? 'CLASS' : mbi === 'stay' ? 'ROOM' : 'PRICE' });
           main.appendChild(mbx);
         } else if (mns.length) {
           var mb = el('section', 'sk-menu'); mb.setAttribute('aria-label', '메뉴 · 가격');

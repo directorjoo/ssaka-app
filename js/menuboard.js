@@ -25,12 +25,12 @@
     function row(r) { return '<p><span class="n">' + esc(r.n) + '</span><span class="v">' + won(r.p) + '</span></p>'; }
     if (k === 'photo') {
       var first = m.slice(0, 6), rest = m.slice(6);
-      return '<div class="mt mt-photo"><small>MENU</small><h3>' + nm + '</h3><div class="pg">' + first.map(function (r) {
+      return '<div class="mt mt-photo"><small>' + esc(info.en || 'MENU') + '</small><h3>' + nm + '</h3><div class="pg">' + first.map(function (r) {
         var u = safeImg(r.i);
         return '<div><div class="fp' + (u ? '' : ' none') + '"' + (u ? ' style="background-image:url(\'' + u + '\')"' : '') + '>' + (u ? '' : '<em>' + memo(r.n) + '</em>') + '</div><b>' + esc(r.n) + '</b><span>' + wonS(r.p) + '</span></div>';
       }).join('') + '</div>' + (rest.length ? '<div class="tl">' + rest.map(row).join('') + '</div>' : '') + '</div>';
     }
-    if (k === 'classic' || k === 'salon') return '<div class="mt mt-' + k + '">' + (k === 'classic' ? '<small>' + nm + '</small><h3>MENU</h3>' : '<h3>SERVICES</h3>') +
+    if (k === 'classic' || k === 'salon') return '<div class="mt mt-' + k + '">' + (k === 'classic' ? '<small>' + nm + '</small><h3>' + esc(info.en || 'MENU') + '</h3>' : '<h3>SERVICES</h3>') +
       '<div class="gr"><div class="mgl">' + (k === 'classic' ? 'Menu' : 'Price') + '</div><div class="gi">' + m.map(row).join('') + '</div></div>' +
       '<div class="ft">' + (k === 'classic' ? nm : '<b>' + nm + '</b><span>' + esc(info.hours || '') + '</span>') + '</div></div>';
     if (k === 'bakery') return '<div class="mt mt-bakery"><h3>menu</h3><div class="bs">' + nm + '</div><div class="bg">' + m.map(function (r) {
@@ -67,7 +67,7 @@
       // 줄 수에 맞춰 글씨 크기 (넘치지 않게)
       var n = m.length, y;
       if (k === 'photo') {
-        T('MENU', 300, 70, '600 16px ' + SANS, '#8A6A4A', 'center');
+        T(info.en || 'MENU', 300, 70, '600 16px ' + SANS, '#8A6A4A', 'center');
         x.font = '700 44px ' + SERIF; T(fit(x, nm, 520), 300, 124, '700 44px ' + SERIF, '#2B211B', 'center');
         var cw = 160, gap = 20, x0 = 50, top = 160, ch = 120;
         m.slice(0, 6).forEach(function (r, i) {
@@ -90,10 +90,10 @@
         }
       } else if (k === 'classic' || k === 'salon') {
         var cl = k === 'classic', ink = cl ? '#2B211B' : '#1A1A1A', acc = cl ? '#8A6A4A' : '#1A1A1A';
-        if (cl) { T(nm, 300, 80, '600 18px ' + SERIF, acc, 'center'); T('MENU', 300, 160, '400 64px ' + SERIF, acc, 'center'); y = 210; }
+        if (cl) { T(nm, 300, 80, '600 18px ' + SERIF, acc, 'center'); T(info.en || 'MENU', 300, 160, '400 64px ' + SERIF, acc, 'center'); y = 210; }
         else { x.save(); x.scale(.82, 1); T('SERVICES', 50 / .82, 130, '400 84px ' + SANS, ink); x.restore(); y = 170; }
         line(y, cl ? '#B8996F' : '#1A1A1A'); y += 20;
-        T(cl ? 'MENU' : 'PRICE', 50, y + 22, '500 17px ' + (cl ? SERIF : SANS), cl ? '#7A5A3A' : ink);
+        T(cl ? (info.en || 'MENU') : 'PRICE', 50, y + 22, '500 17px ' + (cl ? SERIF : SANS), cl ? '#7A5A3A' : ink);
         var rh2 = Math.min(64, (h - 130 - y) / n), fs = Math.min(25, rh2 * .42);
         m.forEach(function (r, i) {
           var ry = y + i * rh2 + rh2 * .6;

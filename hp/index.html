@@ -182,7 +182,7 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickN" accept="image/*" multiple hidden>
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
-<script src="/js/hp.js?v=9"></script>
+<script src="/js/hp.js?v=10"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=1"></script>
 <script>
@@ -302,7 +302,7 @@ button{font:inherit;cursor:pointer}
     return '<div class="fr"><label>' + H.esc(lab) + (ex ? '<em>예시 글</em>' : !v ? '<i>비우면 안 보여요</i>' : '') + '</label>' +
       (m ? '<textarea data-fk="' + k + '" rows="' + (k === 'story' ? 6 : 3) + '">' + H.esc(v) + '</textarea>' : '<input data-fk="' + k + '"' + (k === 'phone' ? ' type="tel" inputmode="tel"' : '') + ' value="' + H.esc(v) + '">') + '</div>';
   }
-  function lb(k) { var L = H.LISTS[k], n = (D[k] || []).length, ex = D.ex && D.ex.indexOf(k) > -1; return '<button class="fb' + (n ? '' : ' none') + '" data-fl="' + k + '"><span>✏️ ' + H.esc(L.n) + '</span><small>' + (n ? n + '개' + (ex ? ' · 예시' : '') : '비어 있음 — 안 보여요') + '</small></button>'; }
+  function lb(k) { var L = H.listDef(k, D.ind), n = (D[k] || []).length, ex = D.ex && D.ex.indexOf(k) > -1; return '<button class="fb' + (n ? '' : ' none') + '" data-fl="' + k + '"><span>✏️ ' + H.esc(L.n) + '</span><small>' + (n ? n + '개' + (ex ? ' · 예시' : '') : '비어 있음 — 안 보여요') + '</small></button>'; }
   function thumbs(kind, max) {
     var a = (D[kind] || []).filter(function (p) { return p && p.u; });
     return '<div class="fph">' + a.map(function (p, i) { return '<button class="has" data-fpk="' + kind + '" data-i="' + i + '" style="background-image:url(' + H.esc(p.u) + ')"><b>' + (i + 1) + '</b></button>'; }).join('') +
@@ -321,7 +321,7 @@ button{font:inherit;cursor:pointer}
       '<div class="fg" id="fg-basic">① 기본 정보<small>' + w + ' 이름 · 전화 · 주소 · 시간</small></div>' + basic.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
       (first.length ? '<div class="fg" id="fg-first">② 첫 화면 글<small>큰 제목 · 소개 · 알림 띠</small></div>' + first.map(function (k) { return inp(k, LBL[k] || k); }).join('') : '') +
       '<div class="fg" id="fg-list">③ 메뉴 · 목록<small>' + (D.ind === 'academy' ? '과목 · 원장 · 선생님 · 질문' : D.ind === 'shop' ? '상품 · 기획전 · 질문' : D.ind === 'beauty' ? '시술 · 가격 · 디자이너 · 질문' : '대표 메뉴 · 메뉴판 · 질문') + '</small></div>' + lists.map(lb).join('') +
-      '<div class="fg" id="fg-items">📸 사진으로 ' + iw + ' 보기<small>' + iw + ' 하나하나가 상품 카드 · 점심 특선·계절 메뉴처럼 묶어요</small></div>' + lb('items') +
+      '<div class="fg" id="fg-items">📸 사진으로 ' + iw + ' 보기<small>' + iw + ' 하나하나가 카드 · ' + ({ beauty: '커트·펌·염색', academy: '방학 특강·정규반', shop: '스킨케어·반지·상의' }[D.ind] || '점심 특선·계절 메뉴') + '처럼 묶어요</small></div>' + lb('items') +
       '<label>카드마다 사진 넣기 (눌러서)</label><div class="fph">' + (D.items || []).map(function (r, i) { return '<button class="' + (r[5] ? 'has' : '') + '" data-fip="' + i + '"' + (r[5] ? ' style="background-image:url(' + H.esc(r[5]) + ')"' : '') + '><b>' + H.esc((r[1] || '').slice(0, 7)) + '</b>' + (r[5] ? '' : '📷') + '</button>'; }).join('') + '</div>' +
       '<div class="fg" id="fg-photo">④ 사진 (많이 넣을수록 좋아요)<small>디자인 사진 6장 + 사진첩 100장 + ' + mw + ' 사진 6장</small></div>' +
       '<label>🖼️ 디자인 사진 (화면 곳곳에 들어가요)</label><div class="fph">' + D.photos.map(function (p, i) { return '<button class="' + (p.u ? 'has' : '') + '" data-fp="' + i + '"' + (p.u ? ' style="background-image:url(' + H.esc(p.u) + ')"' : '') + '><b>' + (i + 1) + (i === 0 ? ' 대표' : '') + '</b>' + (p.u ? '' : '📷') + '</button>'; }).join('') + '</div>' +
@@ -498,7 +498,7 @@ button{font:inherit;cursor:pointer}
 
   // 목록 (원장 경력·과목·질문)
   function editList(k) {
-    var L = H.LISTS[k], rows = (D[k] || []).map(function (r) { return r.slice(); }), ex = D.ex && D.ex.indexOf(k) > -1;
+    var L = H.listDef(k, D.ind), rows = (D[k] || []).map(function (r) { return r.slice(); }), ex = D.ex && D.ex.indexOf(k) > -1;
     function rowH(r, i) { return '<div class="row">' + L.cols.map(function (c, j) { return '<input data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(c) + '" value="' + esc(r[j] || '') + '">'; }).join('') + '<button class="del" data-del="' + i + '" aria-label="빼기">✕</button></div>'; }
     function paint() {
       sheet('<h3>✏️ ' + esc(L.n) + '</h3><p class="sub">' + (ex ? '지금은 예시예요. 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 것으로 바꿔 주세요. ' : '') + '칸마다: ' + L.cols.map(esc).join(' · ') + '</p>' +
@@ -522,7 +522,7 @@ button{font:inherit;cursor:pointer}
     pay: { t: '💳 수강료 결제·예약', s: '결제는 우리 학원 사업자로 바로 들어가요(싸바를 거치지 않아요). 있는 것만 넣으세요.', f: [['link', '💳 결제 링크', '토스·페이앱 등 결제 링크 https://…'], ['store', '🛍️ 스마트스토어', 'https://smartstore.naver.com/…'], ['book', '📅 예약 링크', '네이버 예약 등 https://…'], ['bank', '🏦 계좌번호', '은행 계좌번호 예금주']] }
   };
   function editBox(k) {
-    var B = BOX[k], cur = D[k] || {};
+    var B = BOX[k], cur = D[k] || {}, Wd = H.W(D.ind); B = { t: k === 'pay' ? Wd.pay : Wd.links, s: k === 'pay' ? Wd.payS : B.s, f: B.f }; // 648: 업종 말로
     sheet('<h3>' + B.t + '</h3><p class="sub">' + B.s + '</p>' + B.f.map(function (x) { return '<label>' + x[1] + '</label><input data-k="' + x[0] + '" placeholder="' + esc(x[2]) + '"' + (x[0] === 'bank' ? '' : ' inputmode="url" autocapitalize="off"') + ' value="' + esc(cur[x[0]] || '') + '">'; }).join('') +
       '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
     $('tok').onclick = function () {
@@ -580,7 +580,7 @@ button{font:inherit;cursor:pointer}
   function suggest() { var e = (D.en || '').toLowerCase().replace(/academy|어학원/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); return e.slice(0, 30); }
   function askSlug() {
     sheet('<h3>🔗 홈페이지 주소 정하기</h3><p class="sub">영어 소문자·숫자·- 로 3~30자. 한 번 정하면 바꿀 수 없어요.</p>' +
-      '<div class="slug"><span>sava.kr/</span><input id="sl" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="jokjipge"></div><div class="chk" id="chk"></div>' +
+      '<div class="slug"><span>sava.kr/</span><input id="sl" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="' + ({ food: 'cafesava', beauty: 'savahair', shop: 'savashop' }[D.ind] || 'savaacademy') + '"></div><div class="chk" id="chk"></div>' +
       '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 이 주소로 열기</button></div>');
     var sl = $('sl'), chk = $('chk'), ok = false, tm;
     sl.value = suggest();

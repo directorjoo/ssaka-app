@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>카드 보내기 칸 한 줄 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F3EEEA;font-family:Pretendard,system-ui,sans-serif;color:#1A1A1A;padding:28px 24px 40px}
+h1{margin:0 0 6px;font-size:30px;color:#97090E}
+.lead{margin:0 0 20px;font-size:17px;font-weight:600}
+.box{background:#FFF6D6;border:2px solid #F2C200;border-radius:16px;padding:14px 18px;font-size:17px;font-weight:700;margin-bottom:22px;line-height:1.55}
+.row{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.ph{width:300px}
+.ph h2{margin:0 0 4px;font-size:20px}.ph h2 em{font-style:normal;color:#fff;background:#97090E;border-radius:8px;padding:1px 8px;margin-right:6px}
+.ph .h0 em{background:#777}
+.ph p.d{margin:0 0 10px;font-size:15px;font-weight:600;color:#4A3B36;min-height:86px;line-height:1.4}
+.scr{position:relative;width:300px;height:470px;border-radius:30px;border:8px solid #1A1A1A;background:#fff;overflow:hidden}
+.card{padding:16px 16px 0}
+.info{border-radius:14px;background:#FFF1F2;border:1.5px solid #F4C5CB;padding:12px;font-size:15px;font-weight:700;line-height:1.7}
+.info small{display:block;font-weight:600;color:#6B5A55;font-size:13.5px}
+.hl{position:absolute;left:0;right:0;border:3px dashed #C8283A;border-radius:6px;pointer-events:none}
+.tag{position:absolute;right:6px;background:#C8283A;color:#fff;font-size:13px;font-weight:800;border-radius:8px;padding:2px 8px}
+/* 공통 단추 */
+.kk{display:flex;align-items:center;justify-content:center;gap:7px;height:58px;border-radius:16px;background:#FEE500;color:#191919;font-weight:800;font-size:17px;border:0;white-space:nowrap}
+.kk svg{width:21px;height:21px}
+.ib{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:52px;height:58px;border-radius:14px;background:#fff;border:1.5px solid #E2DCD8;font-size:12.5px;font-weight:800;color:#333;flex:none}
+.ib i{font-style:normal;font-size:20px;line-height:1}
+.ib.s{background:#E8F1FF;border-color:#9EC3FF}.ib.b{background:#E3F9E9;border-color:#8FDEA6}.ib.l{background:#FFE9EC;border-color:#F3A7B1}
+.what1{display:block;text-align:center;margin:12px 0 0;font-size:14.5px;font-weight:800;color:#97090E}
+.what1 span{color:#6B5A55;font-weight:600}
+/* A */
+.a .send{display:flex;gap:5px;margin-top:16px}.a .kk{flex:1;min-width:0;font-size:16px;gap:5px}.a .ib{width:44px}
+/* B */
+.b .send{display:flex;gap:8px;margin-top:16px}.b .kk{flex:1}
+.b .more{width:72px;height:58px;border-radius:16px;border:1.5px solid #E2DCD8;background:#fff;font-weight:800;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.b .more b{font-size:20px;letter-spacing:1px}
+.badge{display:flex;justify-content:center;margin-top:12px}.badge span{display:inline-flex;gap:6px;align-items:center;border-radius:999px;background:#97090E;color:#fff;font-size:14px;font-weight:800;padding:6px 14px}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:12px 16px 16px}
+.sheet .gr{width:40px;height:5px;border-radius:9px;background:#ddd;margin:0 auto 10px}
+.sheet .t{font-size:15px;font-weight:800;margin-bottom:10px}
+.sheet .g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sheet .ib{width:auto;height:64px;font-size:13.5px}
+.dim{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+/* C */
+.fix{position:absolute;left:0;right:0;bottom:0;display:flex;gap:6px;align-items:center;padding:10px 10px 14px;background:#fff;border-top:1px solid #eee;box-shadow:0 -6px 16px rgba(0,0,0,.08)}
+.fix .kk{flex:1;height:54px}.fix .ib{width:48px;height:54px}
+/* D */
+.d .kk{margin-top:16px;width:100%}
+.txt{margin-top:10px;text-align:center;font-size:15px;font-weight:800;color:#333;line-height:1.5}
+.txt a{color:#333;text-decoration:underline;text-underline-offset:3px}.txt .w{color:#97090E}
+.txt i{font-style:normal;color:#ccc;margin:0 4px}
+/* 지금 */
+.n .kk{width:100%;margin-top:16px}
+.sms0{height:50px;border-radius:16px;border:1.5px solid #E2DCD8;display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.two div{height:44px;border-radius:14px;border:1.5px solid #E2DCD8;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14.5px}
+.what0{margin-top:12px;border-radius:14px;background:linear-gradient(110deg,#FCE8EB,#F8DADF);border:1px solid #F0BAC3;padding:9px 14px}
+.what0 b{display:block;color:#97090E;font-size:15px}.what0 small{font-size:13px;color:#7A3B45}
+.hgt{margin-top:8px;font-size:15px;font-weight:800}.hgt b{color:#C8283A}
+table{border-collapse:collapse;width:100%;max-width:1300px;background:#fff;border-radius:14px;overflow:hidden;margin-top:10px}
+th,td{border:1px solid #eee;padding:10px 12px;font-size:15.5px;text-align:left;vertical-align:top;line-height:1.5}
+th{background:#97090E;color:#fff;font-size:16px}
+td img{width:260px;border-radius:8px;border:1px solid #ddd}
+h3{font-size:22px;margin:34px 0 4px;color:#70060E}
+.rec{display:inline-block;background:#FFC21F;color:#3A2A00;font-weight:900;border-radius:8px;padding:1px 8px;font-size:14px;margin-left:4px}
+</style></head><body>
+<h1>💬 카드 맨 아래 '보내기' 칸 — 한 줄로 줄이는 시안 4가지</h1>
+<p class="lead">지금은 카톡 · 문자 · 밴드 · 링크 · 싸바가 뭐지? 가 다섯 줄을 차지해서 카드 아래가 '어디로 보낼까'로 꽉 차요. 카톡 위주 한 줄 + 싸바가 뭐지? 최소로 줄였어요.</p>
+<div class="box">✅ 모든 카드 템플릿이 같은 그리기 파일(js/render.js) 하나로 이 칸을 만들어서, 고른 시안 하나를 넣으면 모임 공지 · 영업장 · 회원 모집 · 인사 카드 전부에 한 번에 바뀝니다.<br>✅ 빨간 점선 = 바뀌는 칸 · 위 분홍 칸은 카드 내용(그대로)</div>
+
+<div class="row">
+ <div class="ph n"><h2 class="h0"><em>지금</em>다섯 줄</h2><p class="d">카톡 / 문자 / 밴드·링크 / 싸바가 뭐지? 박스까지 화면 아래 절반을 차지</p>
+  <div class="scr"><div class="card"><div class="info">📅 12월 20일(토) 저녁 7시<small>📍 압구정 순천만 · 길찾기</small>💰 회비 3만 원</div>
+   <div class="kk"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.5 6.9 2.5 11c0 2.6 1.7 4.9 4.3 6.3l-.9 3.4 3.9-2.5c.7.1 1.4.2 2.2.2 5.2 0 9.5-3.4 9.5-7.4S17.2 3.5 12 3.5z"/></svg>카톡으로 전달하기</div>
+   <div class="sms0">💬 문자로 보내기</div><div class="two"><div>🟢 밴드로 보내기</div><div>🔗 링크 복사</div></div>
+   <div class="what0"><b>🍒 싸바가 뭐지?</b><small>모임 공지 · 영업장 홍보 1분에 만들기!</small></div></div>
+   <div class="hl" style="top:118px;height:300px"></div></div>
+  <div class="hgt">보내기 칸 높이 약 <b>300px</b></div></div>
+
+ <div class="ph a"><h2><em>A</em>카톡 + 작은 단추 3개 <span class="rec">추천</span></h2><p class="d">한 줄에 카톡 크게 + 문자·밴드·링크 작은 네모. 싸바가 뭐지?는 글씨 한 줄</p>
+  <div class="scr"><div class="card"><div class="info">📅 12월 20일(토) 저녁 7시<small>📍 압구정 순천만 · 길찾기</small>💰 회비 3만 원</div>
+   <div class="send"><div class="kk"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.5 6.9 2.5 11c0 2.6 1.7 4.9 4.3 6.3l-.9 3.4 3.9-2.5c.7.1 1.4.2 2.2.2 5.2 0 9.5-3.4 9.5-7.4S17.2 3.5 12 3.5z"/></svg>카톡 전달</div>
+    <div class="ib s"><i>✉️</i>문자</div><div class="ib b"><i>🟢</i>밴드</div><div class="ib l"><i>🔗</i>링크</div></div>
+   <div class="what1">🍒 싸바가 뭐지? <span>1분에 만들기 ›</span></div></div>
+   <div class="hl" style="top:118px;height:104px"></div></div>
+  <div class="hgt">보내기 칸 높이 약 <b>104px</b> (지금의 1/3)</div></div>
+
+ <div class="ph b"><h2><em>B</em>카톡 + [··· 다른 방법]</h2><p class="d">카톡 하나만 크게. 문자·밴드·링크는 [···] 누르면 아래에서 올라오는 창. 싸바는 작은 체리 딱지</p>
+  <div class="scr"><div class="card"><div class="info">📅 12월 20일(토) 저녁 7시<small>📍 압구정 순천만 · 길찾기</small>💰 회비 3만 원</div>
+   <div class="send"><div class="kk"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.5 6.9 2.5 11c0 2.6 1.7 4.9 4.3 6.3l-.9 3.4 3.9-2.5c.7.1 1.4.2 2.2.2 5.2 0 9.5-3.4 9.5-7.4S17.2 3.5 12 3.5z"/></svg>카톡으로 전달하기</div><div class="more"><b>···</b>다른 방법</div></div>
+   <div class="badge"><span>🍒 싸바로 만든 카드 ›</span></div></div>
+   <div class="hl" style="top:118px;height:112px"></div>
+   <div class="dim" style="top:250px"></div>
+   <div class="sheet"><div class="gr"></div><div class="t">[···] 누르면 올라와요</div><div class="g"><div class="ib s"><i>✉️</i>문자</div><div class="ib b"><i>🟢</i>밴드</div><div class="ib l"><i>🔗</i>링크 복사</div></div></div></div>
+  <div class="hgt">보내기 칸 높이 약 <b>112px</b> · 가장 깔끔</div></div>
+
+ <div class="ph c"><h2><em>C</em>화면 아래 붙는 한 줄</h2><p class="d">카드 안에는 보내기 칸이 없고, 화면 맨 아래에 늘 떠 있는 한 줄. 카드 내용이 끝까지 다 보여요</p>
+  <div class="scr"><div class="card"><div class="info">📅 12월 20일(토) 저녁 7시<small>📍 압구정 순천만 · 길찾기</small>💰 회비 3만 원</div>
+   <div class="what1" style="margin-top:16px">🍒 싸바가 뭐지? <span>1분에 만들기 ›</span></div></div>
+   <div class="fix"><div class="ib l"><i>🔗</i>링크</div><div class="ib s"><i>✉️</i>문자</div><div class="kk"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.5 6.9 2.5 11c0 2.6 1.7 4.9 4.3 6.3l-.9 3.4 3.9-2.5c.7.1 1.4.2 2.2.2 5.2 0 9.5-3.4 9.5-7.4S17.2 3.5 12 3.5z"/></svg>카톡으로 전달</div></div>
+   <div class="hl" style="bottom:0;height:80px"></div></div>
+  <div class="hgt">카드 안 보내기 칸 <b>0px</b> · 밴드는 링크에 합침</div></div>
+
+ <div class="ph d"><h2><em>D</em>카톡 한 줄 + 글씨 한 줄</h2><p class="d">카톡만 단추. 나머지는 밑줄 글씨 한 줄에 '문자 · 밴드 · 링크 · 🍒 싸바가 뭐지?'</p>
+  <div class="scr"><div class="card"><div class="info">📅 12월 20일(토) 저녁 7시<small>📍 압구정 순천만 · 길찾기</small>💰 회비 3만 원</div>
+   <div class="kk"><svg viewBox="0 0 24 24"><path d="M12 3.5C6.8 3.5 2.5 6.9 2.5 11c0 2.6 1.7 4.9 4.3 6.3l-.9 3.4 3.9-2.5c.7.1 1.4.2 2.2.2 5.2 0 9.5-3.4 9.5-7.4S17.2 3.5 12 3.5z"/></svg>카톡으로 전달하기</div>
+   <div class="txt"><a>문자</a><i>|</i><a>밴드</a><i>|</i><a>링크</a><i>|</i><a class="w">🍒 싸바가 뭐지?</a></div></div>
+   <div class="hl" style="top:118px;height:104px"></div></div>
+  <div class="hgt">보내기 칸 높이 약 <b>104px</b> · 글씨가 작아 보일 수 있음</div></div>
+</div>
+
+<h3>📐 벤치마킹 표 (원본 → 따온 점 → 시안)</h3>
+<table>
+<tr><th>원본 (직접 봄)</th><th>원본 화면</th><th>따온 점</th><th>시안</th></tr>
+<tr><td><b>아임웹</b> 템플릿 미리보기 화면 (imweb.me/theme, 폰 폭) 맨 아래</td><td><img src="imweb-bar.png" alt=""></td><td>큰 단추 하나 [사이트 개설하기]가 한 줄을 거의 다 쓰고, 나머지 [이전]은 옆에 작은 글씨로만. <b>할 일 하나만 크게, 나머지는 한 줄 안에 작게</b></td><td>A · C</td></tr>
+<tr><td><b>캔바</b> 템플릿 화면 (송년회 초대장, 폰 폭)</td><td><img src="canva-bar.png" alt=""></td><td>화면 아래에 늘 떠 있는 보라 단추 <b>하나뿐</b>. 만든 사람 표시는 '🍊 Yuja의 초대장' <b>글씨 한 줄</b>로 아주 작게 → 우리 '싸바가 뭐지?'도 박스 대신 한 줄</td><td>B · C · D</td></tr>
+<tr><td><b>지금 싸바 카드</b> (대표님 사진)</td><td><img src="now.jpg" alt=""></td><td>카톡·문자·밴드·링크·싸바가 뭐지? 다섯 줄 → 카드 아래 절반이 보내기 칸. 밴드·링크는 글씨가 안 보이고 동그라미만 보이는 칸도 있음</td><td>—</td></tr>
+</table>
+
+<h3>👥 보내는 분 · 받는 분이 보는 화면 정리 (지금)</h3>
+<table>
+<tr><th>누가 · 언제</th><th>어디</th><th>보이는 것</th><th>보내기 칸 시안 적용 뒤</th></tr>
+<tr><td><b>① 보내는 분 — 만드는 중</b> (대표님 사진 화면)</td><td>sava.kr/make/ 미리보기</td><td>카드 미리보기 + 그 밑에 보내기 칸(누르면 안 되는 그림) + '➕ 더 넣을 것' + 아래 [되돌리기][보기][됐어요][완성] + 맨 아래 [이전][홈][카톡방][싸바가 뭐지?]</td><td>미리보기 속 보내기 칸도 같은 한 줄로 → 카드 내용이 더 많이 보임. 맨 아래 띠에 '싸바가 뭐지?'가 이미 있어 카드 속 싸바 줄은 미리보기에선 아예 숨김</td></tr>
+<tr><td><b>② 보내는 분 — 완성 직후</b></td><td>만들기 화면 '🎉 카드가 완성됐어요!' 창</td><td>'받는 사람에게 이렇게 보여요' 작은 폰 미리보기 + 큰 [💬 카톡으로 보내기] + [✏️ 수정하기] + SNS 칸</td><td>작은 미리보기 속 카드도 새 한 줄 모양 (창의 큰 카톡 단추는 그대로)</td></tr>
+<tr><td><b>③ 보내는 분 — 보낸 뒤 내 카드 다시 열기</b></td><td>sava.kr/c/… (내 폰)</td><td>맨 위 검은 띠 [✏️ 수정하기][📣 소식만 바꾸기][📄 복사] + 카드 + 카드 아래 📊 이번 주 손님 반응</td><td>카드 맨 아래만 새 한 줄. 위 띠·손님 반응은 그대로</td></tr>
+<tr><td><b>④ 받는 분 — 카톡에서 열기</b></td><td>sava.kr/c/… (손님 폰, 앱 없이)</td><td>카드 + 맨 아래 보내기 다섯 줄 + 싸바가 뭐지? 박스 ('나도 만들기' 줄은 지금 1차라 숨김)</td><td>카드 + 한 줄 [카톡 전달][문자][밴드][링크] + 🍒 싸바가 뭐지? 글씨 한 줄 — <b>가장 크게 바뀌는 화면</b></td></tr>
+</table>
+</body></html>

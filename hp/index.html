@@ -358,7 +358,8 @@ button{font:inherit;cursor:pointer}
     var room = max - D[kind].length; if (!fs.length) return;
     if (fs.length > room) H.toast('남은 자리 ' + room + '장만 넣을게요');
     fs = fs.slice(0, room); push(); H.toast('사진 ' + fs.length + '장 넣는 중…');
-    fs.reduce(function (p, f) { return p.then(function () { return shrink(f, kind === 'mpic' ? 1800 : 1280, kind === 'mpic' ? 0.85 : 0.8).then(function (u) { if (u) D[kind].push({ u: u, c: '' }); }); }); }, Promise.resolve()).then(function () {
+    var done = 0;
+    fs.reduce(function (p, f) { return p.then(function () { return shrink(f, kind === 'mpic' ? 1800 : 1280, kind === 'mpic' ? 0.85 : 0.8).then(function (u) { if (u) D[kind].push({ u: u, c: '' }); done++; if (fs.length > 3 && done < fs.length) H.toast('사진 줄이는 중… ' + done + ' / ' + fs.length); }); }); }, Promise.resolve()).then(function () {
       closeSheet(); changed(); H.toast('사진 ' + fs.length + '장 넣었어요'); if (!BACKFILL) goTab(kind === 'album' ? 'photo' : H.cfgOf(D).anchors['hp-mpic'], kind === 'album' ? 'hp-album' : 'hp-mpic');
     });
   };

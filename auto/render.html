@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>싸바 자동 올리기 그림</title>
+<!-- 매주 자동(GitHub Actions tools/auto-weekly.mjs)이 여는 화면: ?slug=&n= → window.__AUTO = {imgs, cap, name} -->
+</head>
+<body style="margin:0;background:#fff">
+<script src="../js/snsauto.js?v=1"></script>
+<script src="../js/autopost.js?v=1"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), slug = (q.get('slug') || '').replace(/[^a-z0-9-]/g, ''), n = +q.get('n') || 0;
+  fetch('/api/hp/' + slug).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) { window.__AUTO = { gone: 1 }; return; }
+    return SavaAuto.make(j.d, slug, n).then(function (o) {
+      window.__AUTO = { name: j.d.name || slug, cap: o.cap, imgs: { feed: SavaAuto.jpg(o.canv.feed), story: SavaAuto.jpg(o.canv.story), kakao: SavaAuto.jpg(o.canv.kakao) } };
+    });
+  }).catch(function (e) { window.__AUTO = { err: String(e) }; });
+})();
+</script>
+</body>
+</html>

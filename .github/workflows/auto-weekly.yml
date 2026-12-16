@@ -1,0 +1,23 @@
+# 📅 싸바 매주 자동 올리기 — 매일 한국 시각 오전 10시에 돌고, 이번 주(월요일부터) 아직 안 올린 가게만 올림
+# → 보통 월요일 10시에 다 올라가고, 밀린 가게는 그다음 날 이어서. 비밀 키 없이 GitHub 신분증(OIDC)으로 sava.kr 에 들어감.
+name: auto-weekly
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  id-token: write
+concurrency: auto-weekly
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save --no-package-lock playwright@1.47.2 && npx playwright install --with-deps chromium
+      - run: node .github/auto-weekly.mjs

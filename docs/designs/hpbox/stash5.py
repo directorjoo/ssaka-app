@@ -37,6 +37,10 @@ SHOPS = {
 for slug, (f, src, note) in SHOPS.items():
     if only and slug not in only: continue
     d = json.load(open(f)); d = d.get('d', d) if 'd' in d and isinstance(d.get('d'), dict) else d
+    try: # 플레이스 주소(마케팅 스레드가 shops.json에 넣어 둠)
+        sj = json.load(open(P + 'shops5/shops.json')).get(slug, {}).get('d', {})
+        if (sj.get('np') or {}).get('url') and not (d.get('np') or {}).get('url'): d['np'] = sj['np']
+    except Exception: pass
     need = {}
     for n, p in enumerate(d.get('photos', [])):
         if p.get('u') and not alive(p['u']): p['u'] = ''; need[str(n)] = src.get(str(n))

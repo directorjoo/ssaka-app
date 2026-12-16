@@ -1,8 +1,12 @@
-# 싸바 — 개인 카드·위치 링크는 검색에 나오지 않게
+# 싸바 — 개인 카드·위치 링크는 검색에 나오지 않게, 가게 홈페이지(sava.kr/<가게주소>)는 검색에 나오게
 User-agent: *
 Disallow: /c/
 Disallow: /eodiya/
 Disallow: /demo/
 Disallow: /make/
 Disallow: /joo/
+Disallow: /admin/
+Disallow: /my/
 Allow: /
+
+Sitemap: https://sava.kr/sitemap.xml

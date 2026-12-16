@@ -300,7 +300,7 @@ button{font:inherit;cursor:pointer}
   function used() { var t = document.createElement('div'); t.innerHTML = H.html(D, true); var f = {}, l = {}; t.querySelectorAll('[data-f]').forEach(function (x) { f[x.dataset.f] = 1; }); t.querySelectorAll('[data-l]').forEach(function (x) { l[x.dataset.l] = 1; }); return { f: f, l: l }; }
   function inp(k, lab) {
     var v = D[k] || '', ex = D.ex && D.ex.indexOf(k) > -1, m = MULTI.test(k);
-    return '<div class="fr"><label>' + H.esc(lab) + (ex ? '<em>예시 글</em>' : !v ? '<i>비우면 안 보여요</i>' : '') + '</label>' +
+    return '<div class="fr"><label>' + H.esc(lab) + (ex ? '<em>예시 글</em>' : !v && (k === 'area' || k === 'cat') ? '<i>비우면 싸바가 알아서</i>' : !v ? '<i>비우면 안 보여요</i>' : '') + '</label>' +
       (m ? '<textarea data-fk="' + k + '" rows="' + (k === 'story' ? 6 : 3) + '">' + H.esc(v) + '</textarea>' : '<input data-fk="' + k + '"' + (k === 'phone' ? ' type="tel" inputmode="tel"' : '') + ' value="' + H.esc(v) + '">') + '</div>';
   }
   function lb(k) { var L = H.listDef(k, D.ind), n = (D[k] || []).length, ex = D.ex && D.ex.indexOf(k) > -1; return '<button class="fb' + (n ? '' : ' none') + '" data-fl="' + k + '"><span>✏️ ' + H.esc(L.n) + '</span><small>' + (n ? n + '개' + (ex ? ' · 예시' : '') : '비어 있음 — 안 보여요') + '</small></button>'; }
@@ -320,6 +320,9 @@ button{font:inherit;cursor:pointer}
     var h = '<h3>📝 칸 채우기</h3><div class="big-hint">여기에 쓰면 바로 홈페이지에 들어가요.<br>안 쓰는 칸은 비워 두세요 — 홈페이지에서 저절로 빠져요.</div>' +
       (nEx ? '<button class="fclr" id="fClr">🧹 예시 글 ' + nEx + '칸 한꺼번에 지우고 새로 쓰기</button>' : '') +
       '<div class="fg" id="fg-basic">① 기본 정보<small>' + w + ' 이름 · 전화 · 주소 · 시간</small></div>' + basic.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
+      // 657 네이버 검색에 '논현 쌈밥 영암집'처럼 나오게 (비워 두면 싸바가 주소·머리말에서 알아서)
+      '<div class="fg" id="fg-seo">🔎 네이버 검색에 나올 말<small>동네 + 업종 + ' + w + ' 이름 — 예: 논현 쌈밥 영암집</small></div>' +
+      inp('area', '검색 동네 (예: 논현 · 성수 · 선릉)') + inp('cat', '검색 업종 (예: 쌈밥 · 미용실 · 토플학원)') +
       (first.length ? '<div class="fg" id="fg-first">② 첫 화면 글<small>큰 제목 · 소개 · 알림 띠</small></div>' + first.map(function (k) { return inp(k, LBL[k] || k); }).join('') : '') +
       '<div class="fg" id="fg-list">③ 메뉴 · 목록<small>' + (D.ind === 'academy' ? '과목 · 원장 · 선생님 · 질문' : D.ind === 'shop' ? '상품 · 기획전 · 질문' : D.ind === 'beauty' ? '시술 · 가격 · 디자이너 · 질문' : '대표 메뉴 · 메뉴판 · 질문') + '</small></div>' + lists.map(lb).join('') +
       '<div class="fg" id="fg-items">📸 사진으로 ' + iw + ' 보기<small>' + iw + ' 하나하나가 카드 · ' + ({ beauty: '커트·펌·염색', academy: '방학 특강·정규반', shop: '스킨케어·반지·상의' }[D.ind] || '점심 특선·계절 메뉴') + '처럼 묶어요</small></div>' + lb('items') +

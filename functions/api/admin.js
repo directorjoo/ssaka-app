@@ -6,6 +6,7 @@
 // POST /api/admin {op:'reqdone'|'reqopen'|'reqdel', id}
 // POST /api/admin {op:'storyok'|'storyno'|'storynew'|'storydel', id}  → 싸바스토리 원고 올리기·내리기·지우기
 // POST /api/admin {op:'promodone'|'promonew'|'promodel', id}  → 📣 싸바 홍보 신청 연락함·되돌리기·지우기
+// POST /api/admin {op:'seoset', naver, google}  → 🔎 검색 등록: 네이버·구글 소유 확인 값 (657)
 // POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel', hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
 // 개인정보: 회원 숫자만 셈. 이름·전화번호·카카오 번호는 이 화면에 내보내지 않음.
 
@@ -14,6 +15,9 @@ import { storyTable } from './story.js';
 import { promoTable } from './promo.js';
 import { draftTable, cleanD, BAD } from './hp/[[id]].js';
 import { hpPage } from '../[slug].js';
+import { listPublic } from '../sitemap.xml.js';
+import { verifyVals, verifyReset } from '../_middleware.js';
+import { seoOf } from './hp/[[id]].js';
 
 // 12-16 홈페이지 보관함 — 고친 칸 이름 (대표님이 무엇이 바뀌는지 한눈에)
 const HPK = { name: '가게 이름', en: '영어 이름', phone: '전화', addr: '주소', addr2: '상세 주소', way: '오시는 길', hours: '영업시간', ann: '맨 위 알림 띠', kick: '머리 작은 글', title: '큰 제목', sub: '소개 글',
@@ -117,6 +121,17 @@ export async function onRequest({ request, env }) {
         return json({ ok: 1 });
       }
     }
+    if (b.op === 'seoset') { // 657 붙여 넣은 것이 메타 태그 통째·값만·확인 파일 이름 어느 것이든 알아서 읽음
+      const pick = (t, who) => { t = String(t || '').trim().slice(0, 400); const o = {};
+        const f = t.match(new RegExp('(' + who + '[0-9a-f]{16,64})\\.html')); if (f) { o.file = f[1] + '.html'; return o; }
+        const m = t.match(/content\s*=\s*["']([^"']+)["']/); const c = (m ? m[1] : t).replace(/[^0-9A-Za-z_-]/g, '').slice(0, 100); if (c) o.meta = c; return o; };
+      const n = pick(b.naver, 'naver'), g = pick(b.google, 'google');
+      const v = { naver: n.meta || '', naverFile: n.file || '', google: g.meta || '', googleFile: g.file || '' };
+      await verifyVals(db);
+      await db.prepare('INSERT INTO site_kv (k, v, at) VALUES (\'verify\', ?, ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v, at = excluded.at').bind(JSON.stringify(v), Date.now()).run();
+      verifyReset();
+      return json({ ok: 1, v });
+    }
     if (b.op === 'req') {
       const text = clean(b.text, 3000); if (text.length < 2) return json({ error: 'short' }, 400);
       const r = await db.prepare('INSERT INTO admin_reqs (text, place, at) VALUES (?, ?, ?)').bind(text, clean(b.where, 60), Date.now()).run();
@@ -206,7 +221,9 @@ export async function onRequest({ request, env }) {
   const hpd = hpRows.map(r => { let d = {}, ld = null; try { d = JSON.parse(r.d); } catch (e) {} try { ld = r.ld ? JSON.parse(r.ld) : null; } catch (e) {}
     return { id: r.id, name: d.name || r.id, ind: d.ind || '', note: r.note || '', st: r.st, at: r.at, pub_at: r.pub_at, undo: !!r.undo, live: !!ld, lat: r.lat, diff: r.st === 'wait' ? hpDiff(ld, d) : [] }; });
 
-  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos, hpd,
+  // 🔎 검색 등록 (657): 사이트맵에 들어가는 가게 홈페이지 + 검색 제목
+  const seo = { v: await verifyVals(db), shops: (await listPublic(db)).map(s => { const o = seoOf(s.d, s.id); return { id: s.id, name: s.d.name || s.id, title: o.title, desc: o.desc, at: s.at }; }) };
+  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos, hpd, seo,
     // 설정 점검: 값은 절대 내보내지 않고 '넣었는지'만
     setup: [
       ['관리자 계정 (SAVA_ADMIN_UID)', !!env.SAVA_ADMIN_UID], ['관리 비밀번호 (ADMIN_KEY)', !!env.ADMIN_KEY],

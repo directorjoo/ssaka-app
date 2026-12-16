@@ -78,6 +78,18 @@
     #s-claude .stp select { margin-bottom: 0; }
     #s-claude .stp .btns { margin-top: 0; }
     .nav i { flex: none; align-self: center; width: 1px; height: 22px; margin: 0 2px; background: #d6ccc0; }
+    /* 657 🔎 검색 등록 — 네이버 서치어드바이저·구글 서치 콘솔 */
+    .seobox { border: 3px solid #03C75A; }
+    .seobox .hpwarn { background: #E9FBF0; border-color: #03C75A; color: #0b3d1f; }
+    .seobox ol { margin: 6px 0 0 20px; padding: 0; }
+    .seobox ol li { margin: 4px 0; }
+    .seof label { display: block; font-size: 16px; font-weight: 900; margin: 10px 0 4px; }
+    .seof input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px; border: 2px solid #cfd8d2; border-radius: 12px; }
+    .seof .st { font-size: 14px; font-weight: 800; margin-left: 6px; }
+    .seor { border: 2px solid #e6eee9; border-radius: 14px; padding: 10px 14px; margin-top: 8px; }
+    .seor a.t { display: block; color: #1a0dab; font-size: 18px; font-weight: 800; text-decoration: none; word-break: keep-all; }
+    .seor .u { color: #03A94E; font-size: 14px; font-weight: 700; }
+    .seor p { margin: 4px 0 0; font-size: 15px; color: #444; line-height: 1.5; word-break: keep-all; }
     /* 12-16 🏠 홈페이지 보관함 — 고친 안은 여기 먼저, [공개하기]를 눌러야 손님 화면에 나감 */
     .hpbox { border: 3px solid #FFC400; }
     .hpwarn { background: #FFF3B0; border: 2px solid #FFC400; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 800; line-height: 1.55; color: #3a2a00; margin-bottom: 12px; word-break: keep-all; }
@@ -123,7 +135,7 @@
 
   <div id="main" hidden>
     <nav class="nav">
-      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
+      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-seo">🔎 검색 등록</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
     </nav>
 
     <div class="gh">🛠️ 고치기</div>
@@ -133,6 +145,23 @@
       <a class="made" href="https://claude.ai/artifact/XPc75x4BiAy84cNTNACdU3" target="_blank" rel="noopener">📦 싸바가 만든 것 모아 보기 ↗<small>SNS 그림 75장 · 브랜드 시안 · 영상 · 대본 — 탭마다 보관/공개 표시</small></a>
       <div class="seg" id="hpSeg"><button type="button" data-k="wait" aria-pressed="true">🟠 공개 전</button><button type="button" data-k="pub" aria-pressed="false">✅ 공개함</button><button type="button" data-k="all" aria-pressed="false">전체</button></div>
       <div id="hps"></div>
+    </section>
+    <section id="s-seo" class="seobox">
+      <h2>🔎 검색 등록 <span id="seoN"></span></h2>
+      <div class="hpwarn">가게 홈페이지가 <b>네이버 웹 검색</b>에 따로 뜨게 하는 곳이에요.<ol>
+        <li><b>searchadvisor.naver.com</b> → 웹마스터 도구 → 사이트 등록에 <b>https://sava.kr</b></li>
+        <li>'HTML 태그'를 골라 나온 줄을 <b>통째로 복사</b> → 아래 칸에 붙여 넣고 <b>💾 저장</b></li>
+        <li>네이버로 돌아가 <b>[소유확인]</b> → 요청 → 사이트맵 제출에 <b>sitemap.xml</b></li></ol></div>
+      <div class="seof">
+        <label>🟢 네이버 확인 값 <span class="st" id="seoNv"></span></label>
+        <input id="seoNaver" placeholder='&lt;meta name="naver-site-verification" content="…"&gt; 통째로 붙여 넣어도 돼요' autocomplete="off">
+        <label>🔵 구글 확인 값 (나중에 해도 돼요) <span class="st" id="seoGv"></span></label>
+        <input id="seoGoogle" placeholder='&lt;meta name="google-site-verification" content="…"&gt;' autocomplete="off">
+        <div class="a" style="margin-top:10px"><button type="button" class="sb pub" id="seoSave">💾 저장</button>
+          <a class="sb" href="/sitemap.xml" target="_blank" rel="noopener">사이트맵 보기 ↗</a><a class="sb" href="/robots.txt" target="_blank" rel="noopener">robots.txt ↗</a></div>
+      </div>
+      <h3 style="margin:16px 0 0;font-size:17px">검색에 이렇게 보여요 <small style="font-weight:700;color:#666">(공개된 홈페이지 = 사이트맵에 저절로 들어감)</small></h3>
+      <div id="seoL"></div>
     </section>
     <section id="s-claude">
       <h2>💬 Claude에게 바로 수정 요청</h2>
@@ -270,7 +299,7 @@
     if (o.kimchiWeek != null) T.appendChild(tile('🥬 김치 주문', num(o.kimchiWeek), '7일 · 주문 단추 누름 ' + num(o.kimchiOrderTapWeek || 0)));
     T.appendChild(tile('📣 마케팅 동의', num(u.marketing), '오늘도 싸바? 받을 수 있는 회원'));
     $('lkIdea').textContent = o.ideasNew ? '읽을 것 ' + o.ideasNew + '개' : '채택 · 쿠폰';
-    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps();
+    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps(); seo();
   }
   function chart() {
     var C = $('chart'); C.innerHTML = '';
@@ -322,6 +351,28 @@
       B.appendChild(r);
     });
   }
+  // ---------- 🔎 검색 등록 (657) ----------
+  function seo() {
+    var S = D.seo || { v: {}, shops: [] }, v = S.v || {};
+    $('seoNv').textContent = v.naver || v.naverFile ? '✅ 넣음' : '아직';
+    $('seoGv').textContent = v.google || v.googleFile ? '✅ 넣음' : '아직';
+    if (v.naver && !$('seoNaver').value) $('seoNaver').value = v.naver;
+    if (v.google && !$('seoGoogle').value) $('seoGoogle').value = v.google;
+    $('seoN').textContent = '가게 ' + S.shops.length + '곳';
+    var L = $('seoL'); L.innerHTML = '';
+    if (!S.shops.length) L.appendChild(el('p', 'muted', '공개된 홈페이지가 아직 없어요.'));
+    S.shops.forEach(function (x) {
+      var r = el('div', 'seor'), t = el('a', 't', x.title); t.href = '/' + x.id; t.target = '_blank'; t.rel = 'noopener';
+      r.appendChild(el('div', 'u', 'sava.kr/' + x.id)); r.appendChild(t); r.appendChild(el('p', '', x.desc)); L.appendChild(r);
+    });
+  }
+  $('seoSave').addEventListener('click', function () {
+    api({ op: 'seoset', naver: $('seoNaver').value, google: $('seoGoogle').value }).then(function (j) {
+      if (!j.ok) return toast('안 됐어요');
+      $('seoNaver').value = j.v.naver || j.v.naverFile || ''; $('seoGoogle').value = j.v.google || j.v.googleFile || '';
+      toast('저장했어요 — 이제 네이버에서 [소유확인]을 눌러 주세요'); load();
+    });
+  });
   // ---------- 🏠 홈페이지 보관함 (12-16) ----------
   var hpTab = 'wait';
   document.querySelectorAll('#hpSeg button').forEach(function (b) { b.addEventListener('click', function () { hpTab = b.dataset.k; document.querySelectorAll('#hpSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); hps(); }); });

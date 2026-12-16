@@ -47,7 +47,7 @@ function url(v) {
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
   stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30, vt: 12, sigSub: 120,
   lead: 80, stat3n: 12, stat3t: 30, svcTitle: 30, goodsTitle: 30,
-  park: 200, story: 3000, storyTitle: 30, bentoTitle: 30, finalT: 40 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
+  park: 200, story: 3000, storyTitle: 30, bentoTitle: 30, finalT: 40, area: 12, cat: 20 }; // 657 네이버 검색 동네·업종 // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
   news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)
@@ -88,6 +88,34 @@ export function cleanD(b) {
   const P = b.pay || {}; d.pay = { link: url(P.link), store: url(P.store), book: url(P.book), bank: s(P.bank, 80) };
   d.ex = (Array.isArray(b.ex) ? b.ex : []).slice(0, 80).map(x => s(x, 20)).filter(x => /^[a-zA-Z0-9.]+$/.test(x));
   return d;
+}
+
+// 657 네이버·구글 검색에 '논현 쌈밥 영암집'처럼 뜨게: 동네 + 업종 + 가게 이름 (사장님이 비워 두면 저절로)
+const IND_W = { food: '맛집', beauty: '미용실', academy: '학원', shop: '가게' };
+// 첫 가게 5곳 업종 말 (사장님이 '검색 업종' 칸을 채우면 그것이 먼저)
+const SEO_SEED = { 'apgujeong-suncheonman': '생선구이', yeongamjip: '쌈밥', jogwang: '훠궈', 'bonbe-seongsu': '미용실', jopjipge: '토플학원' };
+export function seoArea(d) {
+  const kick = String(d.kick || ''), addr = String(d.addr || ''), way = String(d.way || '');
+  const st = t => { const m = String(t).match(/([가-힣]{2,5})역(?![가-힣])/); return m ? m[1] : ''; };
+  const dong = t => { const m = String(t).match(/(?:^|[\s·,(])([가-힣]{1,4}?)(?:\d가)?동(?=$|[\s·,)\d])/); return m && !/^(행정|법정|같은|이)$/.test(m[1]) ? m[1] : ''; };
+  return String(d.area || '').trim() || st(kick) || dong(kick) || dong(addr) || st(way) || (addr.match(/([가-힣]{1,4})구(?![가-힣])/) || [])[1] || '';
+}
+export function seoOf(d, slug) {
+  const name = String(d.name || '').trim(), area = seoArea(d);
+  let cat = String(d.cat || '').trim() || SEO_SEED[slug] || IND_W[d.ind] || '';
+  if (cat && name.indexOf(cat) > -1) cat = '';
+  const core = (!area || name.indexOf(area) > -1 ? [name, cat] : [area, cat, name]).filter(Boolean).join(' ') || '싸바 홈페이지';
+  const kick = String(d.kick || '').replace(/\s+/g, ' ').trim();
+  const title = kick && (core + ' - ' + kick).length <= 60 ? core + ' - ' + kick : core;
+  const addr = [d.addr, d.addr2].filter(Boolean).join(' ');
+  const sub = String(d.sub || d.lead || d.band || '').replace(/\s*\n\s*/g, ' · ').replace(/\s+/g, ' ').trim();
+  const where = [addr, d.phone].filter(Boolean).join(' · ');
+  const desc = [core + '.', kick ? kick + '.' : '', where ? where + '.' : '', sub ? sub + '.' : '', String(d.hours || '').replace(/\s+/g, ' ')].filter(Boolean).join(' ').slice(0, 160);
+  return { core, title, desc, area, cat: cat || String(d.cat || '') || SEO_SEED[slug] || IND_W[d.ind] || '' };
+}
+// 검색에 내보낼 만한 홈페이지인지 ('홈페이지 준비 중' 빈 화면은 빼기)
+export function seoReady(d) {
+  return !!(d && String(d.name || '').trim() && (String(d.sub || d.story || d.title || '').trim() || (d.menu || []).length || (d.sig || []).length || (d.photos || []).some(p => p && p.u)));
 }
 
 // 12-16 홈페이지 보관함: 가게마다 고친 안 하나(d) + 공개 전 손님 화면(prev, 되돌리기용)

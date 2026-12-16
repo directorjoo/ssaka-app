@@ -87,6 +87,25 @@ button{font:inherit;cursor:pointer}
 .done .k{background:#FEE500;border:0;color:#3A1D1D}
 .done .r{background:linear-gradient(180deg,#C8213A,#97090E);border:0;color:#fff}
 .done p{color:#6B5A4A;font-size:14px}
+/* 659 메뉴 하나씩 고치기 (스마트플레이스·배민 사장님 메뉴 관리 벤치마킹) */
+.me-ex{background:#FFF3B0;border:2px solid #FFC400;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:800;line-height:1.5;margin:6px 0 12px;word-break:keep-all}.me-ex b{color:#97090E}
+.me-add{display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:#97090E;color:#fff;font-size:19px;font-weight:900;margin:6px 0 12px}
+.me-list{display:flex;flex-direction:column;gap:8px}
+.me-row{display:flex;align-items:stretch;gap:6px}
+.me-it{flex:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 12px;border:2px solid #eadfd2;border-radius:16px;background:#fff;text-align:left;font:inherit;color:#1a1a1a}
+.me-th{flex:none;width:58px;height:58px;border-radius:12px;background:#f3ede6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:24px}.me-th.no{border:2px dashed #d9c8b6}
+.me-tx{flex:1;min-width:0;display:flex;flex-direction:column}.me-tx b{font-size:18px;font-weight:900;word-break:keep-all}.me-tx small{font-size:14px;color:#8a7766;font-weight:700}
+.me-it em{font-style:normal;font-size:17px;font-weight:900;color:#97090E;white-space:nowrap}.me-it i{font-style:normal;font-size:24px;color:#b9a796}
+.me-mv{display:flex;flex-direction:column;gap:4px}.me-mv button{flex:1;width:40px;border:2px solid #eadfd2;border-radius:10px;background:#fff;font-size:14px;color:#6b5a4b}.me-mv button:disabled{opacity:.3}
+.me-ph{display:flex;align-items:flex-end;justify-content:center;width:100%;aspect-ratio:4/3;border:0;border-radius:18px;background:#f3ede6 center/cover no-repeat;margin:4px 0 6px;padding:0;overflow:hidden}
+.me-ph span{display:block;width:100%;padding:10px;background:rgba(0,0,0,.55);color:#fff;font-size:17px;font-weight:900}.me-ph.no{align-items:center;border:3px dashed #d9c8b6}.me-ph.no span{background:none;color:#97090E;font-size:20px}.me-ph.no small{font-size:14px;color:#8a7766}
+.me-phx{border:0;background:none;color:#8a7766;font-size:15px;font-weight:800;text-decoration:underline;margin-bottom:4px}
+.me-l{display:block;font-size:16px;font-weight:900;margin:12px 0 5px}.me-l.big{font-size:18px}.me-l small{font-weight:700;color:#8a7766;font-size:13px}
+#shIn input.big{font-size:20px;font-weight:800;min-height:54px}
+#shIn .need{border-color:#E8001C!important;background:#FFF0F0}
+.me-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.me-chips button{border:2px solid #eadfd2;border-radius:999px;background:#fff;padding:7px 13px;font-size:15px;font-weight:800}.me-chips button.on{background:#97090E;border-color:#97090E;color:#fff}
+.me-go{display:block;width:100%;min-height:52px;margin-top:14px;border:2px solid #97090E;border-radius:14px;background:#FFF5F5;color:#97090E;font-size:16px;font-weight:900}
+.me-bot{display:flex;flex-direction:column;gap:8px;margin-top:18px}.me-save{min-height:58px;border:0;border-radius:16px;background:#97090E;color:#fff;font-size:19px;font-weight:900}.me-del{min-height:48px;border:2px solid #f2c6c6;border-radius:14px;background:#fff;color:#C8283A;font-size:16px;font-weight:800}.me-back{min-height:48px;border:2px solid #eadfd2;border-radius:14px;background:#fff;font-size:16px;font-weight:800}
 /* 644 고치기 화면 탭 띠 · 칸 채우기 */
 .edtop{position:sticky;top:54px;z-index:45}
 .edtop .hint{position:static}
@@ -506,23 +525,93 @@ button{font:inherit;cursor:pointer}
   }
 
   // 목록 (원장 경력·과목·질문)
+  // 659 대표님 "메뉴·사진 메뉴 고치기가 너무 어려워, 하나하나 사진·이름·가격을 고칠 수 있게"
+  //  → 네이버 스마트플레이스·배민 사장님 메뉴 관리처럼: ① 목록 = 사진·이름·가격 카드 한 줄씩 ② 누르면 한 개만 크게 고치는 창
   function editList(k) {
-    var L = H.listDef(k, D.ind), rows = (D[k] || []).map(function (r) { return r.slice(); }), ex = D.ex && D.ex.indexOf(k) > -1;
-    function rowH(r, i) { return '<div class="row">' + L.cols.map(function (c, j) { return '<input data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(c) + '" value="' + esc(r[j] || '') + '">'; }).join('') + '<button class="del" data-del="' + i + '" aria-label="빼기">✕</button></div>'; }
-    function paint() {
-      sheet('<h3>✏️ ' + esc(L.n) + '</h3><p class="sub">' + (ex ? '지금은 예시예요. 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 것으로 바꿔 주세요. ' : '') + '칸마다: ' + L.cols.map(esc).join(' · ') + '</p>' +
-        '<div id="rows">' + rows.map(rowH).join('') + '</div>' + (rows.length < L.max ? '<button class="add" id="radd">➕ 한 줄 더하기</button>' : '') +
-        '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
-      $('rows').addEventListener('input', function (e) { var i = e.target.dataset; if (i.r != null) rows[+i.r][+i.c] = e.target.value; });
-      $('rows').addEventListener('click', function (e) { var d = e.target.closest('[data-del]'); if (d) { rows.splice(+d.dataset.del, 1); paint(); } });
-      if ($('radd')) $('radd').onclick = function () { rows.push(L.cols.map(function () { return ''; })); paint(); var ins = $('rows').querySelectorAll('.row'); ins[ins.length - 1].querySelector('input').focus(); };
-      $('tok').onclick = function () {
-        push();
-        D[k] = rows.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x) { return x; }); });
-        unEx(k); closeSheet(); changed();
-      };
+    var L = H.listDef(k, D.ind), ex = D.ex && D.ex.indexOf(k) > -1, PH = k === 'items';
+    var rows = (D[k] || []).map(function (r) { return r.slice(); });
+    var lab = function (c) { return String(c).replace(/\s*\(.*$/, ''); }, hint = function (c) { var m = String(c).match(/\((.*)\)/); return m ? m[1] : ''; };
+    var NM = L.cols.findIndex(function (c) { return /이름|질문|제목|숫자|단계|좋은 점|후기 글|직함|시각|항목|작은 글/.test(lab(c)); }); if (NM < 0) NM = 0;
+    var PR = L.cols.findIndex(function (c) { return /^(가격|수강료)$/.test(lab(c)); });
+    var GR = L.cols.findIndex(function (c) { return /^(묶음|갈래)$/.test(lab(c)); });
+    var TG = L.cols.findIndex(function (c) { return /^딱지$/.test(lab(c)); });
+    var LONG = function (c) { return /설명|답|내용|후기|잘하는|큰 글|소개/.test(lab(c)); };
+    var unit = /이름$/.test(lab(L.cols[NM])) ? lab(L.cols[NM]).replace(/\s*이름$/, '') : '항목';
+    function done(nr) { push(); D[k] = nr.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x, j) { return x && j !== 6; }); }); unEx(k); changed(); }
+    function list() {
+      var h = '<h3>✏️ ' + esc(L.n) + '</h3>' + (ex ? '<div class="me-ex">지금은 <b>예시</b>예요. 하나씩 눌러 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 것으로 바꿔 주세요.</div>' : '<p class="sub">고칠 것을 누르세요. ▲▼로 순서를 바꿔요.</p>') +
+        (rows.length < L.max ? '<button class="me-add" id="madd">➕ ' + esc(unit) + ' 하나 더하기</button>' : '') + '<div class="me-list">' +
+        rows.map(function (r, i) {
+          var u = PH ? (r[5] || '') : '';
+          return '<div class="me-row"><button class="me-it" data-i="' + i + '">' + (PH ? '<span class="me-th' + (u ? '' : ' no') + '"' + (u ? ' style="background-image:url(' + esc(u) + ')"' : '') + '>' + (u ? '' : '📷') + '</span>' : '') +
+            '<span class="me-tx"><b>' + esc(r[NM] || '(이름 없음)') + '</b>' + (GR > -1 && r[GR] ? '<small>' + esc(r[GR]) + '</small>' : '') + '</span>' + (PR > -1 && r[PR] ? '<em>' + esc(r[PR]) + '</em>' : '') + '<i>›</i></button>' +
+            '<span class="me-mv"><button data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="위로">▲</button><button data-dn="' + i + '"' + (i < rows.length - 1 ? '' : ' disabled') + ' aria-label="아래로">▼</button></span></div>';
+        }).join('') + '</div>' + (rows.length ? '' : '<p class="sub">아직 없어요. 위의 ➕를 눌러 주세요.</p>') +
+        ((k === 'menu' || k === 'sig') ? '<button class="me-go" id="mgo">📸 메뉴마다 사진을 넣으려면 → 사진 메뉴</button>' : '') +
+        '<div class="me-bot"><button class="me-back" id="mclose">✓ 다 고쳤어요</button></div>';
+      sheet(h);
+      var box = $('shIn');
+      $('mclose').onclick = function () { closeSheet(); changed(); };
+      if ($('mgo')) $('mgo').onclick = function () { editList('items'); }; // 칸 채우기에서 왔으면 그 창으로 돌아감
+      if ($('madd')) $('madd').onclick = function () { form(-1); };
+      box.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-i],[data-up],[data-dn]'); if (!t) return;
+        if (t.dataset.i != null) return form(+t.dataset.i);
+        var i = +(t.dataset.up != null ? t.dataset.up : t.dataset.dn), j = t.dataset.up != null ? i - 1 : i + 1;
+        if (j < 0 || j >= rows.length) return; var x = rows[i]; rows[i] = rows[j]; rows[j] = x; done(rows); list();
+      });
     }
-    paint();
+    function form(i) {
+      var r = i > -1 ? rows[i].slice() : L.cols.map(function () { return ''; }); while (PH && r.length < 7) r.push('');
+      var groups = GR > -1 ? rows.map(function (x) { return x[GR]; }).filter(function (v, n, a) { return v && a.indexOf(v) === n; }).slice(0, 8) : [];
+      var tags = TG > -1 ? hint(L.cols[TG]).split('·').map(function (x) { return x.trim(); }).filter(Boolean) : [];
+      var order = [NM].concat(PR > -1 ? [PR] : [], L.cols.map(function (c, j) { return j; }).filter(function (j) { return j !== NM && j !== PR; }));
+      var h = '<h3>' + (i > -1 ? '✏️ ' + esc(r[NM] || unit) : '➕ 새 ' + esc(unit)) + '</h3>' +
+        (PH ? '<button class="me-ph' + (r[5] ? '' : ' no') + '" id="mph"' + (r[5] ? ' style="background-image:url(' + esc(r[5]) + ')"' : '') + '><span>' + (r[5] ? '📷 사진 바꾸기' : '📷 사진 넣기<br><small>눌러서 폰 사진 고르기</small>') + '</span></button>' + (r[5] ? '<button class="me-phx" id="mphx">사진 빼기</button>' : '') : '') +
+        order.map(function (j) {
+          var c = L.cols[j], v = r[j] || '', big = j === NM || j === PR;
+          var chips = j === GR && groups.length ? groups : j === TG ? tags : null;
+          return '<label class="me-l' + (big ? ' big' : '') + '">' + esc(lab(c)) + (j === PR ? ' <small>예: 13,000원 · 13,000원~ · 시가</small>' : '') + '</label>' +
+            (LONG(c) ? '<textarea data-c="' + j + '" rows="2" placeholder="' + esc(hint(c)) + '">' + esc(v) + '</textarea>' : '<input data-c="' + j + '" class="' + (big ? 'big' : '') + '" placeholder="' + esc(hint(c)) + '" value="' + esc(v) + '">') +
+            (chips ? '<div class="me-chips" data-cc="' + j + '">' + chips.map(function (x) { return '<button type="button" data-v="' + esc(x) + '" class="' + (v === x ? 'on' : '') + '">' + esc(x) + '</button>'; }).join('') + (j === TG ? '<button type="button" data-v="" class="' + (v ? '' : 'on') + '">없음</button>' : '') + '</div>' : '');
+        }).join('') +
+        '<div class="me-bot"><button class="me-save" id="msave">✓ 저장</button>' + (i > -1 ? '<button class="me-del" id="mdel">🗑 이 ' + esc(unit) + ' 빼기</button>' : '') + '<button class="me-back" id="mback">‹ 목록으로</button></div>';
+      sheet(h);
+      var box = $('shIn');
+      function read() { box.querySelectorAll('[data-c]').forEach(function (x) { r[+x.dataset.c] = x.value; }); }
+      box.addEventListener('click', function (e) {
+        var b = e.target.closest('.me-chips button'); if (!b) return;
+        var j = +b.parentNode.dataset.cc, inp = box.querySelector('[data-c="' + j + '"]'); inp.value = b.dataset.v;
+        b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      });
+      if ($('mph')) $('mph').onclick = function () {
+        read(); var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+        f.onchange = function () {
+          var file = f.files && f.files[0]; if (!file) return;
+          var img = new Image(), url = URL.createObjectURL(file);
+          img.onload = function () {
+            var m = 1280, w = img.naturalWidth, hh = img.naturalHeight, z = Math.min(1, m / Math.max(w, hh)), c = document.createElement('canvas');
+            c.width = Math.round(w * z); c.height = Math.round(hh * z); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+            r[5] = c.toDataURL('image/jpeg', 0.82); r[6] = ''; keep();
+          };
+          img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); };
+          img.src = url;
+        };
+        f.click();
+      };
+      function keep() { if (i > -1) rows[i] = r; else { rows.push(r); i = rows.length - 1; } done(rows); form(i); } // 사진 고르면 바로 저장하고 이 창 그대로
+      if ($('mphx')) $('mphx').onclick = function () { read(); r[5] = ''; r[6] = ''; keep(); };
+      $('msave').onclick = function () {
+        read();
+        if (!String(r[NM] || '').trim()) { var n = box.querySelector('[data-c="' + NM + '"]'); n.focus(); n.classList.add('need'); return; }
+        if (i > -1) rows[i] = r; else rows.push(r);
+        done(rows); H.toast('저장했어요'); list();
+      };
+      if ($('mdel')) $('mdel').onclick = function () { if (!confirm((r[NM] || '이 ' + unit) + '을(를) 뺄까요?')) return; rows.splice(i, 1); done(rows); list(); };
+      $('mback').onclick = function () { list(); };
+      if (i < 0) setTimeout(function () { var n = box.querySelector('[data-c="' + NM + '"]'); if (n) n.focus(); }, 50);
+    }
+    list();
   }
 
   // 바깥 주소 6칸 · 결제·예약

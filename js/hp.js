@@ -484,14 +484,30 @@
     var bg = photo(1) ? ' style="background-image:linear-gradient(100deg,rgba(10,14,28,.78) 0%,rgba(10,14,28,.35) 70%,rgba(10,14,28,.1)),url(' + esc(photo(1)) + ')"' : '';
     return '<div class="xpromo"' + bg + '>' + F('promo', 'h3', '', D.promo ? inner : null) + '</div>';
   }
+  // 649 대표님 '아주 중요': 모든 홈페이지에 🟢 네이버 플레이스 연결 탭 — 처음 화면(예약·문의 바로 아래) + ☰ '네이버 플레이스' 탭
+  //   플레이스 주소(D.np.url)가 있으면 리뷰·메뉴·사진·지도로 바로, 없으면 가게 이름·주소로 네이버 지도 찾기
+  function npSec() {
+    var NP = window.SavaNPlace; if (!NP) return '';
+    var u = (D.np && D.np.url) || '', item = { beauty: '가격', shop: '상품', academy: '수업' }[D.ind] || '메뉴';
+    var book = (D.pay && D.pay.book) || '';
+    var L = NP.links(u, D.name, D.addr, item, /^https:\/\//.test(book) && /naver/.test(book) ? book : '');
+    if (!L && !ED) return '';
+    var hr = function (x) { return ED ? '#' : esc(x); }, T = L ? L.tabs : [];
+    var h = '<section class="sec xnp" id="hp-np" data-pg="home naver"><div class="wrap">' +
+      '<a class="np-h" href="' + (L ? hr(L.home) : '#') + '" target="_blank" rel="noopener"><i class="np-n">N</i><span><b>네이버 플레이스</b><small>' + (L && L.exact ? '리뷰 · ' + item + ' · 사진 · 지도 바로 보기' : '네이버에서 ' + (W(D.ind).biz === '브랜드' ? '우리 브랜드' : '우리 ' + W(D.ind).biz) + ' 리뷰·사진 보기') + '</small></span><em>›</em></a>' +
+      (T.length ? '<div class="np-g">' + T.map(function (t) { return '<a href="' + hr(t[2]) + '" target="_blank" rel="noopener"><i>' + t[1] + '</i><span>' + t[0] + '</span></a>'; }).join('') + '</div>' : '') +
+      (ED ? '<div class="box-ed" data-box="np">' + (u ? '<p class="hint">✏️ 눌러서 플레이스 주소 고치기</p>' : '<b>➕ 네이버 플레이스 주소 넣기</b><p class="hint">넣으면 리뷰·' + item + '·사진·지도 탭이 생겨요 (안 넣으면 ' + W(D.ind).biz + ' 이름으로 찾기)</p>') + '</div>' : '') +
+      '</div></section>';
+    return h;
+  }
   function apply() {
-    if (!D.phone && !ED) return '';
+    if (!D.phone && !ED) return npSec();
     var lines = String(D.askSub || '').split('\n');
     return '<section class="sec xask" id="hp-apply" data-pg="ask home"><div class="wrap">' + promo() +
       '<button class="xc" data-hpx-ask><small>온라인 ' + (D.ind !== 'academy' && D.ind !== 'shop' ? '예약·문의' : '문의') + '</small><h3>' + (D.ind !== 'academy' && D.ind !== 'shop' ? '예약·문의 남기기' : '문의 남기기') + '</h3>' + F('askSub', 'p', '') + '<i class="ar">↗</i></button>' +
       '<a class="xc" href="' + (ED ? '#' : tel()) + '"><small>' + (D.ind === 'shop' ? '전화 문의' : D.ind !== 'academy' ? '전화 예약' : '전화 상담') + '</small>' + F('phone', 'div', 'big') + F('hours', 'p', '') + '<i class="ar">' +
       '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></i></a>' +
-      '</div></section>';
+      '</div></section>' + npSec();
   }
   function teach() {
     var t = list('teach');
@@ -996,6 +1012,7 @@
     var mi = base.map(function (p) { return p[0]; }).indexOf(d.ind === 'academy' ? 'course' : d.ind === 'shop' ? 'goods' : 'menu'); // 644: 모든 업종 '사진으로 ○○ 보기'
     base.splice(mi + 1, 0, ['pmenu', '사진으로 ' + ({ beauty: '시술', academy: '강좌', shop: '상품' }[d.ind] || '메뉴') + ' 보기', '📸']); anchors['hp-items'] = 'pmenu';
     var at = base.length - 2; // 예약·문의 · 게시판 앞에 새 탭
+    base.splice(at, 0, ['naver', '네이버 플레이스', '🟢']); anchors['hp-np'] = 'naver'; at++; // 649
     var more2 = MORE_PG.map(function (p) { return p[0] === 'review' && d.ind === 'academy' ? ['review', '수강 후기', '⭐'] : p; });
     c.pages = base.slice(0, at).concat(more2, base.slice(at));
     anchors['hp-album'] = 'photo'; anchors['hp-news'] = 'news'; anchors['hp-rv'] = 'review'; anchors['hp-video'] = 'video'; anchors['hp-info'] = 'info'; anchors['hp-story'] = 'story'; anchors['hp-mpic'] = c.pages.some(function (p) { return p[0] === 'menu'; }) ? 'menu' : d.ind === 'shop' ? 'goods' : 'course';

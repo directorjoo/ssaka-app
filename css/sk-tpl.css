@@ -754,3 +754,71 @@
 .sk .sk-ddw { flex: 1 0 100%; width: 100%; position: static; }
 .sk .sk-dday { display: inline-block; position: static; margin: 5px 0 0; padding: 3px 10px; border-radius: 999px; background: #FF3D6E; color: #fff; font: 800 13.5px/1.35 var(--f-body, sans-serif); letter-spacing: 0; vertical-align: middle; white-space: nowrap; box-shadow: 0 2px 6px rgba(255, 61, 110, .35); text-shadow: none; }
 .sk .sk-dday.hot { background: #FF9500; box-shadow: 0 2px 6px rgba(255, 149, 0, .4); }
+
+/* =========================================================
+   649 영업장 홍보 카드 3종 (벤치마킹 docs/designs/fix649/)
+   pop 체리 팝 · edit 에디토리얼 · cinema 시네마 포스터
+   ========================================================= */
+/* ---------- pop 체리 팝: 밝은 체리 바탕 + 아주 큰 흰 제목(그림자) + 노란 동그라미 딱지 + 기울인 사진 ---------- */
+.sk[data-lay="pop"] { background: var(--tx-bg); }
+.sk[data-lay="pop"] .sk-wrap { padding-top: 26px; }
+.sk[data-lay="pop"] .sk-main { position: relative; }
+.sk[data-lay="pop"] .sk-hero { display: flex; flex-direction: column; position: relative; }
+.sk[data-lay="pop"] .sk-titles { order: -1; text-align: left; position: relative; z-index: 2; }
+.sk[data-lay="pop"] .sk-titles::before { content: var(--hd); display: inline-block; font: 900 13px/1 var(--f-body); letter-spacing: .08em; color: var(--tx-bg); background: var(--tx-acc); padding: 8px 12px; border-radius: 99px; margin: 0 0 14px; }
+.sk[data-lay="pop"] .sk-title { color: #fff; font-size: clamp(46px, 14vw, 58px); line-height: 1.04; font-weight: 900; letter-spacing: -.03em; text-shadow: 3px 3px 0 var(--tx-ink); }
+.sk[data-lay="pop"] .sk-sub { color: #fff; font-weight: 800; }
+.sk[data-lay="pop"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { margin: 18px 6px 6px 18%; border-radius: 16px; transform: rotate(3deg); box-shadow: 0 0 0 6px #fff, 0 16px 30px -12px rgba(0, 0, 0, .55); position: relative; z-index: 1; }
+.sk[data-lay="pop"] .sk-hero::after { content: "★"; position: absolute; left: 4px; bottom: 26px; width: 74px; height: 74px; border-radius: 50%; background: var(--tx-acc); color: var(--tx-bg); font: 900 34px/74px var(--f-body); text-align: center; transform: rotate(-12deg); box-shadow: 0 8px 16px -8px rgba(0, 0, 0, .5); z-index: 2; }
+.sk[data-lay="pop"] .sk-hero:has(.sk-phhold)::after, .sk[data-lay="pop"] .sk-hero:has(.sk-nophoto)::after { display: none; }
+.sk[data-lay="pop"] .sk-body, .sk[data-lay="pop"] .sk-greet, .sk[data-lay="pop"] .sk-list { text-align: left; }
+.sk[data-lay="pop"] .sk-greet li, .sk[data-lay="pop"] .sk-list li { color: #fff; font-weight: 600; }
+.sk[data-lay="pop"] .sk-menu { background: #fff; border-radius: 18px; padding: 8px 16px; margin: 18px 0 6px; box-shadow: 0 12px 24px -16px rgba(0, 0, 0, .6); --tx-ink: #1a1a1a; color: #1a1a1a; }
+.sk[data-lay="pop"] .sk-menu-n { color: #1a1a1a; font-weight: 700; }
+.sk[data-lay="pop"] .sk-menu-p { color: var(--tx-bg); font-weight: 900; }
+.sk[data-lay="pop"] .sk-wrap > :not(.sk-main):not(.sk-sendrow):not(.sk-what) { --tx-ink: #fff; --tx-sub: rgba(255, 255, 255, .88); --tx-acc: var(--tx-acc); color: #fff; }
+.sk[data-lay="pop"] .sk-info-t > b { color: var(--tx-acc); }
+.sk[data-lay="pop"] .sk-info-v, .sk[data-lay="pop"] .sk-info-adr .sk-info-v { color: #fff; }
+.sk[data-lay="pop"] .sk-info-r { border-bottom-color: rgba(255, 255, 255, .28) !important; }
+.sk[data-lay="pop"] .sk-info-cp { color: #fff; border-color: var(--tx-acc); }
+.sk[data-lay="pop"] .sk-copybox { background: #fff; color: #1a1a1a; }
+
+/* ---------- edit 에디토리얼: 신문·잡지 머리띠(날짜 | 이름 | 바코드) + 굵은 왼쪽 큰 제목 + 가는 줄 ---------- */
+.sk[data-lay="edit"] .sk-wrap { padding-top: 18px; }
+.sk[data-lay="edit"] .sk-main::before { content: var(--hd); display: flex; justify-content: space-between; align-items: center; font: 800 11px/1 var(--f-body); letter-spacing: .3em; color: var(--tx-ink); padding: 0 0 10px; border-bottom: 2.5px solid var(--tx-ink); margin-bottom: 4px; background: repeating-linear-gradient(90deg, var(--tx-ink) 0 1.5px, transparent 1.5px 3px, var(--tx-ink) 3px 3.6px, transparent 3.6px 5.5px) right 0 top 0 / 58px 13px no-repeat; }
+.sk[data-lay="edit"] .sk-main::after { content: ""; display: block; height: 1px; background: var(--tx-ink); margin-top: 22px; }
+.sk[data-lay="edit"] .sk-hero { display: flex; flex-direction: column; border-top: 1px solid var(--tx-ink); padding-top: 14px; }
+.sk[data-lay="edit"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { border-radius: 0; margin: 0 0 18px; filter: saturate(.92) contrast(1.04); }
+.sk[data-lay="edit"] .sk-titles { text-align: left; }
+.sk[data-lay="edit"] .sk-titles::before { content: none; }
+.sk[data-lay="edit"] .sk-title { font-size: clamp(36px, 10.8vw, 46px); line-height: 1.08; font-weight: 900; letter-spacing: -.035em; color: var(--tx-ink); }
+.sk[data-lay="edit"] .sk-sub { color: var(--tx-acc); font-weight: 800; letter-spacing: .02em; }
+.sk[data-lay="edit"] .sk-body, .sk[data-lay="edit"] .sk-greet { text-align: left; }
+.sk[data-lay="edit"] .sk-greet { border-left: 3px solid var(--tx-acc); padding-left: 12px; }
+.sk[data-lay="edit"] .sk-menu { counter-reset: ed; margin: 18px 0 4px; }
+.sk[data-lay="edit"] .sk-menu-r { counter-increment: ed; border-bottom: 1px solid color-mix(in srgb, var(--tx-ink) 22%, transparent); }
+.sk[data-lay="edit"] .sk-menu-n::before { content: counter(ed, decimal-leading-zero) "  "; font: 800 12px/1 var(--f-body); color: var(--tx-acc); letter-spacing: .1em; }
+.sk[data-lay="edit"] .sk-menu-p { color: var(--tx-ink); font-weight: 800; }
+
+/* ---------- cinema 시네마 포스터: 사진 꽉 채움 + 아래로 어둡게 + 제목 크게 + 별점 띠 + 개봉일 ---------- */
+.sk[data-lay="cinema"] { background: var(--tx-bg); }
+.sk[data-lay="cinema"] .sk-wrap { padding-top: 0; }
+.sk[data-lay="cinema"] .sk-hero { position: relative; display: flex; flex-direction: column; margin: 0 -20px; min-height: 300px; justify-content: flex-end; }
+.sk[data-lay="cinema"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { position: absolute; inset: 0; border-radius: 0; margin: 0; height: 100%; aspect-ratio: auto; }
+.sk[data-lay="cinema"] .sk-photo:not(.sk-nophoto):not(.sk-phhold)::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, color-mix(in srgb, var(--tx-bg) 88%, transparent) 78%, var(--tx-bg)); pointer-events: none; }
+.sk[data-lay="cinema"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) img { height: 100%; object-fit: cover; }
+.sk[data-lay="cinema"] .sk-titles { position: relative; z-index: 1; padding: 150px 22px 6px; text-align: center; }
+.sk[data-lay="cinema"] .sk-titles::before { content: "★★★★★  " var(--hd); color: var(--tx-acc); letter-spacing: .3em; margin-bottom: 14px; }
+.sk[data-lay="cinema"] .sk-title { color: #fff; font-size: clamp(36px, 11vw, 46px); line-height: 1.06; font-weight: 900; letter-spacing: -.02em; text-shadow: 0 4px 18px rgba(0, 0, 0, .55); }
+.sk[data-lay="cinema"] .sk-sub { color: var(--tx-acc); font-weight: 800; letter-spacing: .14em; }
+.sk[data-lay="cinema"] .sk-main::after { content: "감독  사장님  ·  주연  오늘의 손님  ·  제작  싸바"; display: block; margin: 20px 0 0; padding-top: 12px; border-top: 1px solid color-mix(in srgb, var(--tx-ink) 25%, transparent); font: 600 10.5px/1.6 var(--f-body); letter-spacing: .22em; color: var(--tx-sub); text-align: center; }
+.sk[data-lay="cinema"] .sk-greet li, .sk[data-lay="cinema"] .sk-list li { color: var(--tx-sub); }
+.sk[data-lay="cinema"] .sk-menu-n { color: var(--tx-ink); }
+.sk[data-lay="cinema"] .sk-menu-p { color: var(--tx-acc); font-weight: 800; }
+.sk[data-lay="cinema"] .sk-titles { z-index: 3; }
+.sk[data-lay="cinema"] .sk-photo:not(.sk-nophoto):not(.sk-phhold) { z-index: 1; }
+.sk[data-lay="cinema"] .sk-menu { background: color-mix(in srgb, #fff 7%, var(--tx-bg)); border: 1px solid color-mix(in srgb, var(--tx-acc) 45%, transparent); box-shadow: none; color: #fff; }
+.sk[data-lay="cinema"] .sk-menu-r { border-color: rgba(255, 255, 255, .14) !important; }
+.sk[data-lay="edit"] .sk-menu { background: transparent; box-shadow: none; border: 0; padding: 0; }
+.sk[data-lay="cinema"] .sk-hero { min-height: 420px; }
+.sk[data-lay="cinema"] .sk-titles { padding-top: 250px; }

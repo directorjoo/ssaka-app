@@ -1007,3 +1007,17 @@
 .sk .sk-what1 b { font-weight: 800; color: #97090E !important; }
 .sk .sk-what1 span { font-weight: 700; color: #4A3B36 !important; }
 @media (max-width: 340px) { .sk .sk-send1 .sk-more .sk-mini { width: 44px !important; } .sk .sk-send1 .sk-share { font-size: 15.5px; } }
+
+/* 649 🟢 네이버 플레이스 연결 탭 — 모든 영업장 카드 (흰 상자라 어느 템플릿 바탕에서도 또렷) */
+.sk .sk-np { margin: 14px 0 4px; background: #fff; border: 2px solid #03C75A; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 22px -16px rgba(0, 0, 0, .45); color: #1a1a1a; text-align: left; }
+.sk .sk-np-h { display: flex; align-items: center; gap: 12px; padding: 13px 14px; background: #03C75A; color: #fff; text-decoration: none; }
+.sk .sk-np-n { flex: none; width: 34px; height: 34px; border-radius: 9px; background: #fff; color: #03C75A; font: 900 21px/34px Arial, sans-serif; font-style: normal; text-align: center; }
+.sk .sk-np-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.sk .sk-np-t b { font-size: 17px; font-weight: 900; letter-spacing: -.01em; color: #fff; }
+.sk .sk-np-t small { font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, .95); margin-top: 1px; }
+.sk .sk-np-h em { font-style: normal; font-size: 26px; font-weight: 700; line-height: 1; color: #fff; }
+.sk .sk-np-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(58px, 1fr)); }
+.sk .sk-np-b { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 11px 2px 10px; color: #1a1a1a; text-decoration: none; font-size: 14px; font-weight: 800; border-left: 1px solid #E3F4EA; }
+.sk .sk-np-b:first-child { border-left: 0; }
+.sk .sk-np-b i { font-style: normal; font-size: 19px; line-height: 1; }
+.sk .sk-np-b:active, .sk .sk-np-h:active { background: #E9FBF1; color: #1a1a1a; }

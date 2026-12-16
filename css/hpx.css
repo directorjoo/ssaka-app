@@ -183,3 +183,21 @@ body.hp-sk-b .hpx-ask .go{color:#E9D7A5}body.hp-sk-d .hpx-ask .go{background:#97
 .hpx-toast.on{opacity:1;transform:translate(-50%,0)}
 @media (min-width:860px){.hpx-sh .pn{bottom:auto;top:50%;border-radius:24px;transform:translateY(-40%);opacity:0}.hpx-sh.on .pn{transform:translateY(-50%);opacity:1}
   .hpx-dr .pn{top:0;transform:translateX(-100%);opacity:1;border-radius:0}.hpx-dr.on .pn{transform:none}}
+
+/* 649 🟢 네이버 플레이스 연결 탭 — 모든 업종·디자인 공통 (흰 상자라 어느 바탕에서도 또렷) */
+.xnp .wrap { max-width: 560px; margin: 0 auto; }
+.xnp { padding-top: 10px !important; padding-bottom: 10px !important; }
+.xnp .np-h, .xnp .np-g { font-family: inherit; }
+.xnp .wrap > .np-h { display: flex; align-items: center; gap: 12px; padding: 15px 16px; background: #03C75A; color: #fff; text-decoration: none; border-radius: 18px 18px 0 0; }
+.xnp .wrap > .np-h:last-child, .xnp .wrap > .np-h:has(+ .box-ed) { border-radius: 18px; }
+.xnp .np-n { flex: none; width: 38px; height: 38px; border-radius: 10px; background: #fff; color: #03C75A; font: 900 24px/38px Arial, sans-serif; font-style: normal; text-align: center; }
+.xnp .np-h span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.xnp .np-h b { font-size: 18px; font-weight: 900; color: #fff; }
+.xnp .np-h small { font-size: 14px; font-weight: 600; color: #fff; opacity: .95; margin-top: 2px; }
+.xnp .np-h em { font-style: normal; font-size: 28px; font-weight: 700; color: #fff; }
+.xnp .np-g { display: grid; grid-template-columns: repeat(auto-fit, minmax(62px, 1fr)); background: #fff; border: 2px solid #03C75A; border-top: 0; border-radius: 0 0 18px 18px; overflow: hidden; box-shadow: 0 10px 22px -16px rgba(0, 0, 0, .4); }
+.xnp .np-g a { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 2px; color: #1a1a1a; text-decoration: none; font-size: 15px; font-weight: 800; border-left: 1px solid #E3F4EA; }
+.xnp .np-g a:first-child { border-left: 0; }
+.xnp .np-g i { font-style: normal; font-size: 20px; line-height: 1; }
+.xnp .np-g a:active, .xnp .np-h:active { background: #E9FBF1; color: #1a1a1a; }
+.xnp .box-ed { margin-top: 10px; }

@@ -26,7 +26,7 @@ export async function onRequest(ctx) {
   if (d.phone) ld.telephone = String(d.phone);
   if (addr) ld.address = { '@type': 'PostalAddress', streetAddress: addr, addressCountry: 'KR' };
   if (d.hours) ld.openingHours = String(d.hours).replace(/\s+/g, ' ').slice(0, 120);
-  const sameAs = Object.values(d.links || {}).filter(v => /^https?:\/\//.test(String(v || '')));
+  const sameAs = Object.values(d.links || {}).concat([(d.np || {}).url]).filter(v => /^https?:\/\//.test(String(v || ''))); // 649: 네이버 플레이스도
   if (sameAs.length) ld.sameAs = sameAs;
   const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
   const data = JSON.stringify(d).replace(/</g, '\\u003c');
@@ -45,7 +45,7 @@ export async function onRequest(ctx) {
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">${ldJson}</script>
 <link rel="stylesheet" href="/css/hp.css?v=4">
-<link rel="stylesheet" href="/css/hpx.css?v=2">
+<link rel="stylesheet" href="/css/hpx.css?v=3">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
@@ -53,7 +53,8 @@ export async function onRequest(ctx) {
 </head><body class="hp-pub">
 <div id="hp"><noscript><h1>${esc(d.name || '')}</h1><p>${esc(desc)}</p>${d.phone ? '<p>전화 ' + esc(d.phone) + '</p>' : ''}${addr ? '<p>주소 ' + esc(addr) + '</p>' : ''}</noscript></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
-<script src="/js/hp.js?v=10"></script>
+<script src="/js/nplace.js?v=1"></script>
+<script src="/js/hp.js?v=11"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

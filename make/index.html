@@ -29,9 +29,9 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=3">
-  <link rel="stylesheet" href="../css/sk.css?v=128">
+  <link rel="stylesheet" href="../css/sk.css?v=129">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
-  <link rel="stylesheet" href="../css/sk-tpl.css?v=14">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=15">
   <link rel="stylesheet" href="../css/cherry.css?v=3">
   <link rel="stylesheet" href="../css/steps.css?v=7">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -1152,7 +1152,7 @@
         <div data-part="lk-dg" data-lite><label for="lkDg">🥕 당근 비즈프로필</label>
         <input id="lkDg" type="url" inputmode="url" placeholder="https://www.daangn.com/…"></div>
         <div data-part="lk-nv"><label for="lkNv" id="lkNvLab">🟢 네이버 플레이스·예약</label>
-        <input id="lkNv" type="url" inputmode="url" placeholder="https://naver.me/…"></div>
+        <input id="lkNv" type="url" inputmode="url" placeholder="https://naver.me/… 또는 m.place.naver.com/…"><div class="hint" id="nvOk" hidden></div></div>
         <button type="button" class="mini" id="nvFind" style="margin-top:8px;width:100%;border-color:#03A94D;color:#03A94D">🟢 네이버에서 우리 영업장 찾기 → 링크 복사해 오기</button>
         <div class="hint" id="nvHow" hidden>네이버에서 우리 영업장을 눌러 → <b>공유</b> → <b>링크 복사</b> → 돌아와서 위 '네이버 플레이스' 칸에 붙여 넣기. 예약은 아래 '📅 예약 받기 → 🟢 네이버 예약' 칸에.</div>
         <div data-part="lk-kc" data-lite><label for="lkKc">💬 카카오톡 채널</label>
@@ -1628,18 +1628,19 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=110"></script>
+<script src="../js/designs.js?v=111"></script>
 <script src="../js/mkfun.js?v=2"></script>
 <script src="../js/mkask.js?v=3"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
 <script src="../js/menuboard.js?v=2"></script>
-<script src="../js/render.js?v=119"></script>
+<script src="../js/nplace.js?v=1"></script>
+<script src="../js/render.js?v=121"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
 <script src="../js/share.js?v=24"></script>
-<script src="../js/export.js?v=100"></script>
+<script src="../js/export.js?v=101"></script>
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
 <script src="../js/reelfrom.js?v=2"></script>
@@ -2781,7 +2782,7 @@
       image: g('image'),
       hide: v('hideList') ? $('hideList').value.split(',').filter(Boolean) : undefined,
       video: g('video'),
-      body: g('body').split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      body: g('body').split('\n').map(function (s) { return s.trim(); }).filter(Boolean).filter(function (l, i, a) { return !/^[^:：\s■][^:：]{0,14}[:：]$/.test(l) || /^([-·•*▸▶]|\d+[.)])/.test(a[i + 1] || ''); }), // 649: '주차:'처럼 내용 빈 줄은 빼고 보냄
       contact: {
         name: g('name'), org: g('org'), phone: g('phone'), email: g('email'),
         address: v('addr1') ? { zip: v('zip'), street: (v('addr1') + ' ' + v('addr2')).trim() } : undefined
@@ -3014,6 +3015,22 @@
     setTimeout(function () { restoring = false; $('undo').disabled = HIST.length < 2; }, 450);
   });
 
+  // 649 네이버 플레이스: 붙여 넣은 주소를 플레이스 번호 주소로 바로잡기 (naver.me 짧은 주소는 서버가 따라감) → 카드에 리뷰·메뉴·사진·지도 탭
+  (function () {
+    var i = $('lkNv'); if (!i) return;
+    function say(t) { var h = $('nvOk'); if (h) { h.hidden = !t; h.textContent = t || ''; } }
+    function fix() {
+      var u = i.value.trim(); if (!u) { say(''); return; }
+      if (window.SavaNPlace && SavaNPlace.parse(u)) { say('✅ 네이버 플레이스 연결됨 — 카드에 리뷰·메뉴·사진·지도 탭이 생겨요'); return; }
+      if (!/^https:\/\/(naver\.me|me2\.do)\//.test(u)) { say(/naver/.test(u) ? '' : '네이버 플레이스 주소(naver.me/… 또는 m.place.naver.com/…)를 붙여 넣어 주세요'); return; }
+      say('🔎 플레이스 찾는 중…');
+      fetch('/api/nplace?u=' + encodeURIComponent(u)).then(function (r) { return r.json(); }).then(function (j) {
+        if (j && j.ok && i.value.trim() === u) { i.value = j.url; say('✅ 네이버 플레이스 연결됨 — 카드에 리뷰·메뉴·사진·지도 탭이 생겨요'); try { update(); } catch (e) {} }
+        else say('✅ 연결됨 — 카드에 네이버 플레이스 단추가 생겨요');
+      }).catch(function () { say('✅ 연결됨 — 카드에 네이버 플레이스 단추가 생겨요'); });
+    }
+    i.addEventListener('change', fix); i.addEventListener('paste', function () { setTimeout(fix, 50); });
+  })();
   function current() {
     var r = buildCard();
     delete r.card.exk;

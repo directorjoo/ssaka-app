@@ -47,12 +47,13 @@ function url(v) {
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
   stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30, vt: 12, sigSub: 120,
   lead: 80, stat3n: 12, stat3t: 30, svcTitle: 30, goodsTitle: 30,
-  park: 200, story: 3000, storyTitle: 30 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
+  park: 200, story: 3000, storyTitle: 30, bentoTitle: 30, finalT: 40 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
   news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)
   items: [7, 30, [20, 40, 100, 20, 12, 300, 16]], // 7번째: 사진 맞춤 'w|50 30' // 644 사진 메뉴 [묶음·이름·설명·가격·딱지·사진] // 635 미용실
-  goods: [6, 20, [20, 40, 60, 20, 20, 300]], bn: [3, 3, [30, 40, 300]] }; // 636 🛍️ 상품·기획전 배너
+  goods: [6, 20, [20, 40, 60, 20, 20, 300]], bn: [3, 3, [30, 40, 300]],
+  proof: [2, 4, [12, 30]], kw: [2, 6, [30, 10]], bento: [3, 6, [4, 30, 80]], steps: [2, 4, [30, 80]], pinfo: [2, 10, [20, 300]] }; // 655 신뢰 숫자·좋은 점 막대·벤토 카드·이용 순서 // 636 🛍️ 상품·기획전 배너
 const VIDRE = /^\/api\/hp\/[a-z0-9-]+\/v\/[0-9a-zA-Z]{12}\.(mp4|mov|webm)$/;
 const VMAX = 60 * 1024 * 1024; // 영상 한 개 60MB (폰 1분쯤)
 const PICRE = /^\/(img\/ex\/[a-z0-9-]+\.jpg|api\/hp\/[a-z0-9-]+\/p\/[0-9a-zA-Z]+\.jpg)$/;

@@ -296,7 +296,26 @@
       R.classList.add('hpx-one');
       var st = R.querySelector('#hp-story'), hero = R.querySelector('.hero'), hb = hero && hero.closest('[data-pg]');
       if (st) { var tx = st.querySelector('.tx'); if (tx && tx.textContent.length > 260) { tx.classList.add('fold'); var mb = document.createElement('button'); mb.className = 'xmore'; mb.textContent = '소개 더 읽기 ▾'; mb.onclick = function () { var o = tx.classList.toggle('fold'); mb.textContent = o ? '소개 더 읽기 ▾' : '접기 ▴'; if (o) st.scrollIntoView({ block: 'start' }); }; tx.after(mb); } }
-      if (st && hb) { var nx = hb.nextElementSibling; while (nx && (nx.classList.contains('ann') || nx.matches('a[data-pg="home"]'))) { hb = nx; nx = nx.nextElementSibling; } hb.after(st); }
+      // 칸 순서: 첫 화면 → 신뢰 숫자 → 소개 → 강점 카드 → 대표 메뉴·사진 메뉴 → 사진 → 가격 → 이용 순서·묻고 답 → 오시는 길 → 마지막 행동 유도 → 문의
+      var RK = { 'hp-proof': 2, 'hp-story': 3, 'hp-bento': 4, 'hp-sig': 5, 'hp-subj': 5, 'hp-svc': 5.5, 'hp-items': 6, 'hp-staff': 6.5, 'hp-boss': 6.5, 'hp-teach': 6.6, 'hp-album': 7, 'hp-gal': 7.1, 'hp-menu': 8, 'hp-mpic': 8.2, 'hp-pay': 8.4, 'hp-rv': 8.6, 'hp-news': 8.7, 'hp-video': 8.8, 'hp-steps': 9, 'hp-faq': 9.2, 'hp-info': 9.4, 'hp-pinfo': 9.5, 'hp-where': 9.6, 'hp-np': 9.8, 'hp-final': 10, 'hp-apply': 10.2 };
+      var kids = [].slice.call(R.children), dock = R.querySelector(':scope > .dock'), first = -1;
+      kids.forEach(function (e, i) { if (first < 0 && e.querySelector && e.querySelector('.hero')) first = i; });
+      if (first >= 0) {
+        var head = kids.slice(0, first + 1), rest = kids.slice(first + 1).filter(function (e) { return e !== dock; });
+        rest.forEach(function (e, i) { e._rk = e.id && RK[e.id] != null ? RK[e.id] : e.classList.contains('ann') || e.classList.contains('band') && false ? 1 : e.classList.contains('xbm') ? 11 : !e.hasAttribute('data-pg') ? 12 + i / 100 : 1.5 + i / 1000; });
+        rest.forEach(function (e) { if (e.classList.contains('ann')) e._rk = 1; if (e.classList.contains('band')) e._rk = 6.8; });
+        rest.slice().sort(function (a, b) { return a._rk - b._rk; }).forEach(function (e) { R.insertBefore(e, dock || null); });
+      }
+      var pin = R.querySelector('#hp-pinfo'), inf = R.querySelector('#hp-info'); if (pin && inf) inf.classList.add('hpx-gone'); // 이용 안내 = 이용 정보 한눈에
+      var gal = R.querySelector('#hp-gal'), alb = R.querySelector('#hp-album'); if (gal && alb && alb.querySelectorAll('img,[style*="background"]').length >= 6) gal.classList.add('hpx-gone'); // 둘러보기 사진 띠는 사진첩과 겹침
+      // 살짝 떠오르며 나타나기 · 숫자 세기 (마이크로 인터랙션)
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; var el = en.target; el.classList.add('in'); io.unobserve(el);
+          el.querySelectorAll('[data-cnt]').forEach(function (b) { var raw = b.getAttribute('data-cnt'), m = raw.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/); if (!m) return; var to = +m[2].replace(/,/g, ''), dp = (m[2].split('.')[1] || '').length, t0 = 0;
+            (function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / 900), v = to * (1 - Math.pow(1 - k, 3)); b.textContent = m[1] + (dp ? v.toFixed(dp) : Math.round(v).toLocaleString('ko-KR')) + m[3]; if (k < 1) requestAnimationFrame(f); })(performance.now()); }); }); }, { rootMargin: '0px 0px -12% 0px' });
+        R.querySelectorAll('.sec, .xfinal').forEach(function (e) { e.classList.add('rv'); io.observe(e); });
+      }
+      if (st && hb && first < 0) { var nx = hb.nextElementSibling; while (nx && (nx.classList.contains('ann') || nx.matches('a[data-pg="home"]'))) { hb = nx; nx = nx.nextElementSibling; } hb.after(st); }
     }
     if (!R.querySelector('.hpx-ptitle')) { var top = R.querySelector('.top'); var pt = document.createElement('div'); pt.className = 'hpx-ptitle'; pt.hidden = true; if (top) top.after(pt); else R.prepend(pt); }
     R.addEventListener('click', function (e) {

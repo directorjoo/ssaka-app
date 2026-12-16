@@ -987,7 +987,44 @@
     var z = w.querySelector('[data-z]'); if (z) z.onclick = function () { lightbox([{ u: u, c: r[1] }], 0); };
     w.querySelector('[data-go]').onclick = function () { close(); if (window.SavaHPX && SavaHPX.ask) SavaHPX.ask(r[1]); };
   }
-  function more() { return xItemsMini() + xItems() + xAlbumMini() + xNewsMini() + xMpic() + xAlbum() + xNews() + (D.ind === 'academy' || D.ind === 'food' ? xRv() : '') + xVideo() + xInfo() + xStory(); }
+  // ===== 12-16 대표님 '최신 트렌드 구성' (원페이지 · 신뢰 숫자 · 벤토 카드 · 이용 순서 · 마지막 행동 유도) — 손님 화면에서 내용 있을 때만 =====
+  function xProof() { // 소셜 프루프: 큰 숫자 + 손님이 꼽은 좋은 점 막대
+    var P = list('proof').filter(function (r) { return r[0]; }), K = list('kw').filter(function (r) { return r[0]; });
+    if (ED || (!P.length && !K.length)) return '';
+    var mx = Math.max.apply(null, K.map(function (r) { return +String(r[1]).replace(/[^0-9]/g, '') || 0; }).concat([1]));
+    return '<section class="sec xproof" id="hp-proof" data-pg="home"><div class="wrap">' +
+      (P.length ? '<div class="pn n' + P.length + '">' + P.map(function (r) { return '<div><b data-cnt="' + esc(r[0]) + '">' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' : '') +
+      (K.length ? '<div class="kw"><h3>손님이 꼽은 좋은 점</h3>' + K.map(function (r) { var n = +String(r[1]).replace(/[^0-9]/g, '') || 0; return '<p><span class="t">' + esc(r[0]) + '</span><span class="bar"><i style="--w:' + Math.max(8, Math.round(n / mx * 100)) + '%"></i></span><span class="c">' + esc(r[1]) + '</span></p>'; }).join('') +
+        ((D.np && D.np.url) ? '<a class="src" href="' + esc(D.np.url) + '" target="_blank" rel="noopener">네이버 방문자 리뷰 기준 · 리뷰 모두 보기 ›</a>' : '') + '</div>' : '') +
+      '</div></section>';
+  }
+  function xBento() { // 벤토 그리드: 크기가 다른 강점 카드 (첫 칸 크게, 사진 깔기)
+    var B = list('bento').filter(function (r) { return r[1]; });
+    if (ED || B.length < 3) return '';
+    var ph = arr('photos'), bg = (ph[4] && ph[4].u) || (ph[0] && ph[0].u) || '';
+    return '<section class="sec xbento" id="hp-bento" data-pg="home about"><div class="wrap"><h2 class="t"><small class="s">WHY US</small>' + esc(D.bentoTitle || (D.name ? D.name + '을 찾는 이유' : '찾는 이유')) + '</h2><div class="bg' + B.length + '">' +
+      B.map(function (r, i) { return '<div class="c c' + i + '"' + (i === 0 && bg ? ' style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(' + esc(bg) + ')"' : '') + '><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>';
+  }
+  function xSteps() { // 이용 순서 3~4단계
+    var S = list('steps').filter(function (r) { return r[0]; });
+    if (ED || S.length < 2) return '';
+    return '<section class="sec xsteps" id="hp-steps" data-pg="ask"><div class="wrap"><h2 class="t"><small class="s">HOW IT WORKS</small>' + (D.ind === 'academy' ? '수업은 이렇게 시작해요' : D.ind === 'beauty' ? '예약은 이렇게 해요' : '이렇게 이용하세요') + '</h2><ol>' +
+      S.map(function (r, i) { return '<li><em>' + (i + 1) + '</em><div><b>' + esc(r[0]) + '</b>' + (r[1] ? '<span>' + esc(r[1]) + '</span>' : '') + '</div></li>'; }).join('') + '</ol></div></section>';
+  }
+  function xFinal() { // 페이지 끝 마지막 행동 유도 띠
+    if (ED || !D.phone) return '';
+    var bk = (D.pay && D.pay.book) || '';
+    return '<section class="xfinal" id="hp-final" data-pg="home"><div class="wrap"><small>' + esc(D.name || '') + '</small><h2>' + esc(D.finalT || (D.ind === 'academy' ? '지금 상담하면, 시작이 빨라집니다' : D.ind === 'beauty' ? '오늘, 나에게 맞는 스타일을' : '오늘 저녁, 여기서 만나요')) + '</h2>' +
+      '<div class="b">' + (bk ? '<a class="m" href="' + esc(bk) + '" target="_blank" rel="noopener">🗓️ ' + (D.ind === 'academy' ? '상담 예약' : '예약하기') + '</a>' : '<button class="m" data-hpx-ask>✍️ ' + (D.ind === 'academy' ? '상담 신청' : '예약·문의') + '</button>') + '<a class="s" href="' + tel() + '">📞 ' + esc(D.phone) + '</a></div></div></section>';
+  }
+  function xPinfo() { // 플레이스 '정보' 탭 내용 한눈에 (좌석·편의 시설·지하철·버스·주차·콜키지·결제)
+    var R = list('pinfo').filter(function (r) { return r[0] && r[1]; });
+    if (ED || !R.length) return '';
+    var IC = { '좌석': '🪑', '편의 시설': '✅', '지하철': '🚇', '버스': '🚌', '주차': '🅿️', '콜키지': '🍷', '반려동물': '🐶', '결제': '💳' };
+    return '<section class="sec xpinfo" id="hp-pinfo" data-pg="info about"><div class="wrap"><h2 class="t"><small class="s">INFORMATION</small>이용 정보 한눈에</h2><dl>' +
+      R.map(function (r) { return '<div><dt><i>' + (IC[r[0]] || '•') + '</i>' + esc(r[0]) + '</dt><dd>' + (r[0] === '편의 시설' ? r[1].split(' · ').map(function (x) { return '<span class="ch">' + esc(x) + '</span>'; }).join('') : esc(r[1])) + '</dd></div>'; }).join('') + '</dl></div></section>';
+  }
+  function more() { return xProof() + xBento() + xSteps() + xPinfo() + xFinal() + xItemsMini() + xItems() + xAlbumMini() + xNewsMini() + xMpic() + xAlbum() + xNews() + (D.ind === 'academy' || D.ind === 'food' ? xRv() : '') + xVideo() + xInfo() + xStory(); }
 
   // 탭·주소 설정 (공개 화면과 고치기 화면이 같이 씀)
   function cfgOf(d) {

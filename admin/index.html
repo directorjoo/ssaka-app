@@ -78,6 +78,34 @@
     #s-claude .stp select { margin-bottom: 0; }
     #s-claude .stp .btns { margin-top: 0; }
     .nav i { flex: none; align-self: center; width: 1px; height: 22px; margin: 0 2px; background: #d6ccc0; }
+    /* 12-16 🏠 홈페이지 보관함 — 고친 안은 여기 먼저, [공개하기]를 눌러야 손님 화면에 나감 */
+    .hpbox { border: 3px solid #FFC400; }
+    .hpwarn { background: #FFF3B0; border: 2px solid #FFC400; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 800; line-height: 1.55; color: #3a2a00; margin-bottom: 12px; word-break: keep-all; }
+    .hpwarn b { color: #97090E; }
+    .hpi { border: 2px solid #eee4d8; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
+    .hpi.wait { border-color: #FF9500; background: #FFFAF2; }
+    .hpi .hd { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hpi .hd b { font-size: 18px; font-weight: 900; }
+    .hpi .tag { font-size: 14px; font-weight: 900; padding: 3px 10px; border-radius: 999px; color: #fff; background: #FF9500; }
+    .hpi .tag.pub { background: #00B26B; }
+    .hpi .u { font-size: 14px; color: #8a7f76; font-weight: 700; margin: 4px 0 6px; }
+    .hpi .chg { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
+    .hpi .chg span { font-size: 14px; font-weight: 800; padding: 4px 9px; border-radius: 8px; background: #E8F1FF; color: #0B4FB8; }
+    .hpi .note { font-size: 15px; color: #4a423b; line-height: 1.5; margin: 6px 0 0; white-space: pre-wrap; }
+    .hpi .a { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    a.sb { display: inline-flex; align-items: center; color: #222; text-decoration: none; }
+    body.pvon { overflow: hidden; }
+    .sb.pub { background: #97090E; color: #fff; border-color: #97090E; font-size: 15px; }
+    .sb.view { background: #1E7BFF; color: #fff; border-color: #1E7BFF; font-size: 15px; }
+    .made { display: flex; flex-direction: column; gap: 2px; min-height: 60px; justify-content: center; border-radius: 14px; background: #97090E; color: #fff; text-decoration: none; padding: 10px 14px; font-size: 17px; font-weight: 900; margin-bottom: 12px; }
+    .made small { font-size: 14px; font-weight: 700; color: #FFE58A; }
+    .pv { position: fixed; inset: 0; z-index: 2147483000; background: rgba(15,15,15,.88); display: flex; flex-direction: column; align-items: center; }
+    .pv .bar { width: 100%; max-width: 480px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: calc(8px + env(safe-area-inset-top)) 10px 8px; color: #fff; }
+    .pv .bar strong { flex: 1 1 100%; font-size: 16px; font-weight: 900; background: #FFC400; color: #1a1a1a; border-radius: 10px; padding: 7px 10px; }
+    .pv .bar button { min-height: 42px; border-radius: 10px; border: 0; font: inherit; font-size: 15px; font-weight: 900; padding: 0 12px; cursor: pointer; background: #fff; color: #1a1a1a; }
+    .pv .bar button[aria-pressed="true"] { background: #1E7BFF; color: #fff; }
+    .pv .bar .x { margin-left: auto; }
+    .pv iframe { flex: 1; width: 100%; max-width: 430px; border: 0; background: #fff; border-radius: 14px 14px 0 0; }
   </style>
 </head>
 <body>
@@ -95,10 +123,17 @@
 
   <div id="main" hidden>
     <nav class="nav">
-      <a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
+      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
     </nav>
 
     <div class="gh">🛠️ 고치기</div>
+    <section id="s-hp" class="hpbox">
+      <h2>🏠 홈페이지 보관함 <span id="hpN"></span></h2>
+      <div class="hpwarn">여기 있는 고친 안은 <b>아직 손님에게 안 보여요.</b><br>👀 미리 보기로 확인하고 <b>🚀 공개하기</b>를 눌러야 sava.kr에 나가요.</div>
+      <a class="made" href="https://claude.ai/artifact/XPc75x4BiAy84cNTNACdU3" target="_blank" rel="noopener">📦 싸바가 만든 것 모아 보기 ↗<small>SNS 그림 75장 · 브랜드 시안 · 영상 · 대본 — 탭마다 보관/공개 표시</small></a>
+      <div class="seg" id="hpSeg"><button type="button" data-k="wait" aria-pressed="true">🟠 공개 전</button><button type="button" data-k="pub" aria-pressed="false">✅ 공개함</button><button type="button" data-k="all" aria-pressed="false">전체</button></div>
+      <div id="hps"></div>
+    </section>
     <section id="s-claude">
       <h2>💬 Claude에게 바로 수정 요청</h2>
       <div class="stp s1"><div class="stp-h"><span class="stp-n">1</span>어느 화면을 고칠까요?</div>
@@ -235,7 +270,7 @@
     if (o.kimchiWeek != null) T.appendChild(tile('🥬 김치 주문', num(o.kimchiWeek), '7일 · 주문 단추 누름 ' + num(o.kimchiOrderTapWeek || 0)));
     T.appendChild(tile('📣 마케팅 동의', num(u.marketing), '오늘도 싸바? 받을 수 있는 회원'));
     $('lkIdea').textContent = o.ideasNew ? '읽을 것 ' + o.ideasNew + '개' : '채택 · 쿠폰';
-    chart(); top(); reports(); reqs(); stories(); promos(); setup();
+    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps();
   }
   function chart() {
     var C = $('chart'); C.innerHTML = '';
@@ -287,6 +322,66 @@
       B.appendChild(r);
     });
   }
+  // ---------- 🏠 홈페이지 보관함 (12-16) ----------
+  var hpTab = 'wait';
+  document.querySelectorAll('#hpSeg button').forEach(function (b) { b.addEventListener('click', function () { hpTab = b.dataset.k; document.querySelectorAll('#hpSeg button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); hps(); }); });
+  var IND = { food: '☕ 먹는 곳', beauty: '💇 미용', shop: '🛍️ 가게', academy: '🏫 학원' };
+  function hps() {
+    var L = $('hps'), S = D.hpd || []; L.innerHTML = '';
+    var w = S.filter(function (x) { return x.st === 'wait'; }).length;
+    $('hpN').textContent = '공개 기다림 ' + w + ' · 공개함 ' + (S.length - w);
+    document.querySelectorAll('#hpSeg button').forEach(function (b) { var n = b.dataset.k === 'all' ? S.length : S.filter(function (x) { return x.st === b.dataset.k; }).length; b.textContent = b.textContent.replace(/ \d+$/, '') + ' ' + n; });
+    var V = S.filter(function (x) { return hpTab === 'all' || x.st === hpTab; });
+    if (!V.length) { L.appendChild(el('p', 'muted', !S.length ? '보관한 홈페이지가 아직 없어요.' : hpTab === 'wait' ? '공개 기다리는 홈페이지가 없어요.' : '아직 공개한 것이 없어요.')); return; }
+    V.forEach(function (x) {
+      var d = el('div', 'hpi ' + x.st), hd = el('div', 'hd');
+      hd.appendChild(el('b', '', x.name));
+      hd.appendChild(el('span', 'tag' + (x.st === 'pub' ? ' pub' : ''), x.st === 'pub' ? '✅ 공개함 ' + when(x.pub_at) : '🟠 공개 전'));
+      d.appendChild(hd);
+      d.appendChild(el('div', 'u', 'sava.kr/' + x.id + ' · ' + (IND[x.ind] || '') + ' · 보관 ' + when(x.at) + (x.live ? '' : ' · 아직 없는 주소(새로 열림)')));
+      if (x.diff && x.diff.length) { var c = el('div', 'chg'); c.appendChild(el('span', '', '바뀌는 칸')); c.firstChild.style.cssText = 'background:#1a1a1a;color:#fff'; x.diff.forEach(function (k) { c.appendChild(el('span', '', k)); }); d.appendChild(c); }
+      else if (x.st === 'wait') d.appendChild(el('p', 'note', '지금 손님 화면과 같아요.'));
+      if (x.note) d.appendChild(el('p', 'note', '📝 ' + x.note));
+      var a = el('div', 'a');
+      function b(txt, cls, fn) { var e = el('button', 'sb ' + (cls || ''), txt); e.type = 'button'; e.addEventListener('click', fn); a.appendChild(e); }
+      b('👀 미리 보기', 'view', function () { preview(x, 'draft'); });
+      if (x.live) { var v = el('a', 'sb', '지금 손님 화면 ↗'); v.href = '/' + x.id; v.target = '_blank'; v.rel = 'noopener'; a.appendChild(v); }
+      if (x.st === 'wait') b('🚀 공개하기', 'pub', function () { publish(x); });
+      if (x.st === 'pub' && x.undo) b('↩️ 공개 취소', '', function () {
+        if (!confirm(x.name + ' 공개를 취소할까요?\n손님 화면이 공개 전 모습으로 돌아가요. 고친 안은 보관함에 그대로 남아요.\n(공개 뒤 사장님이 직접 고친 것이 있으면 그것도 되돌아가요)')) return;
+        api({ op: 'hpundo', hid: x.id }).then(function (j) { toast(j.ok ? '공개 전 모습으로 돌렸어요' : '안 됐어요'); load(); });
+      });
+      b('지우기', 'red', function () { if (confirm('보관함에서 ' + x.name + ' 고친 안을 지울까요?\n손님 화면은 바뀌지 않아요.')) api({ op: 'hpdel', hid: x.id }).then(load); });
+      d.appendChild(a); L.appendChild(d);
+    });
+  }
+  function publish(x) {
+    if (!confirm(x.name + ' 고친 안을 sava.kr/' + x.id + ' 에 공개할까요?\n' + (x.diff && x.diff.length ? '바뀌는 칸: ' + x.diff.join(', ') + '\n' : '') + '(공개 뒤에도 [↩️ 공개 취소]로 되돌릴 수 있어요)')) return Promise.resolve();
+    return api({ op: 'hppub', hid: x.id }).then(function (j) {
+      if (!j.ok) { toast(j.error === 'bad-words' ? '막는 낱말이 있어 공개 안 됐어요' : '공개가 안 됐어요'); return; }
+      if (j.key) prompt2('새 홈페이지 주인 열쇠예요. 사장님께 이 링크를 드리세요:', location.origin + '/' + x.id + '/?edit=' + j.key);
+      toast('🚀 공개했어요 · sava.kr/' + x.id); closePv(); load();
+    });
+  }
+  function prompt2(t, v) { window.prompt(t, v); }
+  var PV = null;
+  function closePv() { if (PV) { PV.remove(); PV = null; } document.body.classList.remove('pvon'); }
+  function preview(x, which) {
+    api({ op: 'hpview', hid: x.id, which: which }).then(function (j) {
+      if (!j.ok) return toast('미리 볼 내용이 없어요');
+      closePv();
+      PV = el('div', 'pv');
+      var bar = el('div', 'bar');
+      bar.appendChild(el('strong', '', which === 'live' ? '📱 지금 손님 화면 · sava.kr/' + x.id : '👀 고친 안 미리 보기 · 아직 손님에게 안 보여요'));
+      function tb(t, w2) { var e = el('button', '', t); e.type = 'button'; e.setAttribute('aria-pressed', which === w2 ? 'true' : 'false'); e.addEventListener('click', function () { preview(x, w2); }); bar.appendChild(e); }
+      tb('고친 안', 'draft'); if (x.live) tb('지금 화면', 'live');
+      if (x.st === 'wait') { var p = el('button', '', '🚀 이대로 공개'); p.type = 'button'; p.style.cssText = 'background:#97090E;color:#fff'; p.addEventListener('click', function () { publish(x); }); bar.appendChild(p); }
+      var c = el('button', 'x', '✕ 닫기'); c.type = 'button'; c.addEventListener('click', closePv); bar.appendChild(c);
+      var f = el('iframe'); f.title = x.name + ' 미리 보기'; f.srcdoc = j.html;
+      PV.appendChild(bar); PV.appendChild(f); document.body.appendChild(PV); document.body.classList.add('pvon');
+    });
+  }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closePv(); });
   // ---------- Claude에게 수정 요청 ----------
   function prompt() {
     var ask = $('ask').value.trim(), where = $('where').value;

@@ -4,7 +4,12 @@
 //   PUT  /api/hp/<id> {d, photos:{0:'data:image/jpeg;base64,…'}}  x-key
 //        아직 없는 주소면 처음 저장한 폰이 주인(열쇠를 돌려줌), 그다음부턴 그 열쇠로만 고침. 서버엔 열쇠 해시만.
 //   GET  /api/hp/<id>/p/<k>.jpg    → 사진 (R2 VIDEO hp/<id>/<k>.jpg)
+//   PUT  /api/hp/<id>?draft=1 {d, photos, note}  x-key(주인 열쇠) 또는 x-admin-key/대표 로그인
+//        → 12-16 대표님 '바로 올리지 말고 관리인 탭에 저장': 손님 화면(hp 표)은 그대로 두고 보관함(hp_draft)에만 저장.
+//          공개는 관리인 탭(admin/) [🚀 공개하기]로만 (functions/api/admin.js op hppub).
 // 주소 이름은 영어 소문자·숫자·- 3~30자, 싸바가 쓰는 주소(app·make·c…)는 못 씀.
+
+import { isAdmin } from '../admin.js';
 
 export const RESERVED = ('admin ai-studio alkkagi app b baduk bv c call chosung css demo docs emo eodiya eye fly fonts functions grow idea img join joo ' +
   'jopjipgetoefl js kimchi letter lucky make match mole my omok ottae pack pang pics pool privacy promo radio react reel rps savabien shoot sound star story ' +
@@ -84,6 +89,19 @@ export function cleanD(b) {
   return d;
 }
 
+// 12-16 홈페이지 보관함: 가게마다 고친 안 하나(d) + 공개 전 손님 화면(prev, 되돌리기용)
+export async function draftTable(db) {
+  await db.prepare('CREATE TABLE IF NOT EXISTS hp_draft (id TEXT PRIMARY KEY, d TEXT NOT NULL, note TEXT, st TEXT NOT NULL DEFAULT \'wait\', at INTEGER NOT NULL, prev TEXT, pub_at INTEGER)').run();
+}
+// 보관함이 쓰는 사진 — 손님 화면 저장 때 '안 쓰는 사진 지우기'에서 빼야 함 (안 그러면 보관한 안의 사진이 사라짐)
+export function picsOf(d) {
+  if (!d) return [];
+  return (d.photos || []).concat(d.album || [], d.mpic || []).map(p => p && p.u).concat((d.items || []).map(r => r && r[5]), (d.video || []).map(r => r && r[0])).filter(Boolean);
+}
+async function draftPics(db, id) {
+  try { await draftTable(db); const r = await db.prepare('SELECT d, prev FROM hp_draft WHERE id = ?').bind(id).first(); if (!r) return []; return picsOf(JSON.parse(r.d)).concat(r.prev ? picsOf(JSON.parse(r.prev)) : []); } catch (e) { return []; }
+}
+
 async function table(db) {
   await db.prepare('CREATE TABLE IF NOT EXISTS hp (id TEXT PRIMARY KEY, hk TEXT NOT NULL, d TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER NOT NULL)').run();
 }
@@ -128,7 +146,7 @@ export async function onRequest({ request, env, params }) {
   // 644 사진·영상 한 개씩 올리기 (사진첩 100장 · 영상 20개 — 한 번에 몰아 보내면 폰에서 끊겨서 나눔). 주인 열쇠만.
   if (parts[1] === 'up' && request.method === 'PUT') {
     const key = String(request.headers.get('x-key') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
-    if (!row || !key || row.hk !== await sha(key)) return json({ error: 'key' }, 403);
+    if (!((row && key && row.hk === await sha(key)) || (await isAdmin(request, env, db)).ok)) return json({ error: 'key' }, 403);
     if (!env.VIDEO) return json({ error: 'no-store' }, 503);
     if (await tooMany(db, 'hpup:' + id, 300, 3600)) return json({ error: 'limit' }, 429);
     const type = (request.headers.get('content-type') || '').split(';')[0].trim().toLowerCase(), size = +request.headers.get('content-length') || 0;
@@ -157,8 +175,13 @@ export async function onRequest({ request, env, params }) {
   if (await tooMany(db, 'hp:' + (await sha(ip)).slice(0, 24), 80, 3600)) return json({ error: 'limit' }, 429); // 644: 저장 한 번에 두 번 보냄(사진 나눠 올리기)
   let b; try { b = JSON.parse(await request.text()); } catch (e) { return json({ error: 'bad' }, 400); }
   const key = String(request.headers.get('x-key') || '').replace(/[^0-9A-Za-z]/g, '').slice(0, 40);
-  if (!row && !slugOk(id)) return json({ error: 'taken' }, 409);
-  if (row && (!key || row.hk !== await sha(key))) return json({ error: 'key' }, 403);
+  const draft = new URL(request.url).searchParams.get('draft') === '1';
+  if (draft) { // 보관함: 주인 열쇠 또는 대표만, 손님 화면은 안 건드림
+    if (!((row && key && row.hk === await sha(key)) || (await isAdmin(request, env, db)).ok)) return json({ error: 'key' }, 403);
+  } else {
+    if (!row && !slugOk(id)) return json({ error: 'taken' }, 409);
+    if (row && (!key || row.hk !== await sha(key))) return json({ error: 'key' }, 403);
+  }
 
   const d = cleanD(b.d);
   if (BAD.some(r => r.test(textOf(d).join(' ')))) return json({ error: 'bad-words' }, 400);
@@ -183,12 +206,19 @@ export async function onRequest({ request, env, params }) {
     arr[n].u = '/api/hp/' + id + '/p/' + k + '.jpg';
   }
   d.album = d.album.filter(p => p.u); d.mpic = d.mpic.filter(p => p.u);
+  if (draft) { // 보관만 — 사진도 지우지 않음
+    await draftTable(db);
+    await db.prepare('INSERT INTO hp_draft (id, d, note, st, at) VALUES (?, ?, ?, \'wait\', ?) ON CONFLICT(id) DO UPDATE SET d = excluded.d, note = excluded.note, st = \'wait\', at = excluded.at')
+      .bind(id, JSON.stringify(d), s(b.note, 300), Date.now()).run();
+    return json({ ok: 1, draft: 1, d });
+  }
   // 더 안 쓰는 예전 사진 지우기
   if (row && env.VIDEO) {
     try {
-      const keep = new Set(d.photos.concat(d.album, d.mpic).map(p => p.u).concat(d.items.map(r => r[5]))), od = JSON.parse(row.d);
+      const dp = await draftPics(db, id);
+      const keep = new Set(d.photos.concat(d.album, d.mpic).map(p => p.u).concat(d.items.map(r => r[5]), dp)), od = JSON.parse(row.d);
       for (const p of (od.photos || []).concat(od.album || [], od.mpic || [], (od.items || []).map(r => ({ u: r && r[5] })))) if (p && p.u && p.u.indexOf('/api/hp/' + id + '/p/') === 0 && !keep.has(p.u)) await env.VIDEO.delete('hp/' + id + '/' + p.u.split('/').pop());
-      const kv = new Set(d.video.map(r => r[0]));
+      const kv = new Set(d.video.map(r => r[0]).concat(dp));
       for (const r of (od.video || [])) if (r && VIDRE.test(r[0]) && !kv.has(r[0])) await env.VIDEO.delete('hp/' + id + '/v/' + r[0].split('/').pop());
     } catch (e) {}
   }

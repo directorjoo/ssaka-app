@@ -6,11 +6,27 @@
 // POST /api/admin {op:'reqdone'|'reqopen'|'reqdel', id}
 // POST /api/admin {op:'storyok'|'storyno'|'storynew'|'storydel', id}  → 싸바스토리 원고 올리기·내리기·지우기
 // POST /api/admin {op:'promodone'|'promonew'|'promodel', id}  → 📣 싸바 홍보 신청 연락함·되돌리기·지우기
+// POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel', hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
 // 개인정보: 회원 숫자만 셈. 이름·전화번호·카카오 번호는 이 화면에 내보내지 않음.
 
 import { currentUser } from './auth/[[path]].js';
 import { storyTable } from './story.js';
 import { promoTable } from './promo.js';
+import { draftTable, cleanD, BAD } from './hp/[[id]].js';
+import { hpPage } from '../[slug].js';
+
+// 12-16 홈페이지 보관함 — 고친 칸 이름 (대표님이 무엇이 바뀌는지 한눈에)
+const HPK = { name: '가게 이름', en: '영어 이름', phone: '전화', addr: '주소', addr2: '상세 주소', way: '오시는 길', hours: '영업시간', ann: '맨 위 알림 띠', kick: '머리 작은 글', title: '큰 제목', sub: '소개 글',
+  lead: '한 줄 소개', park: '이용 안내·주차', story: '우리 이야기', faq: '자주 묻는 질문', menu: '메뉴판·가격표', sig: '대표 메뉴', items: '사진 메뉴·과정', album: '사진첩', photos: '대표 사진', mpic: '메뉴판 사진',
+  staff: '디자이너·직원', teach: '강사진', boss: '원장 소개', subj: '과목', svc: '시술', rv: '손님 후기', news: '소식', video: '영상', goods: '상품', bn: '기획전 배너', amen: '편의 시설', links: 'SNS 링크', np: '네이버 플레이스',
+  pay: '예약·결제 링크', skin: '디자인', ind: '업종', mt: '메뉴판 모양', times: '나오는 시간', off: '쉬는 날', promo: '혜택 띠', askSub: '문의 안내 글' };
+function hpEmpty(v) { return v == null || v === '' || (Array.isArray(v) ? v.every(hpEmpty) : typeof v === 'object' ? Object.keys(v).every(k => hpEmpty(v[k])) : false); }
+function hpDiff(a, b) { // a = 지금 손님 화면, b = 고친 안
+  if (!a) return ['새 홈페이지'];
+  const out = [];
+  for (const k of Object.keys(b || {})) { if (k === 'ex' || k === 'v') continue; if (hpEmpty(a[k]) && hpEmpty(b[k])) continue; if (JSON.stringify(a[k] == null ? '' : a[k]) !== JSON.stringify(b[k] == null ? '' : b[k])) { const n = HPK[k] || k; if (out.indexOf(n) < 0) out.push(n); } }
+  return out;
+}
 
 function json(o, status) {
   return new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'private, no-store' } });
@@ -25,7 +41,7 @@ function decodeTitle(d) {
 }
 function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f]/g, '').trim().slice(0, n); }
 
-async function isAdmin(request, env, db) {
+export async function isAdmin(request, env, db) {
   const key = request.headers.get('x-admin-key');
   if (key && env.ADMIN_KEY && same(key, env.ADMIN_KEY)) return { ok: true, by: 'key' };
   if (!env.SAVA_ADMIN_UID) return { ok: false, setup: !env.ADMIN_KEY };
@@ -63,6 +79,43 @@ export async function onRequest({ request, env }) {
     if (b.op === 'dismiss' && cid) { // 신고만 지우고 카드는 그대로
       try { await db.prepare('DELETE FROM reports WHERE cid = ?').bind(cid).run(); } catch (e) {}
       return json({ ok: 1 });
+    }
+    // ---- 🏠 홈페이지 보관함 ----
+    const hid = String(b.hid || '').toLowerCase();
+    if (/^hp(view|pub|undo|del)$/.test(b.op || '')) {
+      if (!/^[a-z0-9-]{3,30}$/.test(hid)) return json({ error: 'bad' }, 400);
+      await draftTable(db);
+      await db.prepare('CREATE TABLE IF NOT EXISTS hp (id TEXT PRIMARY KEY, hk TEXT NOT NULL, d TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER NOT NULL)').run();
+      const dr = await db.prepare('SELECT d, st, prev FROM hp_draft WHERE id = ?').bind(hid).first();
+      const live = await db.prepare('SELECT d FROM hp WHERE id = ?').bind(hid).first();
+      if (b.op === 'hpview') { // 미리 보기 화면 (손님 화면과 같은 틀)
+        const src = b.which === 'live' ? (live && live.d) : b.which === 'prev' ? (dr && dr.prev) : (dr && dr.d);
+        if (!src) return json({ error: 'none' }, 404);
+        return json({ ok: 1, html: hpPage(hid, JSON.parse(src), { preview: 1 }) });
+      }
+      if (b.op === 'hpdel') { await db.prepare('DELETE FROM hp_draft WHERE id = ?').bind(hid).run(); return json({ ok: 1 }); }
+      if (!dr) return json({ error: 'none' }, 404);
+      const now = Date.now();
+      if (b.op === 'hppub') { // 보관한 안 → 손님 화면. 공개 전 화면은 prev에 남겨 되돌리기
+        const d = cleanD(JSON.parse(dr.d));
+        if (BAD.some(r => r.test(JSON.stringify(d)))) return json({ error: 'bad-words' }, 400);
+        if (live) await db.prepare('UPDATE hp SET d = ?, at = ? WHERE id = ?').bind(JSON.stringify(d), now, hid).run();
+        else { // 아직 없는 주소: 대표가 연 새 홈페이지 (주인 열쇠는 나중에 사장님께)
+          const k = [...crypto.getRandomValues(new Uint8Array(18))].map(x => (x % 36).toString(36)).join('');
+          const hk = [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(k)))].map(x => x.toString(16).padStart(2, '0')).join('');
+          await db.prepare('INSERT INTO hp (id, hk, d, at, made) VALUES (?, ?, ?, ?, ?)').bind(hid, hk, JSON.stringify(d), now, now).run();
+          await db.prepare('UPDATE hp_draft SET st = \'pub\', pub_at = ?, prev = NULL WHERE id = ?').bind(now, hid).run();
+          return json({ ok: 1, key: k });
+        }
+        await db.prepare('UPDATE hp_draft SET st = \'pub\', pub_at = ?, prev = ? WHERE id = ?').bind(now, live.d, hid).run();
+        return json({ ok: 1 });
+      }
+      if (b.op === 'hpundo') { // 공개한 것 취소 → 공개 전 손님 화면으로 (고친 안은 보관함에 그대로)
+        if (dr.st !== 'pub' || !dr.prev || !live) return json({ error: 'none' }, 404);
+        await db.prepare('UPDATE hp SET d = ?, at = ? WHERE id = ?').bind(dr.prev, now, hid).run();
+        await db.prepare('UPDATE hp_draft SET st = \'wait\', pub_at = NULL, prev = NULL WHERE id = ?').bind(hid).run();
+        return json({ ok: 1 });
+      }
     }
     if (b.op === 'req') {
       const text = clean(b.text, 3000); if (text.length < 2) return json({ error: 'short' }, 400);
@@ -147,8 +200,13 @@ export async function onRequest({ request, env }) {
   try { await promoTable(db); await db.prepare('DELETE FROM promo_req WHERE st = \'done\' AND done_at < ?').bind(now - 90 * 864e5).run(); } catch (e) {}
   const promos = await all(db, 'SELECT id, plan, shop, ind, area, name, tel, msg, st, at FROM promo_req ORDER BY (st = \'new\') DESC, at DESC LIMIT 100');
   const reqs = await all(db, 'SELECT id, text, place, st, at, done_at FROM admin_reqs ORDER BY (st = \'open\') DESC, at DESC LIMIT 100');
+  // 🏠 홈페이지 보관함
+  try { await draftTable(db); } catch (e) {}
+  const hpRows = await all(db, 'SELECT h.id, h.d, h.note, h.st, h.at, h.pub_at, h.prev IS NOT NULL AS undo, l.d AS ld, l.at AS lat FROM hp_draft h LEFT JOIN hp l ON l.id = h.id ORDER BY (h.st = \'wait\') DESC, h.at DESC LIMIT 60');
+  const hpd = hpRows.map(r => { let d = {}, ld = null; try { d = JSON.parse(r.d); } catch (e) {} try { ld = r.ld ? JSON.parse(r.ld) : null; } catch (e) {}
+    return { id: r.id, name: d.name || r.id, ind: d.ind || '', note: r.note || '', st: r.st, at: r.at, pub_at: r.pub_at, undo: !!r.undo, live: !!ld, lat: r.lat, diff: r.st === 'wait' ? hpDiff(ld, d) : [] }; });
 
-  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos,
+  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos, hpd,
     // 설정 점검: 값은 절대 내보내지 않고 '넣었는지'만
     setup: [
       ['관리자 계정 (SAVA_ADMIN_UID)', !!env.SAVA_ADMIN_UID], ['관리 비밀번호 (ADMIN_KEY)', !!env.ADMIN_KEY],

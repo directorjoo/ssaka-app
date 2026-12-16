@@ -12,6 +12,12 @@ export async function onRequest(ctx) {
   if (!row) return ctx.next();
   let d; try { d = JSON.parse(row.d); } catch (e) { return ctx.next(); }
 
+  return new Response(hpPage(slug, d), { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+}
+
+// 12-16 관리인 탭 홈페이지 보관함 미리 보기도 같은 화면을 씀 (opts.preview: 맨 위 '미리 보기' 띠, 검색엔진 안 잡힘)
+export function hpPage(slug, d, opts) {
+  opts = opts || {};
   const origin = 'https://sava.kr';
   const p0 = (d.photos || []).find(p => p && p.u);
   const img = p0 && !/^(data|blob):/.test(p0.u) ? (/^https?:/.test(p0.u) ? p0.u : origin + p0.u) : origin + '/img/card-share-shop.jpg';
@@ -42,7 +48,7 @@ export async function onRequest(ctx) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(img)}">
 <link rel="canonical" href="${origin}/${slug}">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff">${opts.preview ? '<meta name="robots" content="noindex, nofollow">' : ''}
 <script type="application/ld+json">${ldJson}</script>
 <link rel="stylesheet" href="/css/hp.css?v=4">
 <link rel="stylesheet" href="/css/hpx.css?v=3">
@@ -58,5 +64,5 @@ export async function onRequest(ctx) {
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;
-  return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  return html;
 }

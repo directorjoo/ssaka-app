@@ -84,3 +84,11 @@
 .hpi .ibt a,.hpi .ibt button{display:flex;align-items:center;justify-content:center;height:54px;border-radius:14px;font-weight:900;font-size:16.5px;text-decoration:none;border:0}
 .hpi .ibt a{background:#fff;color:#1A1A1A;box-shadow:inset 0 0 0 1.5px #DDD}.hpi .ibt button{background:linear-gradient(180deg,#C8213A,#97090E);color:#fff}
 .hp.edit .isq{cursor:pointer;outline:2px dashed rgba(200,40,58,.6);outline-offset:-2px}
+/* 656 대표님 '두 칸이 꽉 차야 안정감': 마지막 줄에 한 칸만 남으면 그 칸(사진)을 크게 펼쳐 빈자리를 없앰 */
+.hp .igrid>.ic:last-child:nth-child(odd),.hp .bgrid>div:last-child:nth-child(odd),.hp .fgoods>div:last-child:nth-child(odd){grid-column:1/-1}
+.hp .igrid>.ic:last-child:nth-child(odd) .isq{aspect-ratio:16/9}
+.hp .bgrid>div:last-child:nth-child(odd) .fp.s,.hp .fgoods>div:last-child:nth-child(odd) .fp{aspect-ratio:16/9}
+.hp .xgrid>figure:last-child:nth-child(3n+1){grid-column:1/-1;aspect-ratio:16/9}
+.hp .xgrid>figure:last-child:nth-child(3n+2){grid-column:span 2;aspect-ratio:auto}
+.mt-photo .pg>div:last-child:nth-child(3n+1){grid-column:1/-1}.mt-photo .pg>div:last-child:nth-child(3n+1) .fp{aspect-ratio:16/7}
+.mt-photo .pg>div:last-child:nth-child(3n+2){grid-column:span 2}.mt-photo .pg>div:last-child:nth-child(3n+2) .fp{aspect-ratio:8/3}

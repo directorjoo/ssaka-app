@@ -85,12 +85,12 @@ export function hpPage(slug, d, opts) {
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
-<link rel="stylesheet" href="/css/hpm.css?v=2">
+<link rel="stylesheet" href="/css/hpm.css?v=3">
 </head><body class="hp-pub">
 <div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=11"></script>
+<script src="/js/hp.js?v=12"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

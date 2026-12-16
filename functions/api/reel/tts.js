@@ -2,7 +2,7 @@
 // 나레이션 대본을 성우 목소리(mp3)로 바꿔 돌려줍니다. 화면에서 음악과 섞어 영상 파일에 넣습니다.
 // 키: Cloudflare 환경변수 CLOVA_ID · CLOVA_SECRET (네이버 클라우드 → CLOVA Voice 이용 신청 → Application 인증 정보)
 //   키가 없으면 GET /api/reel/tts?check=1 이 { key:false } — 화면은 '준비 중'으로 보여 줌.
-// 돈이 드는 기능이라 남용 막기: 기기당 하루 20번, IP당 하루 40번, 전체 하루 CLOVA_DAILY_CAP(기본 300)번. 글은 300자까지.
+// 돈이 드는 기능이라 남용 막기: 기기당 하루 20번, IP당 하루 40번, 전체 하루 CLOVA_DAILY_CAP(기본 300)번. 글은 700자까지(60초 숏츠).
 const VOICES = { nara: 1, nminsang: 1, nyejin: 1, njinho: 1 }; // 여 차분 · 남 차분 · 여 밝게 · 남 밝게
 
 function json(o, status) {
@@ -32,7 +32,7 @@ export async function onRequestGet({ env }) {
 export async function onRequestPost({ request, env }) {
   if (!(env.CLOVA_ID && env.CLOVA_SECRET)) return json({ error: 'nokey' }, 503);
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad' }, 400); }
-  const text = clean(b.text, 300), speaker = VOICES[b.voice] ? b.voice : 'nara';
+  const text = clean(b.text, 700), speaker = VOICES[b.voice] ? b.voice : 'nara';
   if (text.length < 2) return json({ error: 'short' }, 400);
   if (env.DB) {
     const ip = request.headers.get('cf-connecting-ip') || '';

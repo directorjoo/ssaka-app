@@ -1,0 +1,23 @@
+const {chromium}=require('playwright');const fs=require('fs');const {execFileSync}=require('child_process');const B='http://localhost:8788';
+(async()=>{const br=await chromium.launch();const ctx=await br.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});const pg=await ctx.newPage();const errs=[];
+pg.on('pageerror',e=>errs.push('PAGEERR '+e.message.slice(0,200)));pg.on('dialog',d=>d.accept());
+await pg.route('**/api/placeauto?u=*', r => r.fulfill({ contentType: 'application/json', body: fs.readFileSync('/tmp/hl/pl/2068995872.json') }));
+await pg.route('**/api/placeauto?img=*', r => { const u = new URL(r.request().url()).searchParams.get('img'); const b = execFileSync('curl', ['-s','-m','20','-H','Referer: https://m.place.naver.com/', u], { maxBuffer: 3e7 }); r.fulfill({ contentType: 'image/jpeg', body: b }); });
+// 카카오 사진 올리기 흉내: 받은 파일을 data URL로 돌려줌 (이 컨테이너에선 카카오가 막힘)
+const STORE=[];await ctx.exposeBinding('__save',(src,b64)=>{STORE.push(Buffer.from(b64,'base64'));return STORE.length-1;});
+await ctx.route('https://k.kakaocdn.net/fake/*',r=>{const n=+r.request().url().split('/').pop().split('.')[0];r.fulfill({contentType:'image/jpeg',body:STORE[n]});});
+await pg.addInitScript(()=>{Object.defineProperty(window,'SsakaKakao',{configurable:true,get(){return ()=>Promise.resolve({Share:{uploadImage:({file})=>new Promise(ok=>{const f=file[0];const r=new FileReader();r.onload=()=>window.__save(r.result.split(',')[1]).then(n=>ok({infos:{original:{url:'https://k.kakaocdn.net/fake/'+n+'.jpg'}}}));r.readAsDataURL(f);})}})},set(v){}});});
+await pg.goto(B+'/make/?ind=restaurant',{waitUntil:'networkidle'});await pg.waitForTimeout(600);
+await pg.locator('#tplG .tpl-b').first().click();await pg.waitForTimeout(800);
+await pg.waitForTimeout(700);
+await pg.evaluate(()=>{document.querySelectorAll('.msh').forEach(s=>{const x=s.querySelector('.msh-x');if(x&&s.getBoundingClientRect().height>0)x.click()})});await pg.waitForTimeout(300);
+await pg.evaluate(()=>document.querySelector('[data-tc=snp]').scrollIntoView({block:'center'}));await pg.waitForTimeout(300);await pg.screenshot({path:'/tmp/hl/out/card-0btn.jpg'});
+await pg.click('[data-tc=snp]');await pg.waitForTimeout(300);
+await pg.fill('#npU','https://naver.me/abcd');await pg.screenshot({path:'/tmp/hl/out/card-1modal.jpg'});
+await pg.click('#npGo');
+await pg.waitForFunction(()=>/다 채웠|글은 채웠/.test(document.getElementById('npMsg').textContent),null,{timeout:90000});
+await pg.screenshot({path:'/tmp/hl/out/card-2done.jpg'});await pg.waitForTimeout(1200);
+const v=await pg.evaluate(()=>{const g=i=>document.getElementById(i).value;return {title:g('title'),sub:g('subtitle'),phone:g('phone'),addr:g('addr1')+'|'+g('addr2'),nv:g('lkNv'),menu:g('menu').split('\n').slice(0,4),body:g('body'),img:g('image').slice(0,30),gal:g('galUrls').split('\n').filter(Boolean).length,mp:Object.keys(JSON.parse(g('mpics')||'{}')).length}});
+console.log(JSON.stringify(v,null,1));
+await pg.waitForTimeout(1500);const fr=await pg.$('#frame');await fr.scrollIntoViewIfNeeded();await pg.waitForTimeout(500);await pg.waitForTimeout(2500);console.log('frimgs',JSON.stringify(await pg.frames()[1].evaluate(()=>[...document.images].map(i=>[i.src.slice(0,45),i.naturalWidth]).slice(0,6)).catch(e=>e.message)));await fr.screenshot({path:'/tmp/hl/out/card-3pv.jpg'});
+console.log('errs',errs);await br.close();})().catch(e=>{console.error('FAIL',e.message);process.exit(1)});

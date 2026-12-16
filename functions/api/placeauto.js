@@ -132,12 +132,28 @@ async function imgProxy(u) {
   return new Response(r.body, { headers: { 'content-type': ct, 'cache-control': 'public, max-age=86400' } });
 }
 
-export async function onRequestGet({ request }) {
+// 남용 막기 (숏츠 /api/reel/place와 같은 방식): IP당 하루 30번, 전체 하루 PLACE_CAP(기본 500)번
+function kstDay() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+async function overLimit(db, ip, cap) {
+  if (!db) return '';
+  try {
+    const day = kstDay(), keys = [['pa:' + ip, 30], ['pa:all', cap]];
+    await db.prepare('CREATE TABLE IF NOT EXISTS blog_use (k TEXT, day TEXT, n INTEGER, PRIMARY KEY (k, day))').run();
+    for (const [k, lim] of keys) { const r = await db.prepare('SELECT n FROM blog_use WHERE k = ? AND day = ?').bind(k, day).first(); if (r && r.n >= lim) return k === 'pa:all' ? 'busy' : 'limit'; }
+    for (const [k] of keys) await db.prepare('INSERT INTO blog_use (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k, day) DO UPDATE SET n = n + 1').bind(k, day).run();
+  } catch (e) {}
+  return '';
+}
+
+export async function onRequestGet({ request, env }) {
   const q = new URL(request.url).searchParams;
   const img = q.get('img');
   if (img) return imgProxy(String(img).slice(0, 600));
   const u = String(q.get('u') || '').trim().slice(0, 500);
   if (!u) return json({ ok: 0, error: 'url' }, 400);
+  const ip = (request.headers.get('cf-connecting-ip') || 'x').slice(0, 60);
+  const lim = await overLimit(env && env.DB, ip, +((env && env.PLACE_CAP) || 500));
+  if (lim) return json({ ok: 0, error: lim }, 429);
   const p = await resolve(u.replace(/^http:/, 'https:'));
   if (!p) return json({ ok: 0, error: 'not-place' }, 400);
   // 한 곳만: 그 가게 홈 화면 한 장만 읽음 (place → 맞는 업종 주소로 네이버가 넘겨 줌)

@@ -203,7 +203,7 @@ button{font:inherit;cursor:pointer}
   <p>이 주소를 가진 사람 누구나 볼 수 있어요.</p>
   <a class="link" id="dLink" target="_blank"></a>
   <button class="k" id="dKakao">💬 카톡으로 보내기</button>
-  <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>15초 영상 자동 완성</small></button>
+  <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>30·60초 영상 자동 완성</small></button>
   <button class="b sns" id="dSns">📸 SNS 그림 15장 받기 <small>크기 5 × 모양 3, 자동 완성</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
@@ -222,7 +222,7 @@ button{font:inherit;cursor:pointer}
 <script src="/js/nplace.js?v=1"></script>
 <script src="/js/hp.js?v=11"></script>
 <script src="/js/share.js?v=24"></script>
-<script src="/js/reelfrom.js?v=1"></script>
+<script src="/js/reelfrom.js?v=2"></script>
 <script src="/js/placeauto.js?v=1"></script>
 <script src="/js/snsauto.js?v=1"></script>
 <script>
@@ -265,7 +265,7 @@ button{font:inherit;cursor:pointer}
     $('plGo').disabled = true; plSay('🔎 네이버 플레이스에서 우리 가게 자료를 읽는 중…<div class="bar2"><span style="width:35%"></span></div>');
     SavaPlace.load(u).then(function (j) {
       $('plGo').disabled = false;
-      if (!j || !j.ok) { plSay('<span class="bad">' + (j && j.error === 'not-place' ? '플레이스 주소가 아니에요. 네이버 지도에서 [공유 → 링크 복사]로 받은 주소를 넣어 주세요.' : '자료를 읽지 못했어요. 주소를 확인하거나 잠시 뒤 다시 눌러 주세요. 안 되면 아래 업종을 골라 직접 만들어도 돼요.') + '</span>'); return; }
+      if (!j || !j.ok) { plSay('<span class="bad">' + (j && j.error === 'not-place' ? '플레이스 주소가 아니에요. 네이버 지도에서 [공유 → 링크 복사]로 받은 주소를 넣어 주세요.' : (j && j.error === 'limit' ? '오늘은 너무 많이 불러왔어요. 내일 다시 해 주세요.' : '자료를 읽지 못했어요. 주소를 확인하거나 잠시 뒤 다시 눌러 주세요. 안 되면 아래 업종을 골라 직접 만들어도 돼요.')) + '</span>'); return; }
       PL = j; PLIND = j.ind || 'food';
       var n = SavaPlace.sumOf(j);
       plSay('✅ <b>' + esc(j.name) + '</b> · ' + esc(j.cat || '') + '<br>메뉴 ' + n.menus + '개 · 사진 ' + n.photos + '장' + (n.boards ? ' · 메뉴판 ' + n.boards + '장' : '') + (n.hours ? ' · 영업시간' : '') + ' 가져왔어요' +

@@ -294,7 +294,7 @@
     name: '가게·브랜드 이름', en: '영어 한 줄 (디자인 장식용)', phone: '전화번호', addr: '매장 주소 (없으면 비워 두세요)', addr2: '건물·층', way: '찾아오는 길', hours: '영업시간', off: '쉬는 날',
     ann: '맨 위 알림 띠', kick: '작은 머리말', title: '큰 제목', sub: '브랜드 소개 한두 줄', lead: '소개 칸 작은 제목·한 줄', goodsTitle: '상품 칸 제목', askSub: '문의 설명'
   };
-  [LABEL, LABEL_F, LABEL_B, LABEL_S].forEach(function (L) { L.park = '주차·찾아오는 길 자세히'; L.story = '우리 이야기 (길게 써도 돼요)'; L.storyTitle = '우리 이야기 칸 제목'; });
+  [LABEL, LABEL_F, LABEL_B, LABEL_S].forEach(function (L) { L.park = '주차·찾아오는 길 자세히'; L.story = '우리 이야기 (길게 써도 돼요)'; L.storyTitle = '우리 이야기 칸 제목'; L.bentoTitle = '찾는 이유 칸 제목'; L.finalT = '맨 아래 예약 띠 한 줄'; }); // 656
   var LABELS = { academy: LABEL, food: LABEL_F, beauty: LABEL_B, shop: LABEL_S };
   // 648 대표님 '미용실인데 우리 학원 주소': 업종마다 쓰는 말 (모든 창·단추가 이것을 씀)
   var WORDS = {
@@ -327,7 +327,13 @@
     boss: { n: '원장 경력', cols: ['항목 (저서·경력·강의…)', '내용'], max: 8 },
     subj: { n: '과목·강좌', cols: ['과목 이름', '한 줄 설명', '표시 (모집 중·선착순…)'], max: 10 },
     teach: { n: '강사진', cols: ['이름', '과목', '한 줄 소개'], max: 10 },
-    faq: { n: '자주 묻는 질문', cols: ['질문', '답'], max: 10 }
+    faq: { n: '자주 묻는 질문', cols: ['질문', '답'], max: 10 },
+    // 656: 655 새 칸을 사장님이 직접 고치기
+    proof: { n: '믿음 숫자 (큰 숫자)', cols: ['숫자 (예: 4.9 · 1,963)', '설명 (예: 네이버 별점 · 방문자 리뷰)'], max: 4 },
+    kw: { n: '손님이 꼽은 좋은 점 (막대)', cols: ['좋은 점 (예: 음식이 맛있어요)', '몇 명 (예: 312)'], max: 6 },
+    bento: { n: '찾는 이유 카드 (3개 이상)', cols: ['그림 하나 (예: 🍲)', '제목 (예: 매일 새벽 손질)', '한 줄 설명'], max: 6 },
+    steps: { n: '이용 순서 (2~4단계)', cols: ['단계 (예: 예약하기)', '한 줄 설명'], max: 4 },
+    pinfo: { n: '이용 정보 한눈에', cols: ['항목 (좌석·편의 시설·지하철·버스·주차·결제…)', '내용 (편의 시설은 · 로 나눠 쓰기)'], max: 10 }
   };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -990,38 +996,38 @@
   // ===== 12-16 대표님 '최신 트렌드 구성' (원페이지 · 신뢰 숫자 · 벤토 카드 · 이용 순서 · 마지막 행동 유도) — 손님 화면에서 내용 있을 때만 =====
   function xProof() { // 소셜 프루프: 큰 숫자 + 손님이 꼽은 좋은 점 막대
     var P = list('proof').filter(function (r) { return r[0]; }), K = list('kw').filter(function (r) { return r[0]; });
-    if (ED || (!P.length && !K.length)) return '';
+    if (!P.length && !K.length) return ''; // 656: 고치기 화면에도 보이고 누르면 고침
     var mx = Math.max.apply(null, K.map(function (r) { return +String(r[1]).replace(/[^0-9]/g, '') || 0; }).concat([1]));
     return '<section class="sec xproof" id="hp-proof" data-pg="home"><div class="wrap">' +
-      (P.length ? '<div class="pn n' + P.length + '">' + P.map(function (r) { return '<div><b data-cnt="' + esc(r[0]) + '">' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' : '') +
-      (K.length ? '<div class="kw"><h3>손님이 꼽은 좋은 점</h3>' + K.map(function (r) { var n = +String(r[1]).replace(/[^0-9]/g, '') || 0; return '<p><span class="t">' + esc(r[0]) + '</span><span class="bar"><i style="--w:' + Math.max(8, Math.round(n / mx * 100)) + '%"></i></span><span class="c">' + esc(r[1]) + '</span></p>'; }).join('') +
+      (P.length ? '<div class="pn n' + P.length + LX('proof') + '"' + LA('proof') + '>' + P.map(function (r) { return '<div><b data-cnt="' + esc(r[0]) + '">' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' : '') +
+      (K.length ? '<div class="kw' + LX('kw') + '"' + LA('kw') + '><h3>손님이 꼽은 좋은 점</h3>' + K.map(function (r) { var n = +String(r[1]).replace(/[^0-9]/g, '') || 0; return '<p><span class="t">' + esc(r[0]) + '</span><span class="bar"><i style="--w:' + Math.max(8, Math.round(n / mx * 100)) + '%"></i></span><span class="c">' + esc(r[1]) + '</span></p>'; }).join('') +
         ((D.np && D.np.url) ? '<a class="src" href="' + esc(D.np.url) + '" target="_blank" rel="noopener">네이버 방문자 리뷰 기준 · 리뷰 모두 보기 ›</a>' : '') + '</div>' : '') +
       '</div></section>';
   }
   function xBento() { // 벤토 그리드: 크기가 다른 강점 카드 (첫 칸 크게, 사진 깔기)
     var B = list('bento').filter(function (r) { return r[1]; });
-    if (ED || B.length < 3) return '';
+    if (B.length < 3) return '';
     var ph = arr('photos'), bg = (ph[4] && ph[4].u) || (ph[0] && ph[0].u) || '';
-    return '<section class="sec xbento" id="hp-bento" data-pg="home about"><div class="wrap"><h2 class="t"><small class="s">WHY US</small>' + esc(D.bentoTitle || (D.name ? D.name + '을 찾는 이유' : '찾는 이유')) + '</h2><div class="bg' + B.length + '">' +
+    return '<section class="sec xbento" id="hp-bento" data-pg="home about"><div class="wrap"><h2 class="t"' + (ED ? ' data-f="bentoTitle"' : '') + '><small class="s">WHY US</small>' + esc(D.bentoTitle || (D.name ? D.name + '을 찾는 이유' : '찾는 이유')) + '</h2><div class="bg' + B.length + LX('bento') + '"' + LA('bento') + '>' +
       B.map(function (r, i) { return '<div class="c c' + i + '"' + (i === 0 && bg ? ' style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(' + esc(bg) + ')"' : '') + '><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>';
   }
   function xSteps() { // 이용 순서 3~4단계
     var S = list('steps').filter(function (r) { return r[0]; });
-    if (ED || S.length < 2) return '';
-    return '<section class="sec xsteps" id="hp-steps" data-pg="ask"><div class="wrap"><h2 class="t"><small class="s">HOW IT WORKS</small>' + (D.ind === 'academy' ? '수업은 이렇게 시작해요' : D.ind === 'beauty' ? '예약은 이렇게 해요' : '이렇게 이용하세요') + '</h2><ol>' +
+    if (S.length < 2) return '';
+    return '<section class="sec xsteps" id="hp-steps" data-pg="ask"><div class="wrap"><h2 class="t"><small class="s">HOW IT WORKS</small>' + (D.ind === 'academy' ? '수업은 이렇게 시작해요' : D.ind === 'beauty' ? '예약은 이렇게 해요' : '이렇게 이용하세요') + '</h2><ol' + LA('steps') + (isEx('steps') ? ' class="hp-ex"' : '') + '>' +
       S.map(function (r, i) { return '<li><em>' + (i + 1) + '</em><div><b>' + esc(r[0]) + '</b>' + (r[1] ? '<span>' + esc(r[1]) + '</span>' : '') + '</div></li>'; }).join('') + '</ol></div></section>';
   }
   function xFinal() { // 페이지 끝 마지막 행동 유도 띠
-    if (ED || !D.phone) return '';
+    if (!D.phone) return '';
     var bk = (D.pay && D.pay.book) || '';
-    return '<section class="xfinal" id="hp-final" data-pg="home"><div class="wrap"><small>' + esc(D.name || '') + '</small><h2>' + esc(D.finalT || (D.ind === 'academy' ? '지금 상담하면, 시작이 빨라집니다' : D.ind === 'beauty' ? '오늘, 나에게 맞는 스타일을' : '오늘 저녁, 여기서 만나요')) + '</h2>' +
+    return '<section class="xfinal" id="hp-final" data-pg="home"><div class="wrap"><small>' + esc(D.name || '') + '</small><h2' + (ED ? ' data-f="finalT"' : '') + '>' + esc(D.finalT || (D.ind === 'academy' ? '지금 상담하면, 시작이 빨라집니다' : D.ind === 'beauty' ? '오늘, 나에게 맞는 스타일을' : '오늘 저녁, 여기서 만나요')) + '</h2>' +
       '<div class="b">' + (bk ? '<a class="m" href="' + esc(bk) + '" target="_blank" rel="noopener">🗓️ ' + (D.ind === 'academy' ? '상담 예약' : '예약하기') + '</a>' : '<button class="m" data-hpx-ask>✍️ ' + (D.ind === 'academy' ? '상담 신청' : '예약·문의') + '</button>') + '<a class="s" href="' + tel() + '">📞 ' + esc(D.phone) + '</a></div></div></section>';
   }
   function xPinfo() { // 플레이스 '정보' 탭 내용 한눈에 (좌석·편의 시설·지하철·버스·주차·콜키지·결제)
     var R = list('pinfo').filter(function (r) { return r[0] && r[1]; });
-    if (ED || !R.length) return '';
+    if (!R.length) return '';
     var IC = { '좌석': '🪑', '편의 시설': '✅', '지하철': '🚇', '버스': '🚌', '주차': '🅿️', '콜키지': '🍷', '반려동물': '🐶', '결제': '💳' };
-    return '<section class="sec xpinfo" id="hp-pinfo" data-pg="info about"><div class="wrap"><h2 class="t"><small class="s">INFORMATION</small>이용 정보 한눈에</h2><dl>' +
+    return '<section class="sec xpinfo" id="hp-pinfo" data-pg="info about"><div class="wrap"><h2 class="t"><small class="s">INFORMATION</small>이용 정보 한눈에</h2><dl' + LA('pinfo') + (isEx('pinfo') ? ' class="hp-ex"' : '') + '>' +
       R.map(function (r) { return '<div><dt><i>' + (IC[r[0]] || '•') + '</i>' + esc(r[0]) + '</dt><dd>' + (r[0] === '편의 시설' ? r[1].split(' · ').map(function (x) { return '<span class="ch">' + esc(x) + '</span>'; }).join('') : esc(r[1])) + '</dd></div>'; }).join('') + '</dl></div></section>';
   }
   function more() { return xProof() + xBento() + xSteps() + xPinfo() + xFinal() + xItemsMini() + xItems() + xAlbumMini() + xNewsMini() + xMpic() + xAlbum() + xNews() + (D.ind === 'academy' || D.ind === 'food' ? xRv() : '') + xVideo() + xInfo() + xStory(); }

@@ -183,7 +183,7 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=11"></script>
+<script src="/js/hp.js?v=12"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=2"></script>
 <script>
@@ -309,13 +309,14 @@ button{font:inherit;cursor:pointer}
     return '<div class="fph">' + a.map(function (p, i) { return '<button class="has" data-fpk="' + kind + '" data-i="' + i + '" style="background-image:url(' + H.esc(p.u) + ')"><b>' + (i + 1) + '</b></button>'; }).join('') +
       (a.length < max ? '<button data-fadd="' + kind + '">➕ 여러 장<br>넣기<br>' + a.length + '/' + max + '</button>' : '') + '</div>';
   }
+  var TRUST = ['proof', 'kw', 'bento', 'steps', 'pinfo']; // 656 손님이 믿는 이유 칸
   function openFill(focus) {
     var U = used(), LBL = (H.LABELS || {})[D.ind] || H.LABEL, nEx = (D.ex || []).length, w = D.ind === 'academy' ? '학원' : '가게';
     var iw = { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴';
     var mw = D.ind === 'academy' ? '시간표·안내문' : D.ind === 'beauty' ? '가격표' : D.ind === 'shop' ? '상품 안내' : '메뉴판';
     var basic = BASIC.filter(function (k) { return U.f[k] || k === 'name' || k === 'phone' || k === 'addr'; });
     var first = Object.keys(LBL).filter(function (k) { return U.f[k] && basic.indexOf(k) < 0 && MORE_T.indexOf(k) < 0; });
-    var lists = Object.keys(H.LISTS).filter(function (k) { return U.l[k] && ['news', 'video', 'rv', 'items'].indexOf(k) < 0; });
+    var lists = Object.keys(H.LISTS).filter(function (k) { return U.l[k] && ['news', 'video', 'rv', 'items'].concat(TRUST).indexOf(k) < 0; });
     var am = D.amen || [];
     var h = '<h3>📝 칸 채우기</h3><div class="big-hint">여기에 쓰면 바로 홈페이지에 들어가요.<br>안 쓰는 칸은 비워 두세요 — 홈페이지에서 저절로 빠져요.</div>' +
       (nEx ? '<button class="fclr" id="fClr">🧹 예시 글 ' + nEx + '칸 한꺼번에 지우고 새로 쓰기</button>' : '') +
@@ -331,6 +332,10 @@ button{font:inherit;cursor:pointer}
       '<div class="fg" id="fg-news">⑤ 소식 · 후기 · 영상</div>' + lb('news') + lb('rv') +
       '<label>🎬 영상 (20개까지) — 내 폰 영상은 한 개 60MB(1분쯤)까지, 더 긴 영상은 유튜브 주소로</label>' + vids() +
       '<button class="fb" data-fvid><span>🎬 내 폰 영상 올리기 (여러 개)</span><small>' + (D.video || []).length + ' / 20</small></button>' + lb('video') +
+      '<div class="fg" id="fg-trust">⭐ 손님이 믿고 찾는 이유<small>믿음 숫자 · 좋은 점 · 찾는 이유 카드 · 이용 순서 · 이용 정보 · 맨 아래 예약 띠</small></div>' +
+      '<div class="big-hint">네이버 플레이스 별점·리뷰 수, 손님이 꼽은 좋은 점을 그대로 옮겨 쓰면 좋아요. 비워 두면 홈페이지에 안 보여요.</div>' +
+      TRUST.map(function (k) { return (k === 'bento' ? inp('bentoTitle', LBL.bentoTitle || '찾는 이유 칸 제목') : '') + lb(k).replace('data-fl=', 'data-bf="fg-trust" data-fl='); }).join('') +
+      inp('finalT', LBL.finalT || '맨 아래 예약 띠 한 줄') +
       '<div class="fg" id="fg-info">⑥ 이용 안내 · 우리 이야기</div><label>눌러서 고르기</label><div class="fam">' + H.AMEN.map(function (x) { return '<button data-am="' + x[0] + '" class="' + (am.indexOf(x[0]) > -1 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
       MORE_T.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
       '<div class="fg" id="fg-link">⑦ 링크 · 결제<small>인스타 · 블로그 · 유튜브 · 예약 · 스토어 · 계좌</small></div><button class="fb" data-fbox="links"><span>🔗 SNS · 바깥 주소 6칸</span><small>' + Object.keys(D.links || {}).filter(function (k) { return D.links[k]; }).length + '개</small></button>' +
@@ -347,7 +352,7 @@ button{font:inherit;cursor:pointer}
     box.addEventListener('click', function (e) {
       var x;
       if ((x = e.target.closest('[data-am]'))) { push(); var a = (D.amen || []).slice(), i = a.indexOf(x.dataset.am); if (i > -1) a.splice(i, 1); else a.push(x.dataset.am); D.amen = a; x.classList.toggle('on', i < 0); changed(); return; }
-      if ((x = e.target.closest('[data-fl]'))) { BACKFILL = 'fg-list'; editList(x.dataset.fl); return; }
+      if ((x = e.target.closest('[data-fl]'))) { BACKFILL = x.dataset.bf || 'fg-list'; editList(x.dataset.fl); return; }
       if ((x = e.target.closest('[data-fbox]'))) { BACKFILL = 'fg-link'; editBox(x.dataset.fbox); return; }
       if ((x = e.target.closest('[data-fvid]'))) { BACKFILL = 'fg-news'; $('pickV').value = ''; $('pickV').click(); return; }
       if ((x = e.target.closest('[data-fvdel]'))) { push(); D.video.splice(+x.dataset.fvdel, 1); changed(); openFill('fg-news'); return; }

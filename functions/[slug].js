@@ -60,7 +60,7 @@ export function hpPage(slug, d, opts) {
 <div id="hp"><noscript><h1>${esc(d.name || '')}</h1><p>${esc(desc)}</p>${d.phone ? '<p>전화 ' + esc(d.phone) + '</p>' : ''}${addr ? '<p>주소 ' + esc(addr) + '</p>' : ''}</noscript></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=11"></script>
+<script src="/js/hp.js?v=12"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

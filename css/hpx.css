@@ -201,3 +201,5 @@ body.hp-sk-b .hpx-ask .go{color:#E9D7A5}body.hp-sk-d .hpx-ask .go{background:#97
 .xnp .np-g i { font-style: normal; font-size: 20px; line-height: 1; }
 .xnp .np-g a:active, .xnp .np-h:active { background: #E9FBF1; color: #1a1a1a; }
 .xnp .box-ed { margin-top: 10px; }
+/* 12-16 조광(fc 어두운 바탕): 상담 카드 작은 제목·화살표가 바탕에 묻혀 금색으로 */
+body.hp-sk-fc .hp .xc small{color:#D9B877}body.hp-sk-fc .hp .xc .ar{background:#B8935A;color:#171513}body.hp-sk-fc .hp .xc .ar svg{fill:#171513}

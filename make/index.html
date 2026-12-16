@@ -370,6 +370,15 @@
     .hlinks a { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line); color: var(--text); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
     a.ghost.big { display: flex; align-items: center; justify-content: center; text-decoration: none; color: inherit; }
     .quick { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    /* 651 🟢 네이버 플레이스 주소로 한 번에 (선명한 네이버 초록, 큰 글씨) */
+    .quick .np-go { width: 100%; min-height: 56px; background: linear-gradient(150deg, #00D26A, #03A94D); border-color: #03A94D; color: #fff; font-size: 17px; font-weight: 900; }
+    .quick .np-go small { display: block; font-size: 13.5px; font-weight: 700; opacity: .95; }
+    .np-box { background: #E9FBEF; border: 2px solid #03C75A; border-radius: 16px; padding: 12px; margin: 0 0 14px; }
+    .np-box[hidden] { display: none; }
+    .np-box > b { display: block; font-size: 17px; color: #065F2C; }
+    .np-box > span { display: block; font-size: 14.5px; font-weight: 700; color: #1F5134; margin: 4px 0 8px; line-height: 1.5; }
+    .np-box #npGo { min-width: 76px; font-size: 17px; font-weight: 900; background: #03A94D; color: #fff; border-color: #03A94D; }
+    .np-box .hint { font-size: 15.5px; font-weight: 800; }
     .biz-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; max-height: 50vh; overflow: auto; }
     .biz-list button { width: 100%; text-align: left; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; cursor: pointer; display: grid; gap: 2px; }
     .biz-list b { font-size: 15px; } .biz-list span { font-size: 15px; color: var(--muted); }
@@ -836,6 +845,8 @@
   .tpl-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
   .tpl-chips button { padding: 10px 14px; border-radius: 999px; border: 1.5px solid #E3C2BA; background: #fff; color: #3a2a24; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
   .tpl-chips button.tc-paste { border-color: #97090E; color: #97090E; background: #FFF5F6; }
+  .tpl-chips button.tc-np, .tpl-chips.mb-list button.tc-np { border-color: #03A94D; color: #fff; background: linear-gradient(150deg, #00D26A, #03A94D); font-weight: 900; }
+  .tpl-chips.mb-list button.tc-np small, .tpl-chips.mb-list button.tc-np span { color: #F2FFF6; }
   .tpl-chips .tc-hint { flex-basis: 100%; margin: 0 2px; font-size: 13.5px; color: #8a7a72; }
   body.tpl-pick #form > *:not(#tplPick):not(.usesum), body.tpl-pick .preview, body.tpl-pick #bar, body.tpl-pick .pe-bar { display: none !important; }
   body.tpl-mode #form > *:not(.usesum) { display: none !important; }
@@ -1077,6 +1088,7 @@
       <fieldset data-tab="basic">
         <legend data-l="contact">연락처</legend>
         <div class="quick" data-for="profile shop club" data-part="find">
+          <button type="button" class="mini np-go" id="findNp" data-for="shop">🟢 네이버 플레이스 주소로 한 번에 채우기 <small>메뉴·사진·영업시간까지</small></button>
           <button type="button" class="mini" id="findBiz">🔍 영업장 이름으로 찾아서 자동 채우기</button>
           <button type="button" class="mini" id="fillMe" hidden>👤 내 정보 불러오기</button>
         </div>
@@ -1445,6 +1457,7 @@
         <button type="button" data-tc="roster" data-tk="meet">🙋 참석 받기·명단</button>
         <button type="button" data-tc="bring" data-tk="meet">🎒 준비물·당부</button>
         <button type="button" data-tc="contact" data-tk="meet">📞 모임 연 분</button>
+        <button type="button" class="tc-np" data-tc="snp" data-tk="shop">🟢 네이버 플레이스 주소로 한 번에 채우기</button>
         <button type="button" class="tc-paste" data-tc="sfind" data-tk="shop">🔎 가게 이름으로 찾기</button>
         <button type="button" data-tc="smenu" data-tk="shop">📷 메뉴판 사진으로 채우기</button>
         <button type="button" data-tc="snews" data-tk="shop">📣 오늘의 소식</button>
@@ -1609,6 +1622,12 @@
   <div class="modal-box done-box">
     <div class="modal-head"><b id="bizHead">이름으로 찾기</b><button type="button" class="mini" id="bizClose">닫기</button></div>
     <p class="done-sub" id="bizSub">이름을 적으면 카카오맵에 등록된 주소와 전화번호를 찾아 채워 드려요.</p>
+    <div class="np-box" id="npBox" hidden>
+      <b>🟢 플레이스 주소가 있으면 한 번에</b>
+      <span>네이버 지도 앱 → 우리 가게 → <u>공유</u> → <u>링크 복사</u> → 붙여 넣기</span>
+      <div class="addr"><input id="npU" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="naver.me/… 붙여 넣기"><button type="button" class="mini" id="npGo">채우기</button></div>
+      <p class="hint" id="npMsg"></p>
+    </div>
     <div class="addr"><input id="bizQ" maxlength="40" placeholder="예: 여수 온기식당, 싸바생명 여수지점" enterkeyhint="search"><button type="button" class="mini" id="bizGo" style="min-width:76px;font-size:17px;font-weight:900;background:#97090E;color:#fff;border-color:#97090E">찾기</button></div>
     <p class="hint" id="bizMsg" style="font-size:16px;font-weight:700"></p>
     <ul class="biz-list" id="bizList"></ul>
@@ -1644,6 +1663,7 @@
 <script src="../js/pack.js?v=5"></script>
 <script src="../js/links.js"></script>
 <script src="../js/reelfrom.js?v=1"></script>
+<script src="/js/placeauto.js?v=1"></script>
 <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
 <script>
 (function () {
@@ -4683,11 +4703,73 @@
   }
   var bizMode = 'biz', bizWord;
   function openBiz(mode) {
-    bizMode = mode;
+    bizMode = mode; if ($('npBox')) $('npBox').hidden = !(mode === 'biz' && type === 'shop');
     $('bizHead').textContent = mode === 'place' ? '📍 모일 장소 찾기' : '🔍 ' + (bizWord || '영업장') + ' 이름으로 찾기';
     $('bizSub').textContent = mode === 'place' ? '식당·카페·역·산 입구 이름을 적으면 카카오맵에서 찾아 장소 칸에 채워 드려요.' : (bizWord || '영업장') + ' 이름을 적으면 네이버·카카오에 등록된 주소와 전화번호를 찾아 채워 드려요.';
     $('bizQ').placeholder = mode === 'place' ? '예: 압구정 순천만, 북한산 우이역' : '예: 여수 ' + (bizWord === '회사·사무실' ? '○○보험' : '온기식당');
   }
+  // ---------- 651 🟢 네이버 플레이스 주소로 카드 한 번에 채우기 (이름·전화·주소·영업시간·메뉴·가격·사진·플레이스·예약·인스타) ----------
+  //   서버가 그 가게 한 곳만 읽음 (업주 사진·메뉴만, 손님 리뷰 X). 사진은 싸바 서버를 거쳐 받아 카드 사진처럼 올림
+  function npEx(id) { var el = $(id); return !el || !el.value.trim() || (TPLX && TPLX[id] && el.value === TPLX[id]); } // 비었거나 아직 예시 그대로
+  function npSet(id, v, force) { var el = $(id); if (el && v && (force || npEx(id))) el.value = v; }
+  function npBlob(u) {
+    return fetch('/api/placeauto?img=' + encodeURIComponent(u)).then(function (r) { if (!r.ok) throw new Error('img'); return r.blob(); })
+      .then(function (b) { return new File([b], 'place.jpg', { type: b.type || 'image/jpeg' }); });
+  }
+  function npFill(j) {
+    var ad = SavaPlace.splitAddr(j.road || j.addr), h = SavaPlace.hoursOf(j.hours);
+    $('title').value = j.name; npSet('name', j.name, true);
+    if (npEx('subtitle')) $('subtitle').value = ([h.hours, h.off].filter(Boolean).join(' · ') || j.cat || '').slice(0, 60); // 영업장 카드: 이 칸 = 영업시간·쉬는 날
+    npSet('phone', j.phone, true); npSet('addr1', ad[0], true); npSet('addr2', ad[1], true);
+    if ($('place')) $('place').value = j.name + (ad[0] ? ' (' + ad[0] + ')' : '');
+    npSet('lkNv', j.url, true); npSet('lkNb', j.book); npSet('lkIg', (j.links || {}).insta);
+    var menus = (j.menus || []).filter(function (m) { return m.n; });
+    var pop = menus.filter(function (m) { return m.pop; }).concat(menus.filter(function (m) { return !m.pop; })).slice(0, 10);
+    if (pop.length) $('menu').value = pop.map(function (m) { return m.n + ' ' + String(m.p || '').replace(/[^0-9~,]/g, '').replace(/,/g, ''); }).join('\n').slice(0, 790);
+    var lines = [];
+    if (j.cat) lines.push('🍽️ ' + j.cat); if (j.way) lines.push('🚇 ' + j.way); if (h.hours && h.hours.length > 60) lines.push('🕒 ' + h.hours);
+    var conv = (j.conv || []).filter(function (c) { return /주차|예약|단체|포장|배달|와이파이|무선|반려/.test(c); }).slice(0, 5);
+    if (conv.length) lines.push('✔ ' + conv.join(' · '));
+    if (lines.length && npEx('body')) $('body').value = lines.join('\n');
+    ['title', 'name', 'phone'].forEach(function (f) { $(f).classList.remove('missing'); });
+    update(); refreshProgress();
+    // 사진: 대표 1장 + 사진첩 4장 + 메뉴 사진(메뉴판 모양용) 6장
+    var biz = (j.photos || []).filter(function (p) { return !/\.png/i.test(p.u); }), mp = pop.filter(function (m) { return m.u; });
+    var main = (biz[0] || {}).u || (mp[0] || {}).u, gal = biz.slice(1).map(function (p) { return p.u; }).concat(mp.map(function (m) { return m.u; })).filter(function (u) { return u !== main; }).slice(0, 4);
+    if (npEx('galUrls')) { $('galUrls').value = ''; renderGal(); }
+    var want = (main && npEx('image') ? [['main', main]] : []).concat(galList().length ? [] : gal.map(function (u) { return ['gal', u]; })).concat(mp.slice(0, 6).map(function (m) { return ['m', m.u, m.n]; }));
+    if (!want.length) { $('npMsg').textContent = '✅ 채웠어요. 틀린 곳이 있으면 고쳐 주세요'; return; }
+    var done = 0, got = {}, mo = mtPics(), fail = 0;
+    $('npMsg').textContent = '📷 사진 넣는 중… 0 / ' + want.length;
+    return want.reduce(function (p, w) {
+      return p.then(function () {
+        var up = got[w[1]] ? Promise.resolve(got[w[1]]) : npBlob(w[1]).then(uploadOne).then(function (url) { got[w[1]] = url; return url; });
+        return up.then(function (url) {
+          if (w[0] === 'main') { $('image').value = url; showThumb(url); }
+          else if (w[0] === 'gal') { var l = galList(); l.push(url); $('galUrls').value = l.slice(0, 10).join('\n'); renderGal(); }
+          else { mo[w[2]] = url; $('mpics').value = JSON.stringify(mo); }
+        }).catch(function () { fail++; }).then(function () { done++; $('npMsg').textContent = '📷 사진 넣는 중… ' + done + ' / ' + want.length; });
+      });
+    }, Promise.resolve()).then(function () {
+      update(); renderGallery(); try { saveDraft(); } catch (e) {}
+      $('npMsg').textContent = fail === want.length ? '✅ 글은 채웠어요. 사진은 못 넣었어요 — 📷 사진 칸에서 직접 골라 주세요' : '✅ 다 채웠어요! 틀린 곳이 있으면 고쳐 주세요';
+      setTimeout(function () { $('bizModal').hidden = true; toast('🟢 ' + j.name + ' 플레이스 자료로 채웠어요'); }, 900);
+    });
+  }
+  function npGo() {
+    var u = $('npU').value.trim(), m = /https?:\/\/\S+/.exec(u); if (m) u = m[0];
+    if (!u) { $('npU').focus(); return; }
+    $('npGo').disabled = true; $('npMsg').textContent = '🔎 플레이스에서 우리 가게 자료를 읽는 중…';
+    SavaPlace.load(u).then(function (j) {
+      $('npGo').disabled = false;
+      if (!j || !j.ok) { $('npMsg').textContent = j && j.error === 'not-place' ? '플레이스 주소가 아니에요. [공유 → 링크 복사]로 받은 주소를 넣어 주세요.' : '자료를 읽지 못했어요. 아래 이름으로 찾기를 써 주세요.'; return; }
+      $('npMsg').textContent = '✅ ' + j.name + ' · 메뉴 ' + (j.menus || []).length + '개 — 채우는 중…';
+      return npFill(j);
+    }).catch(function () { $('npGo').disabled = false; $('npMsg').textContent = '인터넷 연결을 확인해 주세요.'; });
+  }
+  $('npGo').addEventListener('click', npGo);
+  $('npU').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); npGo(); } });
+  $('findNp').addEventListener('click', function () { openBiz('biz'); $('bizModal').hidden = false; $('bizMsg').textContent = ''; $('bizList').innerHTML = ''; $('bizQ').value = $('title').value || ''; $('npMsg').textContent = ''; $('bizHead').textContent = '🟢 네이버 플레이스로 한 번에 채우기'; setTimeout(function () { $('npU').focus(); }, 50); });
   $('findPlace').addEventListener('click', function () { openBiz('place'); $('bizModal').hidden = false; $('bizMsg').textContent = ''; $('bizList').innerHTML = ''; $('bizQ').value = ($('place').value || '').replace(/\s*\(.*$/, ''); setTimeout(function () { $('bizQ').focus(); }, 50); loadMaps().catch(function () {}); });
   $('findBiz').addEventListener('click', function () { openBiz('biz'); $('bizModal').hidden = false; $('bizMsg').textContent = ''; $('bizList').innerHTML = ''; $('bizQ').value = $('title').value || ''; setTimeout(function () { $('bizQ').focus(); }, 50); loadMaps().catch(function () {}); });
   $('bizGo').addEventListener('click', bizSearch);
@@ -5086,6 +5168,7 @@
       var k = b.dataset.tc;
       if (k === 'tpl') { tplShow(); return; }
       if (k === 'form') { tplOff(); try { editMode(false); } catch (e) {} afterUse(); toast('질문지에서 차례로 적을 수 있어요. 카드 모양은 고른 그대로예요'); return; }
+      if (k === 'snp') { $('findNp').click(); return; } // 651
       if (k === 'sfind') { $('findBiz').click(); return; }
       if (k === 'sresv' && !$('resvOn').checked) { $('resvOn').checked = true; $('resvBox').hidden = false; $('resvOn').dispatchEvent(new Event('change', { bubbles: true })); }
       if (k === 'roster' && !$('rosterOn').checked) { $('rosterOn').checked = true; $('rosterBox').hidden = false; $('rosterOn').dispatchEvent(new Event('change', { bubbles: true })); }
@@ -5352,6 +5435,7 @@
     // 카드 아래 칩 → 한 줄 하나 큰 단추 + 쉬운 설명
     var tc = $('tplChips'), DESC = {
       notice: '단톡방 공지를 붙이면 칸이 저절로 채워져요', fee: '계좌 복사 단추 · 입금 체크', roster: '누가 오는지 한눈에', bring: '챙길 것, 꼭 알릴 말', contact: '이름·전화 (문의받을 분)',
+      snp: '주소 하나로 메뉴·가격·사진·영업시간까지',
       sfind: '가게 이름으로 주소·전화를 채워요', smenu: '메뉴판 사진을 찍으면 메뉴가 채워져요', snews: '할인·새 메뉴 같은 오늘 소식 한 줄', sresv: '날짜·인원 예약을 받아요', slink: '플레이스 주소를 붙여 리뷰·길찾기로',
       tpl: '쓴 글은 그대로, 모양만 바꿔요' };
     tc.classList.add('mb-list');

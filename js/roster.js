@@ -60,7 +60,7 @@
     var myLine = el('p', 'sk-ro-mine'); myLine.hidden = true; box.appendChild(myLine);
     var byStop = el('div', 'sk-ro-stops'); box.appendChild(byStop);
     // 11-27 대표님: 카드엔 '📋 참석자 명단 보기' 탭만 — 누르면 명단만 모두 보이는 화면 (길어도 끝까지)
-    var openL = el('button', 'sk-ro-open', '📋 참석자 명단 ›'); openL.type = 'button'; box.appendChild(openL);
+    var openL = el('button', 'sk-ro-open', '📋 참석자 ›'); // 650 대표님: 명단이든 숫자만이든 그냥 '참석자' openL.type = 'button'; box.appendChild(openL);
     var lsh = el('div', 'sk-sheet sk-ro-sheet'), lbx = el('div', 'sk-sheet-box'), lhd = el('div', 'sk-sheet-head'), lx = el('button', 'sk-x', '닫기'); lx.type = 'button';
     var olT = el('strong', 'sk-ro-ttl', ''); lhd.appendChild(olT); lhd.appendChild(lx); lbx.appendChild(lhd);
     var ol = el('ol', 'sk-ro-list'); lbx.appendChild(ol);
@@ -162,7 +162,9 @@
       bar.style.display = cap && showStat ? '' : 'none';
       barIn.style.width = cap ? Math.min(100, Math.round(nP / cap * 100)) + '%' : '0';
       bar.classList.toggle('full', !!full);
-      mode.style.display = isOwner && !J ? '' : 'none'; // 가입 카드는 늘 🔒 나만 보기 (주소·이메일)
+      // 650 대표님: 공개 고르기(모두 공개·숫자만·나만 보기)는 만들 때만 — 받은 카드에선 모임 연 분에게도 안 보임 (만들기 미리보기 안에서만)
+      var inMk = false; try { inMk = window.self !== window.top; } catch (e) { inMk = true; }
+      mode.style.display = inMk && !J ? '' : 'none'; // 가입 카드는 늘 🔒 나만 보기 (주소·이메일)
       mode.querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', +b.dataset.p === pub); b.setAttribute('aria-pressed', +b.dataset.p === pub ? 'true' : 'false'); });
       myLine.hidden = !mine || isOwner;
       var going = mine && mine.a !== 'n' && mine.a !== 'm';
@@ -218,7 +220,7 @@
       var lcnt = cN + '명' + (nP > cN ? ' (동반 포함 ' + nP + '명)' : '');
       olT.textContent = J ? '📋 가입 신청 ' + cN + '명' : '📋 참석자 ' + lcnt;
       openL.style.display = showNames ? '' : 'none'; // 11-27: 아직 아무도 없어도 탭은 늘 보임
-      openL.textContent = J ? '📋 가입자 명단 ›' : '📋 참석자 명단 ›'; openL.appendChild(el('small', '', J ? '신청 ' + cN + '명' : mkPE ? (cN ? '참석 ' + cN + '명 · 더 넣기' : '👆 눌러서 명단 넣기') : '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
+      openL.textContent = J ? '📋 가입자 명단 ›' : '📋 참석자 ›'; openL.appendChild(el('small', '', J ? '신청 ' + cN + '명' : mkPE ? (cN ? '참석 ' + cN + '명 · 더 넣기' : '👆 눌러서 명단 넣기') : '참석 ' + cN + '명' + (nP > cN ? ' · 동반 포함 ' + nP : '') + (cNo ? ' · 불참 ' + cNo : '')));
       if (J) { openL.style.display = isOwner ? '' : 'none'; jcopy.style.display = isOwner && Y.length ? '' : 'none'; }
       if (!Y.length && !hid && !ol.querySelector('.sk-ro-none')) { ol.innerHTML = ''; ol.appendChild(el('li', 'sk-ro-sep sk-ro-none', J ? '아직 가입 신청한 분이 없어요 · 카드에서 [✍️ 가입 신청하기]를 누르면 여기에 번호대로 올라와요' : '아직 신청한 분이 없어요 · 카드에서 [🙋 참석할게요]를 누르면 여기에 번호대로 올라와요')); }
       myLine.style.display = mine && !isOwner ? '' : 'none';

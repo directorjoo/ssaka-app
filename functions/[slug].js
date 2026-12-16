@@ -45,7 +45,7 @@ export async function onRequest(ctx) {
 <meta name="theme-color" content="#ffffff">
 <script type="application/ld+json">${ldJson}</script>
 <link rel="stylesheet" href="/css/hp.css?v=4">
-<link rel="stylesheet" href="/css/hpx.css?v=3">
+<link rel="stylesheet" href="/css/hpx.css?v=4">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">

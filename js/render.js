@@ -646,8 +646,26 @@
       if (live) on(cbx, function () { cbx.classList.add('done'); cgo.textContent = '✔ 복사됨'; setTimeout(function () { cbx.classList.remove('done'); cgo.textContent = '📋 복사'; }, 2500); ctx.onCopy && ctx.onCopy(); });
       wrap.appendChild(cbx);
     }
+    // 649·650 🟢 네이버 플레이스 상자 (js/nplace.js) — 흰 상자라 어느 템플릿에서도 또렷
+    function npBox(u, name, addr, title, sub0) {
+      var NP = window.SavaNPlace; if (!NP) return null;
+      var ci = card.ind || '', item = /beauty|fitness/.test(ci) ? '가격' : /product|flower/.test(ci) ? '상품' : /academy|toefl|entrance|arts/.test(ci) ? '수업' : /stay/.test(ci) ? '객실' : '메뉴';
+      var L = NP.links(u, name, addr, item, card.shopq && lks.nb && /^https:\/\//.test(lks.nb) ? lks.nb : '');
+      if (!L) return null;
+      var np = el('section', 'sk-np' + (L.exact ? '' : ' sk-np1')), nh = el(live ? 'a' : 'div', 'sk-np-h');
+      if (live) { nh.href = L.home; nh.target = '_blank'; nh.rel = 'noopener nofollow'; }
+      nh.appendChild(el('i', 'sk-np-n', 'N'));
+      var nt = el('span', 'sk-np-t'); nt.appendChild(el('b', '', title)); nt.appendChild(el('small', '', L.exact ? '리뷰 · ' + item + ' · 사진 · 지도' : sub0));
+      nh.appendChild(nt); nh.appendChild(el('em', '', '›')); np.appendChild(nh);
+      if (L.tabs.length) {
+        var ng = el('div', 'sk-np-g');
+        L.tabs.forEach(function (t) { var a = el(live ? 'a' : 'span', 'sk-np-b'); a.appendChild(el('i', '', t[1])); a.appendChild(el('span', '', t[0])); if (live) { a.href = t[2]; a.target = '_blank'; a.rel = 'noopener nofollow'; } ng.appendChild(a); });
+        np.appendChild(ng);
+      }
+      return np;
+    }
     // 가게의 다른 곳: 당근 · 네이버 · 카톡 채널 · 인스타 (넣은 것만)
-    var LK = card.shopq ? [['dg', '🥕 당근'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']] : [['dg', '🥕 당근'], ['nv', '🟢 네이버'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']], lks = card.links || {};
+    var LK = card.shopq ? [['dg', '🥕 당근'], ['kc', '💬 카톡 채널'], ['ig', '📷 인스타']] : [['dg', '🥕 당근']].concat(card.links && card.links.nv && !(window.SavaNPlace && SavaNPlace.parse(card.links.nv)) && !(card.meet || card.template === 'club') ? [['nv', '🟢 네이버']] : []).concat([['kc', '💬 카톡 채널'], ['ig', '📷 인스타']]), lks = card.links || {};
     var cbxEl = card.shopq && wrap.querySelector(':scope > .sk-copybox'); if (cbxEl) cbxEl.remove(); // 11-29 영업장: 복사 칸은 링크 아래로
     var lrow = el('div', 'sk-links');
     LK.forEach(function (x) {
@@ -671,23 +689,16 @@
       if (rvNav && rvNav.parentNode) wrap.appendChild(rvNav);
       var nbEl = wrap.querySelector(':scope > .sk-nbook'); if (nbEl) wrap.appendChild(nbEl);
       // 649 대표님 '아주 중요': 모든 영업장 카드에 🟢 네이버 플레이스 연결 탭 (리뷰·메뉴·사진·지도로 바로) — 플레이스 주소가 없으면 가게 이름으로 네이버 지도 찾기
-      var NP = window.SavaNPlace, ci = card.ind || '', npItem = /beauty|fitness/.test(ci) ? '가격' : /product|flower/.test(ci) ? '상품' : /academy|toefl|entrance|arts/.test(ci) ? '수업' : /stay/.test(ci) ? '객실' : '메뉴';
-      var npl = NP && NP.links(lks.nv, (card.contact && card.contact.name) || String(card.title || '').split(/\s+[—–-]\s+/)[0], card.place && card.place.name || '', npItem, lks.nb && /^https:\/\//.test(lks.nb) ? lks.nb : '');
-      if (npl) {
-        var np = el('section', 'sk-np' + (npl.exact ? '' : ' sk-np1'));
-        var nh = el(live ? 'a' : 'div', 'sk-np-h');
-        if (live) { nh.href = npl.home; nh.target = '_blank'; nh.rel = 'noopener nofollow'; }
-        nh.appendChild(el('i', 'sk-np-n', 'N'));
-        var nt = el('span', 'sk-np-t'); nt.appendChild(el('b', '', '네이버 플레이스')); nt.appendChild(el('small', '', npl.search ? '우리 가게 리뷰·사진 보기' : '리뷰 · ' + npItem + ' · 사진 · 지도'));
-        nh.appendChild(nt); nh.appendChild(el('em', '', '›')); np.appendChild(nh);
-        if (npl.tabs.length) {
-          var ng = el('div', 'sk-np-g');
-          npl.tabs.forEach(function (t) { var a = el(live ? 'a' : 'span', 'sk-np-b'); a.appendChild(el('i', '', t[1])); a.appendChild(el('span', '', t[0])); if (live) { a.href = t[2]; a.target = '_blank'; a.rel = 'noopener nofollow'; } ng.appendChild(a); });
-          np.appendChild(ng);
-        }
-        var nbx = wrap.querySelector(':scope > .sk-nbook'); if (nbx && npl.exact) nbx.remove(); // 예약은 탭 안으로
-        wrap.insertBefore(np, shInfo ? shInfo.nextSibling : null);
+      var npb = npBox(lks.nv, (card.contact && card.contact.name) || String(card.title || '').split(/\s+[—–-]\s+/)[0], card.place && card.place.name || '', '네이버 플레이스', '우리 가게 리뷰·사진 보기');
+      if (npb) {
+        var nbx = wrap.querySelector(':scope > .sk-nbook'); if (nbx && !npb.classList.contains('sk-np1')) nbx.remove(); // 예약은 탭 안으로
+        wrap.insertBefore(npb, shInfo ? shInfo.nextSibling : null);
       }
+    } else {
+      // 650 대표님 '모든 카드를 네이버 플레이스와 연동': 모임 카드 = 모임 장소 플레이스(주소 없으면 장소 이름으로 찾기), 인사·소식·프로필 = 플레이스 주소를 넣었을 때
+      var isMeet = !!card.meet || card.template === 'club';
+      var npb2 = ((lks.nv && (isMeet || (window.SavaNPlace && SavaNPlace.parse(lks.nv)))) || (isMeet && card.place && card.place.name)) ? npBox(lks.nv, card.place && card.place.name || (card.contact && card.contact.name) || '', '', isMeet ? '모임 장소 · 네이버 플레이스' : '네이버 플레이스', isMeet ? '장소 리뷰·메뉴·사진 보기' : '리뷰·사진 보기') : null;
+      if (npb2) { var inf = main.querySelector('.sk-info'); if (inf && inf.parentNode) inf.parentNode.insertBefore(npb2, inf.nextSibling); else wrap.insertBefore(npb2, wrap.querySelector(':scope > .sk-sendrow')); }
     }
 
     // 12-15 대표님(모든 카드 근본 원칙): 보내기 칸은 카톡 위주 한 줄 — [💬 카톡 전달(크게)][✉️ 문자][🟢 밴드][🔗 링크] · '싸바가 뭐지?'는 글씨 한 줄

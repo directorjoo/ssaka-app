@@ -18,8 +18,8 @@
   var BY_TYPE = {
     profile: { hide: ['notice', 'tidy', 'place', 'resv', 'roster', 'lk-dg'] },
     shop:    { hide: ['notice', 'tidy', 'org', 'vlink', 'roster', 'addr'] },
-    club:    { hide: ['org', 'vlink', 'resv', 'links'] },
-    greet:   { hide: ['notice', 'org', 'addr', 'vlink', 'resv', 'roster', 'links', 'place', 'find'] },
+    club:    { hide: ['org', 'vlink', 'resv'] },
+    greet:   { hide: ['notice', 'org', 'addr', 'vlink', 'resv', 'roster', 'place', 'find'] },
     safe:    { hide: ['notice', 'tidy', 'org', 'addr', 'vlink', 'resv', 'roster', 'links', 'place', 'find', 'copy', 'motion', 'season', 'photo'] }
   };
 

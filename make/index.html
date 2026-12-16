@@ -29,9 +29,9 @@
   <meta name="apple-mobile-web-app-title" content="싸바카드">
   <meta name="application-name" content="싸바카드">
   <link rel="stylesheet" href="../css/brand.css?v=3">
-  <link rel="stylesheet" href="../css/sk.css?v=129">
+  <link rel="stylesheet" href="../css/sk.css?v=130">
   <link rel="stylesheet" href="../css/sk-world.css?v=14">
-  <link rel="stylesheet" href="../css/sk-tpl.css?v=15">
+  <link rel="stylesheet" href="../css/sk-tpl.css?v=16">
   <link rel="stylesheet" href="../css/cherry.css?v=3">
   <link rel="stylesheet" href="../css/steps.css?v=7">
   <meta property="og:title" content="1분 만에 싸바 카드 만들기">
@@ -1146,7 +1146,7 @@
         <div class="hint">누가 회비를 냈는지 체크하려면 아래 ‘💰 회비 받기’를 켜세요.</div>
       </fieldset>
 
-      <fieldset data-for="shop profile" data-tab="basic" data-part="links" data-snsoff>
+      <fieldset data-for="shop profile club greet" data-tab="basic" data-part="links" data-snsoff>
         <legend id="lkLeg">우리 영업장 다른 곳 (선택)</legend>
         <div class="hint" id="lkIntro" style="margin:0 0 6px">이미 있는 곳만 주소를 붙여 넣으세요. 넣은 것만 카드에 단추로 나와요.</div>
         <div data-part="lk-dg" data-lite><label for="lkDg">🥕 당근 비즈프로필</label>
@@ -1628,14 +1628,14 @@
 </div>
 
 <script src="../js/codec.js"></script>
-<script src="../js/designs.js?v=111"></script>
+<script src="../js/designs.js?v=112"></script>
 <script src="../js/mkfun.js?v=2"></script>
-<script src="../js/mkask.js?v=3"></script>
+<script src="../js/mkask.js?v=4"></script>
 <script src="../js/indfind.js?v=3"></script>
 <script src="../js/notice.js?v=10"></script>
 <script src="../js/menuboard.js?v=2"></script>
 <script src="../js/nplace.js?v=1"></script>
-<script src="../js/render.js?v=121"></script>
+<script src="../js/render.js?v=123"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
 <script src="../js/store.js?v=3"></script>
@@ -4573,7 +4573,7 @@
     b.hidden = !w;
     if (w) b.textContent = '🔍 ' + w + ' 이름으로 찾아서 자동 채우기';
     bizWord = w || '';
-    var pf = t === 'profile'; if ($('lkLeg')) { $('lkLeg').textContent = pf ? '내 다른 곳 (선택)' : '🟢 네이버 플레이스 · 예약 · 다른 곳 (선택)'; $('lkNvLab').textContent = pf ? '🟢 네이버 (플레이스·블로그)' : '🟢 네이버 플레이스'; var nbp = document.querySelector('[data-part="lk-nb"]'); if (nbp) nbp.hidden = pf; }
+    var pf = t === 'profile', cl = t === 'club' || t === 'greet'; if ($('lkLeg')) { $('lkLeg').textContent = pf ? '내 다른 곳 (선택)' : t === 'club' ? '🟢 모임 장소 네이버 플레이스 (선택)' : t === 'greet' ? '🟢 네이버 플레이스 · 다른 곳 (선택)' : '🟢 네이버 플레이스 · 예약 · 다른 곳 (선택)'; $('lkNvLab').textContent = pf ? '🟢 네이버 (플레이스·블로그)' : t === 'club' ? '🟢 모임 장소 네이버 플레이스 (식당·장소 공유 링크)' : '🟢 네이버 플레이스'; ['lk-dg', 'lk-kc', 'lk-ig'].forEach(function (k) { var e = document.querySelector('[data-part="' + k + '"]'); if (e) e.hidden = t === 'club'; }); /* 650: 모임은 장소 플레이스만 */ var nbp = document.querySelector('[data-part="lk-nb"]'); if (nbp) nbp.hidden = pf || t === 'club'; }
     if ($('bizQ')) $('bizQ').placeholder = w ? w + ' 이름 (예: 여수 ' + (w === '회사·사무실' ? '○○보험' : '온기식당') + ')' : '';
   }
   var mapsP = null;

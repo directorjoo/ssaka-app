@@ -55,7 +55,7 @@ export function hpPage(slug, d, opts) {
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
-<link rel="stylesheet" href="/css/hpm.css?v=2">
+<link rel="stylesheet" href="/css/hpm.css?v=3">
 </head><body class="hp-pub">
 <div id="hp"><noscript><h1>${esc(d.name || '')}</h1><p>${esc(desc)}</p>${d.phone ? '<p>전화 ' + esc(d.phone) + '</p>' : ''}${addr ? '<p>주소 ' + esc(addr) + '</p>' : ''}</noscript></div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>

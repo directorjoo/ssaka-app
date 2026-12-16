@@ -55,12 +55,26 @@
   function pagesHere() {
     return C.pages.filter(function (p) {
       if (p[0] === 'home') return true;
+      if (C.one && p[0] === 'story') return false; // 한 장: 우리 이야기 = 가게 소개 (☰에 두 번 안 나오게)
       if (p[0] === 'board') return BOARD_ON || OWN;
       return !!R.querySelector('[data-pg~="' + p[0] + '"]');
     });
   }
   function pname(k) { for (var i = 0; i < C.pages.length; i++) if (C.pages[i][0] === k) return C.pages[i]; return null; }
+  // 12-16 대표님: '한 장 구성' — 바둑판 바로가기 없이 처음 화면에 모든 칸이 차례로 이어짐, ☰는 그 칸으로 내려가는 목차 (게시판 전체 목록만 따로 쪽)
+  function oneShow(k, noScroll) {
+    CUR = k === 'board' ? 'board' : 'home';
+    R.querySelectorAll('[data-pg]').forEach(function (el) { var g = ' ' + el.getAttribute('data-pg') + ' '; el.hidden = CUR === 'board' ? g.indexOf(' board ') < 0 : g === ' board '; });
+    var pt = R.querySelector('.hpx-ptitle'), p = pname('board');
+    if (pt) { pt.hidden = CUR !== 'board'; if (p && CUR === 'board') pt.innerHTML = '<div class="in"><button class="bk" data-hpx-go="home" aria-label="처음 화면">‹</button><div><small>' + esc(C.name) + '</small><h2>' + p[2] + ' ' + esc(p[1]) + '</h2></div></div>'; }
+    R.setAttribute('data-cur', CUR);
+    if (CUR === 'board') { if (!noScroll) window.scrollTo(0, 0); loadBoard(); if (OWN) req('POST', '/seen').then(function () { STAT.bd = 0; dot(); }); return; }
+    if (k === 'home') { if (!noScroll) window.scrollTo(0, 0); return; }
+    var t = (k === 'about' && R.querySelector('#hp-story')) || R.querySelector('[data-pg~="' + k + '"]:not([hidden]):not(.hpx-gone)');
+    if (t) setTimeout(function () { t.scrollIntoView({ block: 'start', behavior: noScroll ? 'auto' : 'smooth' }); }, 30);
+  }
   function show(k, noScroll) {
+    if (C.one) return oneShow(k, noScroll);
     var ok = pagesHere().some(function (p) { return p[0] === k; });
     if (!ok) k = 'home';
     CUR = k;
@@ -72,6 +86,11 @@
     if (k === 'board') { loadBoard(); if (OWN) req('POST', '/seen').then(function () { STAT.bd = 0; dot(); }); }
   }
   function go(k, anchor) {
+    if (C.one && k !== 'board') { // 한 장: 쪽을 바꾸지 않고 그 칸으로 내려감 (게시판에서 돌아올 땐 한 단계 뒤로)
+      if (CUR === 'board') { history.pushState({ pg: 'home' }, '', location.pathname + location.search); }
+      oneShow(k); if (anchor) { var b = document.getElementById(anchor); if (b && !b.hidden) setTimeout(function () { b.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 40); }
+      return;
+    }
     var h = k === 'home' ? location.pathname + location.search : '#' + k;
     if (('#' + k) !== location.hash || k === 'home') history.pushState({ pg: k }, '', h);
     show(k);
@@ -273,6 +292,12 @@
   function init(cfg) {
     C = cfg; R = cfg.root;
     R.classList.add('hpx-on');
+    if (C.one) { // 사장님 소개(우리 이야기)는 첫 화면 바로 아래로
+      R.classList.add('hpx-one');
+      var st = R.querySelector('#hp-story'), hero = R.querySelector('.hero'), hb = hero && hero.closest('[data-pg]');
+      if (st) { var tx = st.querySelector('.tx'); if (tx && tx.textContent.length > 260) { tx.classList.add('fold'); var mb = document.createElement('button'); mb.className = 'xmore'; mb.textContent = '소개 더 읽기 ▾'; mb.onclick = function () { var o = tx.classList.toggle('fold'); mb.textContent = o ? '소개 더 읽기 ▾' : '접기 ▴'; if (o) st.scrollIntoView({ block: 'start' }); }; tx.after(mb); } }
+      if (st && hb) { var nx = hb.nextElementSibling; while (nx && (nx.classList.contains('ann') || nx.matches('a[data-pg="home"]'))) { hb = nx; nx = nx.nextElementSibling; } hb.after(st); }
+    }
     if (!R.querySelector('.hpx-ptitle')) { var top = R.querySelector('.top'); var pt = document.createElement('div'); pt.className = 'hpx-ptitle'; pt.hidden = true; if (top) top.after(pt); else R.prepend(pt); }
     R.addEventListener('click', function (e) {
       if (boardClick(e)) { e.preventDefault(); return; }

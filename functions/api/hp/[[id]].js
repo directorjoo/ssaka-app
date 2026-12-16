@@ -47,7 +47,7 @@ function url(v) {
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
   stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30, vt: 12, sigSub: 120,
   lead: 80, stat3n: 12, stat3t: 30, svcTitle: 30, goodsTitle: 30,
-  park: 200, story: 1500, storyTitle: 30 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
+  park: 200, story: 3000, storyTitle: 30 }; // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
   news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)

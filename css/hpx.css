@@ -203,3 +203,10 @@ body.hp-sk-b .hpx-ask .go{color:#E9D7A5}body.hp-sk-d .hpx-ask .go{background:#97
 .xnp .box-ed { margin-top: 10px; }
 /* 12-16 조광(fc 어두운 바탕): 상담 카드 작은 제목·화살표가 바탕에 묻혀 금색으로 */
 body.hp-sk-fc .hp .xc small{color:#D9B877}body.hp-sk-fc .hp .xc .ar{background:#B8935A;color:#171513}body.hp-sk-fc .hp .xc .ar svg{fill:#171513}
+/* 12-16 한 장 구성: 바둑판 바로가기·처음 화면 미리 보기 띠(전체 칸과 겹침)는 감추고, 목차로 내려갈 때 위 띠에 안 가리게 */
+.hpx-one .xq,.hpx-one .xitmini,.hpx-one .xalmini,.hpx-one .xnewsbar{display:none!important}
+.hpx-one [data-pg]{scroll-margin-top:64px}
+.hpx-one .xstory .tx{font-size:16.5px;line-height:1.85}
+.hpx-one .xstory .tx.fold{max-height:13.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.hpx-one .xstory .xmore{display:block;margin:14px auto 0;padding:12px 22px;border-radius:999px;border:1.5px solid currentColor;background:transparent;font-size:15px;font-weight:800;color:inherit;opacity:.9}
+body.hp-sk-fc .hp .faq details p{color:rgba(255,255,255,.78)}

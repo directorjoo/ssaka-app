@@ -183,7 +183,7 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=12"></script>
+<script src="/js/hp.js?v=13"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=2"></script>
 <script>
@@ -617,8 +617,11 @@ button{font:inherit;cursor:pointer}
   }
   // 644: 사진첩 100장·영상 20개는 한 개씩 나눠 올림 (한 번에 몰면 폰에서 끊김) — ① 글·디자인 사진 저장 ② 하나씩 올리기 ③ 마지막 저장
   function dataBlob(u) { var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/jpeg' }); }
+  function admH(h) { try { var k = sessionStorage.getItem('sava-adm'); if (k) h['x-admin-key'] = k; } catch (e) {} return h; } // 관리인 탭을 비밀번호로 연 경우
+  var BOSS = false; // 657 대표님 직접 고치기: 열쇠 없어도 대표 카카오 로그인이면 고치기 → 저장은 관리인 탭 보관함으로 (공개는 보관함에서)
   function put(id, body) {
-    return fetch('/api/hp/' + id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-key': keyOf(id) }, body: JSON.stringify(body) })
+    if (BOSS) body.note = '대표님이 직접 고침';
+    return fetch('/api/hp/' + id + (BOSS ? '?draft=1' : ''), { method: 'PUT', credentials: 'same-origin', headers: admH({ 'content-type': 'application/json', 'x-key': keyOf(id) }), body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return [r.status, j]; }); });
   }
   function save(id) {
@@ -653,7 +656,7 @@ button{font:inherit;cursor:pointer}
         return pr.then(function () {
           n++; say((it.v ? '🎬 영상' : '📷 사진') + ' 올리는 중 ' + n + ' / ' + pend.length);
           var blob = it.b();
-          return fetch('/api/hp/' + id + '/up', { method: 'PUT', headers: { 'content-type': blob.type || 'video/mp4', 'x-key': keyOf(id) }, body: blob })
+          return fetch('/api/hp/' + id + '/up', { method: 'PUT', credentials: 'same-origin', headers: admH({ 'content-type': blob.type || 'video/mp4', 'x-key': keyOf(id) }), body: blob })
             .then(function (r) { return r.json(); }).then(function (u) { if (u.ok) { if (it.v) { delete VFILE[it.v[0]]; it.v[0] = u.u; } else it.o.u = u.u; } else bad++; }, function () { bad++; });
         });
       }, Promise.resolve()).then(function () {
@@ -670,6 +673,7 @@ button{font:inherit;cursor:pointer}
   }
   function link() { return location.origin + '/' + ID; }
   function done() {
+    if (BOSS) { H.toast('🏠 관리인 탭 보관함에 저장했어요 — 미리 보고 🚀 공개하기를 눌러 주세요'); setTimeout(function () { location.href = '/admin/#s-hp'; }, 1600); return; }
     show('s-done');
     $('dLink').textContent = 'sava.kr/' + ID; $('dLink').href = $('dOpen').href = link();
     if (history.state && history.state.sh) history.replaceState({ hp: 'done' }, '', '/hp/?id=' + ID); // 주소 창 칸을 완성 칸으로
@@ -689,7 +693,16 @@ button{font:inherit;cursor:pointer}
   var qm = location.search.match(/[?&]id=([a-z0-9-]{3,30})/);
   if (qm) {
     ID = qm[1];
-    if (!keyOf(ID)) { show('s-err'); $('errMsg').innerHTML = '이 폰에는 <b>sava.kr/' + esc(ID) + '</b> 를 고칠 수 있는 열쇠가 없어요.<br>처음 만든 폰에서 고치거나, 그 폰의 [🔑 고치기 링크]로 열어 주세요.'; }
+    if (!keyOf(ID)) { // 657 열쇠가 없으면 대표 계정인지 보고, 대표면 보관함에 있는 안(없으면 손님 화면)을 불러와 고치기
+      show('s-err'); $('errMsg').textContent = '불러오는 중…';
+      var noKey = function () { $('errMsg').innerHTML = '이 폰에는 <b>sava.kr/' + esc(ID) + '</b> 를 고칠 수 있는 열쇠가 없어요.<br>처음 만든 폰에서 고치거나, 그 폰의 [🔑 고치기 링크]로 열어 주세요.'; };
+      fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: admH({ 'content-type': 'application/json' }), body: JSON.stringify({ op: 'hpget', hid: ID }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          if (!j || !j.ok || !j.d) return noKey();
+          BOSS = true; D = j.d; openEd(); $('bDone').textContent = '📦 보관함에 저장';
+          H.toast(j.from === 'draft' ? '👑 대표 고치기 — 보관함에 있던 고친 안을 불러왔어요' : '👑 대표 고치기 — 저장하면 보관함에 먼저 들어가요');
+        }).catch(noKey);
+    }
     else {
       show('s-err'); $('errMsg').textContent = '불러오는 중…';
       fetch('/api/hp/' + ID).then(function (r) { return r.json(); }).then(function (j) {

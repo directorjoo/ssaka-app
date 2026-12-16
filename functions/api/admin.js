@@ -7,7 +7,7 @@
 // POST /api/admin {op:'storyok'|'storyno'|'storynew'|'storydel', id}  → 싸바스토리 원고 올리기·내리기·지우기
 // POST /api/admin {op:'promodone'|'promonew'|'promodel', id}  → 📣 싸바 홍보 신청 연락함·되돌리기·지우기
 // POST /api/admin {op:'seoset', naver, google}  → 🔎 검색 등록: 네이버·구글 소유 확인 값 (657)
-// POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel', hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
+// POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel'|'hpget'(657 대표 고치기), hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
 // 개인정보: 회원 숫자만 셈. 이름·전화번호·카카오 번호는 이 화면에 내보내지 않음.
 
 import { currentUser } from './auth/[[path]].js';
@@ -86,7 +86,7 @@ export async function onRequest({ request, env }) {
     }
     // ---- 🏠 홈페이지 보관함 ----
     const hid = String(b.hid || '').toLowerCase();
-    if (/^hp(view|pub|undo|del)$/.test(b.op || '')) {
+    if (/^hp(view|pub|undo|del|get)$/.test(b.op || '')) {
       if (!/^[a-z0-9-]{3,30}$/.test(hid)) return json({ error: 'bad' }, 400);
       await draftTable(db);
       await db.prepare('CREATE TABLE IF NOT EXISTS hp (id TEXT PRIMARY KEY, hk TEXT NOT NULL, d TEXT NOT NULL, at INTEGER NOT NULL, made INTEGER NOT NULL)').run();
@@ -96,6 +96,11 @@ export async function onRequest({ request, env }) {
         const src = b.which === 'live' ? (live && live.d) : b.which === 'prev' ? (dr && dr.prev) : (dr && dr.d);
         if (!src) return json({ error: 'none' }, 404);
         return json({ ok: 1, html: hpPage(hid, JSON.parse(src), { preview: 1 }) });
+      }
+      if (b.op === 'hpget') { // 657 대표님 직접 고치기: 공개 전 고친 안이 있으면 그것, 없으면 지금 손님 화면
+        const src = dr && dr.st === 'wait' ? dr.d : live ? live.d : dr && dr.d;
+        if (!src) return json({ error: 'none' }, 404);
+        return json({ ok: 1, d: JSON.parse(src), from: dr && dr.st === 'wait' ? 'draft' : 'live' });
       }
       if (b.op === 'hpdel') { await db.prepare('DELETE FROM hp_draft WHERE id = ?').bind(hid).run(); return json({ ok: 1 }); }
       if (!dr) return json({ error: 'none' }, 404);

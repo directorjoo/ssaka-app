@@ -1210,6 +1210,14 @@
       var a = document.createElement('a'); a.className = 'hp-own'; a.href = '/hp/?id=' + encodeURIComponent(id); a.textContent = '✏️ 고치기';
       document.body.appendChild(a);
     }
+    else { // 657 대표님 폰(관리인 탭을 열어 본 폰)이면 [✏️ 대표 고치기] — 저장은 관리인 탭 보관함으로
+      var full = ''; try { full = localStorage.getItem('sava-full') || ''; } catch (e) {}
+      if (full === '1' && window.fetch) fetch('/api/admin?me=1', { credentials: 'same-origin', cache: 'no-store', headers: (function () { var h = {}; try { var k = sessionStorage.getItem('sava-adm'); if (k) h['x-admin-key'] = k; } catch (e) {} return h; })() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+        if (!j || !j.ok) return;
+        var b = document.createElement('a'); b.className = 'hp-own'; b.href = '/hp/?id=' + encodeURIComponent(id); b.textContent = '✏️ 대표 고치기';
+        document.body.appendChild(b);
+      }).catch(function () {});
+    }
     var c = cfgOf(d); // 644: 업종마다 탭 + 새 탭(사진첩·소식·후기·영상·이용 안내·우리 이야기) — 비어 있는 탭은 hpx가 뺌
     if (window.SavaHPX) window.SavaHPX.init({ root: el, id: id, name: d.name || '', phone: d.phone || '', boss: c.boss, keyName: KK, askW: c.askW, talk: c.talk, nameP: c.nameP, msgP: c.msgP, cLabel: c.cLabel, courses: c.courses, pages: c.pages, anchors: c.anchors, one: true });
   }

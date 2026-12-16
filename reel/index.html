@@ -44,6 +44,14 @@
     .chip { min-height: 42px; padding: 0 14px; border: 1.5px solid #e6d8ce; border-radius: 21px; background: #fff; font: 800 15px var(--font); color: var(--ink); }
     .chip.on { border-color: var(--ssaka); background: var(--ssaka); color: #fff; }
     /* 12-16 길이 고르기 15·30·60초 — 크게, 고른 칸 체리 */
+    /* 12-16 네이버 플레이스로 만들기 — 네이버 초록 테 강조 박스 */
+    .nvp { margin-top: 10px; padding: 12px 14px; border-radius: 16px; background: #EFFAF3; box-shadow: inset 0 0 0 2px #03C75A; }
+    .nvp summary { font: 900 17px var(--font); color: #03793A; cursor: pointer; }
+    .nvp summary small { font-size: 13px; font-weight: 800; color: #3d6b50; margin-left: 4px; }
+    .nvp input[type=url] { width: 100%; box-sizing: border-box; margin-top: 10px; min-height: 48px; padding: 0 12px; border: 1.5px solid #9ad9b3; border-radius: 12px; font: 700 16px var(--font); }
+    .nvok { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0; font-size: 15px; font-weight: 700; line-height: 1.45; }
+    .nvok input { width: 22px; height: 22px; flex: 0 0 auto; accent-color: #03C75A; }
+    #nvGo { background: #03C75A; border-color: #03C75A; }
     .lens { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .lens button { min-height: 66px; padding: 6px 4px; border: 2px solid #e6d8ce; border-radius: 16px; background: #fff; font: 900 21px var(--font); color: var(--ink); line-height: 1.15; }
     .lens button small { display: block; margin-top: 3px; font-size: 13px; font-weight: 800; color: var(--ink-2); }
@@ -98,6 +106,13 @@
   <h1>🎬 숏츠 만들기</h1>
   <p class="sub">싸바카드·홈페이지에 쓴 내용으로 <b>15·30·60초 세로 영상</b>이 자동으로 나와요. 사진·메뉴를 다 넣어 길게 만들 수 있어요. 인스타 릴스·유튜브 쇼츠·틱톡에 그대로 올려요.</p>
   <button type="button" class="fromb" id="fromBtn">📂 내가 만든 카드·홈페이지에서 가져오기</button>
+  <details class="nvp" id="nvp"><summary>🟢 네이버 플레이스 주소로 만들기 <small>사진·자료가 적은 가게</small></summary>
+    <input type="url" id="nvU" inputmode="url" placeholder="https://naver.me/… 또는 플레이스 주소">
+    <label class="nvok"><input type="checkbox" id="nvOk"> 이 가게 <b>사장님이 동의</b>했어요 (내 가게이거나 만들어 주기로 약속한 가게)</label>
+    <button type="button" class="btn" id="nvGo">🟢 가게 정보 가져오기</button>
+    <p class="note" id="nvSt">이름·주소·전화·영업시간·메뉴와 <b>사장님이 올린 사진</b>만 가져와요. 손님 리뷰 사진·후기는 쓰지 않고, 가져온 내용은 싸바에 따로 저장하지 않아요.</p>
+  </details>
+  <p class="tip" id="srcNote" hidden>🟢 네이버 플레이스에서 가져왔어요 (사장님 사진·메뉴만). 틀린 곳은 아래 ✍️ 글자 칸에서 고쳐 주세요.</p>
   <h2 style="margin-top:16px">🎞️ 틀 고르기 <small style="font-size:14px;color:var(--ink-2)">(업종에 맞게 싸바가 먼저 골라 둬요)</small></h2>
   <div class="tpls" id="tpls"></div>
   <h2 style="margin-top:14px">⏱️ 길이 고르기 <small style="font-size:14px;color:var(--ink-2)">(사진·메뉴가 많을수록 길게)</small></h2>
@@ -172,7 +187,7 @@
     <div data-t="menu academy"><label class="f" id="periodL">기간</label>
     <input type="text" id="period" maxlength="24" placeholder="예) 12.15 ~ 12.24"></div>
     <div data-t="shop"><label class="f">영업시간 <small>(마지막 장면)</small></label>
-    <input type="text" id="hours" maxlength="40" placeholder="예) 11:30 – 22:00 · 일요일 쉼"></div>
+    <input type="text" id="hours" maxlength="50" placeholder="예) 11:30 – 22:00 · 일요일 쉼"></div>
     <label class="f">사진 위 자막 <small>(한 줄 = 한 장면 · 한 단어씩 '툭' 튀어나와요)</small></label>
     <textarea id="lines" placeholder="예)&#10;남도식 새콤 무침&#10;생선조림 · 모둠전"></textarea>
     <div data-t="shop menu academy"><label class="f">⭐ 손님 후기 <small>(선택 · 30·60초에 나와요 · 한 줄에 하나 · 후기 · 이름)</small></label>
@@ -301,6 +316,7 @@
     var o = { tpl: S.tpl, lines: lines(), items: items(), info: info(), revs: revs(), images: photos.filter(function (p) { return /^(https?:|\/)/.test(p.src); }).map(function (p) { return p.src; }) };
     FIELDS.forEach(function (f) { o[f] = $(f).value; });
     if (cardLink) { o.link = cardLink; o.cardLink = 1; }
+    if (saved.src) o.src = saved.src;
     keep('sava-reel', o);
   }
   function lines() { return $('lines').value.split('\n').map(function (s) { return s.trim(); }).filter(Boolean); }
@@ -1338,6 +1354,20 @@
       .catch(function () { b.disabled = false; b.querySelector('small').textContent = '😢 못 불러왔어요. 다시 눌러 주세요'; });
   }
   $('fromBtn').addEventListener('click', openPick);
+  // 🟢 12-16 네이버 플레이스 주소 → 숏츠 (업주 동의한 가게 한 곳, 그때 한 번만 읽음 · functions/api/reel/place.js)
+  $('srcNote').hidden = !/^https:\/\/m\.place\.naver\.com\//.test(saved.src || '');
+  $('nvGo').addEventListener('click', function () {
+    var b = this, u = $('nvU').value.trim(); if (b.disabled) return;
+    if (!u) { $('nvSt').textContent = '👆 네이버 지도·플레이스에서 [공유]를 눌러 나온 주소를 붙여 넣어 주세요.'; $('nvU').focus(); return; }
+    if (!$('nvOk').checked) { $('nvSt').textContent = '☑️ 사장님이 동의한 가게만 가져올 수 있어요. 위 칸에 체크해 주세요.'; return; }
+    b.disabled = true; $('nvSt').textContent = '🟢 플레이스에서 가게 정보를 읽는 중… (몇 초)';
+    fetch('/api/reel/place?ok=1&u=' + encodeURIComponent(u)).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) { $('nvSt').textContent = { url: '😢 플레이스 주소가 아니에요. 네이버 지도에서 가게를 열고 [공유] → 주소 복사로 넣어 주세요.', limit: '오늘은 더 가져올 수 없어요. 내일 다시 해 주세요.', busy: '오늘은 더 가져올 수 없어요. 내일 다시 해 주세요.' }[j.error] || '😢 지금은 네이버에서 읽지 못했어요. 사진은 아래 [＋ 사진 넣기]로, 메뉴는 글자 칸에 직접 써 주세요.'; b.disabled = false; return; }
+      var d = j.d, o = { tpl: d.tpl, title: d.title, hook: d.hook || '', items: d.items, info: d.info, lines: d.lines, hours: d.hours, phone: d.phone, addr: d.addr, link: '', images: d.images, src: d.src, from: 'place' };
+      var op = load('sava-reel-opt') || {}; if (!op.len || op.len < 30) { op.len = 30; keep('sava-reel-opt', op); } // 플레이스는 30초부터
+      SavaReelFrom.go(o);
+    }).catch(function () { $('nvSt').textContent = '인터넷이 잠깐 끊겼어요. 다시 눌러 주세요.'; b.disabled = false; });
+  });
 
   // ---------- 시작 ----------
   var hookAuto = false;

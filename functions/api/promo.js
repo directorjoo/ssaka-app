@@ -19,7 +19,7 @@ async function tooMany(db, key, limit, perSec) {
 }
 async function ipKey(request, tag) { const ip = request.headers.get('cf-connecting-ip') || 'x'; const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + tag))); return tag + ':' + [...h].slice(0, 10).map(b => b.toString(16).padStart(2, '0')).join(''); }
 
-const PLAN_NAME = { auto: '⚡ 자동 발행 (월 49,000원)', care: '🤝 함께 대행 (월 99,000원)', ask: '💬 먼저 상담' };
+const PLAN_NAME = { auto: '⚡ 자동 발행 (월 49,000원)', care: '🤝 함께 대행 (월 99,000원)', video: '🎬 AI 움직이는 영상 4편 (+월 50,000원)', ask: '💬 먼저 상담' };
 function esc(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 async function mailPromo(env, o) {
   if (!env.RESEND_API_KEY) return;
@@ -43,7 +43,7 @@ export async function onRequest({ request, env, waitUntil }) {
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
   let b = {}; try { const t = await request.text(); if (t.length > 8000) return json({ error: 'big' }, 413); b = JSON.parse(t); } catch (e) { return json({ error: 'bad' }, 400); }
-  const o = { plan: /^(auto|care|ask)$/.test(b.plan) ? b.plan : '', shop: clean(b.shop, 40), ind: clean(b.ind, 20), area: clean(b.area, 40), name: clean(b.name, 20), tel: clean(b.tel, 40), msg: clean(b.msg, 600) };
+  const o = { plan: /^(auto|care|video|ask)$/.test(b.plan) ? b.plan : '', shop: clean(b.shop, 40), ind: clean(b.ind, 20), area: clean(b.area, 40), name: clean(b.name, 20), tel: clean(b.tel, 40), msg: clean(b.msg, 600) };
   if (!o.plan) return json({ error: 'plan' }, 400);
   if (!o.shop) return json({ error: 'shop' }, 400);
   if (o.tel.length < 4) return json({ error: 'tel' }, 400);

@@ -355,7 +355,7 @@
     var nw = S.filter(function (x) { return x.st === 'new'; }).length;
     $('prN').textContent = '새 신청 ' + nw + ' · 전체 ' + S.length;
     if (!S.length) { L.appendChild(el('p', 'muted', '아직 온 신청이 없어요.')); return; }
-    var PL = { auto: '⚡ 자동 발행 49,000원', care: '🤝 함께 대행 99,000원', ask: '🤔 상담부터' };
+    var PL = { auto: '⚡ 자동 발행 49,000원', care: '🤝 함께 대행 99,000원', video: '🎬 AI 영상 4편 +50,000원', ask: '🤔 상담부터' };
     S.forEach(function (x) {
       var d = el('div', 'req' + (x.st === 'done' ? ' done' : ''));
       d.appendChild(el('div', 'meta', (x.st === 'new' ? '🟠 새 신청' : '✅ 연락함') + ' · ' + (PL[x.plan] || x.plan) + ' · ' + when(x.at)));

@@ -85,6 +85,24 @@
     .done a { display: block; min-height: 50px; line-height: 50px; border-radius: 14px; background: #2b2420; color: #fff; text-decoration: none; font-weight: 900; margin-top: 8px; }
     .toast { position: fixed; left: 50%; bottom: calc(90px + env(safe-area-inset-bottom)); transform: translateX(-50%); padding: 11px 16px; border-radius: 14px; background: rgba(20,20,20,.9); color: #fff; font-size: 15px; font-weight: 700; z-index: 99; }
     .fine { margin: 14px 2px 0; font-size: 13.5px; color: #8a7a6c; line-height: 1.6; word-break: keep-all; }
+    /* 652: 49,000원에 들어 있는 15가지 (황금체리) */
+    .f15 { scroll-margin-top: 70px; margin: 18px 0 4px; padding: 16px 14px 14px; border-radius: 22px; background: #F7CF4E; color: #4A3104; box-shadow: 0 10px 24px -16px rgba(154,100,8,.6); }
+    .f15 h2 { margin: 0 2px 4px; font-size: 22px; font-weight: 900; letter-spacing: -.04em; color: #2B1C02; }
+    .f15 .sub { margin: 0 2px 12px; font-size: 15px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+    .f15 ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+    .f15 li { display: grid; grid-template-columns: 30px 1fr; gap: 2px 10px; padding: 11px 12px; border-radius: 15px; background: #fff; }
+    .f15 li > i { grid-row: span 2; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: #4A3104; color: #F7CF4E; font-style: normal; font-size: 14.5px; font-weight: 900; }
+    .f15 li b { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 16.5px; font-weight: 900; color: #2B1C02; word-break: keep-all; }
+    .f15 li b em { font-style: normal; padding: 2px 8px; border-radius: 8px; background: #FFF1B8; border: 1px solid #E8C04A; color: #4A3104; font-size: 13.5px; font-weight: 800; }
+    .f15 li b .nw { background: #97090E; border-color: #97090E; color: #fff; }
+    .f15 li span { font-size: 15px; line-height: 1.55; color: #3D2A06; word-break: keep-all; }
+    .f15 .ft { margin: 12px 2px 0; padding: 10px 12px; border-radius: 13px; background: rgba(255,255,255,.7); font-size: 14.5px; font-weight: 700; line-height: 1.55; word-break: keep-all; }
+    .addon { margin: 0 0 12px; padding: 16px; border-radius: 22px; background: #fff; border: 2px dashed #C98A12; }
+    .addon .nm { font-size: 19px; font-weight: 900; letter-spacing: -.03em; color: #2B1C02; }
+    .addon .pr { margin: 4px 0 8px; font-size: 24px; font-weight: 900; color: #9A6408; }
+    .addon .pr small { font-size: 15px; color: #7A5A3A; }
+    .addon p { margin: 0 0 12px; font-size: 15.5px; line-height: 1.6; color: #4a3a2c; word-break: keep-all; }
+    .addon .go { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 50px; border: 0; border-radius: 15px; background: #F7CF4E; color: #4A3104; font: inherit; font-size: 16.5px; font-weight: 900; cursor: pointer; }
     html.bigtxt .why { grid-template-columns: 1fr; }
     html.bigtxt .cmp { font-size: 13px; }
   </style>
@@ -104,8 +122,21 @@
     </div>
   </section>
 
+  <section class="f15" id="all15">
+    <h2>49,000원에 들어 있는 15가지</h2>
+    <p class="sub">만들 시간 없으시죠? 15가지, 싸바가 다 만들어 드려요. 1~13은 매출 도우미 13가지 그대로, 14·15는 새로 더했어요.</p>
+    <ol id="f15"></ol>
+    <p class="ft">'처음 한 번'은 첫 달에 만들어 두고 바뀔 때마다 고쳐 드려요. 대신 올려 드리기와 매달 반응 보고는 99,000원 '함께 대행'에 들어 있어요.</p>
+  </section>
+
   <h2 class="sh">상품 고르기<small>한 달 단위 · 언제든 그만둘 수 있어요</small></h2>
   <div id="plans"></div>
+  <div class="addon" id="addon">
+    <div class="nm">➕ 더하기 · 🎬 AI 움직이는 영상 4편</div>
+    <div class="pr">+50,000원 <small>/ 월 · 주 1편 15초</small></div>
+    <p>매주 한 편, 우리 가게 사진이 살아 움직여요. 김이 오르는 국밥, 지글지글 고기, 성우 목소리까지 담은 15초 영상 4편을 매주 하나씩 보내 드려요.</p>
+    <button type="button" class="go" data-p="video">🎬 영상 더하기 신청</button>
+  </div>
 
   <h2 class="sh">한눈에 비교</h2>
   <table class="cmp" id="cmp"></table>
@@ -161,10 +192,11 @@
   // ✏️ 가격·내용은 여기만 고치면 상품 카드·비교표·신청서가 같이 바뀜
   var PLANS = [
     { id: 'free', i: '🆓', nm: '직접 만들기', pr: '0원', per: '', ds: '대표님이 직접 만들어 카톡으로 보내요', items: ['싸바카드 만들기 (업종별 디자인)', 'AI 블로그 글쓰기', '카톡으로 바로 보내기'], no: ['매달 새 카드·글 만들어 드리기', 'SNS에 대신 올려 드리기'], go: '지금 만들어 보기', href: '../make/' },
-    { id: 'auto', i: '⚡', nm: '자동 발행', pr: '49,000원', per: '/ 월', ds: '싸바가 매달 만들어 드리고, 대표님은 올리기만', items: ['블로그 글 매달 2편 (사진 포함, 업종 인기 키워드 반영)', '싸바카드 매달 새 디자인 (계절·행사 맞춤)', '인스타·카톡 채널·플레이스 소식 크기별 그림', '네이버 블로그는 붙여 넣고 발행만 누르면 끝'], no: ['대신 올려 드리기'], go: '자동 발행 신청' },
+    { id: 'auto', i: '⚡', nm: '자동 발행', pr: '49,000원', per: '/ 월', ds: '위 15가지를 싸바가 매달 만들어 드리고, 대표님은 올리기만', items: ['위 15가지 모두 만들어 드려요', '단골 카드 매달 4장 · 인스타 피드·스토리 4장', '카톡 채널·당근 그림 2장씩 · 블로그 글 2편', '릴스·쇼츠 영상 원하시는 만큼', '홈페이지·메뉴판·스탬프 쿠폰·리뷰 답글 글귀'], no: ['대신 올려 드리기', '매달 반응 보고'], go: '자동 발행 신청' },
     { id: 'care', i: '🤝', nm: '함께 대행', pr: '99,000원', per: '/ 월', best: '추천', ds: '사람이 직접 챙겨서 대신 올려 드려요', items: ['자동 발행의 모든 것', '네이버 플레이스·인스타·카톡 채널·블로그·카페에 대신 올려 드림', '사진 고르기·보정, 문구 다듬기', '매달 카드 조회수·전화·길찾기 반응 알려 드림'], no: [], go: '함께 대행 신청' }
   ];
-  var ROWS = [['싸바카드 만들기', 1, 1, 1], ['AI 블로그 글쓰기', 1, 1, 1], ['매달 블로그 글 2편', 0, 1, 1], ['매달 새 카드·SNS 그림', 0, 1, 1], ['플레이스·인스타·채널에 대신 올리기', 0, 0, 1], ['사진 보정·문구 다듬기', 0, 0, 1], ['매달 반응 알림', 0, 0, 1]];
+  var ROWS = [['싸바카드 만들기', 1, 1, 1], ['AI 블로그 글쓰기', 1, 1, 1], ['15가지 매달 만들어 드리기', 0, 1, 1], ['릴스·쇼츠 원하시는 만큼', 0, 1, 1], ['플레이스·인스타·채널에 대신 올리기', 0, 0, 1], ['사진 보정·문구 다듬기', 0, 0, 1], ['매달 반응 보고', 0, 0, 1]];
+  var F15 = [['카카오톡 단골 카드', '오늘의 메뉴·이벤트를 담은 카드를 만들어 드려요. 사장님은 단골 단톡방에 "전달" 한 번만 누르시면 돼요.', '매달 4장'], ['카톡 채널 소식', '채널 소식 크기에 딱 맞춘 그림과 글을 만들어 드려요. 친구 추가한 손님에게 새 소식이 갑니다.', '매달 2장'], ['인스타 피드·스토리', '피드(4:5)와 스토리(9:16)를 같은 디자인으로 맞춰 드려요. 사진만 주시면 보정부터 글씨까지 끝.', '매달 4장'], ['당근 동네 홍보', '당근 비즈프로필 소식 그림을 동네 손님 눈높이로 만들어 드려요. 우리 동네 사람이 먼저 찾아와요.', '매달 2장'], ['네이버 블로그 글', '업종 인기 검색어를 넣은 사진 글을 써 드려요. 붙여 넣고 "발행"만 누르면 검색에 걸려요.', '매달 2편'], ['릴스·쇼츠 영상', '가게 사진·메뉴로 15초·30초·60초 영상을 원하시는 만큼 만들어 드려요. 음악 208곡·자막·장면 넘김·메뉴판·오시는 길(네이버지도)까지 다 들어가요.', '원하시는 만큼'], ['싸바 홈페이지', '네이버 플레이스 주소 하나로 메뉴·사진·지도가 들어간 홈페이지를 만들어 드려요. 주소 하나로 가게 자랑 끝.', '처음 한 번 + 바뀔 때'], ['메뉴판·전단 인쇄', 'A4 메뉴판과 전단을 인쇄소에 바로 넘길 수 있는 PDF로 만들어 드려요.', '처음 한 번 + 철마다'], ['이번 달 장사 달력', '명절·기념일·날씨에 맞춰 언제 무슨 카드를 보낼지 한 달 계획을 짜 드려요.', '매달'], ['단골 스탬프 쿠폰', '종이 쿠폰 대신 카톡 스탬프 쿠폰을 차려 드려요. "열 번 오시면 한 번 무료"가 저절로 굴러가요.', '처음 한 번'], ['장사 기본기 점검', '플레이스 등록·영업시간·사진·리뷰 답글까지 빠진 곳을 찾아 고칠 곳을 알려 드려요.', '처음 한 번 + 석 달마다'], ['사장님 지원금·혜택', '우리 가게가 받을 수 있는 지원금·혜택을 골라 아침마다 알려 드려요. 놓치는 돈이 없게.', '매일'], ['싸바 홍보 상담', '홍보가 잘 되는지 궁금할 때 언제든 물어보세요. 다음 달에 무엇을 할지 함께 정해요.', '언제든'], ['단체 손님 모임 카드', '회식·모임 손님에게 "어디야" 길 안내 카드를 만들어 드려요. 단체 예약이 다시 우리 가게로 와요.', '처음 한 번 + 필요할 때', 1], ['리뷰 답글 글귀', '손님 리뷰에 바로 붙여 쓸 고마움·사과 답글 글귀 20개를 우리 가게 말투로 써 드려요.', '처음 한 번', 1]];
   var INDS = ['🍲 음식점', '☕ 카페', '💇 미용·뷰티', '🛍️ 매장·쇼핑', '📚 학원', '🎨 과외·예체능', '🏥 병원·약국', '💼 영업·상담', '🎬 배우·창작', '✨ 기타'];
 
   var $ = function (id) { return document.getElementById(id); };
@@ -179,18 +211,20 @@
       '<ul>' + p.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + p.no.map(function (x) { return '<li class="no">' + esc(x) + '</li>'; }).join('') + '</ul>' +
       (p.href ? '<a class="go" href="' + p.href + '">' + p.go + '</a>' : '<button type="button" class="go" data-p="' + p.id + '">' + p.go + '</button>') + '</div>';
   }).join('');
+  $('f15').innerHTML = F15.map(function (r, i) { return '<li><i>' + (i + 1) + '</i><b>' + esc(r[0]) + (r[3] ? '<em class="nw">새</em>' : '') + '<em>' + esc(r[2]) + '</em></b><span>' + esc(r[1]) + '</span></li>'; }).join('');
   $('cmp').innerHTML = '<tr><th></th>' + PLANS.map(function (p) { return '<th' + (p.best ? ' class="b"' : '') + '>' + p.i + '<br>' + p.nm + '</th>'; }).join('') + '</tr>' +
     ROWS.map(function (r) { return '<tr><td>' + r[0] + '</td>' + [1, 2, 3].map(function (i) { return r[i] ? '<td class="y">✓</td>' : '<td class="n">–</td>'; }).join('') + '</tr>'; }).join('') +
     '<tr><td>한 달</td>' + PLANS.map(function (p) { return '<td>' + p.pr + '</td>'; }).join('') + '</tr>';
   $('pick').innerHTML = PLANS.filter(function (p) { return !p.href; }).map(function (p) { return '<button type="button" data-v="' + p.id + '">' + p.i + ' <b>' + p.nm + '</b><span>' + p.pr + ' ' + p.per + '</span></button>'; }).join('') +
+    '<button type="button" data-v="video">🎬 <b>AI 움직이는 영상 4편 더하기</b><span>+50,000원 / 월</span></button>' +
     '<button type="button" data-v="ask">🤔 <b>잘 모르겠어요, 상담부터</b><span>무료</span></button>';
   $('ind').innerHTML = INDS.map(function (x) { return '<button type="button" data-v="' + x + '">' + x + '</button>'; }).join('');
 
   function setPlan(v) { plan = v; $('pick').querySelectorAll('button').forEach(function (b) { b.classList.toggle('on', b.dataset.v === v); }); check(); }
   $('pick').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setPlan(b.dataset.v); });
   $('ind').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; ind = ind === b.dataset.v ? '' : b.dataset.v; $('ind').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.dataset.v === ind); }); check(); });
-  $('plans').addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b) return; setPlan(b.dataset.p); $('apply').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  var q = new URLSearchParams(location.search).get('p'); if (q && /^(auto|care|ask)$/.test(q)) setPlan(q);
+  [$('plans'), $('addon')].forEach(function (box) { box.addEventListener('click', function (e) { var b = e.target.closest('button[data-p]'); if (!b) return; setPlan(b.dataset.p); $('apply').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+  var q = new URLSearchParams(location.search).get('p'); if (q && /^(auto|care|video|ask)$/.test(q)) setPlan(q);
 
   function check() { $('fGo').disabled = !(plan && $('fShop').value.trim() && $('fTel').value.trim().length >= 4 && $('fAgree').checked); }
   ['fShop', 'fTel', 'fAgree'].forEach(function (id) { $(id).addEventListener('input', check); $(id).addEventListener('change', check); });

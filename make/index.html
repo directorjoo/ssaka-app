@@ -3759,7 +3759,26 @@
       var d = { type: type, industry: industry, design: design, pal: /^ph-/.test(design) && PHPAL ? PHPAL : undefined, palFor: PHFOR, resvOn: $('resvOn').checked, soundTouched: soundTouched, seasonTouched: seasonTouched, byType: byType, done: DONE || undefined };
       FIELDS.forEach(function (f) { if ($(f)) d[f] = $(f).value; });
       localStorage.setItem(DRAFT, JSON.stringify(d));
+      if (typeof qEdit !== 'undefined' && qEdit && editCard && CEK) { // 662 대표님 '하나만 고쳐도 자동 저장': 보낸 카드 고치기도 고칠 때마다 이 폰에 저장 → 다시 열면 이어서
+        if (DONE) localStorage.removeItem(CEK);
+        else { var cx = { at: Date.now(), d: d, ip: IP, sched: schedGet(), on: {} }; CE_ON.forEach(function (k) { if ($(k)) cx.on[k] = $(k).checked; }); CE_V.forEach(function (k) { if ($(k)) cx.d[k] = $(k).value; }); localStorage.setItem(CEK, JSON.stringify(cx)); }
+      }
     } catch (e) {}
+  }
+  var CE_ON = ['resvOn', 'albumOn', 'duesOn', 'rosterOn', 'gisuOn'], CE_V = ['dAmt', 'dMemo', 'dAcct', 'dPay', 'rCap', 'rDl'];
+  function ceKey(q) { var h = 0; for (var i = 0; i < q.length; i++) h = (h * 31 + q.charCodeAt(i)) | 0; return 'sava-cedit-' + (qp.get('copy') ? 'c' : 'e') + (h >>> 0).toString(36) + q.length; }
+  function ceLoad() { // 고치던 내용 다시 채우기 (loadCard 다음)
+    try {
+      var o = JSON.parse(localStorage.getItem(CEK) || 'null'); if (!o || !o.d) return false;
+      FIELDS.concat(CE_V).forEach(function (f) { if ($(f) && typeof o.d[f] === 'string') $(f).value = o.d[f]; });
+      if (o.d.byType && typeof o.d.byType === 'object') byType = o.d.byType;
+      if (o.d.design && D.get(o.d.design)) design = o.d.design;
+      Object.keys(o.on || {}).forEach(function (k) { if ($(k)) $(k).checked = !!o.on[k]; });
+      if ($('resvBox')) $('resvBox').hidden = !$('resvOn').checked; if ($('duesBox')) $('duesBox').hidden = !$('duesOn').checked; if ($('rosterBox')) $('rosterBox').hidden = !$('rosterOn').checked;
+      if (o.ip && typeof o.ip.z === 'number') IP = o.ip;
+      if (Array.isArray(o.sched)) schedSet(o.sched);
+      return true;
+    } catch (e) { return false; }
   }
   function loadDraft() {
     try {
@@ -4753,6 +4772,7 @@
   }
   var qp = new URLSearchParams(location.search), qEdit = qp.get('edit') || qp.get('copy'), editCard = null;
   if (qEdit && window.SsakaCodec) { try { editCard = SsakaCodec.decode(qEdit); } catch (e) { editCard = null; } }
+  var CEK = editCard ? ceKey(qEdit) : '';
 
   // 시험할 때 적은 "아주조아 / 0000000"은 한 번만 지움
   try {
@@ -5150,6 +5170,7 @@
   if (editCard) {
     loadCard(editCard); type = null;
     if (editCard.design && D.get(editCard.design)) { design = editCard.design; var indId = D.get(editCard.design).industry; if (D.industry(indId)) industry = indId; }
+    var CE_BACK = ceLoad(); if (CE_BACK) setTimeout(function () { toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요'); }, 900);
     var note = document.createElement('p'); note.className = 'owner-note';
     note.textContent = qp.get('copy') ? '📄 지난 카드를 복사했어요. 날짜·문구만 바꿔서 새로 보내세요.' : '✏️ 카드를 고치는 중이에요. 고친 뒤 "완료 · 보내기"를 누르면 새 링크가 생겨요.';
     var form = $('form'); form.insertBefore(note, form.firstChild);
@@ -5194,7 +5215,7 @@
   // 1차 공개에 없는 업종이 남아 있으면(예전 초안) 첫 공개 업종으로 (단, 고치기 중인 카드는 그대로)
   if (D.isOpen && !D.isOpen(industry) && !editCard) { industry = D.GROUPS[0].ids[0]; design = D.list(industry)[0].id; }
   var qSeason = new URLSearchParams(location.search).get('season');
-  try { var dd = JSON.parse(localStorage.getItem(DRAFT) || '{}'); $('resvOn').checked = !!dd.resvOn; $('resvBox').hidden = !dd.resvOn; soundTouched = !!dd.soundTouched; seasonTouched = !!dd.seasonTouched; } catch (e) {}
+  try { var dd = JSON.parse(localStorage.getItem(DRAFT) || '{}'); if (!editCard) { $('resvOn').checked = !!dd.resvOn; $('resvBox').hidden = !dd.resvOn; } soundTouched = !!dd.soundTouched; seasonTouched = !!dd.seasonTouched; } catch (e) {}
   renderIndustries();
   setIndustry(industry, !!qInd);
   if (qSeason && $('season').querySelector('option[value="' + qSeason.replace(/[^a-z]/g, '') + '"]')) { $('season').value = qSeason; seasonTouched = true; update(); renderGallery(); }

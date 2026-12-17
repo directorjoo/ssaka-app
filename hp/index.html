@@ -122,6 +122,8 @@ button{font:inherit;cursor:pointer}
 #shIn .mx-f input.nm{font-size:18px;font-weight:900}
 #shIn .mx-f input.pr{font-size:17px;font-weight:900;color:#97090E}
 .mx-bot{position:sticky;bottom:-1px;display:flex;gap:8px;margin:14px -4px 0;padding:10px 4px;background:#fff;border-top:1px solid #eee}
+.mx-as{flex:1;align-self:center;font-size:13px;font-weight:800;color:#00A35C;line-height:1.3}
+#edSaved{color:#00A35C;font-weight:900}
 .mx-bot button{flex:1;min-height:54px;border:2px solid #eadfd2;border-radius:14px;background:#fff;font-size:17px;font-weight:900}.mx-bot .ok{flex:2;border:0;background:#97090E;color:#fff;font-size:19px}
 /* 659 메뉴 하나씩 고치기 (스마트플레이스·배민 사장님 메뉴 관리 벤치마킹) */
 .me-ex{background:#FFF3B0;border:2px solid #FFC400;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:800;line-height:1.5;margin:6px 0 12px;word-break:keep-all}.me-ex b{color:#97090E}
@@ -260,8 +262,25 @@ button{font:inherit;cursor:pointer}
   function keyOf(id) { return get('sava-hp-key-' + id) || ''; }
 
   // ---- 저장해 둔 초안 (새로 만드는 것만; 사진까지 안 들어가면 글만) ----
+  // 662 대표님 "수십 개 고치다 최종 저장 안 해서 다섯 번 날아갔다 — 하나 고칠 때마다 자동 저장, 이어서 고치기"
+  //  → 이미 있는 홈페이지(?id=)도 고칠 때마다 이 폰에 저절로 저장(sava-hp-edit-<주소>), 다시 열면 이어서. 대표 고치기는 서버 보관함에도 몇 초마다 저절로.
+  function EK() { return 'sava-hp-edit-' + ID; }
+  var LIVE = false, AST = null, SRVT = null;
+  function strip(v, all) { return JSON.stringify(v, function (k, x) { return typeof x === 'string' && (/^blob:/.test(x) || (all && /^data:/.test(x))) ? '' : x; }); }
+  function stamp(t) { var h = $('edSaved'); if (!h) { h = document.createElement('span'); h.id = 'edSaved'; $('edHint').appendChild(h); } var d = new Date(); h.textContent = ' · ✓ ' + t + ' ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+  function saveEdit() {
+    var o = { at: Date.now(), d: D };
+    if (!set(EK(), '{"at":' + o.at + ',"d":' + strip(D) + '}')) set(EK(), '{"at":' + o.at + ',"d":' + strip(D, 1) + '}');
+    stamp('자동 저장');
+    if (BOSS) { clearTimeout(SRVT); SRVT = setTimeout(function () { // 대표: 보관함에도 (새 폰 사진은 마지막 저장 때 올라감)
+      fetch('/api/hp/' + ID + '?draft=1', { method: 'PUT', credentials: 'same-origin', headers: admH({ 'content-type': 'application/json' }), body: '{"note":"대표님이 고치는 중 (자동 저장)","photos":{},"d":' + strip(D, 1) + '}' })
+        .then(function (r) { if (r.ok) stamp('보관함 자동 저장'); }).catch(function () {});
+    }, 4000); }
+  }
+  function loadEdit() { try { var o = JSON.parse(get(EK()) || 'null'); return o && o.d && o.d.skin ? o : null; } catch (e) { return null; } }
+  function live() { LIVE = true; clearTimeout(AST); AST = setTimeout(saveDraft, 500); } // 창 안에서 한 글자 고칠 때마다
   function saveDraft() {
-    if (ID) return;
+    if (ID) return saveEdit();
     var s = JSON.stringify(D, function (k, v) { return typeof v === 'string' && /^blob:/.test(v) ? '' : v; });
     if (!set(DK, s)) { var c = JSON.parse(s); c.photos.forEach(function (p) { if (/^data:/.test(p.u)) p.u = ''; }); ['album', 'mpic'].forEach(function (k) { c[k] = (c[k] || []).filter(function (p) { return !/^data:/.test(p.u); }); }); (c.items || []).forEach(function (r) { if (/^data:/.test(r[5] || '')) r[5] = ''; }); c.video = (c.video || []).filter(function (r) { return !/^blob:/.test(r[0]); }); set(DK, JSON.stringify(c)); }
   }
@@ -338,7 +357,8 @@ button{font:inherit;cursor:pointer}
   function editFields(keys) {
     var LBL = (H.LABELS || {})[D.ind] || H.LABEL;
     sheet('<h3>📝 글 고치기</h3><p class="sub">이 탭에 보이는 글이에요. 비워 두면 홈페이지에서 빠져요.</p>' + keys.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
-      '<div class="mx-bot"><button type="button" data-x>취소</button><button type="button" class="ok" id="tfok">✓ 저장</button></div>');
+      '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="tfok">✓ 다 고쳤어요</button></div>');
+    $('shIn').addEventListener('input', function (e) { var x = e.target; if (x.dataset.fk) { D[x.dataset.fk] = x.value; unEx(x.dataset.fk); live(); } });
     $('tfok').onclick = function () { push(); $('shIn').querySelectorAll('[data-fk]').forEach(function (x) { D[x.dataset.fk] = x.value.trim(); unEx(x.dataset.fk); }); closeSheet(); changed(); H.toast('저장했어요'); };
   }
   ['tabEd', 'tabEd2'].forEach(function (id) {
@@ -572,7 +592,7 @@ button{font:inherit;cursor:pointer}
   // 시트
   var POPSKIP = 0;
   function sheet(h) { var was = !$('sh').hidden; var o = $('shIn'), n = o.cloneNode(false); n.className = 'in'; o.parentNode.replaceChild(n, o); n.innerHTML = h; $('sh').hidden = false; if (!(history.state && history.state.sh)) { var st = {}; for (var k in (history.state || {})) st[k] = history.state[k]; st.sh = 1; history.pushState(st, '', location.href); } }
-  function closeSheet() { var was = !$('sh').hidden; $('sh').hidden = true; $('shIn').innerHTML = ''; if (was) setTimeout(function () { if ($('sh').hidden && history.state && history.state.sh) { POPSKIP++; history.back(); } }, 0); } // 바로 다음 창이 열리면 그 창이 같은 칸을 씀
+  function closeSheet() { if (LIVE) { LIVE = false; clearTimeout(AST); saveDraft(); setTimeout(function () { if ($('sh').hidden) draw(); }, 0); } var was = !$('sh').hidden; $('sh').hidden = true; $('shIn').innerHTML = ''; if (was) setTimeout(function () { if ($('sh').hidden && history.state && history.state.sh) { POPSKIP++; history.back(); } }, 0); } // 바로 다음 창이 열리면 그 창이 같은 칸을 씀
   window.addEventListener('popstate', function (e) {
     var st = e.state || {};
     if (POPSKIP) { POPSKIP--; return; }
@@ -596,6 +616,7 @@ button{font:inherit;cursor:pointer}
       (multi ? '<textarea id="tv"></textarea>' : '<input id="tv"' + (f === 'phone' ? ' type="tel" inputmode="tel"' : '') + '>') +
       '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
     var tv = $('tv'); tv.value = cur || ''; if (ex) { tv.placeholder = cur || ''; tv.value = ''; }
+    if (!m) tv.addEventListener('input', function () { if (tv.value || !ex) { D[f] = tv.value; unEx(f); live(); } }); // 662 자동 저장
     setTimeout(function () { tv.focus(); }, 50);
     if (!multi) tv.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('tok').click(); });
     $('tok').onclick = function () {
@@ -639,8 +660,8 @@ button{font:inherit;cursor:pointer}
     E.forEach(function (e) { if (e.g && G.indexOf(e.g) < 0) G.push(e.g); });
     return { E: E, G: G };
   }
-  function menuSave(M) {
-    push();
+  function menuSave(M, quiet) {
+    if (!quiet) push();
     var E = M.E.filter(function (e) { return String(e.n || '').trim(); });
     // 분류 순서대로 줄 세움 (분류 없는 것은 맨 뒤)
     var ord = function (e) { var i = M.G.indexOf(e.g); return i < 0 ? 999 : i; };
@@ -673,6 +694,7 @@ button{font:inherit;cursor:pointer}
         '<button type="button" data-tg="card" data-i="' + i + '" class="' + (e.card ? 'on' : '') + '">📸 사진 ' + w + '</button><button type="button" data-tg="board" data-i="' + i + '" class="' + (e.board ? 'on' : '') + '">📖 ' + (D.ind === 'food' ? '메뉴판' : '가격표') + '</button></div></div></div>';
     }
     function paint(focus) {
+      if (box) keep();
       var groups = M.G.concat(['']), html = '';
       groups.forEach(function (g) {
         var idx = M.E.map(function (e, i) { return i; }).filter(function (i) { return (M.E[i].g || '') === g && (M.G.indexOf(M.E[i].g) > -1 || g === ''); });
@@ -687,9 +709,10 @@ button{font:inherit;cursor:pointer}
         '<div class="mm-cats"><button type="button" data-fg="" class="' + (FG ? '' : 'on') + '">전체</button>' + M.G.map(function (g) { return '<button type="button" data-fg="' + esc(g) + '" class="' + (FG === g ? 'on' : '') + '">' + esc(g) + '</button>'; }).join('') + '<button type="button" class="ed" id="mgEdit">✏️ 분류 고치기</button></div>' +
         '<div class="mx-list">' + html + '</div>' +
         '<button type="button" class="me-add" id="madd">➕ ' + w + ' 하나 더하기</button>' +
-        '<div class="mx-bot"><button type="button" data-x>취소</button><button type="button" class="ok" id="msave">✓ 저장</button></div>');
+        '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="msave">✓ 다 고쳤어요</button></div>');
       box = $('shIn'); box.classList.add('mx-in');
-      box.addEventListener('input', function (e) { var x = e.target; if (x.dataset.k && x.dataset.i != null && x.tagName !== 'SELECT') M.E[+x.dataset.i][x.dataset.k] = x.value; });
+      box.addEventListener('input', function (e) { var x = e.target; if (x.dataset.k && x.dataset.i != null && x.tagName !== 'SELECT') { M.E[+x.dataset.i][x.dataset.k] = x.value; keep(); } });
+      box.addEventListener('click', function () { setTimeout(keep, 0); }, true);
       box.addEventListener('change', function (e) {
         var x = e.target; if (x.tagName !== 'SELECT') return; var i = +x.dataset.i;
         if (x.value === '__new') { var n = (prompt('새 분류 이름 (예: 탕 · 구이 · 조림)') || '').trim(); if (!n) { x.value = M.E[i].g; return; } if (M.G.indexOf(n) < 0) M.G.push(n); M.E[i].g = n; }
@@ -711,6 +734,7 @@ button{font:inherit;cursor:pointer}
       $('msave').onclick = function () { menuSave(M); closeSheet(); changed(); H.toast('저장했어요 — 세 곳 모두 맞췄어요'); };
       if (focus != null) { var c = box.querySelector('#mm' + focus); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('hit'); } }
     }
+    function keep() { menuSave(M, 1); live(); } // 662 고칠 때마다 바로 반영·자동 저장 (저장 단추 안 눌러도 안 날아감)
     function add(g) { M.E.push({ g: g, n: '', d: '', p: '', t: '', u: '', f: '', card: true, board: true, star: false }); var i = M.E.length - 1; paint(i); var n = box.querySelector('#mm' + i + ' .nm'); if (n) n.focus(); }
     function groupEdit() {
       var G = M.G.slice(), cnt = function (g) { return M.E.filter(function (e) { return e.g === g; }).length; };
@@ -775,6 +799,7 @@ button{font:inherit;cursor:pointer}
     var picBy = {}; if (!PH) (D.items || []).forEach(function (r) { if (r[1] && r[5]) picBy[String(r[1]).replace(/\s/g, '')] = r[5]; });
     var box;
     function read() { if (!box) return; box.querySelectorAll('[data-r]').forEach(function (x) { rows[+x.dataset.r][+x.dataset.c] = x.value; }); }
+    function keepL() { read(); save(1); live(); }
     function card(r, i) {
       var u = PH ? r[5] : picBy[String(r[NM] || '').replace(/\s/g, '')] || '';
       return '<div class="mx-card" id="mx' + i + '">' +
@@ -793,8 +818,9 @@ button{font:inherit;cursor:pointer}
         '<div class="mx-list">' + rows.map(card).join('') + '</div>' +
         (rows.length < L.max ? '<button type="button" class="me-add" id="madd">➕ ' + esc(unit) + ' 하나 더하기</button>' : '') +
         ((k === 'menu' || k === 'sig') ? '<button type="button" class="me-go" id="mgo">📸 메뉴마다 사진을 넣으려면 → 사진 메뉴</button>' : '') +
-        '<div class="mx-bot"><button type="button" data-x>취소</button><button type="button" class="ok" id="msave">✓ 저장</button></div>');
+        '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="msave">✓ 다 고쳤어요</button></div>');
       box = $('shIn'); box.classList.add('mx-in');
+      box.addEventListener('input', keepL); keepL.n = 0;
       box.addEventListener('click', function (e) {
         var t = e.target.closest('[data-up],[data-dn],[data-del],[data-ph]'); if (!t) return;
         read();
@@ -808,7 +834,7 @@ button{font:inherit;cursor:pointer}
       $('msave').onclick = function () { read(); save(); closeSheet(); changed(); H.toast('저장했어요'); };
       if (focus != null) { var c = box.querySelector('#mx' + focus); if (c) c.scrollIntoView({ block: 'center' }); }
     }
-    function save() { push(); D[k] = rows.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x, j) { return x && j !== 6; }); }); unEx(k); }
+    function save(q) { if (!q) push(); D[k] = rows.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x, j) { return x && j !== 6; }); }); unEx(k); }
     function pick(i) {
       var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
       f.onchange = function () {
@@ -817,7 +843,7 @@ button{font:inherit;cursor:pointer}
         img.onload = function () {
           var m = 1280, w = img.naturalWidth, hh = img.naturalHeight, z = Math.min(1, m / Math.max(w, hh)), c = document.createElement('canvas');
           c.width = Math.round(w * z); c.height = Math.round(hh * z); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-          rows[i][5] = c.toDataURL('image/jpeg', 0.82); rows[i][6] = '';
+          rows[i][5] = c.toDataURL('image/jpeg', 0.82); rows[i][6] = ''; save(1); live();
           var b = box.querySelector('[data-ph="' + i + '"]'); if (b) { b.classList.remove('no'); b.style.backgroundImage = 'url(' + rows[i][5] + ')'; b.innerHTML = '<span>📷 바꾸기</span>'; }
         };
         img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); };
@@ -953,7 +979,7 @@ button{font:inherit;cursor:pointer}
       var j = chk(x); if (!j) return;
       if (j.key) set('sava-hp-key-' + id, j.key);
       ID = id;
-      if (!pend.length) { D = j.d; set(DK, null); closeSheet(); done(); return; }
+      if (!pend.length) { D = j.d; set(DK, null); set(EK(), null); LIVE = false; closeSheet(); done(); return; }
       var n = 0, bad = 0;
       return pend.reduce(function (pr, it) {
         return pr.then(function () {
@@ -968,7 +994,7 @@ button{font:inherit;cursor:pointer}
         say('마지막 저장 중…');
         return put(id, { d: d2, photos: {} }).then(function (x2) {
           var j2 = chk(x2); if (!j2) return;
-          D = j2.d; set(DK, null); closeSheet(); done();
+          D = j2.d; set(DK, null); set(EK(), null); LIVE = false; closeSheet(); done();
           if (bad) alert(bad + '개는 올리지 못했어요. [✏️ 더 고치기]에서 다시 넣어 주세요. (인터넷이 약하거나 너무 큰 파일)');
         });
       });
@@ -1002,7 +1028,7 @@ button{font:inherit;cursor:pointer}
       fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: admH({ 'content-type': 'application/json' }), body: JSON.stringify({ op: 'hpget', hid: ID }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (!j || !j.ok || !j.d) return noKey();
-          BOSS = true; D = j.d; openEd(); $('bDone').textContent = '📦 보관함에 저장';
+          BOSS = true; D = j.d; var L0 = loadEdit(); if (L0) D = L0.d; openEd(); $('bDone').textContent = '📦 보관함에 저장'; if (L0) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
           H.toast(j.from === 'draft' ? '👑 대표 고치기 — 보관함에 있던 고친 안을 불러왔어요' : '👑 대표 고치기 — 저장하면 보관함에 먼저 들어가요');
         }).catch(noKey);
     }
@@ -1010,8 +1036,8 @@ button{font:inherit;cursor:pointer}
       show('s-err'); $('errMsg').textContent = '불러오는 중…';
       fetch('/api/hp/' + ID).then(function (r) { return r.json(); }).then(function (j) {
         if (!j.ok) { $('errMsg').textContent = '홈페이지를 찾지 못했어요.'; return; }
-        D = j.d; openEd();
-      }).catch(function () { $('errMsg').textContent = '인터넷 연결을 확인해 주세요.'; });
+        D = j.d; var L1 = loadEdit(); if (L1 && L1.at > (j.at || 0)) { D = L1.d; } openEd(); if (L1 && D === L1.d) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
+      }).catch(function () { var L2 = loadEdit(); if (L2) { D = L2.d; openEd(); H.toast('인터넷이 안 돼서 이 폰에 저장된 내용으로 열었어요'); } else $('errMsg').textContent = '인터넷 연결을 확인해 주세요.'; });
     }
   }
 })();

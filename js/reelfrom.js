@@ -35,7 +35,7 @@
   function fromHp(d, id) {
     d = d || {}; var ph = (d.photos || []).map(function (p) { return url(p && p.u); });
     var caps = (d.photos || []).map(function (p) { return s(p && p.c, 24); });
-    var o = { title: s(d.name, 24), phone: s(d.phone, 20), addr: s(d.addr, 40), link: id ? 'sava.kr/' + id : '', hours: s([d.hours, d.off ? d.off + ' 쉼' : ''].filter(Boolean).join(' · '), 40), region: region(d.addr), from: 'hp' };
+    var o = { title: s(d.name, 24), phone: s(d.phone, 20), addr: s(d.addr, 40), link: id ? 'sava.kr/' + id : '', hours: s([d.hours, d.off ? d.off + ' 쉼' : ''].filter(Boolean).join(' · '), 50), region: region(d.addr), from: 'hp' };
     var hook = s(String(d.title || '').replace(/\n/g, ' '), 30);
     // 12-16: 사진첩(album)·사진 메뉴(items) 사진과 손님 후기(rv)까지 숏츠로
     var alb = (d.album || []).map(function (p) { return url(p && p.u); }), ipics = (d.items || []).map(function (r) { return url(r && r[5]); });
@@ -74,5 +74,7 @@
     } catch (e) {}
     location.href = '/reel/';
   }
-  global.SavaReelFrom = { card: fromCard, hp: fromHp, go: go, won: won, shortLink: shortLink };
+  // 12-17: 같은 내용으로 인스타 카드뉴스(/news/)
+  function news(o) { try { o.fromNew = 1; localStorage.setItem('sava-news', JSON.stringify(o)); } catch (e) {} location.href = '/news/'; }
+  global.SavaReelFrom = { card: fromCard, hp: fromHp, go: go, news: news, won: won, shortLink: shortLink };
 })(typeof window !== 'undefined' ? window : globalThis);

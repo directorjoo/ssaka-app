@@ -227,6 +227,7 @@ button{font:inherit;cursor:pointer}
   <a class="link" id="dLink" target="_blank"></a>
   <button class="k" id="dKakao">💬 카톡으로 보내기</button>
   <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>30·60초 영상 자동 완성</small></button>
+  <button class="b reel" id="dNews">📰 인스타 카드뉴스 <small>넘겨 보는 6장 + 글·해시태그</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
   <button id="dEdit">✏️ 더 고치기</button>
@@ -244,7 +245,7 @@ button{font:inherit;cursor:pointer}
 <script src="/js/nplace.js?v=1"></script>
 <script src="/js/hp.js?v=13"></script>
 <script src="/js/share.js?v=24"></script>
-<script src="/js/reelfrom.js?v=2"></script>
+<script src="/js/reelfrom.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -1011,7 +1012,8 @@ button{font:inherit;cursor:pointer}
   $('dCopy').onclick = function () { H.copy(link(), '링크를 복사했어요'); };
   $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
   $('dEdit').onclick = function () { HIST = []; openEd(); step('ed'); };
-  $('dReel').onclick = function () { SavaReelFrom.go(SavaReelFrom.hp(D, ID)); }; // 640: 홈페이지 내용으로 숏츠
+  $('dReel').onclick = function () { SavaReelFrom.go(SavaReelFrom.hp(D, ID)); };
+  $('dNews').onclick = function () { SavaReelFrom.news(SavaReelFrom.hp(D, ID)); }; // 12-17: 인스타 카드뉴스 // 640: 홈페이지 내용으로 숏츠
   $('dKakao').onclick = function () {
     var p = (D.photos || []).filter(function (x) { return x.u; })[0];
     var info = { url: link(), title: D.name + (D.kick ? ' — ' + D.kick : ''), description: String(D.sub || '').replace(/\n/g, ' '), imageUrl: p ? location.origin + p.u : location.origin + '/img/card-share-shop.jpg', buttonTitle: '홈페이지 보기', noButtons: true };

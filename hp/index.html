@@ -87,6 +87,14 @@ button{font:inherit;cursor:pointer}
 .done .k{background:#FEE500;border:0;color:#3A1D1D}
 .done .r{background:linear-gradient(180deg,#C8213A,#97090E);border:0;color:#fff}
 .done p{color:#6B5A4A;font-size:14px}
+/* 659 탭마다 '이 탭 고치기' (맨 위·맨 아래) */
+.tabed{margin:10px 12px;padding:12px;border:3px solid #97090E;border-radius:18px;background:#FFF5F5}
+.tabed[hidden]{display:none}
+.te-h{font-size:17px;font-weight:900;color:#97090E;margin-bottom:8px}.te-h b{color:#1a1a1a}
+.te-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.te-b button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:64px;padding:8px 12px;border:0;border-radius:14px;background:#97090E;color:#fff;text-align:left}
+.te-b button b{font-size:17px;font-weight:900}.te-b button small{font-size:13px;font-weight:700;color:#FFE58A}
+.te-b button:last-child:nth-child(odd){grid-column:1/-1}
 /* 659 쫙 펼쳐 한 번에 고치기 */
 #shIn.mx-in{max-height:92vh}
 .mx-n{font-size:15px;color:#8a7766;font-weight:800}
@@ -195,7 +203,9 @@ button{font:inherit;cursor:pointer}
 <section class="step" id="s-ed" hidden>
   <div class="edtop"><div class="hint" id="edHint">👆 빨간 칸 누르면 고쳐요 · 📝 칸 채우기로 한 번에</div>
   <nav class="etab" id="edTabs"></nav></div>
+  <div class="tabed" id="tabEd"></div>
   <div id="ed"></div>
+  <div class="tabed" id="tabEd2"></div>
   <div class="ebar"><button class="fill" id="bFill">📝 칸 채우기</button><button id="bSkin">🎨 디자인</button><button id="bUndo">↩ 되돌리기</button><button class="go" id="bDone">✅ 완성</button></div>
 </section>
 
@@ -289,7 +299,46 @@ button{font:inherit;cursor:pointer}
     $('edTabs').innerHTML = c.pages.map(function (p) { return '<button data-tab="' + p[0] + '" class="' + (p[0] === TAB ? 'on' : '') + (full.indexOf(p[0]) < 0 ? ' emp' : '') + '">' + p[2] + ' ' + H.esc(p[1]) + (full.indexOf(p[0]) < 0 ? ' ➕' : '') + '</button>'; }).join('');
     var on = $('edTabs').querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
   }
-  function applyTab() { $('ed').querySelectorAll('[data-pg]').forEach(function (el) { el.hidden = (' ' + el.getAttribute('data-pg') + ' ').indexOf(' ' + TAB + ' ') < 0; }); }
+  function applyTab() { $('ed').querySelectorAll('[data-pg]').forEach(function (el) { el.hidden = (' ' + el.getAttribute('data-pg') + ' ').indexOf(' ' + TAB + ' ') < 0; }); paintTabEd(); }
+  // 659 대표님 "탭마다 맨 위·아래에 수정탭 — 그 탭 내용만 보면서 한 번에 고치게": 지금 보이는 탭 안의 칸·목록·사진을 찾아 단추로
+  function tabParts() {
+    var vis = function (x) { var p = x.closest('[data-pg]'); return p ? !p.hidden : TAB === 'home'; };
+    var L = [], F = [], X = [], P = { album: 0, mpic: 0, photo: 0 };
+    $('ed').querySelectorAll('[data-box]').forEach(function (x) { var k = x.dataset.box; if (vis(x) && X.indexOf(k) < 0) X.push(k); });
+    $('ed').querySelectorAll('[data-l]').forEach(function (x) { var k = x.dataset.l; if (vis(x) && L.indexOf(k) < 0) L.push(k); });
+    $('ed').querySelectorAll('[data-f]').forEach(function (x) { var k = x.dataset.f; if (vis(x) && F.indexOf(k) < 0) F.push(k); });
+    $('ed').querySelectorAll('[data-ap],[data-album-add]').forEach(function (x) { if (vis(x)) P.album = 1; });
+    $('ed').querySelectorAll('[data-mp],[data-mpic-add]').forEach(function (x) { if (vis(x)) P.mpic = 1; });
+    $('ed').querySelectorAll('[data-p]').forEach(function (x) { if (vis(x)) P.photo = 1; });
+    return { L: L, F: F, X: X, P: P };
+  }
+  function paintTabEd() {
+    var T = tabParts(), c = cfg(), pg = c.pages.filter(function (p) { return p[0] === TAB; })[0] || ['', '', ''];
+    var b = [];
+    T.L.forEach(function (k) { var d = H.listDef(k, D.ind); if (!d) return; var n = (D[k] || []).length; b.push('<button data-te-l="' + k + '"><b>' + esc(d.n.replace(/\s*\(.*$/, '')) + '</b><small>' + (n ? n + '개 · 쫙 펼쳐 고치기' : '비어 있음 · 넣기') + '</small></button>'); });
+    T.X.forEach(function (k) { var t = { np: '🟢 네이버 플레이스 주소', links: '🔗 SNS·바깥 주소', pay: '💳 결제·예약 링크' }[k]; if (t) b.push('<button data-te-x="' + k + '"><b>' + t + '</b><small>' + (k === 'np' ? ((D.np || {}).url ? '연결됨 · 바꾸기' : '붙여 넣기') : '고치기') + '</small></button>'); });
+    if (T.F.length) b.push('<button data-te-f="1"><b>📝 글 고치기</b><small>' + T.F.length + '칸 한 번에</small></button>');
+    if (T.P.album) b.push('<button data-te-p="photo"><b>📷 사진첩</b><small>' + (D.album || []).filter(function (x) { return x && x.u; }).length + '장 · 넣기·빼기</small></button>');
+    if (T.P.mpic) b.push('<button data-te-p="photo"><b>📋 메뉴판 사진</b><small>' + (D.mpic || []).filter(function (x) { return x && x.u; }).length + '장</small></button>');
+    if (T.P.photo && TAB === 'home') b.push('<button data-te-p="photo"><b>🖼️ 디자인 사진</b><small>6장</small></button>');
+    var h = b.length ? '<div class="te-h">✏️ <b>' + esc(pg[2] + ' ' + pg[1]) + '</b> 탭 고치기</div><div class="te-b">' + b.join('') + '</div>' : '';
+    ['tabEd', 'tabEd2'].forEach(function (id) { var e = $(id); if (e) { e.innerHTML = h; e.hidden = !h; } });
+  }
+  function editFields(keys) {
+    var LBL = (H.LABELS || {})[D.ind] || H.LABEL;
+    sheet('<h3>📝 글 고치기</h3><p class="sub">이 탭에 보이는 글이에요. 비워 두면 홈페이지에서 빠져요.</p>' + keys.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
+      '<div class="mx-bot"><button type="button" data-x>취소</button><button type="button" class="ok" id="tfok">✓ 저장</button></div>');
+    $('tfok').onclick = function () { push(); $('shIn').querySelectorAll('[data-fk]').forEach(function (x) { D[x.dataset.fk] = x.value.trim(); unEx(x.dataset.fk); }); closeSheet(); changed(); H.toast('저장했어요'); };
+  }
+  ['tabEd', 'tabEd2'].forEach(function (id) {
+    $(id).addEventListener('click', function (e) {
+      var x = e.target.closest('button'); if (!x) return;
+      if (x.dataset.teL) return editList(x.dataset.teL);
+      if (x.dataset.teF) return editFields(tabParts().F);
+      if (x.dataset.teX) return editBox(x.dataset.teX);
+      if (x.dataset.teP) return openFill('fg-' + x.dataset.teP);
+    });
+  });
   function goTab(k, anchor) {
     TAB = k; applyTab(); paintTabs();
     var a = anchor && document.getElementById(anchor);

@@ -32,7 +32,20 @@
     { k: 'sc', n: 'C 데일리 캐주얼 · 의류', d: '사진 가득 · 할인 % · 단골 세일 띠' },
     { k: 'sd', n: 'D 에디토리얼 셀렉트 · 편집숍', d: '크림 바탕 · 아주 큰 이름 · 세로 사진' }
   ];
-  function skinsOf(ind) { return ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS; }
+  // 663 (12-18 대표님 '애플·나이키 홈페이지 구조를 싸바식으로'): 모든 업종 공통 두 모양 — 벤치마킹 표 docs/designs/hp-xa-xn/
+  var SKINS_X = [
+    { k: 'xa', n: '✨ 쇼룸 타일 · 큰 글씨', d: '가운데 큰 글씨 · 두 단추 · 회색 타일' },
+    { k: 'xn', n: '✨ 풀사진 임팩트 · 굵은 글씨', d: '사진 꽉 차게 · 굵은 글씨 · 세 장 띠' }
+  ];
+  function ZX() { return D.skin === 'xa' || D.skin === 'xn'; }
+  function zHero() {
+    var w = { food: ['예약하기', '메뉴 보기'], beauty: ['예약하기', '시술 보기'], academy: ['상담 신청', '과정 보기'], shop: ['문의하기', '상품 보기'] }[D.ind] || ['예약하기', '메뉴 보기'];
+    var go = list('items').length ? '#hp-items' : { beauty: '#hp-svc', academy: '#hp-subj', shop: '#hp-goods' }[D.ind] || '#hp-menu';
+    var tri = D.skin === 'xn' && (photo(1) || photo(2) || photo(3) || ED) ? '<div class="ztri">' + fpic(1, 's') + fpic(2, 's') + fpic(3, 's') + '</div>' : '';
+    return '<div data-pg="home"><section class="hero zh"><div class="zt">' + F('kick', 'small', '') + F('title', 'h1', '') + F('sub', 'p', '') +
+      '<div class="zb"><a class="f" href="#hp-apply">' + w[0] + '</a><a class="o" href="' + go + '">' + w[1] + ' ›</a></div></div>' + fpic(0, 'big') + '</section>' + tri + '</div>';
+  }
+  function skinsOf(ind) { return (ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS).concat(SKINS_X); }
   // 학원 예시 (족집게어학원) — 아직 안 바꾼 칸은 d.ex 에 이름이 남아 고치기 화면에서 빨간 테로 깜빡임
   var DEF = {
     academy: {
@@ -660,6 +673,7 @@
   }
   function fHero() {
     var sk = D.skin;
+    if (ZX()) return zHero();
     if (sk === 'fe') return '<div data-pg="home"><section class="hero">' + fpic(0, 'big') + F('vt', 'b', 'vt') + '</section>' +
       '<div class="eband"><a class="f" href="#hp-apply">예약하기</a><a class="o" href="#hp-menu">메뉴 보기</a></div>' +
       '<div class="eintro">' + fpic(5, 's') + '<div>' + F('sub', 'p', '') + '<a class="more" href="#hp-gal">가게 더 알아보기 →</a></div></div>' +
@@ -700,6 +714,7 @@
   function bpic(i, cls, emo) { return fpic(i, cls, emo || BEMO[D.skin]); }
   function bHero() {
     var sk = D.skin;
+    if (ZX()) return zHero();
     if (sk === 'ba') return '<div data-pg="home"><section class="hero"><b class="bgn" aria-hidden="true">' + esc((D.name || D.en || '').split(/[\s&]/)[0] || D.name) + '</b>' +
       '<div class="tx">' + F('kick', 'small', '') + F('title', 'h1', 'serif') + F('sub', 'p', '') + '</div>' + bpic(0, 'fig') + '</section>' +
       '<div class="bmq" aria-hidden="true"><span>' + Array(6).join(esc(D.name || '') + (D.en ? ' ' + esc(D.en) : '') + ' · ') + '</span></div></div>';
@@ -803,6 +818,7 @@
   }
   function sHero() {
     var sk = D.skin;
+    if (ZX()) return zHero();
     if (sk === 'sa') return '<section class="hero" data-pg="home"><div class="tx">' + F('kick', 'small', '') + F('title', 'h1', '') + '<a class="sn" href="#hp-goods">SHOP NOW ›</a></div>' + spic(0, 'big', '🧴') + '</section>';
     if (sk === 'sb') return '<section class="hero" data-pg="home">' + spic(0, 'big', '💍') + '<div class="tx">' + F('kick', 'small', '') + F('title', 'h1', 'serif') + '</div><a class="sn" href="#hp-goods">SHOP NOW ›</a></section>';
     if (sk === 'sc') return '<section class="hero" data-pg="home">' + spic(0, 'big', '🧥') + '<div class="tx">' + F('title', 'h1', '') + F('sub', 'p', '') + '<div class="bar"><i></i><span>‹ ›</span></div></div></section>';
@@ -1108,6 +1124,7 @@
     if (sk === 'a') h = ann() + topBar() + heroA() + quickMenu() + apply() + band();
     else if (sk === 'b') h = topBar() + heroB() + ann() + quickMenu() + apply() + band();
     else if (sk === 'c') h = topBar() + heroC() + quickMenu() + apply() + band();
+    else if (ZX()) h = topBar() + zHero() + quickMenu() + apply() + band();
     else h = topBar() + heroD() + quickMenu() + apply() + band();
     // 상담 칸(apply)은 처음 화면·상담 예약 탭 둘 다 — 상담 탭에선 자주 묻는 질문이 이어서 나옴
     return h + tabs + more() + foot() + dock();
@@ -1195,6 +1212,7 @@
   function render(el, d, edit) {
     el.className = 'hp sk-' + d.skin + (edit ? ' edit' : '');
     el.innerHTML = html(d, edit);
+    if (d.skin === 'xn') { var an = el.querySelector(':scope > .ann'), tp = el.querySelector(':scope > .top'); if (an && tp) el.insertBefore(an, tp); } // 풀사진: 알림 띠는 맨 위 얇게
     fitPass(el, d);
     wire(el, d);
   }

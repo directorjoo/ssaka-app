@@ -94,7 +94,15 @@ button{font:inherit;cursor:pointer}
 .te-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .te-b button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:64px;padding:8px 12px;border:0;border-radius:14px;background:#97090E;color:#fff;text-align:left}
 .te-b button b{font-size:17px;font-weight:900}.te-b button small{font-size:13px;font-weight:700;color:#FFE58A}
-.te-b button:last-child:nth-child(odd){grid-column:1/-1}
+.te-b button:last-child:nth-child(odd),.te-b button.big{grid-column:1/-1}
+.te-b button.big{background:#C8283A;min-height:72px}.te-b button.big b{font-size:19px}
+/* 661 메뉴 관리 (메뉴 한 목록) */
+.mm-cats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -2px}.mm-cats button{flex:none;border:2px solid #eadfd2;border-radius:999px;background:#fff;padding:8px 14px;font-size:15px;font-weight:900}.mm-cats button.on{background:#97090E;border-color:#97090E;color:#fff}.mm-cats button.ed{background:#FFC400;border-color:#FFC400;color:#3a2a00}
+.mm-gh{display:flex;align-items:center;gap:8px;margin:14px 0 2px;padding:8px 12px;border-radius:12px;background:#97090E;color:#fff}.mm-gh b{font-size:18px;font-weight:900}.mm-gh small{font-size:14px;color:#FFE58A;font-weight:800}.mm-gh button{margin-left:auto;border:0;border-radius:999px;background:#fff;color:#97090E;padding:6px 12px;font-size:14px;font-weight:900}
+.mm-g{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#6b5a4b}.mm-g select{flex:1;min-height:40px;border:2px solid #e6ddd2;border-radius:10px;font-size:16px;font-weight:800;padding:0 8px;background:#fff}
+.mm-t{display:flex;flex-wrap:wrap;gap:5px}.mm-t button{border:2px solid #e6ddd2;border-radius:999px;background:#fff;padding:6px 10px;font-size:14px;font-weight:900;color:#8a7766}.mm-t button.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}.mm-t button[data-tg=star].on{background:#FFC400;border-color:#FFC400;color:#3a2a00}
+.mm-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.mm-pg button{aspect-ratio:1;border:3px solid transparent;border-radius:12px;background:#f3ede6 center/cover no-repeat}.mm-pg button.on{border-color:#E8001C}
+.mm-gr{display:flex;align-items:center;gap:6px;margin-bottom:8px}#shIn .mm-gr input{flex:1;margin:0;font-size:17px;font-weight:800}.mm-gr small{font-size:14px;color:#8a7766;font-weight:800;min-width:34px}.mm-gr button{width:40px;height:40px;border:2px solid #eadfd2;border-radius:10px;background:#fff}.mm-gr button:disabled{opacity:.3}
 /* 659 쫙 펼쳐 한 번에 고치기 */
 #shIn.mx-in{max-height:92vh}
 .mx-n{font-size:15px;color:#8a7766;font-weight:800}
@@ -315,7 +323,9 @@ button{font:inherit;cursor:pointer}
   function paintTabEd() {
     var T = tabParts(), c = cfg(), pg = c.pages.filter(function (p) { return p[0] === TAB; })[0] || ['', '', ''];
     var b = [];
-    T.L.forEach(function (k) { var d = H.listDef(k, D.ind); if (!d) return; var n = (D[k] || []).length; b.push('<button data-te-l="' + k + '"><b>' + esc(d.n.replace(/\s*\(.*$/, '')) + '</b><small>' + (n ? n + '개 · 쫙 펼쳐 고치기' : '비어 있음 · 넣기') + '</small></button>'); });
+    var MK = ['items', 'menu'].concat(D.ind === 'food' ? ['sig'] : []), hasM = T.L.some(function (k) { return MK.indexOf(k) > -1; });
+    if (hasM) b.push('<button data-te-l="items" class="big"><b>📖 ' + MW() + ' 관리</b><small>' + MW() + '판 · 사진 ' + MW() + (D.ind === 'food' ? ' · 대표 메뉴' : '') + ' 한 번에 · 사진·이름·가격·분류</small></button>');
+    T.L.filter(function (k) { return MK.indexOf(k) < 0; }).forEach(function (k) { var d = H.listDef(k, D.ind); if (!d) return; var n = (D[k] || []).length; b.push('<button data-te-l="' + k + '"><b>' + esc(d.n.replace(/\s*\(.*$/, '')) + '</b><small>' + (n ? n + '개 · 쫙 펼쳐 고치기' : '비어 있음 · 넣기') + '</small></button>'); });
     T.X.forEach(function (k) { var t = { np: '🟢 네이버 플레이스 주소', links: '🔗 SNS·바깥 주소', pay: '💳 결제·예약 링크' }[k]; if (t) b.push('<button data-te-x="' + k + '"><b>' + t + '</b><small>' + (k === 'np' ? ((D.np || {}).url ? '연결됨 · 바꾸기' : '붙여 넣기') : '고치기') + '</small></button>'); });
     if (T.F.length) b.push('<button data-te-f="1"><b>📝 글 고치기</b><small>' + T.F.length + '칸 한 번에</small></button>');
     if (T.P.album) b.push('<button data-te-p="photo"><b>📷 사진첩</b><small>' + (D.album || []).filter(function (x) { return x && x.u; }).length + '장 · 넣기·빼기</small></button>');
@@ -593,9 +603,148 @@ button{font:inherit;cursor:pointer}
   }
 
   // 목록 (원장 경력·과목·질문)
+  // 661 대표님 "메뉴와 사진이 안 맞고 탕·구이·조림 분류가 섞여 있다 — 고치기가 쉬우면 홈페이지는 성공"
+  //  → 배민 '메뉴관리 하나로 합침' 벤치마킹: 대표 메뉴(sig)·메뉴판(menu)·사진 메뉴(items)를 메뉴 한 목록으로 고치고, 저장할 때 세 곳에 맞춰 넣음
+  //    분류는 단추로 고름(글자 섞임 없음) · 사진은 가게 사진첩(플레이스 사진 전부)에서 고르기
+  var MW = function () { return { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴'; };
+  function nk(x) { return String(x || '').replace(/[\s·()\-]/g, '').toLowerCase(); }
+  function menuMerge() {
+    var E = [], by = {};
+    function get(name) { var k = nk(name); if (!k) return null; if (!by[k]) { by[k] = { g: '', n: String(name).trim(), d: '', p: '', t: '', u: '', f: '', card: false, board: false, star: false }; E.push(by[k]); } return by[k]; }
+    (D.items || []).forEach(function (r) { var e = get(r[1]); if (!e) return; e.gi = e.gi || r[0] || ''; e.d = e.d || r[2] || ''; e.p = e.p || r[3] || ''; e.t = r[4] || ''; if (r[5]) { e.u = r[5]; e.f = r[6] || ''; } e.card = true; });
+    (D.menu || []).forEach(function (r) { var e = get(r[1] || r[0]); if (!e) return; e.gm = e.gm || (r[1] ? r[0] : '') || ''; e.p = e.p || r[2] || ''; e.board = true; });
+    if (D.ind === 'food') (D.sig || []).forEach(function (r) { var e = get(r[0]); if (!e) return; e.d = e.d || r[1] || ''; e.p = e.p || r[2] || ''; e.star = true; if (!e.card && !e.board) e.board = true; });
+    // 분류 하나로: 메뉴판(플레이스 메뉴 분류)을 먼저 따르고, 사진 메뉴 분류는 같은 메뉴가 가장 많이 들어간 메뉴판 분류로 합침 (예: 사진 메뉴 '구이' → 메뉴판 '구이·생선찜')
+    var vote = {}; E.forEach(function (e) { if (e.gi && e.gm) { vote[e.gi] = vote[e.gi] || {}; vote[e.gi][e.gm] = (vote[e.gi][e.gm] || 0) + 1; } });
+    var to = {}; Object.keys(vote).forEach(function (gi) { var v = vote[gi]; to[gi] = Object.keys(v).sort(function (a, b) { return v[b] - v[a]; })[0]; });
+    var MG = []; (D.menu || []).forEach(function (r) { if (r[1] && r[0] && MG.indexOf(r[0]) < 0) MG.push(r[0]); });
+    var near = function (g) { if (!g || MG.indexOf(g) > -1) return ''; var k = nk(g); return MG.filter(function (m) { return nk(m).indexOf(k) > -1 || k.indexOf(nk(m).replace(/\d인$/, '')) > -1; })[0] || ''; }; // '구이' → '구이·생선찜', '전' → '전·곁들이'
+    E.forEach(function (e) { e.g = e.gm || to[e.gi] || near(e.gi) || e.gi || ''; delete e.gi; delete e.gm; });
+    var G = []; (D.menu || []).forEach(function (r) { var g = r[1] ? r[0] : ''; if (g && G.indexOf(g) < 0 && E.some(function (e) { return e.g === g; })) G.push(g); });
+    E.forEach(function (e) { if (e.g && G.indexOf(e.g) < 0) G.push(e.g); });
+    return { E: E, G: G };
+  }
+  function menuSave(M) {
+    push();
+    var E = M.E.filter(function (e) { return String(e.n || '').trim(); });
+    // 분류 순서대로 줄 세움 (분류 없는 것은 맨 뒤)
+    var ord = function (e) { var i = M.G.indexOf(e.g); return i < 0 ? 999 : i; };
+    E = E.map(function (e, i) { return [e, i]; }).sort(function (a, b) { return ord(a[0]) - ord(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
+    var T = function (v) { return String(v || '').trim(); };
+    D.items = E.filter(function (e) { return e.card; }).map(function (e) { return [T(e.g), T(e.n), T(e.d), T(e.p), T(e.t), e.u || '', e.f || '']; });
+    D.menu = E.filter(function (e) { return e.board; }).map(function (e) { return [T(e.g), T(e.n), T(e.p)]; });
+    if (D.ind === 'food') D.sig = E.filter(function (e) { return e.star; }).slice(0, 6).map(function (e) { return [T(e.n), T(e.d), T(e.p)]; });
+    ['items', 'menu', 'sig'].forEach(unEx);
+  }
+  function pics() { // 이 가게 사진 전부 (사진첩 + 디자인 사진 + 메뉴 사진), 같은 것은 한 번
+    var a = [], seen = {}; function add(u) { if (u && !/^blob:/.test(u) && !seen[u]) { seen[u] = 1; a.push(u); } }
+    (D.album || []).forEach(function (p) { add(p && p.u); }); (D.photos || []).forEach(function (p) { add(p && p.u); }); (D.items || []).forEach(function (r) { add(r[5]); }); (D.mpic || []).forEach(function (p) { add(p && p.u); });
+    return a;
+  }
+  function editMenus(focusName) {
+    var M = menuMerge(), w = MW(), box, FG = '';
+    function card(e, i) {
+      var opt = M.G.map(function (g) { return '<option' + (g === e.g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
+      return '<div class="mx-card mm" id="mm' + i + '" data-i="' + i + '">' +
+        '<div class="mx-side"><button type="button" class="mx-ph' + (e.u ? '' : ' no') + '" data-ph="' + i + '"' + (e.u ? ' style="background-image:url(' + esc(e.u) + ')"' : '') + '><span>' + (e.u ? '📷 바꾸기' : '📷<br>사진 고르기') + '</span></button>' +
+        '<div class="mx-mv"><button type="button" data-up="' + i + '" aria-label="위로">▲</button><button type="button" data-dn="' + i + '" aria-label="아래로">▼</button><button type="button" class="x" data-del="' + i + '" aria-label="빼기">✕</button></div></div>' +
+        '<div class="mx-f"><input class="nm" data-k="n" data-i="' + i + '" placeholder="' + w + ' 이름" value="' + esc(e.n) + '">' +
+        '<input class="pr" data-k="p" data-i="' + i + '" placeholder="가격 (예: 13,000원)" value="' + esc(e.p) + '">' +
+        '<textarea rows="2" data-k="d" data-i="' + i + '" placeholder="한 줄 설명 (없어도 돼요)">' + esc(e.d) + '</textarea>' +
+        '<label class="mm-g">분류 <select data-k="g" data-i="' + i + '"><option value="">분류 없음</option>' + opt + '<option value="__new">➕ 새 분류…</option></select></label>' +
+        '<div class="mm-t">' + (D.ind === 'food' ? '<button type="button" data-tg="star" data-i="' + i + '" class="' + (e.star ? 'on' : '') + '">⭐ 대표</button>' : '') +
+        '<button type="button" data-tg="card" data-i="' + i + '" class="' + (e.card ? 'on' : '') + '">📸 사진 ' + w + '</button><button type="button" data-tg="board" data-i="' + i + '" class="' + (e.board ? 'on' : '') + '">📖 ' + (D.ind === 'food' ? '메뉴판' : '가격표') + '</button></div></div></div>';
+    }
+    function paint(focus) {
+      var groups = M.G.concat(['']), html = '';
+      groups.forEach(function (g) {
+        var idx = M.E.map(function (e, i) { return i; }).filter(function (i) { return (M.E[i].g || '') === g && (M.G.indexOf(M.E[i].g) > -1 || g === ''); });
+        if (g === '') idx = M.E.map(function (e, i) { return i; }).filter(function (i) { return M.G.indexOf(M.E[i].g) < 0; });
+        if (FG && g !== FG) return;
+        if (!idx.length && g === '') return;
+        html += '<div class="mm-gh" id="mg-' + esc(g) + '"><b>' + (g ? esc(g) : '분류 없음') + '</b><small>' + idx.length + '개</small>' + (g ? '<button type="button" data-addin="' + esc(g) + '">➕ 여기에 ' + w + '</button>' : '') + '</div>' +
+          idx.map(function (i) { return card(M.E[i], i); }).join('');
+      });
+      sheet('<h3>📖 ' + w + ' 관리 <small class="mx-n">' + M.E.length + '개 · 분류 ' + M.G.length + '</small></h3>' +
+        '<p class="sub">' + w + '판 · 사진 ' + w + (D.ind === 'food' ? ' · 대표 메뉴' : '') + '가 <b>이 한 곳</b>에서 함께 바뀌어요.</p>' +
+        '<div class="mm-cats"><button type="button" data-fg="" class="' + (FG ? '' : 'on') + '">전체</button>' + M.G.map(function (g) { return '<button type="button" data-fg="' + esc(g) + '" class="' + (FG === g ? 'on' : '') + '">' + esc(g) + '</button>'; }).join('') + '<button type="button" class="ed" id="mgEdit">✏️ 분류 고치기</button></div>' +
+        '<div class="mx-list">' + html + '</div>' +
+        '<button type="button" class="me-add" id="madd">➕ ' + w + ' 하나 더하기</button>' +
+        '<div class="mx-bot"><button type="button" data-x>취소</button><button type="button" class="ok" id="msave">✓ 저장</button></div>');
+      box = $('shIn'); box.classList.add('mx-in');
+      box.addEventListener('input', function (e) { var x = e.target; if (x.dataset.k && x.dataset.i != null && x.tagName !== 'SELECT') M.E[+x.dataset.i][x.dataset.k] = x.value; });
+      box.addEventListener('change', function (e) {
+        var x = e.target; if (x.tagName !== 'SELECT') return; var i = +x.dataset.i;
+        if (x.value === '__new') { var n = (prompt('새 분류 이름 (예: 탕 · 구이 · 조림)') || '').trim(); if (!n) { x.value = M.E[i].g; return; } if (M.G.indexOf(n) < 0) M.G.push(n); M.E[i].g = n; }
+        else M.E[i].g = x.value;
+        paint(i);
+      });
+      box.addEventListener('click', function (e) {
+        var t = e.target.closest('[data-tg],[data-ph],[data-up],[data-dn],[data-del],[data-fg],[data-addin]'); if (!t) return;
+        if (t.dataset.fg != null) { FG = t.dataset.fg; return paint(); }
+        if (t.dataset.addin != null) return add(t.dataset.addin);
+        if (t.dataset.tg) { var e2 = M.E[+t.dataset.i], k = t.dataset.tg; if (k === 'star' && !e2.star && M.E.filter(function (x) { return x.star; }).length >= 6) { H.toast('대표 메뉴는 6개까지예요'); return; } e2[k] = !e2[k]; t.classList.toggle('on', e2[k]); return; }
+        if (t.dataset.ph != null) return pickFor(+t.dataset.ph);
+        if (t.dataset.del != null) { var i = +t.dataset.del; if (!confirm((M.E[i].n || '이 ' + w) + '을(를) 뺄까요?')) return; M.E.splice(i, 1); return paint(); }
+        var a = +(t.dataset.up != null ? t.dataset.up : t.dataset.dn), g = M.E[a].g, same = M.E.map(function (x, j) { return j; }).filter(function (j) { return M.E[j].g === g; }), p = same.indexOf(a), q = same[t.dataset.up != null ? p - 1 : p + 1];
+        if (q == null) return; var x = M.E[a]; M.E[a] = M.E[q]; M.E[q] = x; paint(q);
+      });
+      $('mgEdit').onclick = groupEdit;
+      $('madd').onclick = function () { add(FG || M.G[M.G.length - 1] || ''); };
+      $('msave').onclick = function () { menuSave(M); closeSheet(); changed(); H.toast('저장했어요 — ' + w + '판 · 사진 ' + w + (D.ind === 'food' ? ' · 대표 메뉴' : '') + ' 모두 맞췄어요'); };
+      if (focus != null) { var c = box.querySelector('#mm' + focus); if (c) c.scrollIntoView({ block: 'center' }); }
+    }
+    function add(g) { M.E.push({ g: g, n: '', d: '', p: '', t: '', u: '', f: '', card: true, board: true, star: false }); var i = M.E.length - 1; paint(i); var n = box.querySelector('#mm' + i + ' .nm'); if (n) n.focus(); }
+    function groupEdit() {
+      var G = M.G.slice(), cnt = function (g) { return M.E.filter(function (e) { return e.g === g; }).length; };
+      function gp() {
+        sheet('<h3>✏️ 분류 고치기</h3><p class="sub">이름을 바꾸면 그 분류 ' + MW() + '가 모두 따라 바뀌어요. 같은 이름으로 바꾸면 <b>합쳐져요</b>.</p>' +
+          G.map(function (g, i) { return '<div class="mm-gr"><input data-gi="' + i + '" value="' + esc(g) + '"><small>' + cnt(M.G[i]) + '개</small><button type="button" data-gu="' + i + '"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-gd="' + i + '"' + (i < G.length - 1 ? '' : ' disabled') + '>▼</button></div>'; }).join('') +
+          '<button type="button" class="me-add" id="gadd">➕ 분류 더하기</button><div class="mx-bot"><button type="button" id="gback">‹ 돌아가기</button><button type="button" class="ok" id="gok">✓ 분류 저장</button></div>');
+        var b = $('shIn');
+        function rd() { b.querySelectorAll('[data-gi]').forEach(function (x) { G[+x.dataset.gi] = x.value.trim(); }); }
+        b.addEventListener('click', function (e) {
+          var t = e.target.closest('[data-gu],[data-gd]'); if (!t) return; rd();
+          var i = +(t.dataset.gu != null ? t.dataset.gu : t.dataset.gd), j = t.dataset.gu != null ? i - 1 : i + 1;
+          var x = G[i]; G[i] = G[j]; G[j] = x; x = M.G[i]; M.G[i] = M.G[j]; M.G[j] = x; gp();
+        });
+        $('gadd').onclick = function () { rd(); G.push(''); M.G.push('\u0000new' + G.length); gp(); var l = b.querySelectorAll('[data-gi]'); };
+        $('gback').onclick = function () { M.G = M.G.filter(function (g) { return g.indexOf('\u0000') !== 0; }); paint(); };
+        $('gok').onclick = function () {
+          rd(); var map = {}; M.G.forEach(function (old, i) { map[old] = G[i]; });
+          M.E.forEach(function (e) { if (e.g in map) e.g = map[e.g] || ''; });
+          var NG = []; G.forEach(function (g) { if (g && NG.indexOf(g) < 0) NG.push(g); }); M.G = NG; FG = ''; paint();
+        };
+      }
+      gp();
+    }
+    function pickFor(i) {
+      var A = pics(), e = M.E[i];
+      sheet('<h3>📷 ' + esc(e.n || w) + ' 사진 고르기</h3><p class="sub">이 가게 사진 ' + A.length + '장이에요. 맞는 사진을 누르세요.</p>' +
+        '<button type="button" class="me-add" id="pphone">📱 폰에서 새 사진 고르기</button>' +
+        '<div class="mm-pg">' + A.map(function (u, j) { return '<button type="button" data-pu="' + j + '" class="' + (u === e.u ? 'on' : '') + '" style="background-image:url(' + esc(u) + ')"></button>'; }).join('') + '</div>' +
+        '<div class="mx-bot">' + (e.u ? '<button type="button" id="pnone">사진 빼기</button>' : '') + '<button type="button" id="pback">‹ 돌아가기</button></div>');
+      var b = $('shIn');
+      b.addEventListener('click', function (ev) { var t = ev.target.closest('[data-pu]'); if (!t) return; e.u = A[+t.dataset.pu]; e.f = ''; e.card = true; paint(i); });
+      $('pback').onclick = function () { paint(i); };
+      if ($('pnone')) $('pnone').onclick = function () { e.u = ''; e.f = ''; paint(i); };
+      $('pphone').onclick = function () {
+        var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+        f.onchange = function () {
+          var file = f.files && f.files[0]; if (!file) return; var img = new Image(), url = URL.createObjectURL(file);
+          img.onload = function () { var m = 1280, W = img.naturalWidth, Hh = img.naturalHeight, z = Math.min(1, m / Math.max(W, Hh)), c = document.createElement('canvas'); c.width = Math.round(W * z); c.height = Math.round(Hh * z); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); e.u = c.toDataURL('image/jpeg', 0.82); e.f = ''; e.card = true; paint(i); };
+          img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); }; img.src = url;
+        };
+        f.click();
+      };
+    }
+    var fi = null; if (focusName) M.E.forEach(function (e, i) { if (fi == null && nk(e.n) === nk(focusName)) fi = i; });
+    paint(fi);
+  }
   // 659 대표님 "사진을 보면서 메뉴 이름과 맞추며 고쳐야 쉬워 — 모든 메뉴·사진·가격·설명을 쫙 펼쳐 한 번에 고치게"
   //  → 한 화면에 메뉴마다 카드 한 장(왼쪽 큰 사진 · 오른쪽 이름·가격·설명 바로 입력), ▲▼ 순서 · ✕ 빼기 · ➕ 더하기, 맨 아래 ✓ 저장 한 번
   function editList(k) {
+    if (k === 'items' || k === 'menu' || (k === 'sig' && D.ind === 'food')) return editMenus(); // 661 메뉴 한 목록
     var L = H.listDef(k, D.ind), ex = D.ex && D.ex.indexOf(k) > -1, PH = k === 'items';
     var rows = (D[k] || []).map(function (r) { r = r.slice(); while (PH && r.length < 7) r.push(''); return r; });
     var lab = function (c) { return String(c).replace(/\s*\(.*$/, ''); }, hint = function (c) { var m = String(c).match(/\((.*)\)/); return m ? m[1] : ''; };

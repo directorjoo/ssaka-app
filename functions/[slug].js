@@ -34,7 +34,7 @@ function ssr(d, S, addr) {
 }
 
 // 664 새 모양 12가지 미리 보기 순서 (js/hp.js SKINS_X 와 같은 차례)
-const LOOKS = [['xa', '쇼룸 타일'], ['xn', '풀사진 임팩트'], ['xh', '크림 오렌지'], ['xc', '블랙 앤 화이트'], ['xv', '브라운 베이지'], ['xd', '그레이 두 문'], ['xg', '딥 그린 버건디'], ['xp', '화이트 갈래 탭'], ['xb', '선명 그린'], ['xr', '트렌치 베이지'], ['xj', '크림 블랙'], ['xl', '플라워 핑크']];
+const LOOKS = [['xa', '쇼룸 타일', '애플'], ['xn', '풀사진 임팩트', '나이키'], ['xh', '크림 오렌지', '에르메스'], ['xc', '블랙 앤 화이트', '샤넬'], ['xv', '브라운 베이지', '루이비통'], ['xd', '그레이 두 문', '디올'], ['xg', '딥 그린 버건디', '구찌'], ['xp', '화이트 갈래 탭', '프라다'], ['xb', '선명 그린', '보테가 베네타'], ['xr', '트렌치 베이지', '버버리'], ['xj', '크림 블랙', '조말론'], ['xl', '플라워 핑크', '리버티 런던']];
 function lookBar(slug, look) {
   const i = LOOKS.findIndex(x => x[0] === look), n = LOOKS.length;
   const u = k => '/' + slug + (k ? '?look=' + k : '');
@@ -42,7 +42,7 @@ function lookBar(slug, look) {
   return '<style>body.hp-look{padding-top:58px}body.hp-look .hp .top{top:58px}.hp-lookbar{position:fixed;left:0;right:0;top:0;z-index:9999;height:58px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#97090E;color:#fff;font:700 15px/1.2 -apple-system,"Apple SD Gothic Neo",sans-serif;box-shadow:0 2px 12px rgba(0,0,0,.25)}' +
     '.hp-lookbar a{flex:none;display:grid;place-items:center;min-width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.16);color:#fff;text-decoration:none;font-size:20px}.hp-lookbar .m{flex:1;text-align:center;min-width:0}.hp-lookbar .m small{display:block;font-size:12px;font-weight:600;opacity:.85}.hp-lookbar .m b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#FFE58A;font-size:16px}.hp-lookbar a.x{font-size:13px;padding:0 10px;background:#fff;color:#97090E}</style>' +
     '<div class="hp-lookbar"><a href="' + u(prev) + '" aria-label="앞 모양">‹</a><div class="m"><small>🎨 새 모양 미리 보기 ' + (i + 1) + ' / ' + n + '</small><b>' + esc(LOOKS[i][1]) + '</b></div><a href="' + u(next) + '" aria-label="다음 모양">›</a><a class="x" href="' + u('') + '">원래 모양</a></div>' +
-    '<script>document.body.classList.add("hp-look")</script>';
+    '<script>document.body.classList.add("hp-look");try{if(localStorage.getItem("sava-full")==="1"){var b=document.querySelector(".hp-lookbar .m b");b.textContent=' + JSON.stringify(LOOKS[i][2] + '식 · ') + '+b.textContent}}catch(e){}</script>';
 }
 
 // 12-16 관리인 탭 홈페이지 보관함 미리 보기도 같은 화면을 씀 (opts.preview: 맨 위 '미리 보기' 띠, 검색엔진 안 잡힘)
@@ -106,7 +106,7 @@ export function hpPage(slug, d, opts) {
 ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=14"></script>
+<script src="/js/hp.js?v=15"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

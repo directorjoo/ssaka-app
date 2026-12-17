@@ -45,6 +45,7 @@ button{font:inherit;cursor:pointer}
 .ind[disabled]{opacity:.55;cursor:default}
 .ind .soon{margin-left:auto;flex:none;font-size:12.5px;font-weight:800;background:#fff;color:#70060E;padding:4px 9px;border-radius:99px}
 .skins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skins .bm{display:inline-block;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;background:#97090E;border-radius:6px;padding:2px 7px;margin-right:2px;vertical-align:1px}
 .skin{border:0;background:#fff;border-radius:20px;padding:8px 8px 12px;text-align:left;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
 .skin img{display:block;width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:14px;background:#eee}
 .skin b{display:block;font-size:15.5px;margin:9px 4px 2px}.skin small{display:block;font-size:12.5px;color:#777;margin:0 4px}
@@ -243,7 +244,7 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=14"></script>
+<script src="/js/hp.js?v=15"></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=2"></script>
 <script>
@@ -296,7 +297,7 @@ button{font:inherit;cursor:pointer}
   // ---- 2. 디자인 ----
   function skinCards(box, cur, onPick, ind) {
     ind = ind || 'academy';
-    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : ind === 'shop' ? 'shop-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
+    box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : ind === 'shop' ? 'shop-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + (s.b && ADMV() ? '<i class="bm">' + esc(s.b) + '식</i> ' : '') + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
   function pickSkin(ind, back) {
@@ -947,6 +948,7 @@ button{font:inherit;cursor:pointer}
   }
   // 644: 사진첩 100장·영상 20개는 한 개씩 나눠 올림 (한 번에 몰면 폰에서 끊김) — ① 글·디자인 사진 저장 ② 하나씩 올리기 ③ 마지막 저장
   function dataBlob(u) { var b = atob(u.split(',')[1]), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return new Blob([a], { type: 'image/jpeg' }); }
+  function ADMV() { if (BOSS) return true; try { return localStorage.getItem('sava-full') === '1'; } catch (e) { return false; } } // 664 대표님: 관리자 화면엔 벤치마킹 회사 이름도
   function admH(h) { try { var k = sessionStorage.getItem('sava-adm'); if (k) h['x-admin-key'] = k; } catch (e) {} return h; } // 관리인 탭을 비밀번호로 연 경우
   var BOSS = false; // 657 대표님 직접 고치기: 열쇠 없어도 대표 카카오 로그인이면 고치기 → 저장은 관리인 탭 보관함으로 (공개는 보관함에서)
   function put(id, body) {

@@ -86,7 +86,7 @@ export function hpPage(slug, d, opts) {
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpm.css?v=3">
-<link rel="stylesheet" href="/css/hpz.css?v=1">
+<link rel="stylesheet" href="/css/hpz.css?v=2">
 </head><body class="hp-pub">
 <div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>

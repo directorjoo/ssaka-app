@@ -34,16 +34,44 @@
   ];
   // 663 (12-18 대표님 '애플·나이키 홈페이지 구조를 싸바식으로'): 모든 업종 공통 두 모양 — 벤치마킹 표 docs/designs/hp-xa-xn/
   var SKINS_X = [
-    { k: 'xa', n: '✨ 쇼룸 타일 · 큰 글씨', d: '가운데 큰 글씨 · 두 단추 · 회색 타일' },
-    { k: 'xn', n: '✨ 풀사진 임팩트 · 굵은 글씨', d: '사진 꽉 차게 · 굵은 글씨 · 세 장 띠' }
+    { k: 'xa', t: 'center', n: '✨ 쇼룸 타일 · 큰 글씨', d: '가운데 큰 글씨 · 두 단추 · 회색 타일 (미국 애플 구조)' },
+    { k: 'xn', t: 'full', n: '✨ 풀사진 임팩트 · 굵은 글씨', d: '사진 꽉 차게 · 굵은 글씨 · 세 장 띠 (미국 나이키 구조)' },
+    { k: 'xh', t: 'caption', n: '🧡 크림 오렌지 · 장인', d: '크림 바탕 · 명조 이름 · 사진 아래 밑줄 한 줄 (프랑스 에르메스 구조)' },
+    { k: 'xc', t: 'stack', n: '🖤 블랙 앤 화이트 · 모노', d: '흑백만 · 사진 한 장씩 차곡차곡 · 자세히 보기 (프랑스 샤넬 구조)' },
+    { k: 'xv', t: 'full', n: '🤎 브라운 베이지 · 여행', d: '사진 가득 가운데 글씨 · 갈색 · 얇은 글씨 (프랑스 루이비통 구조)' },
+    { k: 'xd', t: 'split', n: '🩶 그레이 쿠튀르 · 두 문', d: '회색 바탕 · 첫 화면 두 칸 사진 문 (프랑스 디올 구조)' },
+    { k: 'xg', t: 'full', n: '💚 딥 그린 버건디 · 클래식', d: '세로 큰 사진 · 명조 제목 · 서비스 칸 (이탈리아 구찌 구조)' },
+    { k: 'xp', t: 'grid', n: '🤍 화이트 미니멀 · 갈래 탭', d: '하양·검정 · 사진 네 칸 첫 화면 · 소식 카드 (이탈리아 프라다 구조)' },
+    { k: 'xb', t: 'grid', n: '💚 선명 그린 · 사진 바둑판', d: '쨍한 초록 · 큰 사진 가득 · 글씨 최소 (이탈리아 보테가 베네타 구조)' },
+    { k: 'xr', t: 'full', n: '🧥 트렌치 베이지 · 런던', d: '베이지 + 검정 · 굵은 대문자 · 상품 띠 (영국 버버리 구조)' },
+    { k: 'xj', t: 'center', n: '🕯️ 크림 블랙 · 선물 상자', d: '크림 바탕 · 검정 글씨 · 상품 사진 하얀 칸 (영국 조말론 구조)' },
+    { k: 'xl', t: 'caption', n: '🌸 플라워 핑크 · 런던 백화점', d: '꽃분홍 띠 · 명조 · 사진 카드 (영국 리버티 런던 구조)' }
   ];
-  function ZX() { return D.skin === 'xa' || D.skin === 'xn'; }
+  var ZT = {}; SKINS_X.forEach(function (x) { ZT[x.k] = x.t; });
+  function ZX() { return !!ZT[D.skin]; }
+  function ZE(i) { return ({ shop: ['🧴', '💄', '👜', '🧥'], beauty: ['💇‍♀️', '💅', '✨', '🌿'], academy: ['📚', '✏️', '🎓', '🏫'] }[D.ind] || ['🍽️', '🍲', '🥢', '☕'])[i % 4]; }
   function zHero() {
     var w = { food: ['예약하기', '메뉴 보기'], beauty: ['예약하기', '시술 보기'], academy: ['상담 신청', '과정 보기'], shop: ['문의하기', '상품 보기'] }[D.ind] || ['예약하기', '메뉴 보기'];
+    var kind = [D.cat, D.kick, D.name, D.en].join(' '); // 같은 업종 안에서도 말 다르게 (카페·빵집·네일·피부·옷·화장품)
+    if (D.ind === 'food' && /카페|커피|cafe|coffee|디저트/i.test(kind)) w = ['픽업 주문', '음료·디저트 보기'];
+    else if (D.ind === 'food' && /베이커리|빵|bakery/i.test(kind)) w = ['예약 주문', '오늘의 빵 보기'];
+    else if (D.ind === 'beauty' && /네일|nail/i.test(kind)) w = ['예약하기', '네일 디자인 보기'];
+    else if (D.ind === 'beauty' && /피부|에스테틱|skin|왁싱/i.test(kind)) w = ['상담 예약', '관리 코스 보기'];
+    else if (D.ind === 'shop' && /옷|의류|패션|캐주얼|wear/i.test(kind)) w = ['문의하기', '새로 들어온 옷'];
+    else if (D.ind === 'shop' && /화장품|코스메틱|스킨케어|cosmetic/i.test(kind)) w = ['문의하기', '베스트 제품 보기'];
     var go = list('items').length ? '#hp-items' : { beauty: '#hp-svc', academy: '#hp-subj', shop: '#hp-goods' }[D.ind] || '#hp-menu';
-    var tri = D.skin === 'xn' && (photo(1) || photo(2) || photo(3) || ED) ? '<div class="ztri">' + fpic(1, 's') + fpic(2, 's') + fpic(3, 's') + '</div>' : '';
-    return '<div data-pg="home"><section class="hero zh"><div class="zt">' + F('kick', 'small', '') + F('title', 'h1', '') + F('sub', 'p', '') +
-      '<div class="zb"><a class="f" href="#hp-apply">' + w[0] + '</a><a class="o" href="' + go + '">' + w[1] + ' ›</a></div></div>' + fpic(0, 'big') + '</section>' + tri + '</div>';
+    var t = ZT[D.skin], sk = D.skin;
+    var btn = '<div class="zb"><a class="f" href="#hp-apply">' + w[0] + '</a><a class="o" href="' + go + '">' + w[1] + ' ›</a></div>';
+    var txt = '<div class="zt">' + F('kick', 'small', '') + F('title', 'h1', '') + F('sub', 'p', '') + btn + '</div>';
+    if (t === 'caption' || t === 'stack') // 사진 꽉 차게 + 아래 가운데 짧은 글·밑줄 링크
+      return '<div data-pg="home"><section class="hero zh zcap">' + fpic(0, 'big', ZE(0)) + txt + '</section></div>';
+    if (t === 'split') { // 첫 화면 두 칸 사진 = 두 문 (예약 · 메뉴)
+      return '<div data-pg="home"><section class="hero zh zsplit">' + txt + '<div class="zdoor"><a href="#hp-apply">' + fpic(0, 's', ZE(0)) + '<b>' + w[0] + '</b></a><a href="' + go + '">' + fpic(1, 's', ZE(1)) + '<b>' + w[1] + '</b></a></div></section></div>';
+    }
+    if (t === 'grid') // 사진 네 칸 첫 화면
+      return '<div data-pg="home"><section class="hero zh zgrid">' + txt + '<div class="zg4">' + fpic(0, 's', ZE(0)) + fpic(1, 's', ZE(1)) + fpic(2, 's', ZE(2)) + fpic(3, 's', ZE(3)) + '</div></section></div>';
+    var tri = sk === 'xn' && (photo(1) || photo(2) || photo(3) || ED) ? '<div class="ztri">' + fpic(1, 's', ZE(1)) + fpic(2, 's', ZE(2)) + fpic(3, 's', ZE(3)) + '</div>' : '';
+    return '<div data-pg="home"><section class="hero zh' + (t === 'full' ? ' zfull' : '') + '">' + txt + fpic(0, 'big', ZE(0)) + '</section>' + tri + '</div>';
   }
   function skinsOf(ind) { return (ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS).concat(SKINS_X); }
   // 학원 예시 (족집게어학원) — 아직 안 바꾼 칸은 d.ex 에 이름이 남아 고치기 화면에서 빨간 테로 깜빡임
@@ -1212,7 +1240,7 @@
   function render(el, d, edit) {
     el.className = 'hp sk-' + d.skin + (edit ? ' edit' : '');
     el.innerHTML = html(d, edit);
-    if (d.skin === 'xn') { var an = el.querySelector(':scope > .ann'), tp = el.querySelector(':scope > .top'); if (an && tp) el.insertBefore(an, tp); } // 풀사진: 알림 띠는 맨 위 얇게
+    if (/^x[nrbp]$/.test(d.skin)) { var an = el.querySelector(':scope > .ann'), tp = el.querySelector(':scope > .top'); if (an && tp) el.insertBefore(an, tp); } // 풀사진: 알림 띠는 맨 위 얇게
     fitPass(el, d);
     wire(el, d);
   }

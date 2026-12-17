@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 한 번 받은 지시는 아래 0~2장에 **딱 한 번** 적고, 대표님께 다시 묻지 않는다.
 > 일이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다. 버전별 원인·고침·헤드리스 결과는 docs/STATUS-기록.md(7장 = 655까지 원문)와 git 커밋에서 번호로 찾는다.
 
-마지막 갱신: 2026-12-16 밤 · 지금 sava.kr = 2026.12.18-662 · sw sava-v618 (12-18 07:19 대표님 '올려')
+마지막 갱신: 2026-12-16 밤 · 지금 sava.kr = 2026.12.18-663 · sw sava-v619 (12-18 08:03 대표님 '홈페이지디자인은 올려')
 
 ---
 
@@ -59,6 +59,7 @@
 - **메뉴 쫙 펼쳐 고치기(659)**: 고치기 화면 목록 창(사진 메뉴·메뉴판·대표 메뉴·질문 등 전부) = 카드마다 사진(눌러 바꾸기)·이름·가격·설명을 한 화면에서 바로 입력, ▲▼·✕·➕, 맨 아래 ✓ 저장 한 번. 메뉴판엔 사진 메뉴의 같은 이름 사진을 옆에 보여 줌 (hp/index.html editList)
 - **고치기 개편(660·661)**: 탭마다 맨 위·아래 '✏️ 이 탭 고치기'(그 탭 목록·글·사진·링크 단추) · 📖 메뉴 관리 한 목록 = 대표 메뉴·메뉴판·사진 메뉴를 한 곳에서(editMenus/menuMerge/menuSave, 저장 때 세 곳 맞춤), 분류는 메뉴판(플레이스) 기준으로 합침·단추로 고름·분류 고치기, 사진은 가게 사진첩에서 고르기. 제안서 https://claude.ai/artifact/49K2App1GYqbRk3Y1B9mzQ. 다음 후보: 화면 속 메뉴 누르면 그 카드 바로 열기, 시술(svc)·강좌(subj)·상품(goods)도 한 목록으로
 - **⭐⭐ 자동 저장(662, 대표님 '다섯 번 날아감 → 싸바 전체 반드시')**: 홈페이지 고치기 = 한 칸만 고쳐도 폰(localStorage sava-hp-edit-<주소>) + 대표 모드는 4초마다 보관함 PUT ?draft=1, 다시 열면 '✓ 이어서 고치기', 아래 단추 [✓ 다 고쳤어요]. 카드 고치기(make ?edit=/?copy=) = sava-cedit-<링크 해시>에 저장·다시 열면 이어서, 완료하면 지움. 글쓰기 화면 공통 js/autosave.js(빈 칸에만 채움, 7일·submit 때 지움) = star·reel·story·promo·sajang·survey·ottae. 새 글쓰기 화면엔 이 스크립트 한 줄 꼭 넣기. 같이 올라감: 화면 속 메뉴 누르면 그 카드 바로(빨간 테), svc·subj·goods도 메뉴 관리 한 목록
+- **홈페이지 새 모양 12가지(663)**: 모든 업종 공통 xa 쇼룸 타일(애플)·xn 풀사진(나이키)·xh 크림 오렌지(에르메스)·xc 블랙 앤 화이트(샤넬)·xv 브라운(루이비통)·xd 그레이 두 문(디올)·xg 딥 그린(구찌)·xp 화이트 탭(프라다)·xb 선명 그린(보테가)·xr 트렌치(버버리)·xj 크림 블랙(조말론)·xl 플라워 핑크(리버티). 구조·색만 참고, 브랜드 이름·로고·무늬 안 씀. js/hp.js SKINS_X·zHero(첫 화면 단추 말 업종별), css/hpz.css, 표 docs/designs/hp-x12/README.md, 시안 https://claude.ai/artifact/81RtZLq9LQqvTrEFhtWdxC
 - **대표님 직접 고치기(658)**: 열쇠 없어도 대표 계정이면 손님 화면 [✏️ 대표 고치기]·관리인 탭 [✏️ 직접 고치기] → 저장은 보관함(공개 전)으로, 공개는 🚀 공개하기 (admin op hpget, hp/index.html BOSS)
 - **관리인 탭(admin/)**: 🏠 홈페이지 보관함(공개 전·공개함·미리 보기·공개하기·공개 취소) · 싸바가 만든 것 모아 보기 https://claude.ai/artifact/XPc75x4BiAy84cNTNACdU3
 - **숏츠(reel/)**: 15·30·60초 · 카드·홈페이지·플레이스 주소로 자동 · 폰 안 음악 208곡 · 장면 넘김 5 · 강조 자막(651, 메모리 /reel-shorts.md)
@@ -89,7 +90,7 @@
 
 
 ## 6. 코드 지도 · 올리기 방법
-- 지금 sava.kr: 버전 2026.12.18-662 · sw sava-v618 · js/hp.js v=13 · css/hpm.css v=3
+- 지금 sava.kr: 버전 2026.12.18-663 · sw sava-v619 · js/hp.js v=13 · css/hpm.css v=3
 - 올리기 = main에 push(Cloudflare 자동). 다른 스레드와 번호가 겹치지 않게 **올리기 직전 main을 먼저 받고**, 같은 번호가 이미 있으면 다음 번호·다음 sw로 바꿔 올림. version.json · sw.js CACHE · 바뀐 css·js의 ?v= 를 같이 올림
 - 로컬 점검: `/tmp/wr`에 `npm i wrangler@3` → `wrangler pages dev . --d1 DB --r2 VIDEO --port 8788 --persist-to /tmp/wrstate`(표는 코드가 스스로 만듦) → `node tests/smoke.js`. 재사용 스크립트 docs/designs/fix646/(contrast.js 글씨 대비 · hpmonkey.js 단추 누르기 · mkflow.js 끝까지 만들기)
 - sava.kr·m.place.naver.com·api.place.naver.com·pstatic은 이 컨테이너에서 열림(12-16 허용). 아임웹·캔바는 막혀 Claude in Chrome(대표님 맥북)으로 봄

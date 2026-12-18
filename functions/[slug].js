@@ -24,7 +24,7 @@ function ssr(d, S, addr) {
   const menu = L((d.sig || []).map(r => [r[0], r[1], r[2]]).concat((d.menu || []).map(r => [r[1] || r[0], r[0] && r[1] ? r[0] : '', r[2]])).concat((d.svc || []).map(r => [r[0], r[1], r[2]])), r => '<li>' + esc(r[0]) + (r[1] ? ' — ' + esc(r[1]) : '') + (r[2] ? ' · ' + esc(r[2]) : '') + '</li>');
   const faq = L(d.faq, r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>');
   const story = String(d.story || '').trim();
-  return '<article class="hp-ssr"><h1>' + esc(S.core) + '</h1>' + (d.kick ? '<p><b>' + esc(d.kick) + '</b></p>' : '') +
+  return '<article class="hp-ssr"><h1>' + esc(S.core) + '</h1>' + ((S.q || []).length ? '<p>' + S.q.map(esc).join(' · ') + '</p>' : '') + (d.kick ? '<p><b>' + esc(d.kick) + '</b></p>' : '') +
     (d.sub ? '<p>' + esc(d.sub).replace(/\n/g, '<br>') + '</p>' : '') +
     (menu ? '<h2>' + ({ beauty: '시술·가격', academy: '과목', shop: '상품' }[d.ind] || '메뉴') + '</h2><ul>' + menu + '</ul>' : '') +
     (story ? '<h2>' + esc(d.storyTitle || '우리 이야기') + '</h2><p>' + esc(story.slice(0, 1500)).replace(/\n/g, '<br>') + '</p>' : '') +
@@ -76,13 +76,13 @@ export function hpPage(slug, d, opts) {
   const offer = (d.sig || []).concat(d.menu || []).filter(r => r && r[0]).slice(0, 30);
   if (d.ind === 'food' && offer.length) ld.hasMenu = { '@type': 'Menu', hasMenuSection: { '@type': 'MenuSection', name: '메뉴', hasMenuItem: offer.map(r => { const nm = d.sig && d.sig.indexOf(r) > -1 ? r[0] : (r[1] || r[0]); const pr = String(r[2] || '').replace(/[^0-9]/g, ''); const o = { '@type': 'MenuItem', name: nm }; if (pr) o.offers = { '@type': 'Offer', price: pr, priceCurrency: 'KRW' }; return o; }) } };
   const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
-  const data = JSON.stringify(d).replace(/</g, '\\u003c');
+  const data = JSON.stringify(Object.assign({}, d, { qs: S.q || [] })).replace(/</g, '\\u003c'); // 668 손님 화면 아래 '이렇게 찾아요' 줄
   const html = `<!DOCTYPE html>
 <html lang="ko"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
+<meta name="description" content="${esc(desc)}">${(S.q || []).length ? '\n<meta name="keywords" content="' + esc(S.q.join(', ')) + '">' : ''}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="싸바">
 <meta property="og:locale" content="ko_KR">
@@ -96,7 +96,7 @@ export function hpPage(slug, d, opts) {
 <script type="application/ld+json">${ldJson}</script>
 <style>.hp-ssr{max-width:640px;margin:0 auto;padding:28px 20px;font:17px/1.65 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;word-break:keep-all}.hp-ssr h1{font-size:26px;margin:0 0 8px}.hp-ssr h2{font-size:19px;margin:22px 0 6px}.hp-ssr a{color:#97090E}</style>
 <link rel="stylesheet" href="/css/hp.css?v=4">
-<link rel="stylesheet" href="/css/hpx.css?v=4">
+<link rel="stylesheet" href="/css/hpx.css?v=5">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
@@ -107,7 +107,7 @@ export function hpPage(slug, d, opts) {
 ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=18"></script>
+<script src="/js/hp.js?v=19"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

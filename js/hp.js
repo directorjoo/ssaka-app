@@ -1513,6 +1513,7 @@
   // 공개 화면: 주인(열쇠 가진 폰)에게만 [✏️ 고치기]
   function publicPage(el, d, id) {
     render(el, d, false);
+    if (d.qs && d.qs.length) { var ql = document.createElement('p'); ql.className = 'hp-qline'; ql.textContent = '🔎 ' + d.qs.join(' · '); var dk = el.querySelector(':scope > .dock'); el.insertBefore(ql, dk || null); } // 668 손님이 찾는 말
     document.body.classList.add('hp-sk-' + d.skin); if (ZY[d.skin]) document.body.classList.add('hp-sk-' + ZY[d.skin]);
     var KK = 'sava-hp-key-' + id, m = location.search.match(/[?&]edit=([0-9A-Za-z]{20,40})/);
     try { if (m) { localStorage.setItem(KK, m[1]); history.replaceState(null, '', location.pathname); } } catch (e) {}

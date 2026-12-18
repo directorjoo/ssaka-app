@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#97090E">
   <title>사장님 매출 도우미 · 싸바</title>
   <meta property="og:title" content="💰 사장님 매출 도우미 · 싸바">
-  <meta property="og:description" content="손님 부르기부터 단골 만들기까지, 사장님 매출에 도움 되는 13가지를 한곳에">
+  <meta property="og:description" content="손님 부르기부터 단골 만들기까지, 사장님 매출에 도움 되는 14가지를 한곳에">
   <meta property="og:image" content="https://sava.kr/img/today-share.jpg?v=1">
   <link rel="icon" href="../img/favicon.png?v=4">
   <link rel="stylesheet" href="../css/brand.css">
@@ -37,6 +37,7 @@
     .sns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .sns .it { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; margin: 0; padding: 14px; }
     .sns .it .n { display: none; }
+    .sns .it:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; } /* 12-18: 7번째(카드뉴스)는 한 줄 가득 */
     .tip { margin: 14px 0 0; padding: 14px 16px; border: 2px solid #E8C44A; border-radius: 16px; background: #FFF6D6; font-size: 16px; font-weight: 700; line-height: 1.6; }
     .tip b { color: var(--ssaka); }
     .bar { margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 3px 12px -6px rgba(90,40,20,.35); }
@@ -117,11 +118,11 @@
 <body>
 <div class="toast" id="toast" role="status"></div>
 
-<!-- 처음 화면: 13가지 -->
+<!-- 처음 화면: 14가지 (12-18 카드뉴스 더함) -->
 <section id="vHub">
   <div class="top"><a href="../app/" aria-label="홈으로">‹</a>사장님 매출 도우미</div>
   <div class="w">
-    <div class="hd"><span class="pill">13가지 · 모두 무료로 시작</span><h1>오늘 하나만 해도<br>손님이 달라져요</h1><p>손님 부르기부터 단골 만들기까지 한곳에</p></div>
+    <div class="hd"><span class="pill">14가지 · 모두 무료로 시작</span><h1>오늘 하나만 해도<br>손님이 달라져요</h1><p>손님 부르기부터 단골 만들기까지 한곳에</p></div>
     <div id="hubList"></div>
     <div class="tip">💡 <b>바쁘시면</b> 싸바가 카드·SNS·블로그를 대신 올려 드려요.</div>
     <div class="bar"><div class="in"><b>바쁘시면 맡기세요</b><a href="../promo/">📣 홍보 대행 문의</a></div></div>
@@ -207,13 +208,14 @@
   // ---------- 13가지 (12-15 대표님: SNS는 나눠서, 검색하면 누구나 할 수 있는 것은 하나로) ----------
   // dest = 싸바카드 만들기(make)의 올릴 곳 — 누르면 그 크기로 열림
   var GROUPS = [
-    { t: '손님 부르기 · SNS 홍보', n: 6, sns: true, items: [
+    { t: '손님 부르기 · SNS 홍보', n: 7, sns: true, items: [
       ['💬', '카카오톡 단골에게', '오늘의 메뉴·이벤트 카드', '../make/', 'kakao'],
       ['📢', '카톡 채널 소식', '채널 크기에 맞춘 그림', '../make/', 'kch'],
       ['📸', '인스타 피드·스토리', '4:5 피드 · 9:16 스토리', '../make/', 'feed'],
       ['🥕', '당근 동네 홍보', '비즈프로필 소식 그림', '../make/', 'square'],
       ['🟢', '네이버 블로그', 'AI가 가게 글을 써요', '../survey/'],
-      ['🎬', '릴스·유튜브 쇼츠', '가게 영상 자동 완성', '../reel/']
+      ['🎬', '릴스·유튜브 쇼츠', '가게 영상 자동 완성', '../reel/'],
+      ['📰', '인스타 카드뉴스', '넘겨 보는 6장 + 글·해시태그', '../news/']
     ] },
     { t: '가게 꾸미기', n: 2, items: [
       ['🏠', '싸바 홈페이지', '가게 홈페이지 1분 만들기', '../hp/'],

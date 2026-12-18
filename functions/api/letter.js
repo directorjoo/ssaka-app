@@ -347,12 +347,12 @@ const AUD_NO = /창업|스타트업|사업가|기업가|투자|주류|전통주|
 function isAudition(t) { t = String(t || ''); return AUD_YES.test(t) && !AUD_NO.test(t); }
 async function summarize(arts, k, env, key) {
   const who = { senior: '받는 사람: 60~80대 어르신', boss: '받는 사람: 동네 가게 대표님(자영업자)', actor: '받는 사람: 오디션을 찾는 배우' }[k] || (IND[k] ? '받는 사람: ' + IND[k].who : '');
-  const r = await taiFetch(env, 'letter', 'https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'letter', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.LETTER_MODEL || env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 6000, system: SUM_RULE + '\n' + who, messages: [{ role: 'user', content: arts.map(a => '[' + a.n + '] 제목: ' + a.t + '\n본문: ' + a.text).join('\n\n') }] })
-  }, 45000);
-  if (!r.ok) return {};
+  }, null, 45000).catch(() => null); // 예전 tfetch처럼 45초 넘으면 끊음
+  if (!r || !r.ok) return {};
   const j = await r.json(), txt = ((j.content || []).find(x => x.type === 'text') || {}).text || '', out = {};
   let cur = null;
   txt.split('\n').forEach(line => {

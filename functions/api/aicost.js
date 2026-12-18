@@ -85,7 +85,7 @@ async function logAi(db, o) {
 }
 
 // fetch('https://api.anthropic.com/v1/messages', init) 대신 씀 — 같은 Response를 그대로 돌려주므로 부르는 쪽 코드는 그대로
-export async function aiFetch(env, place, url, init, retryOf) {
+export async function aiFetch(env, place, url, init, retryOf, ms) {
   const db = env && env.DB, t0 = Date.now();
   let body = null; try { body = JSON.parse(init && init.body || 'null'); } catch (e) {}
   const model = body && body.model || '';
@@ -100,7 +100,10 @@ export async function aiFetch(env, place, url, init, retryOf) {
     } catch (e) {}
   }
   let r;
-  try { r = await fetch(url, init); }
+  try {
+    if (ms) { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), ms); try { r = await fetch(url, Object.assign({}, init, { signal: ac.signal })); } finally { clearTimeout(tm); } }
+    else r = await fetch(url, init);
+  }
   catch (e) { if (db) await logAi(db, { at: t0, place, model, ok: 0, status: 0, err: 'net:' + (e && e.message || ''), ms: Date.now() - t0, req: keep(), retry_of: retryOf }); throw e; }
   if (!db) return r;
   let j = null; try { j = await r.clone().json(); } catch (e) {}

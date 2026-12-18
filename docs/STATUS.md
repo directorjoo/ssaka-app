@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 한 번 받은 지시는 아래 0~2장에 **딱 한 번** 적고, 대표님께 다시 묻지 않는다.
 > 일이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다. 버전별 원인·고침·헤드리스 결과는 docs/STATUS-기록.md(7장 = 655까지 원문)와 git 커밋에서 번호로 찾는다.
 
-마지막 갱신: 2026-12-18 · 지금 sava.kr = 2026.12.18-672 · sw sava-v628 (670 = 플레이스 자동 + 매주 자동, 671 = 💸 작업 기록·AI 원가, 672 = 🖼️ 사진 한 장 → 홍보물 8가지 /one/)
+마지막 갱신: 2026-12-18 · 지금 sava.kr = 2026.12.18-673 · sw sava-v629 (670 = 플레이스 자동 + 매주 자동, 671 = 💸 작업 기록·AI 원가, 672 = 🖼️ 사진 한 장 → 홍보물 8가지 /one/, 673 = AI 글 JSON 깨짐 고침)
 
 ---
 
@@ -99,7 +99,7 @@
 
 
 ## 6. 코드 지도 · 올리기 방법
-- 지금 sava.kr: 버전 2026.12.18-672 · sw sava-v628 · js/hp.js v=13 · css/hpm.css v=3
+- 지금 sava.kr: 버전 2026.12.18-673 · sw sava-v629 · js/hp.js v=13 · css/hpm.css v=3
 - 올리기 = main에 push(Cloudflare 자동). 다른 스레드와 번호가 겹치지 않게 **올리기 직전 main을 먼저 받고**, 같은 번호가 이미 있으면 다음 번호·다음 sw로 바꿔 올림. version.json · sw.js CACHE · 바뀐 css·js의 ?v= 를 같이 올림
 - 로컬 점검: `/tmp/wr`에 `npm i wrangler@3` → `wrangler pages dev . --d1 DB --r2 VIDEO --port 8788 --persist-to /tmp/wrstate`(표는 코드가 스스로 만듦) → `node tests/smoke.js`. 재사용 스크립트 docs/designs/fix646/(contrast.js 글씨 대비 · hpmonkey.js 단추 누르기 · mkflow.js 끝까지 만들기)
 - sava.kr·m.place.naver.com·api.place.naver.com·pstatic은 이 컨테이너에서 열림(12-16 허용). 아임웹·캔바는 막혀 Claude in Chrome(대표님 맥북)으로 봄

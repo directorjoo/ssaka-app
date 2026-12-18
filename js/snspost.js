@@ -5,6 +5,7 @@
    SavaSNSPost.mount(el, getter)           → 관리인이면 el 안에 '📣 싸바 공식 계정에 올리기' 단추를 넣음
        getter() → Promise<{ files:[File|Blob], cap, src, kind? }>
    SavaSNSPost.open({ files, cap, src, kind })  → 창 열기 (kind 없으면: 영상=릴스, 여러 장=여러 장 게시물, 한 장=피드)
+   676 (E5): 🧵 스레드 · ▶️ 유튜브 쇼츠(영상만) 더함 — 올릴 곳 4개 중 연결된 곳만 켜짐
 */
 (function (G) {
   'use strict';
@@ -42,7 +43,8 @@
   }
   function getCfg() { return fetch('/api/sns/me', { credentials: 'same-origin', cache: 'no-store', headers: hdr() }).then(function (r) { return r.json(); }); }
   function post(path, body) { return fetch('/api/sns/' + path, { method: 'POST', credentials: 'same-origin', headers: hdr({ 'content-type': 'application/json' }), body: JSON.stringify(body) }).then(function (r) { return r.json(); }); }
-  var ERR = { 'not-set': '아직 연결 안 됨 (관리인 탭 📣 칸)', big: '파일이 너무 커요', type: 'JPG 그림·MP4 영상만 돼요', 'no-store': '저장소가 없어요', slow: '인스타가 영상을 10분 넘게 못 받았어요', net: '인터넷이 끊겼어요', 'no-dest': '올릴 곳을 골라 주세요' };
+  var DN = [['ig', '📸 인스타그램', '인스타'], ['fb', '📘 페이스북 페이지', '페이스북'], ['th', '🧵 스레드', '스레드'], ['yt', '▶️ 유튜브 쇼츠', '유튜브']];
+  var ERR = { 'yt-expired': '유튜브 연결이 끊겼어요 — 관리인 탭에서 [구글로 연결] 다시', 'yt-video': '유튜브는 영상만 올라가요', 'not-set': '아직 연결 안 됨 (관리인 탭 📣 칸)', big: '파일이 너무 커요', type: 'JPG 그림·MP4 영상만 돼요', 'no-store': '저장소가 없어요', slow: '인스타가 영상을 10분 넘게 못 받았어요', net: '인터넷이 끊겼어요', 'no-dest': '올릴 곳을 골라 주세요' };
   function errTxt(e) { e = String(e || ''); return ERR[e] || e; }
 
   // 그림 → JPEG (인스타는 JPEG만, 1080 넓이 넘으면 줄임)
@@ -80,22 +82,29 @@
     var KN = vid ? [['reels', '🎬 릴스'], ['story', '⏳ 스토리']] : files.length > 1 ? [['carousel', '🗂️ 여러 장 게시물 (' + files.length + '장)']] : [['image', '🖼️ 피드 게시물'], ['story', '⏳ 스토리']];
     function drawK() { K.innerHTML = ''; KN.forEach(function (k) { var b = el('button', k[0] === kind ? 'on' : '', k[1]); b.type = 'button'; b.addEventListener('click', function () { kind = k[0]; drawK(); drawTo(); }); K.appendChild(b); }); }
     var TO = el('div', 'to'); box.appendChild(TO);
-    var dest = { ig: true, fb: true };
+    var dest = { ig: true, fb: true, th: true, yt: true };
+    // 안 되는 조합: 스토리 = 인스타만 · 유튜브 = 영상만
+    function why(d) { return kind === 'story' && d !== 'ig' ? '스토리 안 됨' : d === 'yt' && !vid ? '영상만' : ''; }
+    function can(d) { return !!(cfg && cfg[d] && cfg[d].on) && !why(d); }
     function drawTo() {
       TO.innerHTML = '';
-      [['ig', '📸 인스타그램'], ['fb', '📘 페이스북 페이지']].forEach(function (d) {
-        var on = cfg && cfg[d[0]] && cfg[d[0]].on, ok = on && !(d[0] === 'fb' && kind === 'story');
+      DN.forEach(function (d) {
+        var on = cfg && cfg[d[0]] && cfg[d[0]].on, ok = can(d[0]), w = why(d[0]);
+        if (!on && d[0] === 'yt' && !vid) return; // 그림일 땐 연결 안 된 유튜브는 아예 안 보임
         var l = el('label', ok && dest[d[0]] ? 'on' : ok ? '' : 'off'), c = el('input'); c.type = 'checkbox'; c.checked = !!(ok && dest[d[0]]); c.disabled = !ok;
         c.addEventListener('change', function () { dest[d[0]] = c.checked; drawTo(); });
-        l.appendChild(c); l.appendChild(document.createTextNode(d[1] + (on ? (cfg[d[0]].name ? (d[0] === 'ig' ? ' @' : ' · ') + cfg[d[0]].name : '') : ' (연결 전)') + (d[0] === 'fb' && kind === 'story' && on ? ' · 스토리 안 됨' : '')));
+        l.appendChild(c); l.appendChild(document.createTextNode(d[1] + (on ? (cfg[d[0]].name ? (d[0] === 'ig' || d[0] === 'th' ? ' @' : ' · ') + cfg[d[0]].name : '') : ' (연결 전)') + (on && w ? ' · ' + w : '')));
         TO.appendChild(l);
       });
+      if (ytN) ytN.hidden = !(can('yt') && dest.yt);
     }
+    var ytN = null;
     var ta = el('textarea'); ta.value = String(o.cap || '').slice(0, 2200); ta.maxLength = 2200; ta.setAttribute('aria-label', '올릴 글');
     var cnt = el('div', 'cnt'); function count() { var t = ta.value, tags = (t.match(/#[^\s#]+/g) || []).length; cnt.textContent = t.length + ' / 2,200자 · 해시태그 ' + tags + ' / 30' + (tags > 30 ? ' ⚠️ 30개 넘으면 인스타가 막아요' : ''); }
     ta.addEventListener('input', count); count();
     box.appendChild(ta); box.appendChild(cnt);
     var W = el('div'); box.appendChild(W);
+    ytN = el('div', 'warn', '▶️ 유튜브: 제목은 글 첫 줄 + #Shorts 로 들어가요. 구글 감사를 받기 전에는 영상이 \'비공개\'로 올라가요 (감사 뒤 공개).'); ytN.hidden = true; box.appendChild(ytN);
     var R = el('div', 'res'); box.appendChild(R);
     var go = el('button', 'go', '🚀 지금 올리기'); go.type = 'button'; box.appendChild(go);
     var shut = false;
@@ -116,6 +125,7 @@
       cfg = c || {};
       if (c.error) { who.textContent = '관리인만 쓸 수 있어요.'; go.disabled = true; return; }
       var on = []; if (c.ig && c.ig.on) on.push('인스타 @' + (c.ig.name || '연결됨')); if (c.fb && c.fb.on) on.push('페이스북 ' + (c.fb.name || '연결됨'));
+      if (c.th && c.th.on) on.push('스레드 @' + (c.th.name || '연결됨')); if (c.yt && c.yt.on) on.push('유튜브 ' + (c.yt.name || '연결됨'));
       who.textContent = on.length ? '✅ ' + on.join(' · ') + (c.limit ? ' · 인스타 오늘 ' + c.limit.used + '/' + c.limit.max + '개' : '') : '아직 연결된 계정이 없어요.';
       if (!on.length) { W.appendChild(el('div', 'warn', '👉 관리인 탭(sava.kr/admin) 📣 싸바 공식 SNS 칸에 열쇠를 붙여 넣으면 여기서 바로 올라가요.')); go.disabled = true; }
       drawTo();
@@ -123,7 +133,7 @@
 
     function line(t, cls) { var p = el('div', 'warn ' + (cls || ''), t); R.appendChild(p); return p; }
     go.addEventListener('click', function () {
-      var to = ['ig', 'fb'].filter(function (d) { return dest[d] && cfg && cfg[d] && cfg[d].on && !(d === 'fb' && kind === 'story'); });
+      var to = DN.map(function (d) { return d[0]; }).filter(function (d) { return dest[d] && can(d); });
       if (!to.length) { line('올릴 곳을 하나 이상 골라 주세요.', 'red'); return; }
       if (vid && !/mp4/.test(files[0].type)) { line('MP4 영상만 올릴 수 있어요.', 'red'); return; }
       go.disabled = true; R.innerHTML = '';
@@ -142,19 +152,20 @@
         }
         return next();
       }).then(function () {
-        st.textContent = '📣 ' + to.map(function (d) { return d === 'ig' ? '인스타' : '페이스북'; }).join('·') + '에 올리는 중…' + (vid ? ' (영상은 1~3분 걸려요)' : '');
+        st.textContent = '📣 ' + to.map(function (d) { return DN.filter(function (x) { return x[0] === d; })[0][2]; }).join('·') + '에 올리는 중…' + (vid ? ' (영상은 1~3분 걸려요)' : '');
         return post('go', { id: id });
       }).then(function (j) { if (!j.post) throw new Error(j.error || 'go'); return wait(j.post, 0); })
         .then(function (p) { st.remove(); show(p); })
         .catch(function (e) { st.className = 'warn red'; st.textContent = '😢 안 됐어요: ' + errTxt(e && e.message) + (id ? ' — 관리인 탭 📣 칸에서 [다시 하기] 할 수 있어요.' : ''); go.disabled = false; });
       function wait(p, k) {
-        if (!(p.ig && p.ig.wait) || k > 60) return Promise.resolve(p);
-        st.textContent = '🎬 인스타가 영상을 받는 중… ' + (k * 5) + '초';
+        var wi = p.ig && p.ig.wait, wt = p.th && p.th.wait;
+        if (!(wi || wt) || k > 60) return Promise.resolve(p);
+        st.textContent = '🎬 ' + (wi && wt ? '인스타·스레드' : wi ? '인스타' : '스레드') + '가 ' + (vid ? '영상' : '그림') + '을 받는 중… ' + (k * 5) + '초';
         return new Promise(function (ok) { setTimeout(ok, 5000); }).then(function () { return post('check', { id: id }); }).then(function (j) { return wait(j.post || p, k + 1); });
       }
     });
     function show(p) {
-      [['ig', '📸 인스타그램'], ['fb', '📘 페이스북']].forEach(function (d) {
+      DN.forEach(function (d) {
         var r = p[d[0]]; if (!r) return;
         var b = el('div', 'warn ' + (r.ok ? 'ok' : r.wait ? '' : 'red'));
         if (r.ok) { b.appendChild(document.createTextNode('✅ ' + d[1] + '에 올렸어요 ')); if (r.link) { var a = el('a', '', '보러 가기 ↗'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener'; b.appendChild(a); } }

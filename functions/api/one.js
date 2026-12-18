@@ -70,13 +70,13 @@ export async function onRequestPost({ request, env }) {
   const r = await aiFetch(env, 'one', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
-    body: JSON.stringify({ model: env.ONE_MODEL || MODEL_DEFAULT, max_tokens: isBlog ? 2500 : 1800, system: isBlog ? RULES_BLOG : RULES, messages: [{ role: 'user', content }] })
+    body: JSON.stringify({ model: env.ONE_MODEL || MODEL_DEFAULT, max_tokens: isBlog ? 3000 : 2400, system: isBlog ? RULES_BLOG : RULES, messages: [{ role: 'user', content }] })
   });
-  if (!r.ok) return json({ error: r.status === 429 ? 'busy' : 'ai', status: r.status }, 502);
+  if (!r.ok) { const e = await r.json().catch(() => ({})); return json({ error: r.status === 429 ? 'busy' : 'ai', status: r.status, why: String((e.error && e.error.type) || '').slice(0, 40) }, 502); } // 676: 왜 안 됐는지(overloaded_error 등) 폰이 보고 다시 부름
   const j = await r.json();
   const txt = ((j.content || []).map(c => c.text || '').join('')).trim();
   const raw = txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1);
-  let o; try { o = JSON.parse(raw); } catch (e) { try { o = JSON.parse(fixStr(raw)); } catch (e2) { return json({ error: 'parse' }, 502); } }
+  let o; try { o = JSON.parse(raw); } catch (e) { try { o = JSON.parse(fixStr(raw)); } catch (e2) { return json({ error: 'parse', why: String(j.stop_reason || '').slice(0, 20) }, 502); } }
   const t = tidy(o, facts);
   return json(isBlog ? { blog: t.blog, ai: 1 } : Object.assign(t, { blog: null }));
 }

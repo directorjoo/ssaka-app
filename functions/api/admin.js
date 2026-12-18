@@ -154,7 +154,7 @@ export async function onRequest({ request, env }) {
       let r = { error: 'bad' };
       if (j.kind === 'place') { const [type, pid] = j.ref.split('/'); const out = await readPlace({ type, id: pid }); r = out.ok ? { ok: 1, text: (out.name || '') + ' 읽기 됨' } : { ok: 0, err: out.error + (out.status ? ' ' + out.status : '') }; }
       if (j.kind === 'auto-kakao' || j.kind === 'auto-ig' || j.kind === 'auto-fb') r = await resend(db, env, j.ref, j.kind === 'auto-ig' ? 'ig' : j.kind === 'auto-fb' ? 'fb' : 'kakao');
-      if (j.kind === 'sns-ig' || j.kind === 'sns-fb') r = await snsRetry(db, env, j.ref, j.kind);
+      if (/^sns-(ig|fb|th|yt)$/.test(j.kind)) r = await snsRetry(db, env, j.ref, j.kind);
       await db.prepare('INSERT INTO jobs (at, day, kind, ok, err, ref, note, retry_of) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(Date.now(), kday(Date.now()), j.kind, r.ok ? 1 : 0, r.ok ? null : String(r.err || r.error || '').slice(0, 120), j.ref, '다시 하기', j.id).run();
       if (r.ok) await markFixed(db, 'job', j.id);
       return json(r);

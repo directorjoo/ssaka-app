@@ -21,12 +21,12 @@ async function setK(db, k, v) { await db.prepare('INSERT OR REPLACE INTO autocfg
 
 // ---- 열쇠 숨기기 (PHONE_KEY 가 있으면 AES-GCM) ----
 async function aes(env) { if (!env.PHONE_KEY) return null; const raw = Uint8Array.from(atob(env.PHONE_KEY), c => c.charCodeAt(0)); return crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['encrypt', 'decrypt']); }
-async function enc(env, s) {
+export async function enc(env, s) {
   const k = await aes(env); if (!k) return 'raw:' + s;
   const iv = crypto.getRandomValues(new Uint8Array(12)), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, k, new TextEncoder().encode(s)));
   const all = new Uint8Array(12 + ct.length); all.set(iv); all.set(ct, 12); return 'enc:' + btoa(String.fromCharCode(...all));
 }
-async function dec(env, s) {
+export async function dec(env, s) {
   s = String(s || ''); if (s.indexOf('raw:') === 0) return s.slice(4);
   if (s.indexOf('enc:') !== 0) return s; // 예전(670) ig_token 은 그냥 글자로 둠
   const k = await aes(env); if (!k) return '';

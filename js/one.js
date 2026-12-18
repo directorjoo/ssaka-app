@@ -137,7 +137,9 @@
   function askAI(say) {
     var b = { say: say, name: ST.name, ind: ST.ind, region: region(ST.addr), addr: ST.addr, hours: ST.hours, phone: ST.phone, link: ST.link, dev: devId(), items: (ST.items || []).map(function (x) { return [x.n, x.p]; }) };
     if (PICS[0]) b.img = small(PICS[0].el, 640);
-    function call(part) { var x = Object.assign({}, b, { part: part }); return fetch('/api/one', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) }).then(function (r) { return r.json(); }).catch(function () { return { error: 'net' }; }); }
+    function once(part) { var x = Object.assign({}, b, { part: part }); return fetch('/api/one', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) }).then(function (r) { return r.json(); }).catch(function () { return { error: 'net' }; }); }
+    // 676: AI가 붐비거나(overloaded) 글 모양이 깨지면 그 부분만 한 번 더 (하루 한도·키 없음은 다시 안 부름)
+    function call(part) { return once(part).then(function (j) { return j && /^(ai|parse|net)$/.test(j.error || '') ? once(part).then(function (k) { return k && !k.error ? k : j; }) : j; }); }
     // 글 뼈대와 블로그를 동시에 (한 번에 다 쓰면 오래 걸려 끊김)
     return Promise.all([call('main'), call('blog')]).then(function (a) { var m = a[0] || {}, bl = a[1] || {}; if (!m.error && bl.blog) m.blog = bl.blog; if (m.error && bl.blog) return { error: m.error, blog: bl.blog }; return m; });
   }
@@ -276,21 +278,35 @@
     var bp = SK.blog.blocks.filter(function (b) { return b.t !== 'img'; }).slice(0, 3).map(function (b) { return b.t === 'h' ? '<b>■ ' + esc(b.text) + '</b>' : esc(b.text); }).join('\n');
     h += card(1, '📝', '네이버 블로그', '1편 · 사진 자리 ' + SK.blog.blocks.filter(function (b) { return b.t === 'img'; }).length,
       '<div class="txt"><b>' + esc(SK.blog.title) + '</b>\n\n' + bp + '\n…</div><div class="row"><button type="button" class="btn" data-a="blogCopy">📋 글 복사 (서식 그대로)</button><a class="btn ghost" href="https://m.blog.naver.com/" target="_blank" rel="noopener">블로그 열기</a></div><p class="note">블로그 앱 글쓰기에 붙여 넣고, [사진 n] 자리에 사진을 넣어 주세요.</p>');
-    h += card(2, '📸', '인스타 게시물', '4:5 · 1080×1350', '<img class="pv" alt="인스타 게시물" src="' + img(OUT.ig) + '">' + ta('ig', SK.ig + '\n\n' + tagsLine(), 7) + '<div class="row"><button type="button" class="btn" data-a="igShare">📤 인스타로 보내기</button><button type="button" class="btn ghost" data-a="igSave">📥 그림 받기</button></div>');
+    h += card(2, '📸', '인스타 게시물', '4:5 · 1080×1350', '<img class="pv" alt="인스타 게시물" src="' + img(OUT.ig) + '">' + ta('ig', SK.ig + '\n\n' + tagsLine(), 7) + '<div class="row"><button type="button" class="btn" data-a="igShare">📤 인스타로 보내기</button><button type="button" class="btn ghost" data-a="igSave">📥 그림 받기</button></div><div data-sns="ig"></div>');
     h += card(3, '🎬', '인스타 릴스', '9:16 · 약 ' + (OUT.M ? Math.round(OUT.M.total) : 15) + '초', '<canvas class="pv v" id="rCv" width="1080" height="1920"></canvas><div class="row"><button type="button" class="btn ghost" id="rPlay">▶ 미리보기</button><button type="button" class="btn" id="rBake">🎬 영상 만들기</button></div>'
-      + '<video class="vid" data-vid controls playsinline hidden></video>' + ta('reel', ttl + '\n\n' + tagsLine(), 4) + '<div class="row" data-vbtn hidden><button type="button" class="btn" data-a="reelShare">📤 인스타 릴스로 보내기</button><button type="button" class="btn ghost" data-a="vSave">📥 영상 받기</button></div><p class="note">영상은 한 번만 구우면 4·5번(쇼츠·틱톡)에도 같이 써요.</p>');
+      + '<video class="vid" data-vid controls playsinline hidden></video>' + ta('reel', ttl + '\n\n' + tagsLine(), 4) + '<div class="row" data-vbtn hidden><button type="button" class="btn" data-a="reelShare">📤 인스타 릴스로 보내기</button><button type="button" class="btn ghost" data-a="vSave">📥 영상 받기</button></div><div data-sns="reel"></div><p class="note">영상은 한 번만 구우면 4·5번(쇼츠·틱톡)에도 같이 써요.</p>');
     h += card(4, '▶️', '유튜브 쇼츠', '같은 영상 · 제목·설명', ta('yt', SK.yt.title + '\n\n' + SK.yt.desc, 5) + '<div class="row"><button type="button" class="btn" data-a="ytCopy">📋 제목·설명 복사</button><a class="btn ghost" href="https://m.youtube.com/" target="_blank" rel="noopener">유튜브 열기</a></div><div class="row" data-vbtn hidden><button type="button" class="btn ghost" data-a="vShare">📤 영상 보내기</button></div>');
     h += card(5, '🎵', '틱톡', '같은 영상 · 짧은 글', ta('tt', SK.tt + '\n' + (SK.tags || []).slice(0, 5).join(' '), 3) + '<div class="row"><button type="button" class="btn" data-a="ttCopy">📋 글 복사</button><a class="btn ghost" href="https://www.tiktok.com/upload" target="_blank" rel="noopener">틱톡 열기</a></div><div class="row" data-vbtn hidden><button type="button" class="btn ghost" data-a="vShare">📤 영상 보내기</button></div>');
-    h += card(6, '👍', '페이스북', '1:1 · 1080×1080', '<img class="pv" alt="페이스북 홍보물" src="' + img(OUT.fb) + '">' + ta('fb', SK.fb + '\n\n' + tagsLine(), 6) + '<div class="row"><button type="button" class="btn" data-a="fbShare">📤 페이스북으로 보내기</button><a class="btn ghost" href="https://m.facebook.com/" target="_blank" rel="noopener">페이스북 열기</a></div>');
+    h += card(6, '👍', '페이스북', '1:1 · 1080×1080', '<img class="pv" alt="페이스북 홍보물" src="' + img(OUT.fb) + '">' + ta('fb', SK.fb + '\n\n' + tagsLine(), 6) + '<div class="row"><button type="button" class="btn" data-a="fbShare">📤 페이스북으로 보내기</button><a class="btn ghost" href="https://m.facebook.com/" target="_blank" rel="noopener">페이스북 열기</a></div><div data-sns="fb"></div>');
     h += card(7, '💬', '카톡 홍보 메시지', '2:1 그림 + 메시지', '<img class="pv" alt="카톡 미리보기 그림" src="' + img(OUT.kakao) + '">' + ta('kakao', SK.kakao, 5) + '<div class="row"><button type="button" class="btn" data-a="kShare">💬 카톡으로 보내기</button><a class="btn gold" id="kCard" href="#">💌 싸바카드로 만들기</a></div><p class="note">💌 싸바카드로 만들면 받은 분이 길찾기·전화·예약을 한 번에 눌러요.</p>');
-    h += card(8, '📰', '카드뉴스', (OUT.news || []).length + '장 · 4:5', '<div class="strip">' + (OUT.news || []).map(function (x, i) { return '<img alt="카드뉴스 ' + (i + 1) + '" src="' + img(x.c) + '">'; }).join('') + '</div><p class="note">← 옆으로 넘겨 보세요</p><div class="row"><button type="button" class="btn" data-a="newsShare">📤 인스타로 ' + (OUT.news || []).length + '장 보내기</button><button type="button" class="btn ghost" data-a="newsSave">📥 받기</button></div>');
+    h += card(8, '📰', '카드뉴스', (OUT.news || []).length + '장 · 4:5', '<div class="strip">' + (OUT.news || []).map(function (x, i) { return '<img alt="카드뉴스 ' + (i + 1) + '" src="' + img(x.c) + '">'; }).join('') + '</div><p class="note">← 옆으로 넘겨 보세요</p><div class="row"><button type="button" class="btn" data-a="newsShare">📤 인스타로 ' + (OUT.news || []).length + '장 보내기</button><button type="button" class="btn ghost" data-a="newsSave">📥 받기</button></div><div data-sns="news"></div>');
     $('cards').innerHTML = h; $('out').hidden = false;
     $('kCard').href = cardLink();
     if (OUT.M) { OUT.M.frame($('rCv').getContext('2d'), Math.min(OUT.M.total - 0.01, (OUT.M.scenes[1] ? OUT.M.scenes[1].t0 + 1 : 1))); $('rPlay').onclick = playReel; $('rBake').onclick = function () { bakeReel(this); }; }
     else { $('rPlay').disabled = true; $('rBake').disabled = true; }
+    snsMount();
     checks();
     setTimeout(function () { $('out').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 200);
     window.__oneDone = 1;
+  }
+  // 📣 E4·E5 싸바 공식 계정(인스타·페북·스레드·유튜브)에 바로 올리기 — 관리인(대표) 폰에만 단추가 생김 (손님 폰은 서버에 묻지도 않음)
+  function snsMount() {
+    var P = window.SavaSNSPost; if (!P) return;
+    var nm = base(), Q = function (k) { return document.querySelector('[data-sns="' + k + '"]'); };
+    P.mount(Q('ig'), function () { return fileOf(OUT.ig, nm + '-인스타.jpg').then(function (f) { return { files: [f], cap: txt('ig'), src: 'one-ig' }; }); }, '싸바 공식 계정에 이 그림 올리기');
+    P.mount(Q('fb'), function () { return fileOf(OUT.fb, nm + '-페이스북.jpg').then(function (f) { return { files: [f], cap: txt('fb'), src: 'one-fb' }; }); }, '싸바 공식 계정에 이 그림 올리기');
+    P.mount(Q('news'), function () { return SavaNews.files(OUT.news, nm).then(function (fs) { return { files: fs, cap: txt('ig'), src: 'one-news' }; }); }, '싸바 공식 계정에 ' + (OUT.news || []).length + '장 올리기');
+    P.mount(Q('reel'), function () {
+      if (!OUT.video) { toast('🎬 먼저 [영상 만들기]를 눌러 주세요'); return null; }
+      if (!/mp4/.test(OUT.video.type)) { toast('이 폰은 MP4를 못 만들어 올릴 수 없어요 — [영상 받기]로 받아 주세요'); return null; }
+      return { files: [OUT.video], cap: txt('reel'), src: 'one-reel' }; // 유튜브 제목 = 글 첫 줄 + #Shorts
+    }, '싸바 공식 릴스·쇼츠·스레드에 올리기');
   }
   $('cards').addEventListener('click', function (e) {
     var b = e.target.closest('[data-a]'); if (!b) return; var a = b.dataset.a, nm = base();

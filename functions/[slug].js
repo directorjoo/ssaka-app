@@ -34,7 +34,7 @@ function ssr(d, S, addr) {
 }
 
 // 664 새 모양 12가지 미리 보기 순서 (js/hp.js SKINS_X 와 같은 차례)
-const LOOKS = [['xa', '쇼룸 타일', '애플'], ['xn', '풀사진 임팩트', '나이키'], ['xh', '크림 오렌지', '에르메스'], ['xc', '블랙 앤 화이트', '샤넬'], ['xv', '브라운 베이지', '루이비통'], ['xd', '그레이 두 문', '디올'], ['xg', '딥 그린 버건디', '구찌'], ['xp', '화이트 갈래 탭', '프라다'], ['xb', '선명 그린', '보테가 베네타'], ['xr', '트렌치 베이지', '버버리'], ['xj', '크림 블랙', '조말론'], ['xl', '플라워 핑크', '리버티 런던']];
+const LOOKS = [['xa', '쇼룸 타일', '애플'], ['xn', '풀사진 임팩트', '나이키'], ['xh', '크림 오렌지', '에르메스'], ['xc', '블랙 앤 화이트', '샤넬'], ['xv', '브라운 베이지', '루이비통'], ['xd', '그레이 두 문', '디올'], ['xg', '딥 그린 버건디', '구찌'], ['xp', '화이트 갈래 탭', '프라다'], ['xb', '선명 그린', '보테가 베네타'], ['xr', '트렌치 베이지', '버버리'], ['xj', '크림 블랙', '조말론'], ['xl', '플라워 핑크', '리버티 런던'], ['ya', '쇼룸 전체 구성', '애플'], ['yn', '스포츠 전체 구성', '나이키'], ['yh', '장인 전체 구성', '에르메스'], ['yc', '모노 전체 구성', '샤넬'], ['yv', '여행 전체 구성', '루이비통'], ['yd', '두 문 전체 구성', '디올'], ['yg', '클래식 전체 구성', '구찌'], ['yp', '갈래 탭 전체 구성', '프라다'], ['yb', '사진 모자이크 전체 구성', '보테가 베네타'], ['yr', '런던 전체 구성', '버버리'], ['yj', '선물 상자 전체 구성', '조말론'], ['yl', '백화점 전체 구성', '리버티 런던']];
 function lookBar(slug, look) {
   const i = LOOKS.findIndex(x => x[0] === look), n = LOOKS.length;
   const u = k => '/' + slug + (k ? '?look=' + k : '');
@@ -102,11 +102,12 @@ export function hpPage(slug, d, opts) {
 <link rel="stylesheet" href="/css/hps.css?v=1">
 <link rel="stylesheet" href="/css/hpm.css?v=3">
 <link rel="stylesheet" href="/css/hpz.css?v=2">
+<link rel="stylesheet" href="/css/hpy.css?v=1">
 </head><body class="hp-pub">
 ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=15"></script>
+<script src="/js/hp.js?v=17"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

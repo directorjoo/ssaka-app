@@ -365,7 +365,7 @@
       var r = el('div', 'seor'), t = el('a', 't', x.title); t.href = '/' + x.id; t.target = '_blank'; t.rel = 'noopener';
       r.appendChild(el('div', 'u', 'sava.kr/' + x.id)); r.appendChild(t); r.appendChild(el('p', '', x.desc));
       var ed = el('a', 'sb', '✏️ 직접 고치기'); ed.href = '/hp/?id=' + encodeURIComponent(x.id); ed.style.marginTop = '8px'; ed.style.display = 'inline-flex'; r.appendChild(ed);
-      var lk = el('a', 'sb', '🎨 새 모양 12가지 보기'); lk.href = '/' + encodeURIComponent(x.id) + '?look=xa'; lk.target = '_blank'; lk.style.marginTop = '8px'; lk.style.marginLeft = '6px'; lk.style.display = 'inline-flex'; r.appendChild(lk); L.appendChild(r); // 664 영업용 미리 보기
+      var lk = el('a', 'sb', '🎨 새 모양 12가지 보기'); lk.href = '/' + encodeURIComponent(x.id) + '?look=xa'; lk.target = '_blank'; lk.style.marginTop = '8px'; lk.style.marginLeft = '6px'; lk.style.display = 'inline-flex'; r.appendChild(lk); var ly = el('a', 'sb', '🏛️ 명품 전체 구성 12가지 보기'); ly.href = '/' + encodeURIComponent(x.id) + '?look=ya'; ly.target = '_blank'; ly.style.marginTop = '8px'; ly.style.marginLeft = '6px'; ly.style.display = 'inline-flex'; r.appendChild(ly); L.appendChild(r); // 666 // 664 영업용 미리 보기
     });
   }
   $('seoSave').addEventListener('click', function () {

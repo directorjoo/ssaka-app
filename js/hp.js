@@ -73,7 +73,7 @@
     var tri = sk === 'xn' && (photo(1) || photo(2) || photo(3) || ED) ? '<div class="ztri">' + fpic(1, 's', ZE(1)) + fpic(2, 's', ZE(2)) + fpic(3, 's', ZE(3)) + '</div>' : '';
     return '<div data-pg="home"><section class="hero zh' + (t === 'full' ? ' zfull' : '') + '">' + txt + fpic(0, 'big', ZE(0)) + '</section>' + tri + '</div>';
   }
-  function skinsOf(ind) { return (ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS).concat(SKINS_X); }
+  function skinsOf(ind) { return (ind === 'food' ? SKINS_F : ind === 'beauty' ? SKINS_B : ind === 'shop' ? SKINS_S : SKINS).concat(SKINS_X, SKINS_Y); }
   // 학원 예시 (족집게어학원) — 아직 안 바꾼 칸은 d.ex 에 이름이 남아 고치기 화면에서 빨간 테로 깜빡임
   var DEF = {
     academy: {
@@ -1142,8 +1142,263 @@
   // 메뉴판 글씨 크게·작게 (손님 폰에 기억)
   function msz(el, n) { try { if (n == null) n = +localStorage.getItem('sava-hp-msz') || 1; else localStorage.setItem('sava-hp-msz', n); } catch (e) { n = n || 1; } el.querySelectorAll('.fmsec').forEach(function (s) { s.setAttribute('data-msz', n); }); return n; }
 
+  // ===== 665 (12-18 대표님 '구조 자체를 명품 홈페이지처럼, 순서·구성 모두'): 브랜드 홈페이지 전체 짜임 그대로 12가지 =====
+  // 손님 화면만 브랜드 짜임으로 그림. 고치기 화면은 같은 색의 짝 모양(x?)으로 보여 줘서 모든 칸을 그대로 고칠 수 있게.
+  // 벤치마킹 표 docs/designs/hp-y12/README.md (원본 칸 순서 → 싸바 칸 순서)
+  var SKINS_Y = [
+    { k: 'ya', x: 'xa', b: '애플', n: '🔲 쇼룸 전체 구성', d: '제품 타일을 한 장씩 → 두 칸 타일 → 옆으로 넘기는 사진 → 촘촘한 바닥글' },
+    { k: 'yn', x: 'xn', b: '나이키', n: '👟 스포츠 전체 구성', d: '알림 띠 → 꽉 찬 사진 → 세 장 + 큰 제목 → 분류 밀기 → 지금 인기 네 칸 → 이름 모음 → 이야기 카드' },
+    { k: 'yh', x: 'xh', b: '에르메스', n: '🧡 장인 전체 구성', d: '가운데 이름·분류 줄 → 사진 + 밑줄 한 줄 → 가운데 크게 넘기는 사진 → 네 칸 상품 → 큰 사진 되풀이' },
+    { k: 'yc', x: 'xc', b: '샤넬', n: '🖤 모노 전체 구성', d: '큰 첫 화면 없이 분류마다 사진 한 장 + 제목 + 자세히 보기를 차곡차곡 → 마지막 선물 띠' },
+    { k: 'yv', x: 'xv', b: '루이비통', n: '🤎 여행 전체 구성', d: '꽉 찬 사진 가운데 글 → 선물 아이디어 밀기 → 큰 사진 → 분류별 두 칸 → 서비스 세 칸' },
+    { k: 'yd', x: 'xd', b: '디올', n: '🩶 두 문 전체 구성', d: '첫 화면 두 갈래 문 → 사진 이야기 → 대표 줄 → 부티크(매장) 안내' },
+    { k: 'yg', x: 'xg', b: '구찌', n: '💚 클래식 전체 구성', d: '위 작은 안내 줄 → 세로 큰 사진 + 두 갈래 링크 → 세로 분류 칸 → 특별 서비스 번갈아 → 소식 받기' },
+    { k: 'yp', x: 'xp', b: '프라다', n: '🤍 갈래 탭 전체 구성', d: '알림 띠 → 특별 안내 → 갈래 바꾸기 탭 + 사진 칸 → 분류 칸 → 이야기 → 두 번째 탭 → 소식 카드 → 소식 받기' },
+    { k: 'yb', x: 'xb', b: '보테가 베네타', n: '💚 사진 모자이크 전체 구성', d: '큰 사진 한 장 → 두 장 → 한 장… 글씨 거의 없는 사진 모자이크 → 초록 이야기 칸' },
+    { k: 'yr', x: 'xr', b: '버버리', n: '🧥 런던 전체 구성', d: '꽉 찬 사진 + 굵은 제목 → 새로 나온 것 밀기 → 두 칸 캠페인 → 큰 사진 → 큰 글씨 분류 목록' },
+    { k: 'yj', x: 'xj', b: '조말론', n: '🕯️ 선물 상자 전체 구성', d: '검은 알림 띠 → 사진 + 글 상자 → 베스트셀러 밀기 → 선물 고르기 동그라미 → 이야기 → 서비스 줄' },
+    { k: 'yl', x: 'xl', b: '리버티 런던', n: '🌸 백화점 전체 구성', d: '분홍 알림 띠 → 사진 + 한 줄 → 동그라미 분류 → 테두리 상품 카드 → 이야기 → 서비스' }
+  ];
+  var ZY = {}; SKINS_Y.forEach(function (y) { y.d += ' · 고치는 화면은 칸 입력용이고, 손님 화면에서 전체 구성으로 보여요'; ZY[y.k] = y.x; ZT[y.k] = ZT[y.x]; });
+  function zWords() {
+    var w = { food: ['예약하기', '메뉴 보기'], beauty: ['예약하기', '시술 보기'], academy: ['상담 신청', '과정 보기'], shop: ['문의하기', '상품 보기'] }[D.ind] || ['예약하기', '메뉴 보기'];
+    var kind = [D.cat, D.kick, D.name, D.en].join(' ');
+    if (D.ind === 'food' && /카페|커피|cafe|coffee|디저트/i.test(kind)) w = ['픽업 주문', '음료·디저트 보기'];
+    else if (D.ind === 'food' && /베이커리|빵|bakery/i.test(kind)) w = ['예약 주문', '오늘의 빵 보기'];
+    else if (D.ind === 'beauty' && /네일|nail/i.test(kind)) w = ['예약하기', '네일 디자인 보기'];
+    else if (D.ind === 'beauty' && /피부|에스테틱|skin|왁싱/i.test(kind)) w = ['상담 예약', '관리 코스 보기'];
+    else if (D.ind === 'shop' && /옷|의류|패션|캐주얼|wear/i.test(kind)) w = ['문의하기', '새로 들어온 옷'];
+    else if (D.ind === 'shop' && /화장품|코스메틱|스킨케어|cosmetic/i.test(kind)) w = ['문의하기', '베스트 제품 보기'];
+    return w;
+  }
+  // 업종별 말: 칸 이름 (메뉴·시술·강좌·상품)
+  function yW(k) {
+    var T = {
+      food: { item: '메뉴', items: '메뉴', best: '지금 많이 찾는 메뉴', newer: '이번 철 메뉴', cat: '메뉴 둘러보기', gift: '함께 나누기 좋은 메뉴', shop: '이곳의 대표 메뉴', store: '가게 안내', svc: '이용 안내', more: '메뉴 모두 보기', unit: '가지', ask: '예약·문의' },
+      beauty: { item: '시술', items: '시술', best: '지금 많이 찾는 시술', newer: '이번 시즌 스타일', cat: '시술 둘러보기', gift: '처음 오시는 분께 권하는 시술', shop: '대표 시술', store: '살롱 안내', svc: '살롱 서비스', more: '시술 모두 보기', unit: '가지', ask: '예약' },
+      academy: { item: '강좌', items: '강좌', best: '지금 많이 찾는 강좌', newer: '이번 학기 강좌', cat: '과정 둘러보기', gift: '처음 시작하는 분께 권하는 과정', shop: '대표 과정', store: '학원 안내', svc: '상담·등록 안내', more: '강좌 모두 보기', unit: '과정', ask: '상담 신청' },
+      shop: { item: '상품', items: '상품', best: '베스트셀러', newer: '새로 들어온 상품', cat: '카테고리', gift: '선물하기 좋은 상품', shop: '대표 상품', store: '매장 안내', svc: '쇼핑 서비스', more: '상품 모두 보기', unit: '개', ask: '문의' }
+    };
+    return (T[D.ind] || T.food)[k];
+  }
+  function yIt() { // 사진 메뉴(items)를 기본으로, 없으면 대표 메뉴·시술·강좌·상품을 같은 모양으로
+    var ph = arr('photos').map(function (p) { return p && p.u; });
+    var it = list('items').filter(function (r) { return r && r[1]; }).map(function (r) { return { g: r[0] || '', n: r[1], d: r[2] || '', p: r[3] || '', t: r[4] || '', u: r[5] || '' }; });
+    if (it.length) return it;
+    var k = { beauty: 'svc', academy: 'subj', shop: 'goods' }[D.ind] || 'sig', L = list(k);
+    return L.map(function (r, i) {
+      if (k === 'sig') return { g: '', n: r[0], d: r[1] || '', p: r[2] || '', t: '', u: ph[i + 1] || '' };
+      if (k === 'subj') return { g: '', n: r[0], d: r[1] || '', p: '', t: r[2] || '', u: ph[i + 1] || '' };
+      return { g: r[0] || '', n: r[1], d: r[2] || '', p: r[3] || '', t: '', u: ph[i + 1] || '' };
+    }).filter(function (x) { return x.n; });
+  }
+  function yItF() { var a = yIt(); return a.filter(function (x) { return x.u; }).concat(a.filter(function (x) { return !x.u; })); } // 크게 보이는 칸은 사진 있는 것 먼저
+  function yPics() { // 가게 사진 전부 (대표 사진 → 사진첩 → 메뉴 사진), 겹치지 않게
+    var seen = {}, out = [];
+    function add(u, c) { if (u && !seen[u] && !/^(data|blob):/.test(u)) { seen[u] = 1; out.push({ u: u, c: c || '' }); } }
+    arr('photos').forEach(function (p) { if (p) add(p.u); });
+    arr('album').forEach(function (p) { if (p) add(p.u, p.c); });
+    yIt().forEach(function (x) { add(x.u, x.n); });
+    return out;
+  }
+  function yGroups() {
+    var G = [], at = {};
+    yIt().forEach(function (x) { var g = x.g || yW('shop'); if (at[g] == null) { at[g] = G.length; G.push({ g: g, u: '', n: [] }); } var o = G[at[g]]; o.n.push(x); if (!o.u && x.u) o.u = x.u; });
+    return G;
+  }
+  function yP(u, cls, i, alt) { // 사진 한 칸 (없으면 색 바탕 + 그림)
+    return '<div class="yp ' + (cls || '') + (u ? '' : ' none') + '"' + (u ? ' style="background-image:url(' + esc(u) + ')" role="img" aria-label="' + esc(alt || '') + '"' : '') + '>' + (u ? '' : '<i>' + ZE(i || 0) + '</i>') + '</div>';
+  }
+  function yGo() { return list('items').length ? '#hp-items' : { beauty: '#hp-svc', academy: '#hp-subj', shop: '#hp-goods' }[D.ind] || '#hp-menu'; }
+  function yQ() { return encodeURIComponent((D.name || '') + ' ' + (D.addr || '')); }
+  function yMap() { return 'https://map.naver.com/p/search/' + yQ(); }
+  function yBtn(t, cls, ask, href) { return ask ? '<button class="yb ' + (cls || '') + '" data-hpx-ask>' + esc(t) + '</button>' : '<a class="yb ' + (cls || '') + '" href="' + esc(href || yGo()) + '">' + esc(t) + '</a>'; }
+  function yTop(kind) { // 머리: c 가운데 이름 / l 왼쪽 이름
+    return '<header class="top hx ytop ytop-' + kind + '"><div class="wrap"><button class="mn" data-hpx-menu aria-label="메뉴"><i></i><i></i><i></i></button><b class="logo">' + esc(D.name || '') + '</b><a class="hs" href="tel:' + esc(String(D.phone || '').replace(/[^0-9+]/g, '')) + '" aria-label="전화">☎</a></div></header>';
+  }
+  function yAnn(cls, more) { return D.ann ? '<a class="yann ' + (cls || '') + '" href="#hp-apply" data-hpx-ask><span>' + br(D.ann) + '</span>' + (more ? '<u>' + more + '</u>' : '') + '</a>' : ''; }
+  function yCard(x, i, cls, btn) { // 상품·메뉴 카드
+    return '<div class="yc ' + (cls || '') + '">' + yP(x.u, 'cp', i, x.n) + (x.t ? '<span class="tg">' + esc(x.t) + '</span>' : '') +
+      '<div class="ct">' + (x.g && cls && /lab/.test(cls) ? '<small>' + esc(x.g) + '</small>' : '') + '<b>' + esc(x.n) + '</b>' + (x.p ? '<em>' + esc(x.p) + '</em>' : '') + (x.d && cls && /desc/.test(cls) ? '<p>' + esc(x.d) + '</p>' : '') +
+      (btn ? '<button class="yb s" data-hpx-ask data-c="' + esc(x.n) + '">' + esc(btn) + '</button>' : '') + '</div></div>';
+  }
+  function yRail(L, cls, btn) { return '<div class="yrail">' + L.map(function (x, i) { return yCard(x, i, cls, btn); }).join('') + '</div>'; }
+  function yH(t, s, cls) { return '<div class="yh ' + (cls || '') + '">' + (s ? '<small>' + esc(s) + '</small>' : '') + '<h2>' + esc(t) + '</h2></div>'; }
+  function yStoryTxt(n) { var s = String(D.story || D.sub || '').replace(/\s+/g, ' ').trim(); return s.length > n ? s.slice(0, n).replace(/[^\s]*$/, '') + '…' : s; }
+  function yInfo(cls) { // 매장 안내 (모든 모양 공통: 시간·주소·전화·네이버 길찾기)
+    if (!D.addr && !D.phone && !D.hours) return '';
+    return '<section class="ysec yinfo ' + (cls || '') + '" id="hp-where" data-pg="about"><div class="wrap">' + yH(yW('store'), 'STORE') +
+      '<dl>' + (D.hours ? '<dt>시간</dt><dd>' + br(D.hours) + (D.off ? '<br>쉬는 날 ' + esc(D.off) : '') + '</dd>' : '') + (D.addr ? '<dt>주소</dt><dd>' + esc(D.addr) + (D.addr2 ? ' ' + esc(D.addr2) : '') + '</dd>' : '') + (D.way ? '<dt>오는 길</dt><dd>' + br(D.way) + '</dd>' : '') + (D.phone ? '<dt>전화</dt><dd><a href="tel:' + esc(String(D.phone).replace(/[^0-9+]/g, '')) + '">' + esc(D.phone) + '</a></dd>' : '') + '</dl>' +
+      '<div class="yrow">' + (D.addr ? '<a class="yb f" href="' + yMap() + '" target="_blank" rel="noopener">📍 네이버 길찾기</a>' : '') + '<button class="yb o" data-hpx-ask>' + esc(yW('ask')) + '</button>' + ((D.np && D.np.url) ? '<a class="yb o" href="' + esc(D.np.url) + '" target="_blank" rel="noopener">네이버 플레이스</a>' : '') + '</div></div></section>';
+  }
+  function yFaq() { var f = list('faq').filter(function (r) { return r[0]; }); if (!f.length) return ''; return '<section class="ysec yfaq" id="hp-faq" data-pg="ask"><div class="wrap">' + yH('자주 묻는 질문', 'FAQ') + f.map(function (r) { return '<details><summary>' + esc(r[0]) + '</summary><p>' + br(r[1] || '') + '</p></details>'; }).join('') + '</div></section>'; }
+  function yFoot(cls) { // 촘촘한 바닥글: 분류 · 안내 · 가게 정보
+    var G = yGroups().slice(0, 8);
+    return '<footer class="yfoot ' + (cls || '') + '"><div class="wrap"><div class="cols">' +
+      (G.length ? '<div><b>' + esc(yW('items')) + '</b>' + G.map(function (g) { return '<a href="' + yGo() + '">' + esc(g.g) + '</a>'; }).join('') + '</div>' : '') +
+      '<div><b>' + esc(yW('store')) + '</b>' + (D.addr ? '<a href="' + yMap() + '" target="_blank" rel="noopener">네이버 길찾기</a>' : '') + (D.phone ? '<a href="tel:' + esc(String(D.phone).replace(/[^0-9+]/g, '')) + '">전화 ' + esc(D.phone) + '</a>' : '') + '<a href="#hp-apply" data-hpx-ask>' + esc(yW('ask')) + '</a></div>' +
+      '<div><b>더 보기</b>' + (list('faq').length ? '<a href="#hp-faq">자주 묻는 질문</a>' : '') + ((D.np && D.np.url) ? '<a href="' + esc(D.np.url) + '" target="_blank" rel="noopener">네이버 플레이스</a>' : '') + (D.story ? '<a href="#hp-story">' + esc(D.storyTitle || '우리 이야기') + '</a>' : '') + '</div></div>' +
+      '<p class="legal"><b>' + esc(D.name || '') + '</b>' + (D.addr ? ' · ' + esc(D.addr) : '') + (D.phone ? ' · ' + esc(D.phone) : '') + '</p><a class="mk" href="/hp/" target="_blank">🍒 싸바 홈페이지로 만들었어요 · sava.kr</a></div></footer>';
+  }
+  function yStory(cls, pic) { if (!D.story) return ''; return '<section class="ysec ystory ' + (cls || '') + '" id="hp-story" data-pg="story"><div class="wrap">' + (pic ? yP(pic, 'sp', 2) : '') + '<div class="st">' + yH(D.storyTitle || '우리 이야기', 'OUR STORY') + '<div class="tx">' + br(D.story) + '</div></div></div></section>'; }
+  function yNews(cls, lab) { // 소식 카드 (없으면 손님 후기)
+    var n = list('news').filter(function (r) { return r[0]; }).map(function (r) { return { a: r[1] || lab || '소식', b: r[0], c: r[2] || '' }; });
+    if (!n.length) n = list('rv').filter(function (r) { return r[0]; }).slice(0, 6).map(function (r) { return { a: '손님 후기', b: String(r[0]).slice(0, 60), c: r[1] || '' }; });
+    if (!n.length) return '';
+    var P = yPics();
+    return '<section class="ysec ynews ' + (cls || '') + '" id="hp-news" data-pg="news"><div class="wrap">' + yH(D.ind === 'academy' ? '학원 소식' : '새 소식', 'NEWS') + '<div class="yrail">' +
+      n.map(function (x, i) { return '<article>' + yP((P[(i + 3) % Math.max(1, P.length)] || {}).u, 'np', i) + '<small>' + esc(x.a) + '</small><b>' + esc(x.b) + '</b>' + (x.c ? '<p>' + esc(String(x.c).slice(0, 80)) + '</p>' : '') + '</article>'; }).join('') + '</div></div></section>';
+  }
+  function yAll(cls, btn) { // 메뉴·시술·강좌·상품 모두 (분류 줄 + 카드)
+    var G = yGroups(); if (!G.length) return '';
+    return '<section class="ysec yall ' + (cls || '') + '" id="hp-items" data-pg="menu"><div class="wrap">' + yH(yW('more').replace(' 모두 보기', '') + ' ' + yIt().length + yW('unit'), yW('items').toUpperCase ? 'ALL' : '') +
+      G.map(function (g, gi) { return '<div class="yg"><h3>' + esc(g.g) + '</h3><div class="ygrid">' + g.n.map(function (x, i) { return yCard(x, gi * 10 + i, 'desc', btn); }).join('') + '</div></div>'; }).join('') + '</div></section>';
+  }
+
+  // ── 1 애플: 알림 한 줄 → 큰 타일(대표 3개 한 장씩) → 두 칸 타일 → 옆으로 넘기는 사진(갤러리) → 매장 → 촘촘한 바닥글
+  function yApple() {
+    var it = yItF(), P = yPics(), W = zWords(), big = it.slice(0, 3), two = it.slice(3, 9);
+    var tile = function (x, i, dark) { return '<section class="ysec ytile' + (dark ? ' dk' : '') + '"><div class="tt">' + (x.g ? '<small>' + esc(x.g) + '</small>' : '') + '<h2>' + esc(x.n) + '</h2>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + (x.p ? '<p class="pr">' + esc(x.p) + '</p>' : '') + '<div class="yrow c">' + yBtn(W[0], 'f', 1) + yBtn(W[1], 'o', 0) + '</div></div>' + yP(x.u, 'tp', i, x.n) + '</section>'; };
+    return yTop('c') + (D.ann ? '<a class="yann" href="#hp-apply" data-hpx-ask>' + br(D.ann) + ' <u>›</u></a>' : '') +
+      '<div data-pg="home"><section class="hero ysec ytile yhero"><div class="tt">' + (D.kick ? '<small>' + esc(D.kick) + '</small>' : '') + '<h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow c">' + yBtn(W[0], 'f', 1) + yBtn(W[1], 'o', 0) + '</div></div>' + yP((P[0] || {}).u, 'tp', 0) + '</section>' +
+      big.map(function (x, i) { return tile(x, i + 1, i === 1); }).join('') +
+      (two.length ? '<div class="ytwo">' + two.map(function (x, i) { return tile(x, i + 4, i % 3 === 1); }).join('') + '</div>' : '') +
+      (P.length > 3 ? '<section class="ysec ygal"><div class="wrap">' + yH('사진으로 둘러보기', '') + '</div><div class="yrail big">' + P.slice(0, 14).map(function (p, i) { return '<figure>' + yP(p.u, 'gp', i) + (p.c ? '<figcaption>' + esc(p.c) + '</figcaption>' : '') + '</figure>'; }).join('') + '</div></section>' : '') +
+      '</div>' + yAll('', W[0] === '예약하기' ? '예약하기 ›' : W[0] + ' ›') + yStory() + yFaq() + yInfo() + yFoot('dense');
+  }
+  // ── 2 나이키: 위 작은 줄 → 이름 왼쪽 → 회색 알림 띠 → 꽉 찬 사진 → 세 장 + 큰 제목 → 분류 밀기(검은 알약) → 지금 인기 네 칸 → 이름 모음 → 이야기 카드 → 검은 바닥글
+  function yNike() {
+    var it = yItF(), P = yPics(), W = zWords(), G = yGroups(), u = function (i) { return (P[i] || {}).u; };
+    var trend = it.filter(function (x) { return x.u; }).slice(0, 4); if (trend.length < 4) trend = it.slice(0, 4);
+    return '<div class="yutil"><a href="' + yMap() + '" target="_blank" rel="noopener">매장 찾기</a><a href="tel:' + esc(String(D.phone || '').replace(/[^0-9+]/g, '')) + '">전화</a><a href="#hp-apply" data-hpx-ask>' + esc(yW('ask')) + '</a></div>' + yTop('l') + yAnn('g', '자세히 보기') +
+      '<div data-pg="home"><section class="hero ysec yfull">' + yP(u(0), 'fp0', 0) + '<div class="ov"><h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow">' + yBtn(W[0], 'w', 1) + yBtn(W[1], 'g', 0) + '</div></div></section>' +
+      '<section class="ysec ytri"><div class="three">' + yP(u(1), '', 1) + yP(u(2), '', 2) + yP(u(3), '', 3) + '</div><div class="wrap c"><h2>' + esc(D.bentoTitle || (D.name + '의 ' + yW('shop'))) + '</h2>' + (yStoryTxt(90) ? '<p>' + esc(yStoryTxt(90)) + '</p>' : '') + yBtn(W[1].replace(' ›', ''), 'k', 0) + '</div></section>' +
+      (G.length > 1 ? '<section class="ysec ycat"><div class="wrap">' + yH(yW('cat'), '') + '</div><div class="yrail">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'cp', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div></section>' : '') +
+      '<section class="ysec ytrend"><div class="wrap">' + yH('지금 인기', 'TRENDING NOW') + '</div><div class="four">' + trend.map(function (x, i) { return '<div class="tl">' + yP(x.u, '', i, x.n) + '<div class="ov"><small>' + esc(x.g || yW('item')) + '</small><b>' + esc(x.n) + '</b><button class="yb w s" data-hpx-ask data-c="' + esc(x.n) + '">' + esc(W[0]) + '</button></div></div>'; }).join('') + '</div></section>' +
+      '<section class="ysec yspot"><div class="wrap">' + yH('SPOTLIGHT', '') + '<p class="c">' + esc(yStoryTxt(70) || (D.name + '에서 많이 찾는 ' + yW('items'))) + '</p><div class="chips">' + it.slice(0, 16).map(function (x, i) { return '<a href="' + yGo() + '">' + yP(x.u, 'dot', i) + '<span>' + esc(x.n) + '</span></a>'; }).join('') + '</div></div></section></div>' +
+      yNews('', '이야기') + yAll('', W[0]) + yFaq() + yInfo() + yFoot('dark');
+  }
+  // ── 3 에르메스: 가운데 이름 + 분류 줄 → 안내 상자 → 사진 + 밑줄 한 줄 → 가운데 크게 넘기는 사진(흰 이름표) → 네 칸 상품 → 큰 사진 + 밑줄 → (분류마다 되풀이) → 크림 바닥글
+  function yHermes() {
+    var P = yPics(), W = zWords(), G = yGroups(), u = function (i) { return (P[i] || {}).u; };
+    return yTop('c') + (G.length > 1 ? '<nav class="ycnav">' + G.map(function (g) { return '<a href="' + yGo() + '">' + esc(g.g) + '</a>'; }).join('') + '</nav>' : '') +
+      (D.ann ? '<div class="yinfo-box"><b>INFORMATION</b><p>' + br(D.ann) + '</p></div>' : '') +
+      '<div data-pg="home"><section class="hero ysec yfullcap">' + yP(u(0), 'fp0', 0) + '<a class="cap" href="#hp-story">' + esc(D.title ? String(D.title).replace(/\n/g, ' ') : D.name) + '</a></section>' +
+      (G.length ? '<section class="ysec ypeek"><div class="yrail peek">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'pp', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div></section>' : '') +
+      G.slice(0, 4).map(function (g, gi) { return '<section class="ysec ygrid4"><div class="wrap">' + '<div class="g4">' + g.n.slice(0, 4).map(function (x, i) { return yCard(x, gi * 4 + i, ''); }).join('') + '</div></div></section>' +
+        (u(gi + 4) ? '<section class="ysec yfullcap">' + yP(u(gi + 4), 'fp1', gi + 4) + '<a class="cap" href="' + yGo() + '">' + esc(g.g) + ' ' + esc(yW('items')) + '을 만나 보세요</a></section>' : ''); }).join('') +
+      '</div>' + yStory() + yAll('', W[0]) + yFaq() + yInfo() + yFoot('cream');
+  }
+  // ── 4 샤넬: 큰 첫 화면 없이 분류마다 '사진 한 장 + 제목 + 자세히 보기' 차곡차곡 → 마지막 선물 띠 → 검은 바닥글(연락 방법)
+  function yChanel() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF();
+    var mods = G.length > 1 ? G : it.slice(0, 8).map(function (x) { return { g: x.n, u: x.u, n: [x] }; });
+    return yTop('c') + (G.length > 1 ? '<nav class="ycnav up">' + G.map(function (g) { return '<a href="' + yGo() + '">' + esc(g.g) + '</a>'; }).join('') + '</nav>' : '') +
+      '<div data-pg="home"><section class="hero ysec ymod first"><a href="#hp-items">' + yP((P[0] || {}).u, 'mp', 0) + '</a><div class="wrap c">' + (D.kick ? '<small>' + esc(D.kick) + '</small>' : '') + '<h1>' + br(D.title || D.name) + '</h1><a class="ul" href="' + yGo() + '">자세히 보기</a></div></section>' +
+      mods.map(function (g, i) { return '<section class="ysec ymod"><a href="' + yGo() + '">' + yP(g.u || (P[i + 1] || {}).u, 'mp', i + 1, g.g) + '</a><div class="wrap c"><h2>' + esc(g.g) + '</h2><p>' + esc(g.n.slice(0, 3).map(function (x) { return x.n; }).join(' · ')) + '</p>' +
+        '<details><summary class="ul">자세히 보기</summary><div class="ml">' + g.n.map(function (x) { return '<div><span>' + esc(x.n) + '</span><em>' + esc(x.p || '') + '</em></div>'; }).join('') + '</div></details></div></section>'; }).join('') +
+      '<section class="ysec ygiftband"><div class="wrap c"><h2>' + esc(D.finalT || (D.name + '에서 만나요')) + '</h2><div class="yrow c">' + yBtn(W[0], 'w', 1) + '</div></div></section></div>' +
+      yStory() + yFaq() + yInfo() + yFoot('dark');
+  }
+  // ── 5 루이비통: 꽉 찬 사진 가운데 글 → 선물 아이디어(옆으로) → 큰 사진 + 글 → 분류별 두 칸 → 서비스 세 칸 → 바닥글
+  function yLV() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    return yTop('c') + '<div data-pg="home"><section class="hero ysec yfull mid">' + yP(u(0), 'fp0', 0) + '<div class="ov c">' + (D.kick ? '<small>' + esc(D.kick) + '</small>' : '') + '<h1>' + br(D.title || D.name) + '</h1><a class="ul" href="' + yGo() + '">자세히 보기</a></div></section>' +
+      '<section class="ysec ygift"><div class="wrap">' + yH(yW('gift'), '') + '</div>' + yRail(it.slice(0, 10), 'beige', '') + '</section>' +
+      (u(1) ? '<section class="ysec yfull mid short">' + yP(u(1), 'fp1', 1) + '<div class="ov c"><h2>' + esc(D.storyTitle || yW('shop')) + '</h2><a class="ul" href="#hp-story">이야기 보기</a></div></section>' : '') +
+      (G.length > 1 ? '<section class="ysec ycat2"><div class="wrap">' + yH(yW('cat'), '') + '<div class="g2">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'cp', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div></div></section>' : '') +
+      '<section class="ysec ysvc3"><div class="wrap">' + yH(yW('svc'), 'SERVICES') + '<div class="g3"><button data-hpx-ask><b>' + esc(W[0]) + '</b><span>원하는 날짜와 시간을 남겨 주세요</span></button><a href="tel:' + esc(String(D.phone || '').replace(/[^0-9+]/g, '')) + '"><b>전화 상담</b><span>' + esc(D.phone || '') + '</span></a><a href="' + yMap() + '" target="_blank" rel="noopener"><b>오시는 길</b><span>네이버 지도로 길찾기</span></a></div></div></section></div>' +
+      yStory() + yAll('', W[0]) + yFaq() + yInfo() + yFoot('light');
+  }
+  // ── 6 디올: 두 갈래 문 → 사진 이야기(작은 글·제목·링크) 되풀이 → 대표 줄 → 부티크(매장) 안내 → 바닥글
+  function yDior() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    var d1 = G[0] ? G[0].g : yW('items'), d2 = G[1] ? G[1].g : yW('store');
+    return yTop('c') + '<div data-pg="home"><section class="hero ysec ydoors"><a href="' + yGo() + '">' + yP((G[0] && G[0].u) || u(0), '', 0, d1) + '<span><b>' + esc(d1) + '</b><u>자세히 보기</u></span></a><a href="' + (G[1] ? yGo() : '#hp-where') + '">' + yP((G[1] && G[1].u) || u(1), '', 1, d2) + '<span><b>' + esc(d2) + '</b><u>자세히 보기</u></span></a></section>' +
+      '<section class="ysec yintro"><div class="wrap c">' + (D.kick ? '<small>' + esc(D.kick) + '</small>' : '') + '<h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '</div></section>' +
+      it.slice(0, 3).map(function (x, i) { return '<section class="ysec ypush">' + yP(x.u || u(i + 2), 'pp', i + 2, x.n) + '<div class="wrap c"><small>' + esc(x.g || yW('item')) + '</small><h2>' + esc(x.n) + '</h2>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '<a class="ul" href="' + yGo() + '">자세히 보기</a></div></section>'; }).join('') +
+      '<section class="ysec yline"><div class="wrap">' + yH(yW('best'), '') + '</div>' + yRail(it.slice(3, 13), 'lab', '') + '</section></div>' +
+      yStory('', u(5)) + yAll('', W[0]) + yFaq() + yInfo('boutique') + yFoot('grey');
+  }
+  // ── 7 구찌: 위 작은 안내 줄 → 메뉴 + 가운데 이름 → 세로 큰 사진 + 제목 + 두 갈래 링크 + 스크롤 안내 → 세로 분류 칸(마지막 크게) → 특별 서비스 번갈아 → 소식 받기 → 바닥글
+  function yGucci() {
+    var P = yPics(), W = zWords(), G = yGroups(), u = function (i) { return (P[i] || {}).u; };
+    var g2 = G.slice(0, 2);
+    var svc = [[W[0], '원하는 날짜·시간·인원을 남기면 ' + (D.ind === 'academy' ? '원장님이' : '가게에서') + ' 바로 연락드려요', 1, u(5)], ['전화 상담', (D.phone || '') + (D.hours ? ' · ' + String(D.hours).split('\n')[0] : ''), 0, u(6)], ['오시는 길', (D.addr || '') + (D.way ? ' · ' + String(D.way).split('\n')[0] : ''), 2, u(7)]];
+    return '<div class="yutil c"><a href="tel:' + esc(String(D.phone || '').replace(/[^0-9+]/g, '')) + '">전화</a><a href="' + yMap() + '" target="_blank" rel="noopener">매장 찾기</a><a href="#hp-apply" data-hpx-ask>' + esc(yW('ask')) + '</a></div>' + yTop('c') +
+      '<div data-pg="home"><section class="hero ysec yfull tall">' + yP(u(0), 'fp0', 0) + '<div class="ov c"><h1>' + br(D.title || D.name) + '</h1><div class="yrow c">' + (g2.length === 2 ? g2.map(function (g) { return '<a class="ul" href="' + yGo() + '">' + esc(g.g) + '</a>'; }).join('') : '<a class="ul" href="' + yGo() + '">' + esc(W[1]) + '</a><a class="ul" href="#hp-apply" data-hpx-ask>' + esc(W[0]) + '</a>') + '</div><small class="scr">스크롤해서 더 보기 ↓</small></div></section>' +
+      (G.length ? '<section class="ysec yport"><div class="wrap"><div class="g2">' + G.map(function (g, i) { return '<a href="' + yGo() + '"' + (i === G.length - 1 && G.length % 2 ? ' class="wide"' : '') + '>' + yP(g.u, 'cp', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div><div class="c"><a class="ul" href="' + yGo() + '">자세히 보기</a></div></div></section>' : '') +
+      '<section class="ysec yspecial"><div class="wrap">' + yH('특별 서비스', '') + svc.map(function (s, i) { return '<div class="alt' + (i % 2 ? ' r' : '') + '">' + yP(s[3], 'sp', i + 5) + '<div><h3>' + esc(s[0]) + '</h3><p>' + esc(s[1]) + '</p>' + (s[2] === 1 ? '<button class="ul" data-hpx-ask>' + esc(s[0]) + '</button>' : s[2] === 2 ? '<a class="ul" href="' + yMap() + '" target="_blank" rel="noopener">네이버 길찾기</a>' : '<a class="ul" href="tel:' + esc(String(D.phone || '').replace(/[^0-9+]/g, '')) + '">전화하기</a>') + '</div></div>'; }).join('') + '</div></section>' +
+      '<section class="ysec ynl"><div class="wrap c"><h2>새 소식 받기</h2><p>할인·새 ' + esc(yW('items')) + ' 소식을 먼저 알려 드려요</p><button class="yb k" data-hpx-ask>소식 받기 신청</button></div></section></div>' +
+      yStory() + yAll('', W[0]) + yFaq() + yInfo() + yFoot('dark');
+  }
+  // ── 8 프라다: 알림 띠 → 특별 안내 줄 → 갈래 바꾸기 탭 + 사진 칸 → 분류 칸 → 이야기(캠페인) → 두 번째 탭 묶음 → 소식 카드 → 소식 받기 → 바닥글
+  function yPrada() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    var tabs = function (id, gs) { if (!gs.length) return ''; return '<div class="ytabs" data-yt="' + id + '">' + gs.map(function (g, i) { return '<button' + (i ? '' : ' class="on"') + ' data-yti="' + i + '">' + esc(g.g) + '</button>'; }).join('') + '</div>' +
+      gs.map(function (g, i) { return '<div class="ytp"' + (i ? ' hidden' : '') + ' data-ytp="' + id + i + '"><div class="g2">' + g.n.slice(0, 6).map(function (x, j) { return yCard(x, i * 6 + j, 'lab', ''); }).join('') + '</div></div>'; }).join(''); };
+    var A = G.slice(0, 3), B = G.slice(3, 6);
+    return yAnn('k', '') + yTop('c') + '<div data-pg="home"><section class="hero ysec yspecialbar"><div class="wrap"><small>' + esc(D.kick || D.name) + '</small><b>' + esc(String(D.title || '').replace(/\n/g, ' ')) + '</b><a class="ul" href="#hp-apply" data-hpx-ask>' + esc(W[0]) + '</a></div></section>' +
+      yP(u(0), 'fp0 yband', 0) +
+      '<section class="ysec yedit"><div class="wrap">' + yH(yW('gift'), '') + tabs('a', A.length ? A : [{ g: yW('items'), n: it }]) + '</div></section>' +
+      (G.length > 1 ? '<section class="ysec ycat4"><div class="wrap"><div class="g2">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'cp', i, g.g) + '<b>' + esc(g.g) + '</b><u>둘러보기</u></a>'; }).join('') + '</div></div></section>' : '') +
+      (u(1) ? '<section class="ysec ycamp">' + yP(u(1), 'fp1', 1) + '<div class="wrap"><small>STORY</small><h2>' + esc(D.storyTitle || D.name) + '</h2><a class="yb k" href="#hp-story">' + esc('이야기 보기').toUpperCase() + '</a></div></section>' : '') +
+      (B.length ? '<section class="ysec yedit"><div class="wrap">' + yH(yW('newer'), '') + tabs('b', B) + '</div></section>' : '') + '</div>' +
+      yNews('cards', 'NEWS') + '<section class="ysec ynl"><div class="wrap"><h2>소식 받기</h2><p>새 ' + esc(yW('items')) + '와 혜택을 먼저 알려 드려요</p><button class="yb k" data-hpx-ask>신청하기</button></div></section>' +
+      yStory() + yAll('', W[0]) + yFaq() + yInfo() + yFoot('light');
+  }
+  // ── 9 보테가 베네타: 큰 사진 한 장 → 두 장 → 한 장 … 글씨 거의 없는 사진 모자이크 → 초록 이야기 칸 → 초록 바닥글
+  function yBottega() {
+    var P = yPics(), W = zWords(), it = yItF(), out = '', i = 0, row = 0;
+    while (i < Math.min(P.length, 13)) {
+      if (row % 2 === 0) { out += '<section class="ysec ymos one">' + yP(P[i].u, '', i) + '<a class="lab" href="' + yGo() + '">' + esc(P[i].c || (row === 0 ? (D.title ? String(D.title).split('\n')[0] : D.name) : yW('items'))) + '</a></section>'; i++; }
+      else { out += '<section class="ysec ymos two">' + P.slice(i, i + 2).map(function (p, j) { return '<a href="' + yGo() + '">' + yP(p.u, '', i + j) + '<span>' + esc(p.c || '') + '</span></a>'; }).join('') + '</section>'; i += 2; }
+      row++;
+    }
+    if (!P.length) out = '<section class="ysec ymos one">' + yP('', '', 0) + '</section>';
+    return yTop('c') + '<div data-pg="home"><div class="hero ybhero">' + out.replace('<section class="ysec ymos one">', '<section class="ysec ymos one first">') + '</div>' +
+      '<section class="ysec ygreen"><div class="wrap"><h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow">' + yBtn(W[0], 'w', 1) + yBtn(W[1], 'gw', 0) + '</div></div></section></div>' +
+      yAll('', W[0]) + yStory() + yFaq() + yInfo() + yFoot('green');
+  }
+  // ── 10 버버리: 검은 알림 띠 → 이름 가운데 → 꽉 찬 사진 + 굵은 제목 → 새로 나온 것(옆으로) → 두 칸 캠페인 → 큰 사진 → 큰 글씨 분류 목록 → 바닥글
+  function yBurberry() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    return yAnn('k', '') + yTop('c') + '<div data-pg="home"><section class="hero ysec yfull">' + yP(u(0), 'fp0', 0) + '<div class="ov box"><h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow">' + yBtn(W[1], 'k', 0) + '</div></div></section>' +
+      '<section class="ysec ynew"><div class="wrap">' + yH(yW('newer'), '') + '</div>' + yRail(it.slice(0, 10), 'lab', '') + '</section>' +
+      (G.length > 1 ? '<section class="ysec ytwoup">' + G.slice(0, 2).map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u || u(i + 1), '', i + 1, g.g) + '<b>' + esc(g.g) + '</b></a>'; }).join('') + '</section>' : '') +
+      (u(2) ? '<section class="ysec yfull short">' + yP(u(2), 'fp1', 2) + '<div class="ov"><h2>' + esc(D.storyTitle || D.name) + '</h2><a class="yb w" href="#hp-story">더 알아보기</a></div></section>' : '') +
+      (G.length ? '<section class="ysec ybiglist"><div class="wrap">' + G.map(function (g) { return '<a href="' + yGo() + '">' + esc(g.g) + '<i>' + g.n.length + '</i></a>'; }).join('') + '</div></section>' : '') + '</div>' +
+      yAll('', W[0]) + yStory() + yFaq() + yInfo() + yFoot('dark');
+  }
+  // ── 11 조말론 런던: 검은 알림 띠 → 이름 가운데 → 사진 + 크림 글 상자 → 베스트셀러(옆으로, 단추) → 선물 고르기 동그라미 → 이야기(사진 왼쪽) → 서비스 줄 → 바닥글
+  function yJoMalone() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    var B = list('bento').filter(function (r) { return r[1]; }).slice(0, 4);
+    return yAnn('k', '') + yTop('c') + '<div data-pg="home"><section class="hero ysec ysplit">' + yP(u(0), 'fp0', 0) + '<div class="bx">' + (D.kick ? '<small>' + esc(D.kick) + '</small>' : '') + '<h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow">' + yBtn(W[0], 'k', 1) + yBtn(W[1], 'o', 0) + '</div></div></section>' +
+      '<section class="ysec ybest"><div class="wrap">' + yH(yW('best'), '') + '</div>' + yRail(it.slice(0, 10), 'white', W[0]) + '</section>' +
+      (G.length > 1 ? '<section class="ysec ycirc"><div class="wrap">' + yH(yW('cat'), '') + '<div class="circ">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'cc', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div></div></section>' : '') +
+      yStory('side', u(3)) +
+      (B.length ? '<section class="ysec ysvcrow"><div class="wrap"><div class="row">' + B.map(function (r) { return '<div><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>' : '') + '</div>' +
+      yAll('', W[0]) + yFaq() + yInfo() + yFoot('cream');
+  }
+  // ── 12 리버티 런던: 분홍 알림 띠 → 이름 가운데 → 사진 + 한 줄 → 동그라미 분류 → 테두리 상품 카드 → 이야기 → 서비스 → 바닥글
+  function yLiberty() {
+    var P = yPics(), W = zWords(), G = yGroups(), it = yItF(), u = function (i) { return (P[i] || {}).u; };
+    var B = list('bento').filter(function (r) { return r[1]; }).slice(0, 4);
+    return yAnn('p', '') + yTop('c') + '<div data-pg="home"><section class="hero ysec yfullcap">' + yP(u(0), 'fp0', 0) + '<div class="wrap c"><h1>' + br(D.title || D.name) + '</h1>' + (D.sub ? '<p>' + br(D.sub) + '</p>' : '') + '<div class="yrow c">' + yBtn(W[0], 'k', 1) + yBtn(W[1], 'o', 0) + '</div></div></section>' +
+      (G.length > 1 ? '<section class="ysec ycirc"><div class="wrap">' + yH(yW('cat'), '') + '<div class="circ">' + G.map(function (g, i) { return '<a href="' + yGo() + '">' + yP(g.u, 'cc', i, g.g) + '<span>' + esc(g.g) + '</span></a>'; }).join('') + '</div></div></section>' : '') +
+      '<section class="ysec ypicks"><div class="wrap">' + yH(yW('best'), '') + '<div class="g2">' + it.slice(0, 8).map(function (x, i) { return yCard(x, i, 'bord', W[0]); }).join('') + '</div></div></section>' +
+      yStory('', u(2)) +
+      (B.length ? '<section class="ysec ysvcrow"><div class="wrap"><div class="row">' + B.map(function (r) { return '<div><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>' : '') + '</div>' +
+      yAll('', W[0]) + yFaq() + yInfo() + yFoot('pink');
+  }
+  function htmlY() {
+    var f = { ya: yApple, yn: yNike, yh: yHermes, yc: yChanel, yv: yLV, yd: yDior, yg: yGucci, yp: yPrada, yb: yBottega, yr: yBurberry, yj: yJoMalone, yl: yLiberty }[D.skin];
+    return f() + dock();
+  }
   function html(d, edit) {
     D = d; ED = !!edit;
+    if (ZY[d.skin]) { if (!edit) return htmlY(); var real = d.skin; d.skin = ZY[real]; try { return html(d, edit); } finally { d.skin = real; D = d; } } // 666: 고치기 화면은 짝 모양으로
     if (d.ind === 'shop') return htmlShop();
     if (d.ind === 'food') return htmlFood();
     if (d.ind === 'beauty') return htmlBeauty();
@@ -1238,17 +1493,19 @@
     el.querySelectorAll('.isq').forEach(function (x) { var r = (d.items || [])[+(x.getAttribute('data-ii') || x.getAttribute('data-ip'))]; if (r && r[5]) { var m = String(r[6] || '').split('|'); fitOne(x, r[5], m[0], m[1], m[2]); } });
   }
   function render(el, d, edit) {
-    el.className = 'hp sk-' + d.skin + (edit ? ' edit' : '');
+    el.className = 'hp sk-' + (ZY[d.skin] ? (edit ? ZY[d.skin] : d.skin + ' sk-' + ZY[d.skin] + ' yfullpage') : d.skin) + (edit ? ' edit' : ''); // 666 고치기 화면은 짝 모양
     el.innerHTML = html(d, edit);
     if (/^x[nrbp]$/.test(d.skin)) { var an = el.querySelector(':scope > .ann'), tp = el.querySelector(':scope > .top'); if (an && tp) el.insertBefore(an, tp); } // 풀사진: 알림 띠는 맨 위 얇게
     fitPass(el, d);
     wire(el, d);
+    if (ZY[d.skin] && !edit && !el._yt) { el._yt = 1; el.addEventListener('click', function (e) { var b = e.target.closest('[data-yti]'); if (!b) return; var bar = b.closest('[data-yt]'), id = bar.getAttribute('data-yt'), i = b.getAttribute('data-yti'); // 666 프라다식 탭
+      bar.querySelectorAll('[data-yti]').forEach(function (x) { x.classList.toggle('on', x === b); }); el.querySelectorAll('[data-ytp^="' + id + '"]').forEach(function (p) { p.hidden = p.getAttribute('data-ytp') !== id + i; }); }); }
   }
 
   // 공개 화면: 주인(열쇠 가진 폰)에게만 [✏️ 고치기]
   function publicPage(el, d, id) {
     render(el, d, false);
-    document.body.classList.add('hp-sk-' + d.skin);
+    document.body.classList.add('hp-sk-' + d.skin); if (ZY[d.skin]) document.body.classList.add('hp-sk-' + ZY[d.skin]);
     var KK = 'sava-hp-key-' + id, m = location.search.match(/[?&]edit=([0-9A-Za-z]{20,40})/);
     try { if (m) { localStorage.setItem(KK, m[1]); history.replaceState(null, '', location.pathname); } } catch (e) {}
     var key = ''; try { key = localStorage.getItem(KK) || ''; } catch (e) {}

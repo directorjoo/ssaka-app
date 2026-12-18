@@ -4,7 +4,7 @@
 > 이 파일엔 **지금 유효한 최종안만** 둔다. 한 번 받은 지시는 아래 0~2장에 **딱 한 번** 적고, 대표님께 다시 묻지 않는다.
 > 일이 끝나면 기록을 덧붙이지 말고 해당 줄을 고쳐 쓴다. 버전별 원인·고침·헤드리스 결과는 docs/STATUS-기록.md(7장 = 655까지 원문)와 git 커밋에서 번호로 찾는다.
 
-마지막 갱신: 2026-12-18 · 지금 sava.kr = 2026.12.18-671 · sw sava-v627 (670 = 플레이스 주소로 자동 만들기 + 매주 자동 올리기·카톡 보고, 671 = 💸 작업 기록·AI 원가 관리)
+마지막 갱신: 2026-12-18 · 지금 sava.kr = 2026.12.18-672 · sw sava-v628 (670 = 플레이스 자동 + 매주 자동, 671 = 💸 작업 기록·AI 원가, 672 = 🖼️ 사진 한 장 → 홍보물 8가지 /one/)
 
 ---
 
@@ -71,7 +71,7 @@
 - **⚡ 플레이스 주소로 자동 만들기(670, 예전 652)**: hp/ 첫 화면 초록 상자 + 영업장 카드 '플레이스 주소로 한 번에 채우기' → /api/placeauto(그 가게 홈 한 장만 읽음, ?img= 사진 넘겨주기, 하루 횟수 제한 PLACE_CAP) · js/placeauto.js(지어 쓴 글은 빨간 테) · 홈페이지 완성 화면 📸 SNS 그림 15장(js/snsauto.js, 크기 5×모양 3). 표 docs/designs/place651/README.md. ⏳ 운영 서버에서 네이버가 읽기를 막는지 폰으로 확인 필요
 - **📅 매주 자동 올리기 + 카톡 보고(670, 예전 653)**: 매출 도우미 맨 위 칸 → /auto/(사장님 꼭 할 일 3: 카카오 로그인+카톡 메시지 동의 · 내 홈페이지 고르기 · 첫 결과 [좋아요]) · /auto/w/?id= 이번 주 화면(블로그·스마트플레이스·당근·카톡 채널은 [복사]+[열기]) · js/autopost.js · functions/api/auto · GitHub Actions .github/workflows/auto-weekly.yml 매일 10시 KST(OIDC, main만), 그 주 안 올린 가게만. ⏳ 대표님 몫: 카카오 개발자 '카카오톡 메시지 전송' 동의항목 켜기 · 싸바 공식 인스타 자동은 IG_USER_ID·IG_TOKEN 넣으면 켜짐 · 유튜브는 구글 심사 뒤
 - **💸 작업 기록·AI 원가(671, 실행 설계 E2 = 명세서 W6)**: functions/api/aicost.js — `aiFetch(env, '어디', url, init)`가 fetch 대신 모든 Claude 호출을 ai_log에 한 줄(어디·모델·토큰·원가 달러·성공/실패·시간). 새로 AI를 부르는 곳은 **꼭 aiFetch로**(PLACES에 이름 추가). 서버 작업은 `jobLog(env, kind, {ok, err, ref})` → jobs (지금: place 플레이스 읽기 · auto 매주 올리기 · auto-kakao · auto-ig). 관리인 탭 💸 칸 = 오늘·이번 달 원가, 14일 막대, 어디에 썼나·모델별, 서버 작업, 실패 목록 [🔁 다시 하기](AI = 보관한 요청 다시 보냄 · 플레이스 = 다시 읽기 · 카톡/인스타 = 그 주 것 다시 보냄)·[✓ 확인함], 하루 상한(site_kv aicost, 0=없음, 넘으면 그날 AI 429 daily_cap)·환율(기본 1,450). 성공한 호출은 글을 안 남기고 실패만 7일 보관(개인정보처리방침 6번에 적음). 가격표 PRICE는 공식 표가 바뀌면 고침
-- **🖼️ 사진 한 장 → 홍보물 8가지(/one/, 672 준비 · 실행 설계 E3 = W13 넓힘)**: 사진 1~5장 + 한마디 + 가게 정보(📂 내 홈페이지 ?hp= · 🟢 플레이스 주소 · 직접) → /api/one 글 뼈대(AI 1번, aiFetch 'one', 기기 하루 10·IP 20·전체 ONE_CAP 500, 지어낸 'n원' 줄 지움, 키 없으면 폰이 뼈대 씀) → 📝 블로그(SavaBlog.copyRich) · 📸 인스타 4:5 · 🎬 릴스 약 15초(SavaMotion daily+굽기, 쇼츠·틱톡 같은 영상) · ▶️ 쇼츠 · 🎵 틱톡 · 👍 페이스북 1:1 · 💬 카톡 2:1+메시지(💌 싸바카드로 = /make/?copy=, 사진은 다시 넣어야 함) · 📰 카드뉴스 5장. 사진은 폰 안에서만. 🧐 검수 노란 상자. 입구 = 매출 도우미 맨 위 체리 칸 · 홈페이지 완성 화면 dOne. js/one.js · one/index.html · 표 docs/designs/one/README.md. 홈 화면 입구는 아직 없음
+- **🖼️ 사진 한 장 → 홍보물 8가지(/one/, 672 올림 12-18 · 실행 설계 E3 = W13 넓힘)**: 사진 1~5장 + 한마디 + 가게 정보(📂 내 홈페이지 ?hp= · 🟢 플레이스 주소 · 직접) → /api/one 글 뼈대(AI 1번, aiFetch 'one', 기기 하루 10·IP 20·전체 ONE_CAP 500, 지어낸 'n원' 줄 지움, 키 없으면 폰이 뼈대 씀) → 📝 블로그(SavaBlog.copyRich) · 📸 인스타 4:5 · 🎬 릴스 약 15초(SavaMotion daily+굽기, 쇼츠·틱톡 같은 영상) · ▶️ 쇼츠 · 🎵 틱톡 · 👍 페이스북 1:1 · 💬 카톡 2:1+메시지(💌 싸바카드로 = /make/?copy=, 사진은 다시 넣어야 함) · 📰 카드뉴스 5장. 사진은 폰 안에서만. 🧐 검수 노란 상자. 입구 = 매출 도우미 맨 위 체리 칸 · 홈페이지 완성 화면 dOne. js/one.js · one/index.html · 표 docs/designs/one/README.md. 홈 화면 입구는 아직 없음
 - **매출 도우미(sajang/)**: SNS 6 · 가게 꾸미기 · 장사 달력(2027 설 2/7·부처님오신날 5/13·추석 9/15, 해마다 고침) · 단골 스탬프 · 장사 기본기 체크리스트 · 지원금 · 홍보 대행 (640)
 - **어디야 · 브리핑(네이버 뉴스 먼저, 632) · 싸바비앙** — 아래 10·11장
 - **개인정보처리방침**: 646에서 5가지 더함. 새로 개인정보를 받는 기능을 만들면 여기도 더함
@@ -99,7 +99,7 @@
 
 
 ## 6. 코드 지도 · 올리기 방법
-- 지금 sava.kr: 버전 2026.12.18-671 · sw sava-v627 · js/hp.js v=13 · css/hpm.css v=3
+- 지금 sava.kr: 버전 2026.12.18-672 · sw sava-v628 · js/hp.js v=13 · css/hpm.css v=3
 - 올리기 = main에 push(Cloudflare 자동). 다른 스레드와 번호가 겹치지 않게 **올리기 직전 main을 먼저 받고**, 같은 번호가 이미 있으면 다음 번호·다음 sw로 바꿔 올림. version.json · sw.js CACHE · 바뀐 css·js의 ?v= 를 같이 올림
 - 로컬 점검: `/tmp/wr`에 `npm i wrangler@3` → `wrangler pages dev . --d1 DB --r2 VIDEO --port 8788 --persist-to /tmp/wrstate`(표는 코드가 스스로 만듦) → `node tests/smoke.js`. 재사용 스크립트 docs/designs/fix646/(contrast.js 글씨 대비 · hpmonkey.js 단추 누르기 · mkflow.js 끝까지 만들기)
 - sava.kr·m.place.naver.com·api.place.naver.com·pstatic은 이 컨테이너에서 열림(12-16 허용). 아임웹·캔바는 막혀 Claude in Chrome(대표님 맥북)으로 봄

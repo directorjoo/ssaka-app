@@ -137,10 +137,12 @@
   function askAI(say) {
     var b = { say: say, name: ST.name, ind: ST.ind, region: region(ST.addr), addr: ST.addr, hours: ST.hours, phone: ST.phone, link: ST.link, dev: devId(), items: (ST.items || []).map(function (x) { return [x.n, x.p]; }) };
     if (PICS[0]) b.img = small(PICS[0].el, 640);
-    return fetch('/api/one', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) }).then(function (r) { return r.json(); }).catch(function () { return { error: 'net' }; });
+    function call(part) { var x = Object.assign({}, b, { part: part }); return fetch('/api/one', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(x) }).then(function (r) { return r.json(); }).catch(function () { return { error: 'net' }; }); }
+    // 글 뼈대와 블로그를 동시에 (한 번에 다 쓰면 오래 걸려 끊김)
+    return Promise.all([call('main'), call('blog')]).then(function (a) { var m = a[0] || {}, bl = a[1] || {}; if (!m.error && bl.blog) m.blog = bl.blog; if (m.error && bl.blog) return { error: m.error, blog: bl.blog }; return m; });
   }
   function merge(ai, loc) { // AI가 빠뜨린 칸은 폰 뼈대로 채움
-    if (!ai || ai.error || !ai.title) return loc;
+    if (!ai || ai.error || !ai.title) { if (ai && ai.blog && ai.blog.blocks && ai.blog.blocks.length) loc.blog = ai.blog; return loc; }
     Object.keys(loc).forEach(function (k) { var v = ai[k]; if (v == null || v === '' || (Array.isArray(v) && !v.length)) ai[k] = loc[k]; });
     if (!ai.yt || !ai.yt.title) ai.yt = loc.yt; if (!ai.blog || !ai.blog.blocks || !ai.blog.blocks.length) ai.blog = loc.blog; if (ai.scenes.length < 3) ai.scenes = loc.scenes;
     if (!ai.item && loc.item) ai.item = loc.item;

@@ -3,7 +3,7 @@
 //   제목·머리말·세 가지 자랑·숏츠 자막 5줄·채널별 글(인스타·페이스북·틱톡·유튜브·카톡)·해시태그 10·블로그 1편
 // AI는 한 번만 부름(블로그까지 한 번에). 받은 정보에 없는 가격·숫자·할인은 지움. 사진·글은 저장하지 않음(원가 숫자만 ai_log).
 // 키: BLOG_AI_KEY 또는 ANTHROPIC_API_KEY (없으면 nokey → 폰이 만든 뼈대를 그대로 씀)
-// 남용 막기: 기기당 하루 10번, IP당 하루 20번, 전체 하루 ONE_CAP(기본 500)번.
+// AI는 두 번 동시에(글 뼈대 · 블로그, part=blog). 남용 막기(두 번 합쳐): 기기당 하루 20번, IP당 하루 40번, 전체 하루 ONE_CAP(기본 500)번.
 import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 function json(o, status) { return new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
@@ -36,11 +36,15 @@ const RULES = `너는 '싸바' 앱에서 동네 가게·학원의 홍보물 글�
 - yt: {"title":"유튜브 쇼츠 제목 40자 이내, 끝에 #Shorts","desc":"설명 2~3줄"}
 - kakao: 카톡으로 단골에게 보내는 메시지 3~4줄. 인사로 시작, 마지막에 '아래 카드에서 길찾기·전화가 돼요'처럼 한 줄.
 - tags: 해시태그 정확히 10개. 동네·업종·메뉴·상호, 띄어쓰기 없이, 받은 낱말로.
+답은 JSON 하나만, 코드블록 없이:
+{"title":"","kick":"","item":null,"points":["","",""],"scenes":["","","","",""],"ig":"","fb":"","tt":"","yt":{"title":"","desc":""},"kakao":"","tags":["#"]}`;
+// 블로그는 따로 한 번 더 (한 번에 다 쓰면 20초를 넘겨 끊김 → 두 번을 동시에 불러 빨리)
+const RULES_BLOG = RULES.split('만들 것:')[0] + `만들 것:
 - blog: 네이버 블로그 1편. {"title":"동네+업종+핵심 35자 안팎","blocks":[{"t":"img","n":1,"hint":"찍으면 좋은 장면 12자"},{"t":"p","text":"..."},{"t":"h","text":"소제목"}],"tags":["#..."]}
   · 신메뉴·새 소식형: 첫 문단에 검색어(동네+업종 또는 메뉴)를 넣고 무엇을 알리는지 한 줄 → 소식 소개 → 자랑 3가지(소제목 3개) → 이용 안내(시간·주소·전화는 [사실]에 있을 때만) → 방문 부르기.
   · 본문 문단 7~10개, 한 문단 2~3문장, 사진 자리 3개(첫 자리는 받은 사진), '안녕하세요'로 시작하지 않음. 태그 10개.
 답은 JSON 하나만, 코드블록 없이:
-{"title":"","kick":"","item":null,"points":["","",""],"scenes":["","","","",""],"ig":"","fb":"","tt":"","yt":{"title":"","desc":""},"kakao":"","tags":["#"],"blog":{"title":"","blocks":[],"tags":[]}}`;
+{"blog":{"title":"","blocks":[],"tags":[]}}`;
 
 export async function onRequestPost({ request, env }) {
   const key = env.BLOG_AI_KEY || env.ANTHROPIC_API_KEY;
@@ -48,9 +52,10 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'bad' }, 400); }
   const say = clean(b.say, 200), name = clean(b.name, 30);
   if (!say && !b.img) return json({ error: 'short' }, 400);
+  const isBlog = b.part === 'blog';
   if (env.DB) {
     const ip = request.headers.get('cf-connecting-ip') || '';
-    const e = await overLimit(env.DB, [['oneall', +(env.ONE_CAP || 500)], ['oneip:' + await sha(ip), 20], ['onedev:' + clean(b.dev, 40), 10]]);
+    const e = await overLimit(env.DB, [['oneall', +(env.ONE_CAP || 500)], ['oneip:' + await sha(ip), 40], ['onedev:' + clean(b.dev, 40), 20]]);
     if (e) return json({ error: e }, 429);
   }
   const items = (Array.isArray(b.items) ? b.items : []).slice(0, 6).map(x => [clean(x && x[0], 24), clean(x && x[1], 20)]).filter(x => x[0]);
@@ -65,14 +70,15 @@ export async function onRequestPost({ request, env }) {
   const r = await aiFetch(env, 'one', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
-    body: JSON.stringify({ model: env.ONE_MODEL || MODEL_DEFAULT, max_tokens: 3500, system: RULES, messages: [{ role: 'user', content }] })
+    body: JSON.stringify({ model: env.ONE_MODEL || MODEL_DEFAULT, max_tokens: isBlog ? 2500 : 1800, system: isBlog ? RULES_BLOG : RULES, messages: [{ role: 'user', content }] })
   });
   if (!r.ok) return json({ error: r.status === 429 ? 'busy' : 'ai', status: r.status }, 502);
   const j = await r.json();
   const txt = ((j.content || []).map(c => c.text || '').join('')).trim();
   const raw = txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1);
   let o; try { o = JSON.parse(raw); } catch (e) { try { o = JSON.parse(fixStr(raw)); } catch (e2) { return json({ error: 'parse' }, 502); } }
-  return json(tidy(o, facts));
+  const t = tidy(o, facts);
+  return json(isBlog ? { blog: t.blog, ai: 1 } : Object.assign(t, { blog: null }));
 }
 
 // AI가 글 안에 줄바꿈을 그대로 넣어 JSON이 깨질 때: 따옴표 안의 줄바꿈·탭만 \\n 으로 바꿈

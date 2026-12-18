@@ -17,7 +17,7 @@ async function overLimit(db, keys) {
   for (const [k] of keys) await db.prepare('INSERT INTO blog_use (k, day, n) VALUES (?, ?, 1) ON CONFLICT(k, day) DO UPDATE SET n = n + 1').bind(k, day).run();
   return '';
 }
-const IND = { food: '식당·카페', beauty: '미용·네일', shop: '가게·쇼핑몰', academy: '학원·교습소' };
+const IND = { food: '음식점', beauty: '미용·네일', shop: '가게·쇼핑몰', academy: '학원·교습소' };
 const RULES = `너는 '싸바' 앱에서 동네 가게·학원의 홍보물 글을 한 번에 쓰는 마케터다. 사장님이 사진 한 장과 한마디를 주면, 그것으로 여러 SNS에 올릴 글 뼈대를 만든다.
 지키는 것:
 - [사실]과 사진에 보이는 것만 쓴다. 없는 가격·할인·기간·수상·순위·손님 수·역사·숫자는 절대 지어내지 않는다. 가격은 받은 그대로.
@@ -70,10 +70,21 @@ export async function onRequestPost({ request, env }) {
   if (!r.ok) return json({ error: r.status === 429 ? 'busy' : 'ai', status: r.status }, 502);
   const j = await r.json();
   const txt = ((j.content || []).map(c => c.text || '').join('')).trim();
-  let o; try { o = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); } catch (e) { return json({ error: 'parse' }, 502); }
+  const raw = txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1);
+  let o; try { o = JSON.parse(raw); } catch (e) { try { o = JSON.parse(fixStr(raw)); } catch (e2) { return json({ error: 'parse' }, 502); } }
   return json(tidy(o, facts));
 }
 
+// AI가 글 안에 줄바꿈을 그대로 넣어 JSON이 깨질 때: 따옴표 안의 줄바꿈·탭만 \\n 으로 바꿈
+export function fixStr(t) {
+  let out = '', inS = false, esc = false;
+  for (const ch of t) {
+    if (inS) { if (esc) esc = false; else if (ch === '\\') esc = true; else if (ch === '"') inS = false; else if (ch === '\n') { out += '\\n'; continue; } else if (ch === '\r') continue; else if (ch === '\t') { out += ' '; continue; } }
+    else if (ch === '"') inS = true;
+    out += ch;
+  }
+  return out;
+}
 // 지어낸 가격 막기 + 길이·모양 맞추기 (폰은 이 모양만 믿고 그림)
 export function tidy(o, facts) {
   o = o && typeof o === 'object' ? o : {};

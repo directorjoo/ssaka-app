@@ -2,6 +2,7 @@
 // 받은 내용(이름·메뉴·가격·주소·시간·소식)만 씀. 없는 가격이 나오면 그 줄은 지움. 내용은 저장하지 않음.
 // 키: BLOG_AI_KEY 또는 ANTHROPIC_API_KEY (없으면 nokey → 폰이 만든 글을 그대로 씀)
 // 남용 막기: 기기당 하루 20번, IP당 하루 40번, 전체 하루 NEWS_CAP_CAP(기본 800)번.
+import { aiFetch } from '../aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 function json(o, status) { return new Response(JSON.stringify(o), { status: status || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
 function clean(s, n) { return String(s == null ? '' : s).replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, n); }
@@ -40,7 +41,7 @@ export async function onRequestPost({ request, env }) {
   const msg = [F('종류', kind), F('이름', title), F('표지 글', clean(String(b.hook || '').replace(/\n/g, ' '), 40)), F('동네', clean(b.region, 12)),
     items.length ? '메뉴·가격: ' + items.map(x => x[0] + (x[1] ? ' ' + x[1] : '')).join(' / ') : '', info.length ? '소식·혜택·과정: ' + info.join(' / ') : '', lines.length ? '특징: ' + lines.join(' / ') : '',
     F('일시', clean(b.when, 30)), F('장소', clean(b.place, 30)), F('회비', clean(b.fee, 20)), F('주소', clean(b.addr, 60)), F('영업시간', clean(b.hours, 50)), F('전화', clean(b.phone, 20)), F('링크', clean(b.link, 40))].filter(Boolean).join('\n');
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'news-cap', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.NEWS_MODEL || env.REEL_MODEL || MODEL_DEFAULT, max_tokens: 800, system: RULES, messages: [{ role: 'user', content: msg }] })

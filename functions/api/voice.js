@@ -2,6 +2,7 @@
 // 받는 사람에게 보낼 어디야 말로 다듬어 줍니다.
 // 비밀키는 Cloudflare 환경변수(BLOG_AI_KEY 또는 ANTHROPIC_API_KEY)에만. 말 내용은 저장하지 않습니다.
 // 남용 막기: 기기당 하루 60번, IP당 하루 100번, 전체 하루 VOICE_DAILY_CAP(기본 2000)번.
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 
 function json(o, status) {
@@ -43,7 +44,7 @@ export async function onRequestPost({ request, env }) {
     const e = await overLimit(env.DB, [['vcall', +(env.VOICE_DAILY_CAP || 2000)], ['vcip:' + await sha(ip), 100], ['vcdev:' + clean(b.dev, 40), 60]]);
     if (e) return json({ error: e }, 429);
   }
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'voice', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.VOICE_MODEL || MODEL_DEFAULT, max_tokens: 300, system: RULES,

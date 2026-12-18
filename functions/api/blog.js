@@ -3,6 +3,7 @@
 // 남용 막기: 기기당 하루 2편, IP당 하루 4편, 전체 하루 BLOG_DAILY_CAP(기본 300)편.
 // 저장하는 것: 날짜·횟수 세기용 키(기기 임의번호/IP의 해시)뿐. 글 내용은 저장하지 않습니다.
 import { PATTERNS } from './blog-patterns.js';
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-sonnet-5-5';
 
 function json(o, status) {
@@ -105,7 +106,7 @@ function parse(text) {
 }
 
 async function ask(env, key, system, content) {
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'blog', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 5000, system: system + FORMAT, messages: [{ role: 'user', content }] })
@@ -153,7 +154,7 @@ async function rewriteOverlaps(env, key, post, refs) {
   if (!idx.length) return 0;
   const items = idx.map(i => { const b = post.blocks[i]; return { k: String(i), text: b.lines ? b.lines.join('\n') : b.text }; });
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await aiFetch(env, 'blog-rewrite', 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
       body: JSON.stringify({ model: env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 3000, system: REWRITE_RULES, messages: [{ role: 'user', content: JSON.stringify({ items }) }] })
@@ -304,7 +305,7 @@ async function tidy(b, request, env, key) {
     if (e) return json({ error: e }, 429);
   }
   const fail = async (o, st) => { if (lim) await refund(env.DB, lim); return json(o, st); };
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'blog-tidy', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 4000, system: TIDY_RULES,
@@ -343,7 +344,7 @@ async function spell(b, request, env, key) {
     const e = await overLimit(env.DB, [['spip:' + await sha(ip), 300], ['spdev:' + clean(b.dev, 40), 200]]);
     if (e) return json({ error: e }, 429);
   }
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'blog-spell', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.SPELL_MODEL || env.BLOG_MODEL || MODEL_DEFAULT, max_tokens: 4000, system: SPELL_RULES, messages: [{ role: 'user', content: JSON.stringify({ items }) }] })
@@ -367,7 +368,7 @@ export async function onRequest({ request, env }) {
     if (!k) return json(info);
     if (env.DB) { const e = await overLimit(env.DB, [['chk', 40]]); if (e) return json(Object.assign(info, { ai: 'skip' })); }
     try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST',
+      const r = await aiFetch(env, 'blog-check', 'https://api.anthropic.com/v1/messages', { method: 'POST',
         headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': k, 'authorization': 'Bearer ' + k, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
         body: JSON.stringify({ model: info.model, max_tokens: 5, messages: [{ role: 'user', content: '안녕' }] }) });
       info.ai = r.status;
@@ -409,7 +410,7 @@ export async function onRequest({ request, env }) {
     }
   }
 
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'blog', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({

@@ -92,6 +92,15 @@
     .seor p { margin: 4px 0 0; font-size: 15px; color: #444; line-height: 1.5; word-break: keep-all; }
     /* 12-16 🏠 홈페이지 보관함 — 고친 안은 여기 먼저, [공개하기]를 눌러야 손님 화면에 나감 */
     .hpbox { border: 3px solid #FFC400; }
+    .costbox .ch3 { margin: 18px 0 4px; font-size: 17px; } .costbox .ch3 small { font-weight: 700; color: #666; font-size: 14px; }
+    .costbox .chart s { background: #C8283A; }
+    .costbox .fail .t { white-space: normal; word-break: break-all; } .costbox .fail .t b { color: #a3121f; }
+    .costbox .ok2 { color: #0a7a3a; font-weight: 900; }
+    .costset { margin-top: 16px; background: #FFF3B0; border: 2px solid #FFC400; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 800; }
+    .costset label small { font-weight: 700; color: #5a4a00; }
+    .costset .a { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .costset input { width: 120px; min-height: 40px; border: 1.5px solid #e2dbd2; border-radius: 10px; font: inherit; font-size: 16px; padding: 0 10px; }
+    .costset #costRate { width: 90px; }
     .hpwarn { background: #FFF3B0; border: 2px solid #FFC400; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 800; line-height: 1.55; color: #3a2a00; margin-bottom: 12px; word-break: keep-all; }
     .hpwarn b { color: #97090E; }
     .hpi { border: 2px solid #eee4d8; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; }
@@ -135,7 +144,7 @@
 
   <div id="main" hidden>
     <nav class="nav">
-      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-seo">🔎 검색 등록</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
+      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-seo">🔎 검색 등록</a><a href="#s-cost">💸 AI 원가</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
     </nav>
 
     <div class="gh">🛠️ 고치기</div>
@@ -162,6 +171,26 @@
       </div>
       <h3 style="margin:16px 0 0;font-size:17px">검색에 이렇게 보여요 <small style="font-weight:700;color:#666">(공개된 홈페이지 = 사이트맵에 저절로 들어감)</small></h3>
       <div id="seoL"></div>
+    </section>
+    <section id="s-cost" class="costbox">
+      <h2>💸 AI 원가 · 작업 기록 <span id="costN"></span></h2>
+      <div class="hpwarn">싸바 안의 <b>모든 AI 호출</b>(블로그·카드뉴스 글·숏츠 대본·메뉴판 읽기·브리핑…)과 <b>서버 작업</b>(플레이스 주소 읽기·매주 자동 올리기)이 한 줄씩 남아요.<br>실패한 것은 아래 <b>🔁 다시 하기</b>로 다시 보내 볼 수 있어요.</div>
+      <div class="tiles" id="costTiles"></div>
+      <h3 class="ch3">📈 14일 AI 원가 <small>(원)</small></h3>
+      <div class="chart" id="costChart"></div>
+      <p class="muted" id="costCap"></p>
+      <h3 class="ch3">🧾 어디에 썼나 <small>최근 30일</small></h3>
+      <div id="costPlace"></div>
+      <h3 class="ch3">🛠️ 서버 작업 <small>최근 30일</small></h3>
+      <div id="costJobs"></div>
+      <h3 class="ch3">🚨 실패한 것 <small>최근 14일 · 고친 것은 빠짐</small></h3>
+      <div id="costFails"></div>
+      <div class="costset">
+        <label>🛑 하루 AI 원가 상한 <small>(0 = 제한 없음 · 넘으면 그날은 AI가 쉬어요)</small></label>
+        <div class="a"><input id="costCapIn" type="number" min="0" step="1000" inputmode="numeric"> <span>원</span>
+        </div><div class="a"><label>💱 1달러</label><input id="costRate" type="number" min="500" max="5000" step="10" inputmode="numeric"> <span>원</span>
+        <button type="button" class="sb pub" id="costSave">💾 저장</button></div>
+      </div>
     </section>
     <section id="s-claude">
       <h2>💬 Claude에게 바로 수정 요청</h2>
@@ -299,7 +328,7 @@
     if (o.kimchiWeek != null) T.appendChild(tile('🥬 김치 주문', num(o.kimchiWeek), '7일 · 주문 단추 누름 ' + num(o.kimchiOrderTapWeek || 0)));
     T.appendChild(tile('📣 마케팅 동의', num(u.marketing), '오늘도 싸바? 받을 수 있는 회원'));
     $('lkIdea').textContent = o.ideasNew ? '읽을 것 ' + o.ideasNew + '개' : '채택 · 쿠폰';
-    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps(); seo();
+    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps(); seo(); cost();
   }
   function chart() {
     var C = $('chart'); C.innerHTML = '';
@@ -351,6 +380,46 @@
       B.appendChild(r);
     });
   }
+  // ---------- 💸 AI 원가 · 작업 기록 (E2, 12-18) ----------
+  var ERR = { daily_cap: '하루 상한에 닿음', overloaded_error: 'AI가 붐빔', rate_limit_error: '너무 자주 부름', api_error: 'AI 쪽 오류', authentication_error: '키가 틀림', invalid_request_error: '요청 모양 오류', refusal: 'AI가 거절', max_tokens: '글이 길어 잘림',
+    'not-place': '플레이스 주소가 아님', fetch: '네이버가 안 열림', parse: '네이버 화면 모양이 바뀜', empty: '읽을 내용 없음', 'no-consent': '카톡 동의 안 함', expired: '카톡 로그인 만료', img: '그림 없음', big: '그림이 너무 큼', 'no-store': '저장소 없음' };
+  function errTxt(e) { e = String(e || ''); var k = e.split(/[ :]/)[0]; return ERR[e] || ERR[k] || e; }
+  function won(n) { return num(Math.round(n || 0)) + '원'; }
+  function cost() {
+    var C = D.cost; if (!C) return;
+    if (C.error) { $('costTiles').innerHTML = ''; $('costTiles').appendChild(el('p', 'muted', '기록을 못 읽었어요: ' + C.error)); return; }
+    var T = $('costTiles'); T.innerHTML = '';
+    T.appendChild(tile('💸 오늘 AI 원가', won(C.today.won), 'AI ' + num(C.today.n) + '번 · 실패 ' + num(C.today.fail), C.today.won > 0));
+    T.appendChild(tile('🗓️ 이번 달', won(C.month.won), num(C.month.n) + '번 부름'));
+    T.appendChild(tile('🛑 하루 상한', C.cap ? won(C.cap) : '없음', C.cap ? '오늘 ' + Math.min(100, Math.round(C.today.won / C.cap * 100)) + '% 씀' : '기록만 하는 중'));
+    T.appendChild(tile('🔤 오늘 글자 양', num(C.today.tin + C.today.tout), '토큰 · 받은 ' + num(C.today.tin) + ' · 쓴 ' + num(C.today.tout)));
+    $('costN').textContent = '1달러 = ' + num(C.rate) + '원';
+    var H = $('costChart'); H.innerHTML = ''; var max = Math.max.apply(null, C.trend.map(function (x) { return x.won; }).concat([1])), sum = 0;
+    C.trend.forEach(function (x, i) { var d = el('div'), s = el('s'); sum += x.won; s.style.height = Math.max(2, Math.round(x.won / max * 92)) + '%'; s.title = x.day + ' · ' + won(x.won) + ' · ' + x.n + '번'; d.appendChild(el('small', '', x.won ? num(x.won) : '')); d.appendChild(s); d.appendChild(el('small', '', i % 2 ? '' : x.day.slice(8))); H.appendChild(d); });
+    $('costCap').textContent = '14일 합계 ' + won(sum) + ' (아래 숫자는 날짜)';
+    var P = $('costPlace'); P.innerHTML = '';
+    if (!C.byPlace.length) P.appendChild(el('p', 'muted', '아직 AI를 부른 기록이 없어요.'));
+    C.byPlace.forEach(function (x) { var r = el('div', 'row'), t = el('div', 't', x.name); t.appendChild(el('small', '', num(x.n) + '번 · 한 번에 약 ' + x.each + '원 · 평균 ' + (x.ms / 1000).toFixed(1) + '초' + (x.fail ? ' · 실패 ' + x.fail : ''))); r.appendChild(t); r.appendChild(el('span', 'v', won(x.won))); P.appendChild(r); });
+    (C.byModel || []).forEach(function (x) { P.appendChild(el('p', 'muted', '🤖 ' + x.model + ' · ' + num(x.n) + '번 · ' + won(x.won))); });
+    var J = $('costJobs'); J.innerHTML = '';
+    if (!C.jobs.length) J.appendChild(el('p', 'muted', '아직 서버 작업 기록이 없어요.'));
+    C.jobs.forEach(function (x) { var r = el('div', 'row'), t = el('div', 't', x.name); t.appendChild(el('small', '', '성공 ' + num(x.n - x.fail) + ' · 실패 ' + num(x.fail))); r.appendChild(t); r.appendChild(el('span', 'v', num(x.n) + '번')); J.appendChild(r); });
+    var F = $('costFails'); F.innerHTML = '';
+    if (!C.fails.length) F.appendChild(el('p', 'muted', '실패한 것이 없어요. 👍'));
+    C.fails.forEach(function (x) {
+      var r = el('div', 'row fail'), t = el('div', 't', x.name); var b = el('b', '', ' ' + errTxt(x.err)); t.appendChild(b);
+      t.appendChild(el('small', '', when(x.at) + ' · ' + String(x.err || '').slice(0, 40) + (x.model ? ' · ' + x.model : '') + (x.again ? ' · 다시 해 본 것' : '') + (x.can ? '' : ' · 다시 보낼 내용 없음')));
+      r.appendChild(t);
+      if (x.can) { var g = el('button', 'sb dark', '🔁 다시 하기'); g.type = 'button'; g.addEventListener('click', function () { g.disabled = true; g.textContent = '보내는 중…'; api({ op: 'retry', src: x.src, id: x.id }).then(function (j) { toast(j.ok ? '✅ 이번엔 됐어요' + (j.text ? ' — ' + j.text.slice(0, 40) : '') : '❌ 또 안 됐어요 · ' + errTxt(j.err || j.error)); load(); }); }); r.appendChild(g); }
+      var k = el('button', 'sb', '✓ 확인함'); k.type = 'button'; k.addEventListener('click', function () { api({ op: 'fixed', src: x.src, id: x.id }).then(load); }); r.appendChild(k);
+      F.appendChild(r);
+    });
+    if (document.activeElement !== $('costCapIn')) $('costCapIn').value = C.cap || 0;
+    if (document.activeElement !== $('costRate')) $('costRate').value = C.rate;
+  }
+  $('costSave').addEventListener('click', function () {
+    api({ op: 'costset', cap: +$('costCapIn').value || 0, rate: +$('costRate').value || 0 }).then(function (j) { toast(j.ok ? (j.cfg.cap ? '하루 ' + num(j.cfg.cap) + '원까지로 정했어요' : '상한 없이 기록만 해요') : '안 됐어요'); load(); });
+  });
   // ---------- 🔎 검색 등록 (657) ----------
   function seo() {
     var S = D.seo || { v: {}, shops: [] }, v = S.v || {};

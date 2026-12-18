@@ -8,6 +8,7 @@
 // POST /api/admin {op:'promodone'|'promonew'|'promodel', id}  → 📣 싸바 홍보 신청 연락함·되돌리기·지우기
 // POST /api/admin {op:'seoset', naver, google}  → 🔎 검색 등록: 네이버·구글 소유 확인 값 (657)
 // POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel'|'hpget'(657 대표 고치기), hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
+// POST /api/admin {op:'costset', cap, rate} · {op:'retry', src:'ai'|'job', id} · {op:'fixed', src, id}  → 💸 작업 기록·AI 원가 (E2, 12-18)
 // 개인정보: 회원 숫자만 셈. 이름·전화번호·카카오 번호는 이 화면에 내보내지 않음.
 
 import { currentUser } from './auth/[[path]].js';
@@ -18,6 +19,9 @@ import { hpPage } from '../[slug].js';
 import { listPublic } from '../sitemap.xml.js';
 import { verifyVals, verifyReset } from '../_middleware.js';
 import { seoOf } from './hp/[[id]].js';
+import { costSummary, setCostCfg, aiRetry, markFixed } from './aicost.js';
+import { readPlace } from './placeauto.js';
+import { resend } from './auto/[[path]].js';
 
 // 12-16 홈페이지 보관함 — 고친 칸 이름 (대표님이 무엇이 바뀌는지 한눈에)
 const HPK = { name: '가게 이름', en: '영어 이름', phone: '전화', addr: '주소', addr2: '상세 주소', way: '오시는 길', hours: '영업시간', ann: '맨 위 알림 띠', kick: '머리 작은 글', title: '큰 제목', sub: '소개 글',
@@ -137,6 +141,21 @@ export async function onRequest({ request, env }) {
       verifyReset();
       return json({ ok: 1, v });
     }
+    // 💸 E2 작업 기록·AI 원가
+    if (b.op === 'costset') return json({ ok: 1, cfg: await setCostCfg(db, { cap: b.cap, rate: b.rate }) });
+    const cid2 = parseInt(b.id, 10);
+    if (b.op === 'fixed' && cid2 > 0) { await markFixed(db, b.src, cid2); return json({ ok: 1 }); }
+    if (b.op === 'retry' && cid2 > 0) {
+      if (b.src === 'ai') return json(await aiRetry(env, cid2));
+      const j = await db.prepare('SELECT id, kind, ref FROM jobs WHERE id = ?').bind(cid2).first().catch(() => null);
+      if (!j || !j.ref) return json({ error: 'none' }, 404);
+      let r = { error: 'bad' };
+      if (j.kind === 'place') { const [type, pid] = j.ref.split('/'); const out = await readPlace({ type, id: pid }); r = out.ok ? { ok: 1, text: (out.name || '') + ' 읽기 됨' } : { ok: 0, err: out.error + (out.status ? ' ' + out.status : '') }; }
+      if (j.kind === 'auto-kakao' || j.kind === 'auto-ig') r = await resend(db, env, j.ref, j.kind === 'auto-ig' ? 'ig' : 'kakao');
+      await db.prepare('INSERT INTO jobs (at, day, kind, ok, err, ref, note, retry_of) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(Date.now(), kday(Date.now()), j.kind, r.ok ? 1 : 0, r.ok ? null : String(r.err || r.error || '').slice(0, 120), j.ref, '다시 하기', j.id).run();
+      if (r.ok) await markFixed(db, 'job', j.id);
+      return json(r);
+    }
     if (b.op === 'req') {
       const text = clean(b.text, 3000); if (text.length < 2) return json({ error: 'short' }, 400);
       const r = await db.prepare('INSERT INTO admin_reqs (text, place, at) VALUES (?, ?, ?)').bind(text, clean(b.where, 60), Date.now()).run();
@@ -228,7 +247,8 @@ export async function onRequest({ request, env }) {
 
   // 🔎 검색 등록 (657): 사이트맵에 들어가는 가게 홈페이지 + 검색 제목
   const seo = { v: await verifyVals(db), shops: (await listPublic(db)).map(s => { const o = seoOf(s.d, s.id); return { id: s.id, name: s.d.name || s.id, title: o.title, desc: o.desc, at: s.at }; }) };
-  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos, hpd, seo,
+  let cost = null; try { cost = await costSummary(db); } catch (e) { cost = { error: String(e && e.message || e).slice(0, 80) }; }
+  return json({ ok: 1, by: ad.by, nick: ad.nick || '', at: now, users, cards, views, other, trend, top, reports, blocked, reqs, stories, promos, hpd, seo, cost,
     // 설정 점검: 값은 절대 내보내지 않고 '넣었는지'만
     setup: [
       ['관리자 계정 (SAVA_ADMIN_UID)', !!env.SAVA_ADMIN_UID], ['관리 비밀번호 (ADMIN_KEY)', !!env.ADMIN_KEY],

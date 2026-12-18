@@ -3,6 +3,7 @@
 //   GET /api/placeauto?img=<pstatic 사진 주소>                → 그 사진을 그대로 넘겨 줌 (폰 캔버스에서 쓰려고, 저장 안 함)
 // 지키는 것: ① 사장님이 붙인 그 한 곳만 읽음(목록·검색으로 여러 곳 긁지 않음) ② 업주가 올린 사진·메뉴·영업시간만
 //   (손님 리뷰 사진·리뷰 글·블로그 글은 안 가져옴) ③ 서버에 따로 쌓아 두지 않음 — 사장님이 확인·저장한 것만 홈페이지에 남음
+import { jobLog } from './aicost.js'; // 💸 E2 작업 표
 const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
 function json(o, s) { return new Response(JSON.stringify(o), { status: s || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
 
@@ -154,16 +155,25 @@ export async function onRequestGet({ request, env }) {
   const ip = (request.headers.get('cf-connecting-ip') || 'x').slice(0, 60);
   const lim = await overLimit(env && env.DB, ip, +((env && env.PLACE_CAP) || 500));
   if (lim) return json({ ok: 0, error: lim }, 429);
-  const p = await resolve(u.replace(/^http:/, 'https:'));
-  if (!p) return json({ ok: 0, error: 'not-place' }, 400);
+  const t0 = Date.now(), p = await resolve(u.replace(/^http:/, 'https:'));
+  if (!p) { await jobLog(env, 'place', { ok: 0, err: 'not-place', ms: Date.now() - t0 }); return json({ ok: 0, error: 'not-place' }, 400); }
+  const out = await readPlace(p);
+  // 💸 E2 작업 표: 성공은 숫자만, 실패는 다시 하기용으로 가게 번호만(공개 번호, 내용은 안 남김)
+  await jobLog(env, 'place', out.ok ? { ok: 1, ms: Date.now() - t0, note: out.type || '' } : { ok: 0, err: out.error + (out.status ? ' ' + out.status : ''), ms: Date.now() - t0, ref: p.type + '/' + p.id });
+  if (!out.ok) return json({ ok: 0, error: out.error, status: out.status }, out.error === 'empty' ? 404 : 502);
+  return json(out);
+}
+
+// 그 가게 홈 한 장 읽기 (관리인 탭 [다시 하기]도 이것을 씀)
+export async function readPlace(p) {
   // 한 곳만: 그 가게 홈 화면 한 장만 읽음 (place → 맞는 업종 주소로 네이버가 넘겨 줌)
   const r = await fetch('https://m.place.naver.com/' + p.type + '/' + p.id + '/home', { headers: { 'user-agent': UA, 'accept-language': 'ko-KR,ko;q=0.9', referer: 'https://m.place.naver.com/' } }).catch(() => null);
-  if (!r || !r.ok) return json({ ok: 0, error: 'fetch', status: r ? r.status : 0 }, 502);
+  if (!r || !r.ok) return { ok: 0, error: 'fetch', status: r ? r.status : 0 };
   const fm = /place\.naver\.com\/([a-z]+)\/(\d+)/.exec(r.url || '');
   const type = fm ? fm[1] : p.type;
   const st = readState(await r.text());
-  if (!st) return json({ ok: 0, error: 'parse' }, 502);
+  if (!st) return { ok: 0, error: 'parse' };
   const out = pick(st, p.id, type, r.url);
-  if (!out.ok) return json({ ok: 0, error: 'empty' }, 404);
-  return json(out);
+  if (!out.ok) return { ok: 0, error: 'empty' };
+  return out;
 }

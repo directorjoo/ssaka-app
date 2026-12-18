@@ -11,6 +11,7 @@
 // 같은 편지를 3시간 동안 캐시해서 여러 사람이 열어도 AI·바깥 요청 비용이 늘지 않습니다.
 // 있으면 더 정확해지는 환경변수: DATA_API_KEY(공공데이터포털 일반 인증키 하나로 관광공사 행사 + 중기부 기업마당 지원사업 둘 다)
 //   (예전 이름 TOUR_API_KEY도 그대로 읽음 · 기업마당 사이트에서 따로 받은 키가 있으면 BIZINFO_API_KEY)
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 // 17개 광역자치단체 — 날씨는 시·도청이 있는 곳 기준 [위도, 경도, 날씨에 쓰는 이름]
 const CITY = {
@@ -346,7 +347,7 @@ const AUD_NO = /창업|스타트업|사업가|기업가|투자|주류|전통주|
 function isAudition(t) { t = String(t || ''); return AUD_YES.test(t) && !AUD_NO.test(t); }
 async function summarize(arts, k, env, key) {
   const who = { senior: '받는 사람: 60~80대 어르신', boss: '받는 사람: 동네 가게 대표님(자영업자)', actor: '받는 사람: 오디션을 찾는 배우' }[k] || (IND[k] ? '받는 사람: ' + IND[k].who : '');
-  const r = await tfetch('https://api.anthropic.com/v1/messages', {
+  const r = await taiFetch(env, 'letter', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.LETTER_MODEL || env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 6000, system: SUM_RULE + '\n' + who, messages: [{ role: 'user', content: arts.map(a => '[' + a.n + '] 제목: ' + a.t + '\n본문: ' + a.text).join('\n\n') }] })
@@ -453,7 +454,7 @@ async function build(k, city, env) {
   let out = null;
   if (key) {
     try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
+      const r = await aiFetch(env, 'letter', 'https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
         body: JSON.stringify({ model: env.LETTER_MODEL || env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 1200, system: RULES[k], messages: [{ role: 'user', content: '오늘: ' + (today.getUTCMonth() + 1) + '월 ' + today.getUTCDate() + '일 ' + '일월화수목금토'[today.getUTCDay()] + '요일\n[날씨] ' + wtxt + '\n' + src }] })

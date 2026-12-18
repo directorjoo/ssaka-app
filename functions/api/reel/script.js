@@ -2,6 +2,7 @@
 // 상호·한 줄 소개·사진마다 나올 글·주소를 받아 15초 안팎으로 읽을 나레이션 대본(4~5줄)을 써 줍니다.
 // 비밀키는 Cloudflare 환경변수(BLOG_AI_KEY 또는 ANTHROPIC_API_KEY)에만. 내용은 저장하지 않습니다.
 // 남용 막기: 기기당 하루 30번, IP당 하루 60번, 전체 하루 REEL_SCRIPT_CAP(기본 1000)번.
+import { aiFetch } from '../aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 
 function json(o, status) {
@@ -52,7 +53,7 @@ export async function onRequestPost({ request, env }) {
   const info = ['상호·제목: ' + (title || '(없음)'), '한 줄 소개: ' + (sub || '(없음)'), '사진마다 나올 글(메뉴·특징): ' + (lines.join(' / ') || '(없음)'), '주소: ' + (addr || '(없음)'),
     '영상 종류: ' + ({ shop: '가게 소개', menu: '메뉴·상품·할인 알림', meet: '모임 공지(참석을 부르는 말)', academy: '학원 원생 모집' }[clean(b.kind, 10)] || '가게 소개'),
     '분위기: ' + ({ calm: '차분하고 따뜻하게', bright: '밝고 경쾌하게' }[tone] || '밝고 따뜻하게')].join('\n');
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'reel-script', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.REEL_MODEL || env.VOICE_MODEL || MODEL_DEFAULT, max_tokens: sec === 60 ? 1200 : 700, system: RULES(sec), messages: [{ role: 'user', content: info }] })

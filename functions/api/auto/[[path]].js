@@ -17,6 +17,7 @@
 //
 // Cloudflare 환경변수 (넣으면 켜짐): IG_USER_ID · IG_TOKEN (싸바 공식 인스타, Instagram API with Instagram Login 장기 토큰)
 //   선택: AUTO_CRON_KEY (OIDC 대신 x-cron-key 로 돌릴 때) · PHONE_KEY (있으면 카톡 열쇠를 암호화해 둠)
+import { jobLog } from '../aicost.js'; // 💸 E2 작업 표
 import { currentUser } from '../auth/[[path]].js';
 
 const KAKAO_REST_DEFAULT = '8465121e9de2649dac7f2ecb7360f4d2';
@@ -153,6 +154,11 @@ async function cronOk(request, env) {
 // ---- 한 주 올리기 (첫 [좋아요]와 매주 자동이 같이 씀) ----
 const IMGK = ['feed', 'story', 'kakao'];
 async function publish(db, env, row, wk, b) {
+  let o; try { o = await publish0(db, env, row, wk, b); } catch (e) { await jobLog(env, 'auto', { ok: 0, err: 'server:' + (e && e.message || ''), note: row.slug }); throw e; }
+  if (o.error) await jobLog(env, 'auto', { ok: 0, err: o.error, note: row.slug });
+  return o;
+}
+async function publish0(db, env, row, wk, b) {
   if (!env.VIDEO) return { error: 'no-store' };
   const id = rnd(12), imgs = {};
   for (const k of IMGK) {
@@ -181,7 +187,29 @@ async function publish(db, env, row, wk, b) {
   if (!kk.ok) await db.prepare('UPDATE auto SET note = ? WHERE uid = ?').bind('kakao:' + kk.err, row.uid).run();
   else await db.prepare('UPDATE auto SET note = NULL WHERE uid = ?').bind(row.uid).run();
   await db.prepare('UPDATE autopost SET ig = ?, kakao = ? WHERE id = ?').bind(JSON.stringify(ig), JSON.stringify(kk), id).run();
+  // 💸 E2 작업 표: 한 주 올리기 1줄 + 실패한 카톡·인스타는 따로 1줄씩 (관리인 탭에서 [다시 하기])
+  await jobLog(env, 'auto', { ok: 1, ref: id, note: row.slug });
+  if (!kk.ok) await jobLog(env, 'auto-kakao', { ok: 0, err: kk.err || 'fail', ref: id, note: row.slug });
+  if (ig.feed && !ig.feed.ok && ig.feed.err !== 'not-set') await jobLog(env, 'auto-ig', { ok: 0, err: ig.feed.err || 'fail', ref: id, note: row.slug });
   return { ok: 1, id, url: '/auto/w/?id=' + id, ig, kakao: kk };
+}
+
+// 관리인 탭 [다시 하기]: 이미 만든 한 주 것(그림은 R2에 있음)의 카톡 보고·인스타만 다시 보냄
+export async function resend(db, env, id, what) {
+  await ensure(db);
+  const p = /^[0-9a-zA-Z]{12}$/.test(id || '') ? await db.prepare('SELECT * FROM autopost WHERE id = ?').bind(id).first() : null;
+  if (!p) return { error: 'none' };
+  let ig = {}, imgs = {}, kk = {}; try { ig = JSON.parse(p.ig || '{}'); imgs = JSON.parse(p.imgs || '{}'); kk = JSON.parse(p.kakao || '{}'); } catch (e) {}
+  if (what === 'ig') {
+    if (!(env.IG_TOKEN && env.IG_USER_ID)) return { ok: 0, err: 'not-set' };
+    ig.feed = await igPost(db, env, ORIGIN + imgs.feed, p.cap || '');
+    await db.prepare('UPDATE autopost SET ig = ? WHERE id = ?').bind(JSON.stringify(ig), id).run();
+    return ig.feed.ok ? { ok: 1 } : { ok: 0, err: ig.feed.err || 'fail' };
+  }
+  kk = await sendKakao(db, env, p.uid, { title: '📅 이번 주 홍보, 싸바가 준비했어요', desc: '블로그·당근·카톡 채널에는 [복사]만 눌러 붙여 넣으세요.', img: ORIGIN + (imgs.kakao || imgs.feed), url: ORIGIN + '/auto/w/?id=' + id });
+  await db.prepare('UPDATE autopost SET kakao = ? WHERE id = ?').bind(JSON.stringify(kk), id).run();
+  if (kk.ok) await db.prepare('UPDATE auto SET note = NULL WHERE uid = ?').bind(p.uid).run();
+  return kk.ok ? { ok: 1 } : { ok: 0, err: kk.err || 'fail' };
 }
 function postPub(p) {
   let ig = {}, imgs = {}; try { ig = JSON.parse(p.ig || '{}'); imgs = JSON.parse(p.imgs || '{}'); } catch (e) {}

@@ -14,6 +14,7 @@
 //   GET /api/today?k=movie&t=kr|us|eu|cn|jp|in : 🎬 영화 흥행(한국은 KOBIS 공식 순위 — KOBIS_KEY 필요, 나라마다 흥행 기사)
 //   GET /api/today?k=globe : 🌐 오늘 지구촌 뉴스 10개(구글 뉴스 세계 한국어판)
 import { market, indexOf, readOne, SUM_RULE, gnText, clipSum, isAudition, setNaver } from './letter.js';
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 //   POST /api/today {sum:[{t,u}...]} : 📝 기사 4줄 요약(11-22 대표님: 브리핑의 모든 기사 제목 아래 4줄) — 한 번에 6개까지, 기사마다 하루 캐시(같은 기사는 다시 안 읽음)
 const TP = {
   audition: [['🎬 오디션·배우 모집', ['배우 오디션 when:30d', '배우 모집 when:30d', '연기자 오디션 OR 연기자 모집 when:30d', '뮤지컬 오디션 OR 연극 오디션 when:30d', '모델 모집 OR 아역 오디션 when:30d', '웹드라마 OR 단편영화 배우 모집 when:30d'], 20,
@@ -98,7 +99,7 @@ async function summarize(env, heads, biz) {
   const list = heads.map((h, i) => (i + 1) + '. ' + h.t).join('\n'), list2 = biz.map((h, i) => (i + 1) + '. ' + h.t).join('\n');
   const system = '너는 동네 가게를 하는 대표님(자영업자)께 아침마다 뉴스를 짧게 알려 주는 비서다. 주어진 뉴스 제목들만 근거로 쓴다. 제목에 없는 숫자·날짜·사실을 지어내지 않는다. 정치적 의견이나 평가는 넣지 않는다. 쉬운 말, 존댓말, 한 줄 40자 안팎. 별표(*)와 마크다운 금지.\n답은 JSON 하나만: {"lines":["오늘 꼭 알아야 할 것 3~5줄"],"tip":"대표님께 드리는 오늘의 한마디 1줄(장사에 도움 되는 실용적인 말)"}';
   const content = '[오늘의 주요 뉴스 제목]\n' + list + '\n\n[자영업·소상공인 관련 뉴스 제목]\n' + list2;
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'today', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({ model: env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 700, system, messages: [{ role: 'user', content }] })
@@ -113,7 +114,7 @@ async function translate(env, arr) {
   for (let i = 0; i < arr.length; i += 10) {
     const part = arr.slice(i, i + 10);
     try {
-      const r = await fetch('https://api.anthropic.com/v1/messages', {
+      const r = await aiFetch(env, 'today-tr', 'https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
         body: JSON.stringify({ model: env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 2000, system: '영어·일본어 등 외국어 뉴스 제목을 자연스러운 한국어 뉴스 제목으로 옮긴다. 뜻을 더하거나 빼지 않는다. 사람·나라 이름은 한국 언론 표기대로. 따옴표는 작은따옴표(\')만 쓴다. 답은 JSON 객체 하나만, 받은 번호를 그대로 키로: {"1":"한국어 제목","2":"..."}', messages: [{ role: 'user', content: part.map((n, j) => (j + 1) + '. ' + n.o).join('\n') }] })
@@ -298,7 +299,7 @@ export async function onRequestGet({ request, env, waitUntil }) {
 async function sumAI(arts, env, key) {
   const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 45000);
   try {
-    const r = await fetch('https://api.anthropic.com/v1/messages', {
+    const r = await aiFetch(env, 'today', 'https://api.anthropic.com/v1/messages', {
       method: 'POST', signal: ac.signal,
       headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
       body: JSON.stringify({ model: env.TODAY_MODEL || MODEL_DEFAULT, max_tokens: 3000, system: SUM_RULE + '\n받는 사람: 싸바 브리핑을 보는 누구나(어르신·대표님·직장인·학생·학부모). 외국어 기사도 한국어로 요약한다.', messages: [{ role: 'user', content: arts.map(a => '[' + a.n + '] 제목: ' + a.t + '\n본문: ' + a.text).join('\n\n') }] })

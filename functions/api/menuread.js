@@ -1,6 +1,7 @@
 // 📷 메뉴판 사진 읽기 — 대표님이 올린 메뉴판·칠판 사진에서 메뉴 이름·가격을 읽어 줌 (11-27)
 //   POST /api/menuread  { image: 'data:image/jpeg;base64,…' }  →  { menu: [{ n, p }], hours }
 // 사진은 저장하지 않습니다(읽고 바로 버림).
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 const MODEL_DEFAULT = 'claude-haiku-5-5';
 function json(o, s) { return new Response(JSON.stringify(o), { status: s || 200, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } }); }
 
@@ -20,7 +21,7 @@ export async function onRequestPost({ request, env }) {
   const m = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/=]+)$/.exec(String(b.image || ''));
   if (!m) return json({ error: 'bad-image' }, 400);
   if (m[2].length > 4_500_000) return json({ error: 'too-big' }, 413);
-  const r = await fetch('https://api.anthropic.com/v1/messages', {
+  const r = await aiFetch(env, 'menuread', 'https://api.anthropic.com/v1/messages', {
     method: 'POST',
     headers: Object.assign({ 'content-type': 'application/json', 'x-api-key': key, 'authorization': 'Bearer ' + key, 'anthropic-version': '2023-06-01' }, env.ANTHROPIC_WORKSPACE_ID ? { 'anthropic-workspace-id': env.ANTHROPIC_WORKSPACE_ID } : {}),
     body: JSON.stringify({

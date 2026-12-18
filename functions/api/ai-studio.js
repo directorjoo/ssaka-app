@@ -2,6 +2,7 @@
 // 실제 이미지 픽셀 생성/편집은 별도 이미지 생성 서비스가 담당합니다.
 // 비밀키는 Cloudflare Pages 환경변수 BLOG_AI_KEY 또는 ANTHROPIC_API_KEY에만 둡니다.
 // 브라우저 코드·응답·로그에 API 키를 절대 노출하지 않습니다.
+import { aiFetch } from './aicost.js'; // 💸 E2 AI 원가 기록
 
 const MODEL_DEFAULT = 'claude-sonnet-5-5';
 const MAX_TEXT = 3000;
@@ -143,7 +144,7 @@ export async function onRequest({ request, env }) {
   }
 
   try {
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await aiFetch(env, 'ai-studio', 'https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: {
         'content-type': 'application/json',

@@ -32,7 +32,7 @@ export const PLACES = {
   today: '📰 브리핑 요약', 'today-tr': '📰 외국 뉴스 번역', letter: '📰 뉴스 요약', menuread: '📖 메뉴판 읽기', voice: '🎙️ 말로 만들기',
   'blog-check': '📝 AI 키 점검', 'ai-studio': '🤖 AI 스튜디오', insure: '🛡️ 보험 정리', 'news-cap': '📸 카드뉴스 글', 'reel-script': '🎬 숏츠 대본', one: '🖼️ 사진 한 장 8가지'
 };
-export const KINDS = { place: '⚡ 플레이스 주소 읽기', auto: '📅 매주 자동 올리기', 'auto-kakao': '💬 카톡 보고', 'auto-ig': '📸 싸바 인스타' };
+export const KINDS = { place: '⚡ 플레이스 주소 읽기', auto: '📅 매주 자동 올리기', 'auto-kakao': '💬 카톡 보고', 'auto-ig': '📸 싸바 인스타', 'auto-fb': '📘 싸바 페이스북', 'sns-ig': '📣 인스타 올리기', 'sns-fb': '📣 페이스북 올리기' };
 
 export function kday(t) { return new Date((t || Date.now()) + 9 * 3600e3).toISOString().slice(0, 10); }
 const cut = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, n);
@@ -148,7 +148,7 @@ export async function costSummary(db) {
   const aiFail = (await all('SELECT id, at, place, model, status, err, ms, req IS NOT NULL AS can, retry_of FROM ai_log WHERE ok = 0 AND fixed IS NULL AND at >= ? ORDER BY at DESC LIMIT 40', now - 14 * 864e5))
     .map(r => ({ src: 'ai', id: r.id, at: r.at, name: PLACES[r.place] || r.place, model: r.model, err: r.err || ('http ' + r.status), can: !!r.can, again: !!r.retry_of }));
   const jobFail = (await all('SELECT id, at, kind, err, ref, retry_of FROM jobs WHERE ok = 0 AND fixed IS NULL AND at >= ? ORDER BY at DESC LIMIT 40', now - 14 * 864e5))
-    .map(r => ({ src: 'job', id: r.id, at: r.at, name: KINDS[r.kind] || r.kind, err: r.err || '', can: !!r.ref && (r.kind === 'place' || r.kind === 'auto-kakao' || r.kind === 'auto-ig'), again: !!r.retry_of }));
+    .map(r => ({ src: 'job', id: r.id, at: r.at, name: KINDS[r.kind] || r.kind, err: r.err || '', can: !!r.ref && (r.kind === 'place' || /^(auto-kakao|auto-ig|auto-fb|sns-ig|sns-fb)$/.test(r.kind)), again: !!r.retry_of }));
   const fails = aiFail.concat(jobFail).sort((a, b) => b.at - a.at).slice(0, 50);
   return { cfg, rate: cfg.rate, cap: cfg.cap, today: { n: today.n || 0, fail: (today.n || 0) - (today.okn || 0), won: won(today.usd), usd: Math.round((today.usd || 0) * 1e4) / 1e4, tin: today.tin || 0, tout: today.tout || 0 },
     month: { n: month.n || 0, won: won(month.usd) }, trend, byPlace, byModel, jobs: jobsToday, fails };

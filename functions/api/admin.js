@@ -8,6 +8,7 @@
 // POST /api/admin {op:'promodone'|'promonew'|'promodel', id}  → 📣 싸바 홍보 신청 연락함·되돌리기·지우기
 // POST /api/admin {op:'seoset', naver, google}  → 🔎 검색 등록: 네이버·구글 소유 확인 값 (657)
 // POST /api/admin {op:'hpview'(which draft|live|prev)|'hppub'|'hpundo'|'hpdel'|'hpget'(657 대표 고치기), hid}  → 🏠 홈페이지 보관함 (12-16). 보관은 PUT /api/hp/<주소>?draft=1
+// 📣 E4 싸바 공식 인스타·페이스북 올리기는 /api/sns (functions/api/sns)
 // POST /api/admin {op:'costset', cap, rate} · {op:'retry', src:'ai'|'job', id} · {op:'fixed', src, id}  → 💸 작업 기록·AI 원가 (E2, 12-18)
 // 개인정보: 회원 숫자만 셈. 이름·전화번호·카카오 번호는 이 화면에 내보내지 않음.
 
@@ -22,6 +23,7 @@ import { seoOf } from './hp/[[id]].js';
 import { costSummary, setCostCfg, aiRetry, markFixed } from './aicost.js';
 import { readPlace } from './placeauto.js';
 import { resend } from './auto/[[path]].js';
+import { snsRetry } from './sns/[[path]].js'; // 📣 E4
 
 // 12-16 홈페이지 보관함 — 고친 칸 이름 (대표님이 무엇이 바뀌는지 한눈에)
 const HPK = { name: '가게 이름', en: '영어 이름', phone: '전화', addr: '주소', addr2: '상세 주소', way: '오시는 길', hours: '영업시간', ann: '맨 위 알림 띠', kick: '머리 작은 글', title: '큰 제목', sub: '소개 글',
@@ -151,7 +153,8 @@ export async function onRequest({ request, env }) {
       if (!j || !j.ref) return json({ error: 'none' }, 404);
       let r = { error: 'bad' };
       if (j.kind === 'place') { const [type, pid] = j.ref.split('/'); const out = await readPlace({ type, id: pid }); r = out.ok ? { ok: 1, text: (out.name || '') + ' 읽기 됨' } : { ok: 0, err: out.error + (out.status ? ' ' + out.status : '') }; }
-      if (j.kind === 'auto-kakao' || j.kind === 'auto-ig') r = await resend(db, env, j.ref, j.kind === 'auto-ig' ? 'ig' : 'kakao');
+      if (j.kind === 'auto-kakao' || j.kind === 'auto-ig' || j.kind === 'auto-fb') r = await resend(db, env, j.ref, j.kind === 'auto-ig' ? 'ig' : j.kind === 'auto-fb' ? 'fb' : 'kakao');
+      if (j.kind === 'sns-ig' || j.kind === 'sns-fb') r = await snsRetry(db, env, j.ref, j.kind);
       await db.prepare('INSERT INTO jobs (at, day, kind, ok, err, ref, note, retry_of) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(Date.now(), kday(Date.now()), j.kind, r.ok ? 1 : 0, r.ok ? null : String(r.err || r.error || '').slice(0, 120), j.ref, '다시 하기', j.id).run();
       if (r.ok) await markFixed(db, 'job', j.id);
       return json(r);
@@ -255,6 +258,6 @@ export async function onRequest({ request, env }) {
       ['AI 글쓰기 키 (ANTHROPIC_API_KEY)', !!(env.ANTHROPIC_API_KEY || env.BLOG_AI_KEY)], ['전화번호 암호 키 (PHONE_KEY)', !!env.PHONE_KEY],
       ['기업마당 (BIZINFO_API_KEY)', !!env.BIZINFO_API_KEY], ['한국관광공사 (TOUR_API_KEY)', !!env.TOUR_API_KEY],
       ['공공데이터 (DATA_API_KEY)', !!env.DATA_API_KEY], ['유튜브 (YOUTUBE_API_KEY)', !!env.YOUTUBE_API_KEY], ['식자재 시세 KAMIS (KAMIS_KEY·KAMIS_ID)', !!(env.KAMIS_KEY && env.KAMIS_ID)], ['영화 흥행 KOBIS (KOBIS_KEY)', !!env.KOBIS_KEY], ['홍보 신청 이메일 알림 (RESEND_API_KEY)', !!env.RESEND_API_KEY], ['네이버 뉴스 검색 (NAVER_ID·NAVER_SECRET)', !!(env.NAVER_ID && env.NAVER_SECRET)],
-      ['영상 저장소 (R2 VIDEO)', !!env.VIDEO], ['카카오 탈퇴 연결끊기 (KAKAO_ADMIN_KEY)', !!env.KAKAO_ADMIN_KEY], ['싸바 공식 인스타 자동 올리기 (IG_USER_ID·IG_TOKEN)', !!(env.IG_USER_ID && env.IG_TOKEN)]
+      ['영상 저장소 (R2 VIDEO)', !!env.VIDEO], ['카카오 탈퇴 연결끊기 (KAKAO_ADMIN_KEY)', !!env.KAKAO_ADMIN_KEY], ['싸바 공식 인스타 (IG_USER_ID·IG_TOKEN — 📣 칸에 붙여 넣어도 됨)', !!(env.IG_USER_ID && env.IG_TOKEN)], ['싸바 페이스북 페이지 (FB_PAGE_ID·FB_PAGE_TOKEN — 📣 칸에 붙여 넣어도 됨)', !!(env.FB_PAGE_ID && env.FB_PAGE_TOKEN)]
     ] });
 }

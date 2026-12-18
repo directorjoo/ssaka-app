@@ -96,6 +96,21 @@
     .costbox .chart s { background: #C8283A; }
     .costbox .fail .t { white-space: normal; word-break: break-all; } .costbox .fail .t b { color: #a3121f; }
     .costbox .ok2 { color: #0a7a3a; font-weight: 900; }
+    /* 📣 E4 싸바 공식 SNS */
+    .snsbox { border: 3px solid #C8283A; }
+    .snsbox .hpwarn { background: #FFF1F1; border-color: #C8283A; color: #3d0a0d; }
+    .snsbox ol { margin: 6px 0 0 20px; padding: 0; } .snsbox ol li { margin: 4px 0; }
+    .snsk { border: 2px solid #f0dcdc; border-radius: 14px; padding: 10px 14px; margin-top: 10px; }
+    .snsk label { display: block; font-size: 17px; font-weight: 900; margin: 0 0 6px; } .snsk .st { font-size: 15px; font-weight: 900; margin-left: 6px; }
+    .snsk input { width: 100%; box-sizing: border-box; font-size: 16px; padding: 12px; border: 2px solid #e2cfcf; border-radius: 12px; }
+    .snsk .a { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .promo10 { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .promo10 .p { border: 2px solid #f0e6d8; border-radius: 14px; padding: 6px; background: #fffdf8; }
+    .promo10 img { width: 100%; border-radius: 10px; display: block; aspect-ratio: 4/5; object-fit: cover; background: #FFE58A; }
+    .promo10 .p b { display: block; font-size: 15px; margin: 6px 2px 4px; } .promo10 .p small { display: block; font-size: 14px; color: #0a7a3a; font-weight: 800; margin: 0 2px 4px; }
+    .promo10 .sb { width: 100%; }
+    .snsrow .t img { width: 46px; height: 58px; object-fit: cover; border-radius: 6px; float: left; margin-right: 8px; }
+    .snsrow .t a { color: #1E5BFF; font-weight: 900; margin-right: 8px; }
     .costset { margin-top: 16px; background: #FFF3B0; border: 2px solid #FFC400; border-radius: 14px; padding: 12px 14px; font-size: 16px; font-weight: 800; }
     .costset label small { font-weight: 700; color: #5a4a00; }
     .costset .a { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
@@ -144,7 +159,7 @@
 
   <div id="main" hidden>
     <nav class="nav">
-      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-seo">🔎 검색 등록</a><a href="#s-cost">💸 AI 원가</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
+      <a href="#s-hp">🏠 홈페이지 보관함</a><a href="#s-seo">🔎 검색 등록</a><a href="#s-cost">💸 AI 원가</a><a href="#s-sns">📣 공식 SNS</a><a href="#s-claude">💬 Claude</a><a href="#s-req">📝 요청 목록</a><i></i><a href="#s-today">📊 오늘</a><a href="#s-trend">📈 추이</a><a href="#s-top">🏆 인기 카드</a><i></i><a href="#s-report">🚨 신고·차단</a><a href="#s-story">📖 싸바스토리</a><a href="#s-promo">📣 홍보 신청</a><i></i><a href="#s-go">🧭 바로가기</a><a href="#s-setup">⚙️ 설정 점검</a>
     </nav>
 
     <div class="gh">🛠️ 고치기</div>
@@ -191,6 +206,35 @@
         </div><div class="a"><label>💱 1달러</label><input id="costRate" type="number" min="500" max="5000" step="10" inputmode="numeric"> <span>원</span>
         <button type="button" class="sb pub" id="costSave">💾 저장</button></div>
       </div>
+    </section>
+    <section id="s-sns" class="snsbox">
+      <h2>📣 싸바 공식 SNS 올리기 <span id="snsN"></span></h2>
+      <div class="hpwarn">싸바 <b>공식 인스타그램·페이스북 페이지</b>에 싸바 화면에서 바로 올리는 곳이에요. (사장님 계정 연결은 메타 앱 심사 뒤 다음 단계)<br>
+        열쇠를 한 번 붙여 넣으면 <b>📰 카드뉴스 6장 · 🎬 숏츠 영상 · 📒 홍보카드 10개 · 📅 매주 자동 올리기</b>가 모두 여기로 올라가요.</div>
+      <div class="snsk">
+        <label>📸 인스타그램 <span class="st" id="snsIgSt">확인 중…</span></label>
+        <ol style="margin:0 0 8px 20px;font-size:15px;line-height:1.6">
+          <li>싸바 인스타 앱 → 설정 → 계정 유형 → <b>프로페셔널(비즈니스) 계정</b></li>
+          <li><b>developers.facebook.com</b> → 내 앱 → 앱 만들기 → 'Instagram' 추가 → <b>Instagram 로그인으로 API 설정</b></li>
+          <li>계정 추가 → <b>[토큰 생성]</b> → 나온 긴 글자를 아래에 붙여 넣고 <b>🔗 연결</b></li></ol>
+        <input id="snsIgTok" placeholder="IGAA… 로 시작하는 긴 글자" autocomplete="off" spellcheck="false">
+        <div class="a"><button type="button" class="sb pub" id="snsIgGo">🔗 연결</button><button type="button" class="sb red" id="snsIgOff" hidden>연결 끊기</button></div>
+      </div>
+      <div class="snsk">
+        <label>📘 페이스북 페이지 <span class="st" id="snsFbSt">확인 중…</span></label>
+        <ol style="margin:0 0 8px 20px;font-size:15px;line-height:1.6">
+          <li>싸바 <b>페이스북 페이지</b>가 있어야 해요 (개인 계정에는 못 올려요)</li>
+          <li>같은 앱의 <b>그래프 API 탐색기</b>(developers.facebook.com/tools/explorer) → 권한 <b>pages_manage_posts · pages_read_engagement</b> → [Generate Access Token]</li>
+          <li>나온 열쇠를 붙여 넣으면 <b>페이지 열쇠를 알아서 찾아</b> 저장해요</li></ol>
+        <input id="snsFbTok" placeholder="EAA… 로 시작하는 긴 글자" autocomplete="off" spellcheck="false">
+        <div class="a"><button type="button" class="sb pub" id="snsFbGo">🔗 연결</button><button type="button" class="sb red" id="snsFbOff" hidden>연결 끊기</button></div>
+      </div>
+      <h3 class="ch3" style="margin:18px 0 4px;font-size:17px">📒 싸바 홍보카드 10개 <small style="font-weight:700;color:#666;font-size:14px">(노트 카드 5장 + 글·해시태그 — 누르면 미리 보고 올려요)</small></h3>
+      <div class="promo10" id="snsPromo"><p class="muted">홍보카드 그리는 중…</p></div>
+      <h3 class="ch3" style="margin:18px 0 4px;font-size:17px">📤 폰에 있는 사진·영상 올리기</h3>
+      <div class="a"><label class="sb dark" style="display:inline-flex;align-items:center;cursor:pointer">🖼️ 사진(최대 10장)·MP4 영상 고르기<input type="file" id="snsFile" accept="image/jpeg,image/png,video/mp4" multiple hidden></label></div>
+      <h3 class="ch3" style="margin:18px 0 4px;font-size:17px">🧾 최근 올린 것</h3>
+      <div id="snsList"></div>
     </section>
     <section id="s-claude">
       <h2>💬 Claude에게 바로 수정 요청</h2>
@@ -283,6 +327,9 @@
     </section>
   </div>
 </div>
+<script src="/js/snspost.js?v=1"></script>
+<script src="/js/promocard.js"></script>
+<script src="/docs/designs/promo/posts.js"></script>
 <script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -328,7 +375,7 @@
     if (o.kimchiWeek != null) T.appendChild(tile('🥬 김치 주문', num(o.kimchiWeek), '7일 · 주문 단추 누름 ' + num(o.kimchiOrderTapWeek || 0)));
     T.appendChild(tile('📣 마케팅 동의', num(u.marketing), '오늘도 싸바? 받을 수 있는 회원'));
     $('lkIdea').textContent = o.ideasNew ? '읽을 것 ' + o.ideasNew + '개' : '채택 · 쿠폰';
-    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps(); seo(); cost();
+    chart(); top(); reports(); reqs(); stories(); promos(); setup(); hps(); seo(); cost(); sns();
   }
   function chart() {
     var C = $('chart'); C.innerHTML = '';
@@ -378,6 +425,75 @@
       r.appendChild(t);
       var u = el('button', 'sb', '풀기'); u.type = 'button'; u.addEventListener('click', function () { act('unblock', x.cid, '풀었어요'); }); r.appendChild(u);
       B.appendChild(r);
+    });
+  }
+  // ---------- 📣 E4 싸바 공식 SNS (12-18) ----------
+  var SNSERR = { short: '열쇠가 너무 짧아요. 통째로 복사해 주세요', 'no-page': '이 열쇠로 관리하는 페이스북 페이지가 없어요', 'not-set': '연결 전', slow: '인스타가 영상을 10분 넘게 못 받음', net: '인터넷 끊김' };
+  function snsErr(e) { e = String(e || ''); return SNSERR[e] || e; }
+  function snsApi(path, body) { return fetch('/api/sns/' + path, body ? { method: 'POST', credentials: 'same-origin', headers: hdr(), body: JSON.stringify(body) } : { credentials: 'same-origin', cache: 'no-store', headers: hdr() }).then(function (r) { return r.json(); }); }
+  var snsDrawn = false;
+  function sns() {
+    snsApi('me').then(function (S) {
+      if (!S || !S.ok) { $('snsIgSt').textContent = $('snsFbSt').textContent = '못 읽음'; return; }
+      $('snsIgSt').textContent = S.ig.on ? '✅ @' + (S.ig.name || '연결됨') + (S.ig.src === 'env' ? ' (Cloudflare 열쇠)' : '') : '아직';
+      $('snsFbSt').textContent = S.fb.on ? '✅ ' + (S.fb.name || '연결됨') + (S.fb.src === 'env' ? ' (Cloudflare 열쇠)' : '') : '아직';
+      $('snsIgOff').hidden = !(S.ig.on && S.ig.src === 'tab'); $('snsFbOff').hidden = !(S.fb.on && S.fb.src === 'tab');
+      $('snsN').textContent = S.limit ? '인스타 오늘 ' + S.limit.used + ' / ' + S.limit.max + '개' : (S.ig.on || S.fb.on ? '' : '연결 전');
+      var L = $('snsList'); L.innerHTML = '';
+      if (!S.posts.length) L.appendChild(el('p', 'muted', '아직 올린 것이 없어요.'));
+      var KN = { image: '🖼️ 한 장', carousel: '🗂️ 여러 장', reels: '🎬 릴스', story: '⏳ 스토리' };
+      S.posts.forEach(function (p) {
+        var r = el('div', 'row snsrow'), t = el('div', 't');
+        if (p.thumb) { var im = el('img'); im.src = p.thumb; im.alt = ''; t.appendChild(im); }
+        t.appendChild(el('b', '', (KN[p.kind] || p.kind) + (p.n > 1 ? ' ' + p.n + '장' : '') + ' · ' + (p.src || '직접')));
+        var sm = el('small'); sm.style.display = 'block';
+        sm.appendChild(document.createTextNode(when(p.made) + ' · '));
+        [['ig', '📸'], ['fb', '📘']].forEach(function (d) { var x = p[d[0]]; if (!x) return; if (x.ok && x.link) { var a = el('a', '', d[1] + ' 보기 ↗'); a.href = x.link; a.target = '_blank'; a.rel = 'noopener'; sm.appendChild(a); } else sm.appendChild(document.createTextNode(d[1] + (x.ok ? ' ✅ ' : x.wait ? ' ⏳ 받는 중 ' : ' ❌ ' + snsErr(x.err) + ' '))); });
+        t.appendChild(sm); r.appendChild(t);
+        var wait = (p.ig && p.ig.wait), bad = (p.ig && !p.ig.ok && !p.ig.wait) || (p.fb && !p.fb.ok);
+        if (wait || bad) { var g = el('button', 'sb dark', wait ? '🔄 확인' : '🔁 다시 하기'); g.type = 'button'; g.addEventListener('click', function () { g.disabled = true; g.textContent = '보내는 중…'; snsApi(wait ? 'check' : 'retry', { id: p.id }).then(function (j) { toast(j.post ? '다시 봤어요' : '안 됐어요 · ' + snsErr(j.error)); sns(); }); }); r.appendChild(g); }
+        L.appendChild(r);
+      });
+    }).catch(function () {});
+    if (!snsDrawn) { snsDrawn = true; promo10(); }
+  }
+  function snsKey(which) {
+    var inp = $(which === 'ig' ? 'snsIgTok' : 'snsFbTok'), b = $(which === 'ig' ? 'snsIgGo' : 'snsFbGo'), t = inp.value.trim();
+    if (!t) { toast('열쇠를 먼저 붙여 넣어 주세요'); return; }
+    b.disabled = true; b.textContent = '확인 중…';
+    snsApi('key', { which: which, token: t }).then(function (j) {
+      b.disabled = false; b.textContent = '🔗 연결';
+      if (j.ok) { inp.value = ''; toast('✅ ' + (j.name || '') + ' 연결됐어요' + (j.pages && j.pages.length > 1 ? ' (페이지 ' + j.pages.length + '개 중 첫 번째)' : '')); sns(); }
+      else toast('❌ ' + snsErr(j.err || j.error));
+    }).catch(function () { b.disabled = false; b.textContent = '🔗 연결'; toast('인터넷 연결을 확인해 주세요'); });
+  }
+  $('snsIgGo').addEventListener('click', function () { snsKey('ig'); });
+  $('snsFbGo').addEventListener('click', function () { snsKey('fb'); });
+  ['ig', 'fb'].forEach(function (w) { $(w === 'ig' ? 'snsIgOff' : 'snsFbOff').addEventListener('click', function () { snsApi('key', { which: w, off: 1 }).then(function () { toast('연결을 끊었어요'); sns(); }); }); });
+  $('snsFile').addEventListener('change', function () {
+    var fs = [].slice.call(this.files || []); this.value = '';
+    if (!fs.length || !window.SavaSNSPost) return;
+    var v = fs.filter(function (f) { return /^video/.test(f.type); });
+    if (v.length) fs = v.slice(0, 1); else fs = fs.slice(0, 10);
+    SavaSNSPost.open({ files: fs, cap: '', src: 'admin' });
+  });
+  // 📒 홍보카드 10개 (js/promocard.js + docs/designs/promo/posts.js) — 마케팅 스레드가 만든 50장을 그대로 그림
+  function promo10() {
+    var H = $('snsPromo');
+    if (!window.SavaPromo || !window.POSTS) { H.innerHTML = ''; H.appendChild(el('p', 'muted', '홍보카드 파일을 못 읽었어요.')); return; }
+    Promise.all(IMGS.map(function (n) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = '/docs/designs/promo/img/' + n + '.jpg'; }); })).then(function (imgs) {
+      H.innerHTML = '';
+      POSTS.forEach(function (p, k) {
+        var c = el('div', 'p'), im = el('img'); im.alt = ''; im.src = SavaPromo.draw(p.slides[0], imgs).toDataURL('image/jpeg', 0.7);
+        c.appendChild(im); c.appendChild(el('b', '', (k + 1) + '. ' + String(p.slides[0].title.join(' ')).replace(/[{}]/g, '').slice(0, 26)));
+        var b = el('button', 'sb pub', '👀 보고 올리기'); b.type = 'button';
+        b.addEventListener('click', function () {
+          b.disabled = true;
+          Promise.all(p.slides.map(function (sl, j) { return new Promise(function (ok) { SavaPromo.draw(sl, imgs).toBlob(function (bl) { ok(new File([bl], 'sava-' + p.id + '-' + (j + 1) + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', 0.92); }); }))
+            .then(function (fs) { b.disabled = false; SavaSNSPost.open({ files: fs, cap: p.cap + '\n\n' + p.tags + ' ' + TAGS, src: 'promo-' + p.id }); });
+        });
+        c.appendChild(b); H.appendChild(c);
+      });
     });
   }
   // ---------- 💸 AI 원가 · 작업 기록 (E2, 12-18) ----------

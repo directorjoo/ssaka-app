@@ -86,12 +86,14 @@
   <h2>📤 인스타에 올리기</h2>
   <button type="button" class="btn big" id="share">📤 인스타로 6장 보내기</button>
   <div class="row"><button type="button" class="btn ghost" id="dl">📥 사진으로 받기</button></div>
+  <div id="snsHost"></div><!-- 📣 E4 관리인에게만: 싸바 공식 인스타·페북에 바로 올리기 -->
   <p class="tip" id="how">글은 먼저 복사돼요. 뜨는 창에서 <b>[Instagram]</b> → <b>피드</b>를 고르고, 글 칸을 길게 눌러 <b>붙여넣기</b> 하면 끝!</p>
 </div>
 <div class="sheet" id="sheet" hidden><div class="in" id="sheetIn"></div></div>
 <script src="/js/codec.js"></script>
 <script src="/js/reelfrom.js?v=3"></script>
 <script src="/js/cardnews.js?v=1"></script>
+<script src="/js/snspost.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -174,6 +176,7 @@
     }).catch(function () { b.disabled = false; });
   });
   $('dl').addEventListener('click', function () { if (slides.length) getFiles().then(saveAll); });
+  if (window.SavaSNSPost) SavaSNSPost.mount($('snsHost'), function () { if (!slides.length) return null; return getFiles().then(function (fs) { return { files: fs, cap: $('cap').value, src: 'news' }; }); }, '싸바 공식 인스타·페북에 ' + '여러 장으로 올리기');
   function saveAll(fs) { fs.forEach(function (f, i) { setTimeout(function () { var a = document.createElement('a'), u = URL.createObjectURL(f); a.href = u; a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000); }, i * 350); }); }
   // ---------- 표지 글 고치기 ----------
   var tm = 0;

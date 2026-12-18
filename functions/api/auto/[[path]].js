@@ -16,9 +16,11 @@
 //   POST /api/auto/cron/up {uid, wk, imgs, cap}
 //
 // Cloudflare 환경변수 (넣으면 켜짐): IG_USER_ID · IG_TOKEN (싸바 공식 인스타, Instagram API with Instagram Login 장기 토큰)
+//   📣 E4: 관리인 탭 📣 칸에 열쇠를 붙여 넣어도 켜짐 · FB_PAGE_ID·FB_PAGE_TOKEN(또는 📣 칸) = 싸바 페이스북 페이지에도 같이
 //   선택: AUTO_CRON_KEY (OIDC 대신 x-cron-key 로 돌릴 때) · PHONE_KEY (있으면 카톡 열쇠를 암호화해 둠)
 import { jobLog } from '../aicost.js'; // 💸 E2 작업 표
 import { currentUser } from '../auth/[[path]].js';
+import { metaCfg, igNow, fbPost } from '../meta.js'; // 📣 E4
 
 const KAKAO_REST_DEFAULT = '8465121e9de2649dac7f2ecb7360f4d2';
 const ORIGIN = 'https://sava.kr';
@@ -100,40 +102,16 @@ async function sendKakao0(db, env, uid, m) {
   return { ok: 0, err: e === -402 ? 'no-consent' : e === -401 ? 'expired' : 'kakao-' + res.status + (e ? ' ' + e : '') };
 }
 
-// ---- 싸바 공식 인스타 (Instagram API with Instagram Login) ----
-async function igToken(db, env) {
-  if (!env.IG_TOKEN || !env.IG_USER_ID) return '';
-  const r = await db.prepare("SELECT v, at FROM autocfg WHERE k = 'ig_token'").first();
-  let tok = r && r.v ? r.v : env.IG_TOKEN;
-  // 장기 토큰은 60일 → 일주일에 한 번 늘려 둠 (새 토큰은 D1 에 둠)
-  if (!r || Date.now() - r.at > 7 * DAY) {
-    try {
-      const x = await (await fetch('https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=' + encodeURIComponent(tok))).json();
-      if (x.access_token) tok = x.access_token;
-      await db.prepare("INSERT OR REPLACE INTO autocfg (k, v, at) VALUES ('ig_token', ?, ?)").bind(tok, Date.now()).run();
-    } catch (e) {}
-  }
-  return tok;
+// ---- 싸바 공식 인스타·페이스북 (📣 E4: 열쇠·올리기는 ../meta.js 한 곳 — 관리인 탭에 붙여 넣은 열쇠도 씀) ----
+async function igPost(db, env, imgUrl, cap, story) {
+  try { const C = await metaCfg(db, env); if (!C.ig) return { ok: 0, err: 'not-set' }; return await igNow(C.ig, story ? 'story' : 'image', [imgUrl], story ? '' : cap); }
+  catch (e) { return { ok: 0, err: 'net' }; }
 }
-async function igPost(db, env, imgUrl, cap, story) { try { return await igPost0(db, env, imgUrl, cap, story); } catch (e) { return { ok: 0, err: 'net' }; } }
-async function igPost0(db, env, imgUrl, cap, story) {
-  const tok = await igToken(db, env); if (!tok) return { ok: 0, err: 'not-set' };
-  const G = 'https://graph.instagram.com/v21.0/' + env.IG_USER_ID;
-  const p = new URLSearchParams({ image_url: imgUrl, access_token: tok });
-  if (story) p.set('media_type', 'STORIES'); else p.set('caption', cap.slice(0, 2200));
-  const c = await (await fetch(G + '/media', { method: 'POST', body: p })).json().catch(() => ({}));
-  if (!c.id) return { ok: 0, err: (c.error && c.error.message || 'media').slice(0, 120) };
-  for (let i = 0; i < 4; i++) {
-    const r = await (await fetch(G + '/media_publish', { method: 'POST', body: new URLSearchParams({ creation_id: c.id, access_token: tok }) })).json().catch(() => ({}));
-    if (r.id) {
-      let link = '';
-      try { link = (await (await fetch('https://graph.instagram.com/v21.0/' + r.id + '?fields=permalink&access_token=' + encodeURIComponent(tok))).json()).permalink || ''; } catch (e) {}
-      return { ok: 1, id: r.id, link };
-    }
-    await new Promise(ok => setTimeout(ok, 2500));
-  }
-  return { ok: 0, err: 'publish' };
+async function fbOne(db, env, imgUrl, cap) {
+  try { const C = await metaCfg(db, env); if (!C.fb) return { ok: 0, err: 'not-set' }; return await fbPost(C.fb, 'image', [imgUrl], cap); }
+  catch (e) { return { ok: 0, err: 'net' }; }
 }
+async function metaOn(db, env) { try { const C = await metaCfg(db, env); return { ig: !!C.ig, fb: !!C.fb }; } catch (e) { return { ig: false, fb: false }; } }
 
 // ---- GitHub Actions 신분증(OIDC) 확인: 이 저장소 main 의 매주 일만 ----
 function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
@@ -171,17 +149,18 @@ async function publish0(db, env, row, wk, b) {
   const cap = clean(b.cap, 2200), name = clean(b.name, 40) || row.slug, now = Date.now();
   await db.prepare('INSERT INTO autopost (id, uid, slug, wk, n, cap, imgs, made) VALUES (?, ?, ?, ?, ?, ?, ?, ?)').bind(id, row.uid, row.slug, wk, row.n, cap, JSON.stringify(imgs), now).run();
   await db.prepare('UPDATE auto SET n = n + 1, last_wk = ?, at = ? WHERE uid = ?').bind(wk, now, row.uid).run();
-  // 싸바 공식 인스타 (피드 + 스토리)
-  const ig = {};
-  if (env.IG_TOKEN && env.IG_USER_ID) {
+  // 싸바 공식 인스타 (피드 + 스토리) + 📣 E4 싸바 페이스북 페이지 (피드 그림)
+  const ig = {}, on = await metaOn(db, env);
+  if (on.ig) {
     ig.feed = await igPost(db, env, ORIGIN + imgs.feed, cap);
     if (imgs.story) ig.story = await igPost(db, env, ORIGIN + imgs.story, '', true);
   } else ig.feed = { ok: 0, err: 'not-set' };
+  if (on.fb) ig.fb = await fbOne(db, env, ORIGIN + imgs.feed, cap);
   // 사장님 카톡 보고
   const url = ORIGIN + '/auto/w/?id=' + id;
   const kk = await sendKakao(db, env, row.uid, {
     title: '📅 이번 주 ' + name + ' 홍보, 싸바가 올렸어요',
-    desc: (ig.feed && ig.feed.ok ? '싸바 인스타에 올렸어요. ' : '이번 주 그림·글이 준비됐어요. ') + '블로그·당근·카톡 채널에는 [복사]만 눌러 붙여 넣으세요.',
+    desc: (ig.feed && ig.feed.ok ? '싸바 인스타' + (ig.fb && ig.fb.ok ? '·페이스북' : '') + '에 올렸어요. ' : ig.fb && ig.fb.ok ? '싸바 페이스북에 올렸어요. ' : '이번 주 그림·글이 준비됐어요. ') + '블로그·당근·카톡 채널에는 [복사]만 눌러 붙여 넣으세요.',
     img: ORIGIN + (imgs.kakao || imgs.feed), url
   });
   if (!kk.ok) await db.prepare('UPDATE auto SET note = ? WHERE uid = ?').bind('kakao:' + kk.err, row.uid).run();
@@ -191,6 +170,7 @@ async function publish0(db, env, row, wk, b) {
   await jobLog(env, 'auto', { ok: 1, ref: id, note: row.slug });
   if (!kk.ok) await jobLog(env, 'auto-kakao', { ok: 0, err: kk.err || 'fail', ref: id, note: row.slug });
   if (ig.feed && !ig.feed.ok && ig.feed.err !== 'not-set') await jobLog(env, 'auto-ig', { ok: 0, err: ig.feed.err || 'fail', ref: id, note: row.slug });
+  if (ig.fb && !ig.fb.ok && ig.fb.err !== 'not-set') await jobLog(env, 'auto-fb', { ok: 0, err: ig.fb.err || 'fail', ref: id, note: row.slug });
   return { ok: 1, id, url: '/auto/w/?id=' + id, ig, kakao: kk };
 }
 
@@ -200,9 +180,14 @@ export async function resend(db, env, id, what) {
   const p = /^[0-9a-zA-Z]{12}$/.test(id || '') ? await db.prepare('SELECT * FROM autopost WHERE id = ?').bind(id).first() : null;
   if (!p) return { error: 'none' };
   let ig = {}, imgs = {}, kk = {}; try { ig = JSON.parse(p.ig || '{}'); imgs = JSON.parse(p.imgs || '{}'); kk = JSON.parse(p.kakao || '{}'); } catch (e) {}
+  if (what === 'fb') {
+    ig.fb = await fbOne(db, env, ORIGIN + imgs.feed, p.cap || '');
+    await db.prepare('UPDATE autopost SET ig = ? WHERE id = ?').bind(JSON.stringify(ig), id).run();
+    return ig.fb.ok ? { ok: 1 } : { ok: 0, err: ig.fb.err || 'fail' };
+  }
   if (what === 'ig') {
-    if (!(env.IG_TOKEN && env.IG_USER_ID)) return { ok: 0, err: 'not-set' };
     ig.feed = await igPost(db, env, ORIGIN + imgs.feed, p.cap || '');
+    if (ig.feed.err === 'not-set') return { ok: 0, err: 'not-set' };
     await db.prepare('UPDATE autopost SET ig = ? WHERE id = ?').bind(JSON.stringify(ig), id).run();
     return ig.feed.ok ? { ok: 1 } : { ok: 0, err: ig.feed.err || 'fail' };
   }
@@ -213,7 +198,7 @@ export async function resend(db, env, id, what) {
 }
 function postPub(p) {
   let ig = {}, imgs = {}; try { ig = JSON.parse(p.ig || '{}'); imgs = JSON.parse(p.imgs || '{}'); } catch (e) {}
-  return { id: p.id, slug: p.slug, wk: p.wk, n: p.n, cap: p.cap, imgs, ig: { ok: !!(ig.feed && ig.feed.ok), link: (ig.feed && ig.feed.link) || '', story: !!(ig.story && ig.story.ok) }, made: p.made };
+  return { id: p.id, slug: p.slug, wk: p.wk, n: p.n, cap: p.cap, imgs, ig: { ok: !!(ig.feed && ig.feed.ok), link: (ig.feed && ig.feed.link) || '', story: !!(ig.story && ig.story.ok) }, fb: ig.fb ? { ok: !!ig.fb.ok, link: ig.fb.link || '' } : null, made: p.made };
 }
 
 export async function onRequest({ request, env, params }) {
@@ -258,7 +243,7 @@ export async function onRequest({ request, env, params }) {
     const a = await db.prepare('SELECT slug, state, n, last_wk, note FROM auto WHERE uid = ?').bind(u.id).first();
     const k = await db.prepare('SELECT rexp FROM ktok WHERE uid = ?').bind(u.id).first();
     const ps = await db.prepare('SELECT * FROM autopost WHERE uid = ? ORDER BY made DESC LIMIT 12').bind(u.id).all();
-    return json({ login: 1, nick: u.alias || u.nick || '', kakao: !!(k && (!k.rexp || k.rexp > Date.now())), reg: a || null, wk: weekOf(), ig: !!(env.IG_TOKEN && env.IG_USER_ID), posts: (ps.results || []).map(postPub) });
+    return json({ login: 1, nick: u.alias || u.nick || '', kakao: !!(k && (!k.rexp || k.rexp > Date.now())), reg: a || null, wk: weekOf(), ig: (await metaOn(db, env)).ig, posts: (ps.results || []).map(postPub) });
   }
   if (!u) return json({ error: 'login' }, 401);
   let b = {}; if (M === 'POST') { try { b = await request.json(); } catch (e) {} }

@@ -929,18 +929,26 @@
   function mpWord() { return D.ind === 'academy' ? '시간표·안내문' : D.ind === 'beauty' ? '가격표' : D.ind === 'shop' ? '상품 안내' : '메뉴판'; }
   function mpPg() { return D.ind === 'academy' ? 'course' : D.ind === 'shop' ? 'goods' : 'menu'; }
   function arr(k) { return Array.isArray(D[k]) ? D[k] : []; }
+  // 667 대표님 '새 사진 메뉴·더한 사진은 사진첩에 저절로': 사진첩 = 넣은 사진 + 메뉴 사진 + 대표 사진 (빼기 한 것 albNo 제외, 100장까지)
+  function albAll(d) { d = d || D; var out = [], seen = {}, no = {}; (Array.isArray(d.albNo) ? d.albNo : []).forEach(function (u) { no[u] = 1; });
+    function add(p, auto) { if (!p || !p.u || (auto && (seen[p.u] || no[p.u] || out.length >= 100))) return; seen[p.u] = 1; out.push(auto ? { u: p.u, c: p.c || '', f: p.f, p: p.p, z: p.z, auto: 1 } : p); }
+    (Array.isArray(d.album) ? d.album : []).forEach(function (p) { add(p); });
+    (Array.isArray(d.items) ? d.items : []).forEach(function (r) { if (r && r[5]) { var m = String(r[6] || '').split('|'); add({ u: r[5], c: r[1] || '', f: m[0], p: m[1], z: m[2] }, 1); } });
+    (Array.isArray(d.photos) ? d.photos : []).forEach(function (p) { if (p && p.u) add({ u: p.u, c: '', f: p.f, p: p.p, z: p.z }, 1); });
+    return out; }
   function xAlbum() {
-    var a = arr('album').filter(function (p) { return p && p.u; });
+    var a = albAll(), own = 0;
     if (!a.length && !ED) return '';
     var body = a.map(function (p, i) {
-      return '<figure data-lb="album" data-i="' + i + '"' + (ED ? ' data-ap="' + i + '"' : '') + '><img src="' + esc(p.u) + '" alt="" loading="lazy">' + (p.c ? '<figcaption>' + esc(p.c) + '</figcaption>' : '') + '</figure>';
+      var ed = ED ? (p.auto ? ' data-aauto="' + esc(p.u) + '"' : ' data-ap="' + (own++) + '"') : '';
+      return '<figure data-lb="album" data-i="' + i + '"' + ed + '><img src="' + esc(p.u) + '" alt="" loading="lazy">' + (ED && p.auto ? '<em class="xauto">🔄 자동</em>' : '') + (p.c ? '<figcaption>' + esc(p.c) + '</figcaption>' : '') + '</figure>';
     }).join('');
     if (ED && a.length < 100) body += '<button class="xadd" data-album-add>📷 사진 여러 장<br>한꺼번에 넣기<small>' + a.length + ' / 100장</small></button>';
     return '<section class="sec xalbum" id="hp-album" data-pg="photo"><div class="wrap"><h2 class="t"><small class="s">GALLERY</small>사진첩</h2>' +
       (a.length ? '<p class="d">사진 ' + a.length + '장 · 누르면 크게 봐요</p>' : '<p class="d">사진을 100장까지 넣을 수 있어요 · 여러 장 한꺼번에 골라도 돼요</p>') + '<div class="xgrid">' + body + '</div></div></section>';
   }
   function xAlbumMini() { // 처음 화면: 사진첩 앞 6장 띠
-    var a = arr('album').filter(function (p) { return p && p.u; });
+    var a = albAll();
     if (a.length < 2) return '';
     return '<section class="sec xalmini" data-pg="home"><div class="wrap"><div class="xmh"><b>📷 사진첩</b><a href="#hp-album">' + a.length + '장 모두 보기 ›</a></div><div class="xstrip">' +
       a.slice(0, 8).map(function (p, i) { return '<i data-lb="album" data-i="' + i + '" style="background-image:url(' + esc(p.u) + ')"></i>'; }).join('') + '</div></div></section>';
@@ -1437,7 +1445,7 @@
     el.addEventListener('click', function (e) {
       d = el._hpD; s = d.subj || [];
       var lb = e.target.closest('[data-lb]');
-      if (lb && !el.classList.contains('edit')) { var L = (d[lb.dataset.lb] || []).filter(function (p) { return p && p.u; }); if (L.length) lightbox(L, +lb.dataset.i || 0); return; }
+      if (lb && !el.classList.contains('edit')) { var L = lb.dataset.lb === 'album' ? albAll(d) : (d[lb.dataset.lb] || []).filter(function (p) { return p && p.u; }); if (L.length) lightbox(L, +lb.dataset.i || 0); return; }
       var igc = e.target.closest('.ichips [data-igc]'); if (igc) { var gv2 = igc.dataset.igc; el.querySelectorAll('.ichips button').forEach(function (x) { x.classList.toggle('on', x === igc); }); el.querySelectorAll('.xitems .igrp').forEach(function (x) { x.hidden = !!gv2 && x.dataset.ig !== gv2; }); return; }
       var ii = e.target.closest('[data-ii]'); if (ii && !el.classList.contains('edit')) { iDetail(d, +ii.dataset.ii); return; }
       var mz = e.target.closest('.msz [data-msz]'); if (mz) { msz(el, +mz.dataset.msz); return; }
@@ -1488,7 +1496,7 @@
   }
   function fitPass(el, d) {
     el.querySelectorAll('[data-pi]').forEach(function (x) { var ph = (d.photos || [])[+x.getAttribute('data-pi')]; if (ph) fitOne(x.tagName === 'IMG' || /background-image/.test(x.getAttribute('style') || '') ? x : x.querySelector('img') || x, ph.u, ph.f, ph.p, ph.z); });
-    var al = (d.album || []).filter(function (p) { return p && p.u; });
+    var al = albAll(d);
     el.querySelectorAll('[data-lb="album"]').forEach(function (x) { var ph = al[+x.getAttribute('data-i')]; if (ph) fitOne(x, ph.u, ph.f, ph.p, ph.z); });
     el.querySelectorAll('.isq').forEach(function (x) { var r = (d.items || [])[+(x.getAttribute('data-ii') || x.getAttribute('data-ip'))]; if (r && r[5]) { var m = String(r[6] || '').split('|'); fitOne(x, r[5], m[0], m[1], m[2]); } });
   }
@@ -1525,5 +1533,5 @@
     if (window.SavaHPX) window.SavaHPX.init({ root: el, id: id, name: d.name || '', phone: d.phone || '', boss: c.boss, keyName: KK, askW: c.askW, talk: c.talk, nameP: c.nameP, msgP: c.msgP, cLabel: c.cLabel, courses: c.courses, pages: c.pages, anchors: c.anchors, one: true });
   }
 
-  window.SavaHP = { W: W, listDef: listDef, fitOne: fitOne, cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+  window.SavaHP = { W: W, listDef: listDef, fitOne: fitOne, cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, albAll: albAll, SKINS_Y: SKINS_Y, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
 })();

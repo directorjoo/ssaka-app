@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
-<link rel="stylesheet" href="/css/hpx.css?v=3">
+<link rel="stylesheet" href="/css/hpx.css?v=4">
 <link rel="stylesheet" href="/css/hpm.css?v=3">
 <link rel="stylesheet" href="/css/hpz.css?v=2">
 <link rel="stylesheet" href="/css/hpy.css?v=1">
@@ -49,6 +49,8 @@ button{font:inherit;cursor:pointer}
 .skins .bm{display:inline-block;font-style:normal;font-size:12.5px;font-weight:800;color:#fff;background:#97090E;border-radius:6px;padding:2px 7px;margin-right:2px;vertical-align:1px}
 .skin{border:0;background:#fff;border-radius:20px;padding:8px 8px 12px;text-align:left;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
 .skin img{display:block;width:100%;aspect-ratio:390/700;object-fit:cover;object-position:top;border-radius:14px;background:#eee}
+.fit .fxbtn{display:block;width:100%;margin-top:12px;padding:13px 12px;border:2px solid #F7CF4E;border-radius:14px;background:#FFF3C4;color:#4A3104;font-size:16.5px;font-weight:900;text-align:center}.fit .fxbtn small{display:block;font-size:12.5px;font-weight:700;margin-top:3px;color:#6B4A0A}
+.skin .mini{position:relative;width:100%;aspect-ratio:390/700;overflow:hidden;border-radius:14px;background:#fff;pointer-events:none;box-shadow:inset 0 0 0 1px #E0D6CA}.skin .mini .mi{position:absolute;left:0;top:0;width:390px;transform-origin:0 0}.skin .mini .mf{display:grid;place-items:center;height:100%;color:#999;font-size:13px}.skin .mini .dock,.skin .mini .hp-own{display:none!important}
 .skin b{display:block;font-size:15.5px;margin:9px 4px 2px}.skin small{display:block;font-size:12.5px;color:#777;margin:0 4px}
 .skin.on{box-shadow:0 0 0 3px #97090E}
 .hint{position:sticky;top:54px;z-index:45;background:#FFF3B0;color:#5A4A00;font-weight:800;font-size:14.5px;text-align:center;padding:9px 12px}
@@ -233,6 +235,7 @@ button{font:inherit;cursor:pointer}
   <button class="b reel" id="dNews">📰 인스타 카드뉴스 <small>넘겨 보는 6장 + 글·해시태그</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
+  <a class="b" id="dLooks" target="_blank">🎨 내 가게로 다른 디자인 24가지 보기</a>
   <button id="dEdit">✏️ 더 고치기</button>
   <button id="dKey">🔑 고치기 링크 복사 (주인만 — 다른 폰에서 고칠 때)</button>
   <p>고치기는 이 폰에서만 돼요. 다른 폰에서 고치려면 고치기 링크를 그 폰으로 보내 주세요.</p>
@@ -246,7 +249,8 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=17"></script>
+<script src="/js/hp.js?v=18"></script>
+<script src="/js/photofx.js?v=1" defer></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=3"></script>
 <script>
@@ -302,6 +306,19 @@ button{font:inherit;cursor:pointer}
     box.innerHTML = H.skinsOf(ind).map(function (s) { return '<button class="skin' + (s.k === cur ? ' on' : '') + '" data-k="' + s.k + '"><img src="/img/hp/' + (ind === 'food' ? 'food-' : ind === 'beauty' ? 'beauty-' : ind === 'shop' ? 'shop-' : 'academy-') + s.k + '.jpg?v=2" alt=""><b>' + (s.b && ADMV() ? '<i class="bm">' + esc(s.b) + '식</i> ' : '') + esc(s.n) + '</b><small>' + esc(s.d) + '</small></button>'; }).join('');
     box.querySelectorAll('.skin').forEach(function (b) { b.onclick = function () { onPick(b.dataset.k); }; });
   }
+  // 667 대표님 '하나 완성하면 다른 디자인은 어떻게 나오는지 저절로': 내 가게 내용으로 모든 디자인을 바로 그려 보여 줌
+  function liveCards(box, d) {
+    var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { io.unobserve(en.target); paint(en.target); } }); }, { root: box.closest('.in') || null, rootMargin: '300px' }) : null;
+    function paint(img) {
+      var k = img.closest('.skin').dataset.k, w = img.parentNode, m = document.createElement('div'); m.className = 'mini';
+      var c = JSON.parse(JSON.stringify(d)); c.skin = k; delete c.ex;
+      var inner = document.createElement('div'), hp = document.createElement('div'); inner.className = 'mi'; inner.appendChild(hp);
+      m.appendChild(inner); w.replaceChild(m, img);
+      try { H.render(hp, c, false); } catch (e) { m.innerHTML = '<span class="mf">미리 보기 못 그림</span>'; return; }
+      inner.style.transform = 'scale(' + ((m.clientWidth || 160) / 390) + ')';
+    }
+    box.querySelectorAll('.skin img').forEach(function (img) { if (io) io.observe(img); else paint(img); });
+  }
   function pickSkin(ind, back) {
     show('s-skin'); if (!back) step('skin', { ind: ind });
     skinCards($('skins'), '', function (k) {
@@ -318,8 +335,9 @@ button{font:inherit;cursor:pointer}
   function changed() { draw(); saveDraft(); if (BACKFILL && $('sh').hidden) { var f = BACKFILL; BACKFILL = ''; openFill(f); } }
   $('bUndo').onclick = function () { if (!HIST.length) { H.toast('되돌릴 게 없어요'); return; } D = JSON.parse(HIST.pop()); changed(); };
   $('bSkin').onclick = function () {
-    sheet('<h3>🎨 디자인 바꾸기</h3><p class="sub">쓴 내용은 그대로 두고 모양만 바뀌어요.</p><div class="sk4 skins" id="sk4"></div><button class="one" data-x>닫기</button>');
+    sheet('<h3>🎨 디자인 바꾸기</h3><p class="sub" style="font-size:15.5px;font-weight:700;background:#FFF3C4;border:2px solid #F7CF4E;border-radius:12px;padding:10px 12px">✨ 내 가게 내용으로 모든 디자인을 저절로 바꿔 보여 드려요. 마음에 드는 걸 누르면 쓴 내용은 그대로, 모양만 바뀌어요.</p><div class="sk4 skins" id="sk4"></div><button class="one" data-x>닫기</button>');
     skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo(0, 0); }, D.ind);
+    liveCards($('sk4'), D);
   };
 
   // 644 (12-15 대표님 '메뉴 눌러도 반응 없고, 둘러보기도'): 고치기 화면도 진짜 홈페이지처럼 — ☰·탭·바로가기·'메뉴 보기' 누르면 그 탭으로
@@ -394,6 +412,9 @@ button{font:inherit;cursor:pointer}
     if (mt) { e.preventDefault(); push(); D.mt = mt.dataset.mt; changed(); return; }
     if (e.target.closest('[data-album-add]')) { e.preventDefault(); addMany('album'); return; }
     if (e.target.closest('[data-mpic-add]')) { e.preventDefault(); addMany('mpic'); return; }
+    var aa = e.target.closest('[data-aauto]'); if (aa) { e.preventDefault(); var au = aa.dataset.aauto; // 667 메뉴·대표 사진이 사진첩에 저절로
+      sheet('<h3>🔄 저절로 들어온 사진</h3><p class="sub">메뉴 사진이나 대표 사진이라 사진첩에도 저절로 넣었어요. 메뉴 사진을 바꾸면 여기도 같이 바뀌어요.</p><img src="' + H.esc(au) + '" style="width:100%;border-radius:14px;margin:6px 0 12px"><button class="one" id="aaNo" style="background:#97090E;color:#fff;border:0">사진첩에서만 빼기</button><button class="one" data-x>그대로 두기</button>');
+      $('aaNo').onclick = function () { push(); D.albNo = (D.albNo || []).concat([au]); closeSheet(); changed(); H.toast('사진첩에서 뺐어요 (메뉴 사진은 그대로)'); }; return; }
     var ap = e.target.closest('[data-ap]'); if (ap) { e.preventDefault(); photoSheet('album', +ap.dataset.ap); return; }
     var ip = e.target.closest('[data-ip]'); if (ip) { e.preventDefault(); itemPhoto(+ip.dataset.ip); return; }
     var mp = e.target.closest('[data-mp]'); if (mp) { e.preventDefault(); photoSheet('mpic', +mp.dataset.mp); return; }
@@ -504,7 +525,8 @@ button{font:inherit;cursor:pointer}
   function fitHTML() {
     return '<div class="fit"><b>✂️ 사진 맞추기</b><div class="fpv" id="fpv"></div>' +
       '<div class="fmo"><button data-fm="w">📐 사진 전체 보이기<small>간판·글씨 안 잘리게</small></button><button data-fm="">🖼️ 가득 채우기<small>손가락으로 밀어 옮겨요</small></button></div>' +
-      '<div class="fz"><button data-fz="-1" aria-label="축소">－</button><input type="range" id="fzr" min="10" max="300" step="5"><button data-fz="1" aria-label="확대">＋</button></div><p class="fzt" id="fzt"></p></div>';
+      '<div class="fz"><button data-fz="-1" aria-label="축소">－</button><input type="range" id="fzr" min="10" max="300" step="5"><button data-fz="1" aria-label="확대">＋</button></div><p class="fzt" id="fzt"></p>' +
+      '<button type="button" class="fxbtn" id="fxb">🎨 사진 느낌 바꾸기<small>원본 · ✨ 자동 보정 · 맛있게 · 화사 · 필름 · 흑백 등 10가지</small></button></div>';
   }
   function fitWire(o, ratio, save) { // o: {u,f,p,z} · save(o) 바뀔 때마다
     var pv = $('fpv'), first = true; pv.style.aspectRatio = ratio || '4/3';
@@ -518,6 +540,11 @@ button{font:inherit;cursor:pointer}
       $('fzt').textContent = o.f === 'w' ? '사진이 하나도 안 잘려요 (남는 곳은 같은 사진을 어둡게 깔아요)' : '크기 ' + z + '% · ' + (z < 100 ? '축소 — 사진 전체가 더 보여요' : z > 100 ? '확대 — 보이는 곳이 커져요' : '꽉 채움');
     }
     function commit() { if (first) { push(); first = false; } o.p = xy.map(Math.round).join(' '); o.z = z === 100 ? '' : z; save(o); draw(); saveDraft(); paint(); }
+    var fb = $('fxb'); if (fb) fb.onclick = function () { // 667 사진 느낌 바꾸기
+      if (!window.SavaFX) { H.toast('잠시 뒤 다시 눌러 주세요'); return; }
+      SavaFX.open(o.u, { title: '사진 느낌 바꾸기' }).then(function (r) { if (!r || !r.dataUrl) return; if (first) { push(); first = false; } o.u = r.dataUrl; save(o); draw(); saveDraft(); paint(); H.toast('✓ 사진 느낌을 바꿨어요 · ↩ 되돌리기로 원래대로'); })
+        .catch(function () { H.toast('이 사진은 여기서 못 바꿔요 · 폰 앨범에서 다시 골라 주세요'); });
+    };
     $('shIn').querySelectorAll('[data-fm]').forEach(function (b) { b.onclick = function () { o.f = b.dataset.fm; commit(); }; });
     $('shIn').querySelectorAll('[data-fz]').forEach(function (b) { b.onclick = function () { o.f = ''; z = Math.max(10, Math.min(300, z + (+b.dataset.fz) * 10)); commit(); }; });
     $('fzr').oninput = function () { o.f = ''; z = +this.value; commit(); };
@@ -537,7 +564,7 @@ button{font:inherit;cursor:pointer}
       (r[5] ? fitHTML() : '') +
       '<button class="one ok" id="ipk">📷 ' + (r[5] ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" id="ied">✏️ 이름·가격·묶음 고치기</button><button class="one" data-x>✓ 됐어요</button>');
     if (r[5]) { var m6 = String(r[6] || '').split('|'), io = { u: r[5], f: m6[0] || '', p: m6[1] || '', z: m6[2] || '' };
-      fitWire(io, '1/1', function (o) { var rr = D.items[i].slice(); while (rr.length < 7) rr.push(''); rr[6] = (o.f || '') + (o.p || o.z ? '|' + (o.p || '50 50') + (o.z ? '|' + o.z : '') : ''); D.items[i] = rr; unEx('items'); }); }
+      fitWire(io, '1/1', function (o) { var rr = D.items[i].slice(); while (rr.length < 7) rr.push(''); rr[6] = (o.f || '') + (o.p || o.z ? '|' + (o.p || '50 50') + (o.z ? '|' + o.z : '') : ''); if (o.u) rr[5] = o.u; D.items[i] = rr; unEx('items'); }); }
     $('ipk').onclick = function () { IP = i; $('pick').value = ''; $('pick').click(); };
     if ($('irm')) $('irm').onclick = function () { push(); D.items[i][5] = ''; unEx('items'); closeSheet(); changed(); };
     $('ied').onclick = function () { editList('items'); };
@@ -1009,7 +1036,7 @@ button{font:inherit;cursor:pointer}
   function done() {
     if (BOSS) { H.toast('🏠 관리인 탭 보관함에 저장했어요 — 미리 보고 🚀 공개하기를 눌러 주세요'); setTimeout(function () { location.href = '/admin/#s-hp'; }, 1600); return; }
     show('s-done');
-    $('dLink').textContent = 'sava.kr/' + ID; $('dLink').href = $('dOpen').href = link();
+    $('dLink').textContent = 'sava.kr/' + ID; $('dLink').href = $('dOpen').href = link(); $('dLooks').href = '/' + ID + '?look=xa';
     if (history.state && history.state.sh) history.replaceState({ hp: 'done' }, '', '/hp/?id=' + ID); // 주소 창 칸을 완성 칸으로
     else history.pushState({ hp: 'done' }, '', '/hp/?id=' + ID);
   }

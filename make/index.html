@@ -152,6 +152,9 @@
     .ptile.has .ptile-in b { font-size: 13px; }
     .fixlab { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 700; cursor: pointer; min-height: 40px; }
     .fixlab input { width: 20px; height: 20px; accent-color: #97090E; }
+    .fxcard { display: block; width: 100%; margin: 8px 0 4px; padding: 13px 12px; border: 2px solid #F7CF4E; border-radius: 14px; background: #FFF3C4; color: #4A3104; font-size: 16.5px; font-weight: 900; text-align: center; }
+    .fxcard small { display: block; font-size: 12.5px; font-weight: 700; margin-top: 3px; color: #6B4A0A; }
+    .fxcard[hidden] { display: none; }
     .ptile-in { display: grid; justify-items: center; gap: 4px; text-align: center; padding: 16px; }
     .ptile-ico { font-size: 34px; }
     .ptile-in b { font-size: 17px; }
@@ -1189,6 +1192,7 @@
           <div class="photo-row">
             <label class="fixlab"><input type="checkbox" id="autoFix" checked> ✨ 사진 자동 보정 (밝기·색감)</label>
           </div>
+          <button type="button" class="fxcard" id="fxMain" hidden>🎨 사진 느낌 바꾸기<small>원본 · 자동 보정 · 맛있게 · 화사 · 필름 · 흑백 등 10가지</small></button>
           <input id="image" type="hidden">
           <label for="cap" class="caplab">📝 사진 설명 (선택)</label>
           <input id="cap" maxlength="60" data-ph="예: 영업장 입구 · 새로 바뀐 간판" placeholder="예: 영업장 입구 · 새로 바뀐 간판">
@@ -1636,6 +1640,7 @@
 <script src="../js/notice.js?v=10"></script>
 <script src="../js/menuboard.js?v=2"></script>
 <script src="../js/nplace.js?v=1"></script>
+<script src="../js/photofx.js?v=1"></script>
 <script src="../js/render.js?v=121"></script>
 <script src="../js/reserve.js"></script>
 <script src="../js/sound.js"></script>
@@ -3800,7 +3805,7 @@
   function showThumb(url) {
     $('thumb').hidden = !url; if (url) $('thumb').src = url;
     if ($('adj')) { $('adj').hidden = !url; applyIp(); }
-    $('photoRemove').hidden = !url;
+    $('photoRemove').hidden = !url; if ($('fxMain')) $('fxMain').hidden = !url || !origMain;
     $('ptile').classList.toggle('has', !!url);
     $('photoLabel').textContent = url ? '사진 바꾸기' : (PHOTO_OVR[0] || PHOTO_LABEL[type]);
   }
@@ -4042,10 +4047,20 @@
     autoFix = this.checked; try { localStorage.setItem('sava-autofix', autoFix ? '1' : '0'); } catch (e) {}
     if (origMain) uploadMain(origMain);
   });
-  function uploadMain(file) {
-    $('photoStatus').textContent = autoFix ? '✨ 사진을 보정해서 올리는 중…' : '사진 올리는 중…';
+  // 667 대표님 '싸바카드도 원본·보정·여러 느낌': 대표 사진을 고른 뒤 [🎨 사진 느낌 바꾸기]
+  $('fxMain').addEventListener('click', function () {
+    if (!origMain || !window.SavaFX) { toast('먼저 대표 사진을 골라 주세요'); return; }
+    SavaFX.open(origMain, { title: '대표 사진 느낌 바꾸기', max: 1600, q: 0.9 }).then(function (r) {
+      if (!r) return;
+      if (r.orig) { uploadMain(origMain); return; }
+      if (r.blob) uploadMain(r.blob, true);
+    }).catch(function () { toast('이 사진은 느낌을 바꿀 수 없어요'); });
+  });
+  function uploadMain(file, noFix) {
+    $('fxMain').hidden = false;
+    $('photoStatus').textContent = noFix ? '🎨 바꾼 느낌으로 올리는 중…' : autoFix ? '✨ 사진을 보정해서 올리는 중…' : '사진 올리는 중…';
     var lastSmall = null;
-    resize(file, 1080, autoFix).then(function (small) {
+    resize(file, 1080, noFix ? false : autoFix).then(function (small) {
       lastSmall = small;
       showThumb(URL.createObjectURL(small));
       var list = [small];
@@ -4058,7 +4073,7 @@
       if (!url) throw new Error('no url');
       $('image').value = url.replace(/^http:/, 'https:');
       if (lastSmall) localPics[$('image').value] = lastSmall;
-      $('photoStatus').textContent = autoFix ? '✨ 보정한 사진이 올라갔어요 ✓' : '사진이 올라갔어요 ✓';
+      $('photoStatus').textContent = noFix ? '🎨 바꾼 느낌으로 올라갔어요 ✓' : autoFix ? '✨ 보정한 사진이 올라갔어요 ✓' : '사진이 올라갔어요 ✓';
       update(); renderGallery(); ogSoon();
     }).catch(function () {
       $('photoStatus').textContent = '사진을 올리지 못했어요. 잠시 뒤 다시 골라주세요.';

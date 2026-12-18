@@ -260,3 +260,5 @@ body.hp-sk-fc .hp .faq details p{color:rgba(255,255,255,.78)}
 .hpx-one .sec h2.t{font-size:28px;letter-spacing:-.8px;line-height:1.25}
 .hpx-one .sec h2.t small.s{font-size:12px;letter-spacing:4px}
 .hpx-one .sec{padding-top:48px;padding-bottom:48px}
+/* 667 사진첩에 저절로 들어온 메뉴·대표 사진 표시 (고치기 화면만) */
+.hp.edit .xalbum figure{position:relative}.hp .xalbum .xauto{position:absolute;left:6px;top:6px;z-index:2;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.62);color:#FFE58A;font:800 11.5px/1.3 -apple-system,sans-serif;font-style:normal}

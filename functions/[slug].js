@@ -96,7 +96,7 @@ export function hpPage(slug, d, opts) {
 <script type="application/ld+json">${ldJson}</script>
 <style>.hp-ssr{max-width:640px;margin:0 auto;padding:28px 20px;font:17px/1.65 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;word-break:keep-all}.hp-ssr h1{font-size:26px;margin:0 0 8px}.hp-ssr h2{font-size:19px;margin:22px 0 6px}.hp-ssr a{color:#97090E}</style>
 <link rel="stylesheet" href="/css/hp.css?v=4">
-<link rel="stylesheet" href="/css/hpx.css?v=3">
+<link rel="stylesheet" href="/css/hpx.css?v=4">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
@@ -107,7 +107,7 @@ export function hpPage(slug, d, opts) {
 ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=17"></script>
+<script src="/js/hp.js?v=18"></script>
 <script src="/js/hpx.js?v=3"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;

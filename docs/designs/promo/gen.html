@@ -1,0 +1,16 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>싸바 인스타 홍보카드 10개</title>
+<style>body{margin:0;padding:16px;background:#f4eee6;font-family:-apple-system,"Noto Sans KR",sans-serif}h2{margin:20px 0 8px}.row{display:flex;gap:8px;overflow-x:auto}.row img{width:216px;border-radius:8px}pre{white-space:pre-wrap;background:#fff;padding:10px;border-radius:8px;font-size:13px}</style></head><body>
+<h1>📒 싸바 인스타 홍보카드 10개 (넥스텝식 노트 카드)</h1><div id="out"></div>
+<script src="../../../js/promocard.js"></script><script src="posts.js"></script>
+<script>
+Promise.all(IMGS.map(function (n) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = 'img/' + n + '.jpg'; }); })).then(function (imgs) {
+  var out = document.getElementById('out'); window.__cards = [];
+  POSTS.forEach(function (p, k) {
+    var h = document.createElement('h2'); h.textContent = (k + 1) + '. ' + p.id; out.appendChild(h);
+    var row = document.createElement('div'); row.className = 'row'; out.appendChild(row);
+    p.slides.forEach(function (s, j) { var c = SavaPromo.draw(s, imgs), u = c.toDataURL('image/jpeg', 0.92); window.__cards.push({ name: String(k + 1).padStart(2, '0') + '-' + p.id + '-' + (j + 1) + '.jpg', u: u }); var im = new Image(); im.src = u; row.appendChild(im); });
+    var pre = document.createElement('pre'); pre.textContent = p.cap + '\n\n' + p.tags + ' ' + TAGS; out.appendChild(pre);
+  });
+  window.__done = 1;
+});
+</script></body></html>

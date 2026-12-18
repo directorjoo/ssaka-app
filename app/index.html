@@ -741,6 +741,11 @@
     #v-home.v2 .v2-sec .n-h { padding: 0; }
     /* 싸바비앙 — 라파예트 사진 그대로, 글씨는 그림자로 */
     /* 12-14 대표님: 홈페이지 만들기 칸 — 3번 살구 크림 그라데이션, 글씨 진한 갈색 */
+    #v-home.v2 .v2-dr { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: linear-gradient(100deg, #FFE58A, #F7CF4E 60%, #EDB52E); color: #1A1A1A; text-decoration: none; box-shadow: inset 0 0 0 2px #97090E; }
+    #v-home.v2 .v2-dr i { font-style: normal; font-size: 34px; }
+    #v-home.v2 .v2-dr b { display: block; font-size: 18px; font-weight: 900; }
+    #v-home.v2 .v2-dr small { display: block; font-size: 14px; font-weight: 700; color: #4A3104; }
+    #v-home.v2 .v2-dr .go { margin-left: auto; flex: none; padding: 9px 12px; border-radius: 999px; background: #97090E; color: #fff; font-size: 15px; font-weight: 900; }
     #v-home.v2 .v2-hp { display: flex; align-items: center; gap: 14px; padding: 18px; background: linear-gradient(100deg, #EFE5DA 0%, #F1DECB 60%, #E5D3C1 100%); color: #1A1A1A; }
     #v-home.v2 .v2-hp i { flex: none; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 18px; background: #fff; font-size: 32px; font-style: normal; box-shadow: 0 6px 14px -8px rgba(90,50,20,.6); }
     #v-home.v2 .v2-hp .t { flex: 1; min-width: 0; }
@@ -1249,6 +1254,9 @@
     hi.appendChild(wxl);
     v.appendChild(hi);
     homeWxLine(wxl);
+
+    // 668 오늘의 릴스 — /reels/ 매일 아침에서 '받기' 켠 사장님만, 오늘 아직 안 만들었을 때 맨 위에
+    try { var dly = JSON.parse(localStorage.getItem('sava-daily') || 'null'); if (dly && dly.on && dly.last !== now.toDateString()) { var dr = el('a', 'v2c v2-dr'); dr.href = '../reels/?daily=1'; dr.setAttribute('aria-label', '오늘의 릴스 만들기'); dr.innerHTML = '<i aria-hidden="true">🌅</i><span><b>오늘의 릴스 도착!</b><small></small></span><span class="go">만들기 ›</span>'; dr.querySelector('small').textContent = (dly.btitle || dly.title || '내 가게') + ' · 내 스타일로'; v.appendChild(dr); } } catch (e) {}
 
     // 1. 어디야 — 가장 크게 (싸바의 얼굴)
     var eo = el('section', 'v2c v2-eo');

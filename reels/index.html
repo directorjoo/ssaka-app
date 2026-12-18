@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#97090E">
+  <title>자동 릴스 · 싸바</title>
+  <meta property="og:title" content="💬 말 한마디로 릴스 뚝딱 · 싸바">
+  <meta property="og:description" content="한마디만 쓰면 글자가 톡톡 움직이는 모션그래픽 릴스가 나와요. 대충 찍은 영상도 자동으로 편집해요.">
+  <meta property="og:image" content="https://sava.kr/img/ssaka-share.png">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../css/brand.css">
+  <style>
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FFF8F3; color: var(--ink); font-family: var(--font); }
+    .w { max-width: 560px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(120px + env(safe-area-inset-bottom)); }
+    h1 { margin: 8px 0 4px; font-size: 27px; font-weight: 900; letter-spacing: -.03em; }
+    .sub { margin: 0 0 10px; color: var(--ink-2); font-size: 15.5px; line-height: 1.6; word-break: keep-all; }
+    h2 { margin: 22px 2px 10px; font-size: 20px; font-weight: 900; letter-spacing: -.02em; }
+    .modes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .mode { padding: 12px 6px; border: 2px solid #ecdcd2; border-radius: 16px; background: #fff; font: 900 15px var(--font); color: var(--ink); text-align: center; cursor: pointer; line-height: 1.3; }
+    .mode i { display: block; font-style: normal; font-size: 28px; margin-bottom: 4px; }
+    .mode small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+    .mode.on { border-color: #97090E; background: #97090E; color: #fff; } .mode.on small { color: #FFE58A; }
+    label.f { display: block; margin: 12px 2px 6px; font-size: 16px; font-weight: 900; }
+    input.t, textarea { width: 100%; padding: 12px 14px; border: 1.5px solid #e6d8ce; border-radius: 14px; background: #fff; font: 700 16px var(--font); color: var(--ink); }
+    textarea { min-height: 110px; line-height: 1.55; resize: vertical; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { min-height: 44px; padding: 0 14px; border: 2px solid #e6d8ce; border-radius: 22px; background: #fff; font: 900 15px var(--font); color: var(--ink); cursor: pointer; }
+    .chip.on { border-color: #97090E; background: #97090E; color: #fff; }
+    .stage { position: relative; width: min(100%, 300px); margin: 14px auto 0; aspect-ratio: 9 / 16; border-radius: 22px; overflow: hidden; background: #111; box-shadow: 0 14px 34px -16px rgba(60,10,20,.6); }
+    .stage canvas { display: block; width: 100%; height: 100%; }
+    .badge { position: absolute; left: 10px; top: 10px; padding: 4px 9px; border-radius: 10px; background: rgba(0,0,0,.55); color: #fff; font-size: 13px; font-weight: 800; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 54px; padding: 0 18px; border: 0; border-radius: 16px; background: #97090E; color: #fff; font: 900 17px var(--font); text-decoration: none; cursor: pointer; }
+    .btn.ghost { background: #fff; color: #70060E; box-shadow: inset 0 0 0 2px #e8c9c0; }
+    .btn.gold { background: #F7CF4E; color: #1A1A1A; }
+    .btn.big { min-width: 200px; font-size: 19px; }
+    .btn:disabled { opacity: .45; }
+    .tip { margin: 10px 2px 0; padding: 12px 14px; border-radius: 14px; background: #FFF6D6; color: #5a3d00; font-size: 15.5px; font-weight: 800; line-height: 1.55; word-break: keep-all; }
+    .note { margin: 8px 2px 0; color: var(--ink-2); font-size: 14px; line-height: 1.6; word-break: keep-all; }
+    .done video { display: block; width: min(100%, 300px); margin: 10px auto 0; border-radius: 18px; background: #000; aspect-ratio: 9 / 16; }
+    .segs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .segs div { position: relative; aspect-ratio: 9/16; border-radius: 10px; background: #222 center/cover; }
+    .segs b { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 8px; background: rgba(0,0,0,.6); color: #fff; font-size: 11.5px; }
+  </style>
+</head>
+<body>
+<div class="w">
+  <h1>⚡ 자동 릴스</h1>
+  <p class="sub">한마디만 쓰거나 영상만 던져 주세요. <b>글자가 톡톡 움직이는 릴스</b>를 싸바가 알아서 만들어요. 사진·메뉴로 만드는 숏츠는 <a href="/reel/">🎬 숏츠 만들기</a>에 있어요.</p>
+  <div class="modes" id="modes">
+    <button type="button" class="mode on" data-m="say"><i>💬</i>말 한마디<small>모션그래픽</small></button>
+    <button type="button" class="mode" data-m="clip"><i>🎥</i>대충 찍은 영상<small>자동 편집</small></button>
+    <button type="button" class="mode" data-m="daily"><i>🌅</i>매일 아침<small>내 브랜드로</small></button>
+  </div>
+
+  <!-- 💬 말 한마디 -->
+  <section id="m-say">
+    <label class="f" for="say">💬 한마디 <small style="font-weight:700;color:var(--ink-2)">(무엇을 알릴까요?)</small></label>
+    <textarea id="say" maxlength="120" placeholder="예) 이번 주 토요일, 굴국밥 20% 할인해요!"></textarea>
+    <div class="row" style="justify-content:flex-start"><button type="button" class="btn gold" id="sayAi">✨ AI로 대본 늘리기</button></div>
+    <p class="note" id="saySt">한마디를 장면 대여섯 개로 나눠요. ✨ 를 누르면 AI가 더 재미있게 늘려요 (없는 가격·할인은 지어내지 않아요).</p>
+    <label class="f" for="sayLines">장면 글 <small style="font-weight:700;color:var(--ink-2)">(한 줄 = 한 장면 · 고쳐도 돼요)</small></label>
+    <textarea id="sayLines" style="min-height:150px"></textarea>
+  </section>
+
+  <!-- 🎥 영상 자동 편집 -->
+  <section id="m-clip" hidden>
+    <label class="f">🎥 폰으로 찍은 영상 <small style="font-weight:700;color:var(--ink-2)">(여러 개 · 사진도 돼요)</small></label>
+    <label class="btn ghost" style="width:100%">＋ 영상·사진 넣기<input type="file" id="clipIn" accept="video/*,image/*" multiple hidden></label>
+    <p class="note" id="clipSt">흔들리거나 어두운 곳은 빼고, <b>또렷한 2~3초</b>만 골라 음악 박자에 맞춰 이어 붙여요. 영상은 이 폰 안에서만 쓰고 싸바에 올리지 않아요.</p>
+    <div class="segs" id="segs"></div>
+    <label class="f">⏱️ 길이</label>
+    <div class="chips" id="clipLen"></div>
+    <label class="f" for="clipHook">첫 장면 한 줄 <small style="font-weight:700;color:var(--ink-2)">(비우면 영상부터)</small></label>
+    <input class="t" id="clipHook" maxlength="40" placeholder="예) 오늘 아침 갓 구운 빵">
+    <label class="f" for="clipCaps">자막 <small style="font-weight:700;color:var(--ink-2)">(한 줄 = 한 컷 · 비워도 돼요)</small></label>
+    <textarea id="clipCaps" placeholder="예)&#10;반죽부터 직접&#10;버터 듬뿍&#10;오후 3시면 다 팔려요"></textarea>
+  </section>
+
+  <!-- 🌅 매일 아침 -->
+  <section id="m-daily" hidden>
+    <p class="tip" id="dailyNow">🌅 <b>내 브랜드 스타일</b>을 한 번 저장하면, 매일 아침 싸바 홈에 <b>'오늘의 릴스'</b>가 도착해요. 날마다 다른 메뉴·사진·인사말로 새로 만들어져요.</p>
+    <button type="button" class="btn ghost" id="dailyFrom" style="width:100%;margin-top:10px">📂 내 홈페이지·카드에서 가져오기</button>
+    <p class="note" id="dailySrc"></p>
+  </section>
+
+  <h2>🎨 내 브랜드 스타일</h2>
+  <label class="f" for="bTitle">가게·브랜드 이름</label>
+  <input class="t" id="bTitle" maxlength="20" placeholder="예) 압구정 순천만">
+  <label class="f" for="bSub">마지막 장면 한 줄 <small style="font-weight:700;color:var(--ink-2)">(주소·전화·링크)</small></label>
+  <input class="t" id="bSub" maxlength="30" placeholder="예) 02-541-2125 · 신사동">
+  <label class="f">색</label><div class="chips" id="brands"></div>
+  <label class="f">글씨</label><div class="chips" id="fonts"></div>
+  <label class="f">음악</label><div class="chips" id="musics"></div>
+  <div class="row" id="mDaily" hidden><button type="button" class="btn gold" id="dailySave">🌅 이 스타일로 매일 아침 받기</button></div>
+
+  <div class="stage"><canvas id="cv" width="1080" height="1920"></canvas><span class="badge" id="badge">미리보기</span></div>
+  <div class="row">
+    <button type="button" class="btn ghost" id="play">▶ 미리보기</button>
+    <button type="button" class="btn big" id="rec">🎬 영상 만들기</button>
+  </div>
+  <p class="note" style="text-align:center" id="lenNote"></p>
+
+  <div class="done" id="done" hidden>
+    <h2>🎉 릴스가 완성됐어요!</h2>
+    <video id="out" controls playsinline></video>
+    <div class="row"><button type="button" class="btn" id="share">📤 인스타·카톡으로 보내기</button><a class="btn ghost" id="dl" download>📥 영상 받기</a></div>
+    <p class="tip" id="shareHint">뜨는 창에서 <b>[Instagram]</b> → <b>릴스</b>를 고르면 바로 올릴 수 있어요.</p>
+  </div>
+</div>
+<div class="sheet" id="sheet" hidden style="position:fixed;inset:0;z-index:2147483000;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center"><div id="sheetIn" style="width:100%;max-width:560px;max-height:80vh;overflow:auto;background:#fff;border-radius:24px 24px 0 0;padding:18px 16px calc(22px + env(safe-area-inset-bottom))"></div></div>
+<script src="/js/codec.js"></script>
+<script src="/js/reelfrom.js?v=3"></script>
+<script src="/js/reelmusic.js?v=1"></script>
+<script src="/js/mp4-muxer.min.js?v=1"></script>
+<script src="/js/reelbake.js?v=1"></script>
+<script src="/js/motionreel.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  function load(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function keep(k, o) { try { localStorage.setItem(k, JSON.stringify(o)); } catch (e) {} }
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var SM = window.SavaMusic, MV = window.SavaMotion, cv = $('cv'), cx = cv.getContext('2d');
+  var MUS = [['pop-1', '☀️ 밝은 팝'], ['house-1', '🔥 신나게'], ['aco-1', '🎸 어쿠스틱'], ['lofi-1', '🌙 잔잔'], ['hip-1', '😎 힙합'], ['off', '🔇 없음']];
+  var ST = load('sava-reels') || {}; ST.brand = ST.brand || 'cherry'; ST.font = ST.font || 'bold'; ST.music = ST.music || 'pop-1'; ST.mode = /^(say|clip|daily)$/.test(ST.mode || '') ? ST.mode : 'say'; ST.clipLen = ST.clipLen || 15;
+  var q = new URLSearchParams(location.search); if (q.get('m')) ST.mode = q.get('m'); if (q.get('daily')) ST.mode = 'daily';
+  var M = null, running = false, raf = 0, AC = null, mus = null, baking = false, outFile = null;
+  var clipMedia = []; // { kind, el, a, b, thumb }
+  function save() { ST.title = $('bTitle').value.trim(); ST.sub = $('bSub').value.trim(); ST.say = $('say').value; ST.sayLines = $('sayLines').value; ST.clipHook = $('clipHook').value; ST.clipCaps = $('clipCaps').value; keep('sava-reels', ST); }
+  function chips(box, list, key, after) {
+    box.innerHTML = ''; list.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (ST[key] == o[0] ? ' on' : ''); b.textContent = o[1]; b.onclick = function () { ST[key] = o[0]; save(); chips(box, list, key, after); if (after) after(); build(); }; box.appendChild(b); });
+  }
+  // ---------- 💬 한마디 → 장면 (폰에서 바로) ----------
+  function splitSay(t) {
+    t = String(t || '').replace(/\s+/g, ' ').trim(); if (!t) return [];
+    var parts = t.split(/(?<=[.!?。…~])\s+|\s*[,，·]\s*|\n/).map(function (x) { return x.trim(); }).filter(Boolean);
+    if (parts.length < 2 && t.length > 14) { var w = t.split(' '), h = Math.ceil(w.length / 2); parts = [w.slice(0, h).join(' '), w.slice(h).join(' ')]; }
+    var out = parts.slice(0, 5);
+    if (out.length < 4) out.push('지금 바로 만나요!');
+    return out;
+  }
+  function sayLines() { return $('sayLines').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 10); }
+  var sayT = 0;
+  $('say').addEventListener('input', function () { clearTimeout(sayT); sayT = setTimeout(function () { $('sayLines').value = splitSay($('say').value).join('\n'); save(); build(); }, 400); });
+  $('sayLines').addEventListener('input', function () { clearTimeout(sayT); sayT = setTimeout(function () { save(); build(); }, 400); });
+  $('sayAi').addEventListener('click', function () {
+    var t = $('say').value.trim(); if (!t) { $('saySt').textContent = '👆 먼저 한마디를 써 주세요.'; $('say').focus(); return; }
+    var b = this; b.disabled = true; $('saySt').textContent = '✨ AI가 대본을 늘리는 중… (몇 초)';
+    fetch('/api/reel/script', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ title: $('bTitle').value.trim(), subtitle: t, lines: [t], sec: 15, kind: 'menu', tone: 'bright', dev: devId() }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        b.disabled = false;
+        if (j.lines && j.lines.length) { $('sayLines').value = (j.hook ? [j.hook] : []).concat(j.lines).slice(0, 8).join('\n'); $('saySt').textContent = '✅ AI가 늘렸어요. 고칠 줄은 아래에서 고쳐 주세요.'; save(); build(); return; }
+        $('saySt').textContent = { nokey: 'AI 늘리기는 준비 중이에요. 아래 장면 글을 그대로 써도 멋지게 나와요.', limit: '오늘은 AI를 다 썼어요. 내일 다시 눌러 주세요.', busy: '오늘은 AI를 다 썼어요. 내일 다시 눌러 주세요.' }[j.error] || '😢 이번엔 AI가 못 늘렸어요. 아래 장면 글로 만들어도 돼요.';
+      }).catch(function () { b.disabled = false; $('saySt').textContent = '인터넷이 잠깐 끊겼어요. 다시 눌러 주세요.'; });
+  });
+  function devId() { var k = 'sava-dev-id', v = ''; try { v = localStorage.getItem(k); if (!v) { v = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem(k, v); } } catch (e) {} return v; }
+
+  // ---------- 🎥 영상 자동 편집 ----------
+  function loadVideo(f) { return new Promise(function (ok) { var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = URL.createObjectURL(f); v.addEventListener('loadeddata', function () { ok(v); }, { once: true }); v.addEventListener('error', function () { ok(null); }, { once: true }); v.load(); }); }
+  function loadImg(f) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = URL.createObjectURL(f); }); }
+  function thumbOf(el) { var c = document.createElement('canvas'); c.width = 90; c.height = 160; var g = c.getContext('2d'), sw = el.videoWidth || el.naturalWidth, sh = el.videoHeight || el.naturalHeight, k = Math.max(90 / sw, 160 / sh); try { g.drawImage(el, (90 - sw * k) / 2, (160 - sh * k) / 2, sw * k, sh * k); } catch (e) {} return c.toDataURL('image/jpeg', 0.6); }
+  var RAW = []; // 넣은 것: { kind, el, scores, dur }
+  $('clipIn').addEventListener('change', function () {
+    var fs = [].slice.call(this.files || []).slice(0, 12); this.value = ''; if (!fs.length) return;
+    $('clipSt').textContent = '🔍 영상을 살펴보는 중… 0/' + fs.length;
+    var i = 0;
+    (function next() {
+      if (i >= fs.length) { $('clipSt').innerHTML = '✅ 또렷한 곳만 골랐어요. 아래 ▶ 미리보기로 보세요. <b>더 넣으면</b> 더 많이 골라요.'; cut(); return; }
+      var f = fs[i++], isV = /^video\//.test(f.type);
+      (isV ? loadVideo(f) : loadImg(f)).then(function (el) {
+        if (!el) { next(); return; }
+        if (!isV) { RAW.push({ kind: 'img', el: el, dur: 0 }); next(); return; }
+        MV.analyze(el, function (p) { $('clipSt').textContent = '🔍 영상을 살펴보는 중… ' + i + '/' + fs.length + ' (' + Math.round(p * 100) + '%)'; }).then(function (S) { RAW.push({ kind: 'video', el: el, scores: S, dur: el.duration }); next(); });
+      });
+    })();
+  });
+  function cut() { // 길이에 맞춰 구간 나누기: 영상이 길수록, 점수 좋을수록 많이
+    var bpm = SM && SM.bpm ? SM.bpm(ST.music === 'off' ? 'pop-1' : ST.music) : 104, beat = 60 / bpm, seg = beat * 4, want = ST.clipLen - 3 - ($('clipHook').value.trim() ? beat * 3 : 0);
+    var vids = RAW.filter(function (r) { return r.kind === 'video'; }), imgs = RAW.filter(function (r) { return r.kind === 'img'; });
+    var slots = Math.max(1, Math.floor(want / seg + 0.3)), out = [];
+    var totalDur = vids.reduce(function (s, v) { return s + v.dur; }, 0) || 1, vSlots = imgs.length ? Math.max(vids.length ? 1 : 0, slots - Math.min(imgs.length, Math.floor(slots / 3))) : slots;
+    vids.forEach(function (v) { var n = Math.max(1, Math.round(vSlots * v.dur / totalDur)); MV.pick(v.scores, v.dur, Math.min(seg, v.dur), n).forEach(function (s) { out.push({ kind: 'video', el: v.el, a: s.a, b: s.b, score: s.score }); }); });
+    imgs.slice(0, slots - out.length > 0 ? slots - out.length : 0).forEach(function (im) { out.push({ kind: 'img', el: im.el }); });
+    clipMedia = out.slice(0, Math.max(slots, 1));
+    $('segs').innerHTML = clipMedia.map(function (m, k) { if (m.kind === 'video') { try { m.el.currentTime = m.a + 0.1; } catch (e) {} } return '<div data-k="' + k + '"><b>' + (k + 1) + (m.kind === 'video' ? ' · ' + m.a.toFixed(1) + '초~' : ' · 사진') + '</b></div>'; }).join('');
+    setTimeout(function () { [].forEach.call($('segs').children, function (d, k) { d.style.backgroundImage = 'url(' + thumbOf(clipMedia[k].el) + ')'; }); }, 400);
+    build();
+  }
+  $('clipHook').addEventListener('input', function () { save(); if (RAW.length) cut(); else build(); }); $('clipCaps').addEventListener('input', function () { save(); build(); });
+
+  // ---------- 🌅 매일 아침 ----------
+  var DAY = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+  function doy(d) { var s = new Date(d.getFullYear(), 0, 0); return Math.floor((d - s) / 864e5); }
+  function dailySrc() { return load('sava-daily') || null; }
+  var dailyImgs = [];
+  function dailySpec() {
+    var D = dailySrc(); if (!D) return null; var now = new Date(), n = doy(now), it = (D.items || []).filter(function (x) { return x && x.n; });
+    var greet = [DAY[now.getDay()] + ' 아침,\n오늘의 추천!', '좋은 아침이에요\n' + DAY[now.getDay()] + '도 힘내요', '오늘 ' + (now.getMonth() + 1) + '월 ' + now.getDate() + '일\n이것만 기억하세요'][n % 3];
+    var L = [];
+    if (it.length) { var a = it[n % it.length], b = it[(n + 1) % it.length]; L.push(a.n + (a.p ? ' ' + a.p : '')); if (it.length > 1) L.push(b.n + (b.p ? ' ' + b.p : '')); }
+    var ln = (D.lines || []).filter(Boolean); if (ln.length) L.push(ln[n % ln.length]);
+    L.push(['오늘도 기다릴게요', '저장해 두고 들러 주세요', '지금 바로 만나요'][n % 3]);
+    return { hook: greet.replace('\n', ' '), lines: L, n: n };
+  }
+  function loadDailyImgs() { var D = dailySrc(); dailyImgs = []; if (!D) return Promise.resolve(); var srcs = (D.images || []).slice(0, 12), n = doy(new Date()), pick = [];
+    for (var k = 0; k < Math.min(3, srcs.length); k++) pick.push(srcs[(n * 3 + k) % srcs.length]);
+    return Promise.all(pick.map(function (u) { return new Promise(function (ok) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = function () { ok(null); }; i.src = /^https?:/.test(u) && u.indexOf(location.origin) && !/^https:\/\/(www\.)?sava\.kr\//.test(u) ? '/api/pic?u=' + encodeURIComponent(u) : u; }); })).then(function (a) { dailyImgs = a.filter(Boolean).map(function (el) { return { kind: 'img', el: el }; }); });
+  }
+  function paintDaily() {
+    var D = dailySrc(); $('dailySrc').innerHTML = D ? '📌 <b>' + esc(D.title || '') + '</b> 내용으로 만들어요 (메뉴 ' + (D.items || []).length + '개 · 사진 ' + (D.images || []).length + '장)' + (D.on ? ' · <b style="color:#0B7D4D">✅ 매일 아침 받는 중</b>' : '') : '아직 가져온 내용이 없어요. 위에서 내 홈페이지나 카드를 골라 주세요.';
+    $('dailySave').textContent = D && D.on ? '✅ 매일 아침 받는 중 (스타일 바꾸기 저장)' : '🌅 이 스타일로 매일 아침 받기';
+  }
+  $('dailySave').addEventListener('click', function () { var D = dailySrc(); if (!D) { $('dailySrc').textContent = '👆 먼저 📂 내 홈페이지·카드에서 가져와 주세요.'; return; } save(); D.on = 1; D.brand = ST.brand; D.font = ST.font; D.music = ST.music; D.btitle = ST.title; D.bsub = ST.sub; D.at = Date.now(); keep('sava-daily', D); paintDaily(); $('dailyNow').innerHTML = '✅ <b>저장했어요!</b> 내일부터 아침에 <b>싸바 앱을 열면 맨 위</b>에 <b>🌅 오늘의 릴스</b>가 와 있어요. 누르면 오늘 것이 바로 만들어져요. (카톡 알림은 준비 중)'; });
+  function myHps() { var a = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), m = k && k.match(/^sava-hp-key-([a-z0-9-]{3,30})$/); if (m) a.push(m[1]); } } catch (e) {} return a.sort(); }
+  function myCards() { var a = load('ssaka-my-cards-v1') || []; return a.slice().sort(function (x, y) { return (y.at || 0) - (x.at || 0); }).slice(0, 20); }
+  function closeSheet() { $('sheet').hidden = true; }
+  $('sheet').addEventListener('click', function (e) { if (e.target === this) closeSheet(); });
+  function useDaily(o) { var D = { title: o.title, items: o.items || [], lines: o.lines || [], images: o.images || [], addr: o.addr, phone: o.phone, link: o.link, on: 0 }; keep('sava-daily', D); if (!$('bTitle').value) $('bTitle').value = o.title || ''; if (!$('bSub').value) $('bSub').value = [o.phone, o.link].filter(Boolean)[0] || ''; save(); closeSheet(); paintDaily(); loadDailyImgs().then(build); }
+  $('dailyFrom').addEventListener('click', function () {
+    var cs = myCards(), hs = myHps(), h = '<h3 style="margin:0 0 4px;font-size:21px">📂 무엇으로 매일 릴스를 만들까요?</h3>';
+    hs.forEach(function (id) { h += '<button type="button" class="chip" style="display:block;width:100%;margin-top:8px;text-align:left" data-hp="' + esc(id) + '">🏠 sava.kr/' + esc(id) + '</button>'; });
+    cs.forEach(function (c, i) { h += '<button type="button" class="chip" style="display:block;width:100%;margin-top:8px;text-align:left" data-card="' + i + '">💌 ' + esc(c.title || '이름 없는 카드') + '</button>'; });
+    var cur = load('sava-reel'); if (cur && cur.title) h += '<button type="button" class="chip" style="display:block;width:100%;margin-top:8px;text-align:left" data-reel="1">🎬 숏츠에 넣은 내용 (' + esc(cur.title) + ')</button>';
+    if (!hs.length && !cs.length && !(cur && cur.title)) h += '<p class="tip">이 폰에서 만든 카드·홈페이지가 아직 없어요. 먼저 <a href="/hp/">🏠 홈페이지</a>나 <a href="/make/">💌 싸바카드</a>를 만들어 주세요.</p>';
+    h += '<button type="button" class="btn ghost" id="pickX" style="width:100%;margin-top:14px">닫기</button>';
+    $('sheetIn').innerHTML = h; $('sheet').hidden = false; $('pickX').onclick = closeSheet;
+    [].forEach.call($('sheetIn').querySelectorAll('[data-hp]'), function (b) { b.onclick = function () { b.disabled = true; fetch('/api/hp/' + b.dataset.hp).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok || !j.d) throw 0; useDaily(SavaReelFrom.hp(j.d, b.dataset.hp)); }).catch(function () { b.disabled = false; b.textContent = '😢 못 불러왔어요. 다시 눌러 주세요'; }); }; });
+    [].forEach.call($('sheetIn').querySelectorAll('[data-card]'), function (b) { b.onclick = function () { var c = cs[+b.dataset.card], u; try { u = new URL(c.url, location.origin); } catch (e) { u = null; } var d = u && u.searchParams.get('d'), sid = u && u.searchParams.get('s'); b.disabled = true;
+      (d ? Promise.resolve(SsakaCodec.decode(d)) : sid ? fetch('/api/card/' + encodeURIComponent(sid)).then(function (r) { return r.json(); }).then(function (j) { return j.d ? SsakaCodec.decode(j.d) : null; }) : Promise.resolve(null)).then(function (k) { if (!k) throw 0; useDaily(SavaReelFrom.card(k, c.url)); }).catch(function () { b.disabled = false; b.textContent = '😢 못 불러왔어요'; }); }; });
+    [].forEach.call($('sheetIn').querySelectorAll('[data-reel]'), function (b) { b.onclick = function () { useDaily(load('sava-reel')); }; });
+  });
+
+  // ---------- 만들기 ----------
+  function spec() {
+    var base = { brand: ST.brand, font: ST.font, bpm: SM && ST.music !== 'off' ? SM.bpm(ST.music) : 104, title: $('bTitle').value.trim(), sub: $('bSub').value.trim() };
+    if (ST.mode === 'clip') return Object.assign(base, { mode: 'clip', hook: $('clipHook').value.trim(), lines: $('clipCaps').value.split('\n').map(function (x) { return x.trim(); }), media: clipMedia });
+    if (ST.mode === 'daily') { var d = dailySpec(); if (!d) return Object.assign(base, { mode: 'say', hook: '매일 아침 릴스', lines: ['내 가게 내용을 가져오면', '날마다 새 릴스가 와요'] }); return Object.assign(base, { mode: 'daily', hook: d.hook, lines: d.lines, media: dailyImgs, cta: '오늘도 기다릴게요' }); }
+    var L = sayLines(); if (!L.length) L = splitSay($('say').value || $('say').placeholder.replace(/^예\)\s*/, ''));
+    return Object.assign(base, { mode: 'say', hook: '', lines: L });
+  }
+  function build() { if (running || baking) return; M = MV.make(spec()); M.frame(cx, Math.min(M.total - 0.01, (M.scenes[0] ? M.scenes[0].dur * 0.8 : 1))); $('lenNote').textContent = '영상 길이 약 ' + Math.round(M.total) + '초 · 장면 ' + M.scenes.length + '개'; window.__M = M; }
+  function audio() { if (!AC) { var A = window.AudioContext || window.webkitAudioContext; if (A) AC = new A(); } if (AC && AC.state === 'suspended') AC.resume(); return AC; }
+  function stop() { running = false; cancelAnimationFrame(raf); if (mus) { try { mus.gain.cancelScheduledValues(0); mus.gain.value = 0; mus.disconnect(); } catch (e) {} mus = null; } $('play').textContent = '▶ 미리보기'; $('rec').disabled = false; $('play').disabled = false; $('badge').textContent = '미리보기'; }
+  $('play').addEventListener('click', function () {
+    if (running) { stop(); build(); return; }
+    build(); var ac = audio(); if (ac && ST.music !== 'off' && SM) mus = SM.play(ac, ST.music, M.total, [ac.destination], 0.9);
+    running = true; this.textContent = '■ 멈추기'; var t0 = performance.now();
+    (function loop() { if (!running) return; var t = (performance.now() - t0) / 1000; if (t >= M.total) { stop(); build(); return; } M.live(t); M.frame(cx, t); raf = requestAnimationFrame(loop); })();
+  });
+  $('rec').addEventListener('click', function () {
+    if (ST.mode === 'clip' && !clipMedia.length) { $('clipSt').innerHTML = '👆 먼저 <b>＋ 영상·사진 넣기</b>로 영상을 넣어 주세요.'; return; }
+    stop(); build(); var b = this; b.disabled = true; $('play').disabled = true; baking = true; $('done').hidden = true;
+    var needA = ST.music !== 'off' && !!SM;
+    var go = window.SavaBake && SavaBake.has() ? SavaBake.probe(1080, 1920, 30).then(function (cap) { if (!cap || (needA && !cap.a)) throw new Error('cap'); return needA ? SavaBake.renderAudio(M.total, function (oc) { SM.play(oc, ST.music, M.total, [oc.destination], 0.9); }) : null; })
+      .then(function (buf) { return SavaBake.bake({ canvas: cv, fps: 30, total: M.total, audio: buf, needAudio: needA, draw: function (t) { var p = M.prep(t); return p ? p.then(function () { M.frame(cx, t); }) : M.frame(cx, t); }, onProgress: function (r) { $('badge').textContent = '🍞 굽는 중… ' + Math.round(r * 100) + '%'; } }); })
+      .then(function (blob) { return { blob: blob, ext: 'mp4' }; }) : Promise.reject(new Error('nobake'));
+    go.catch(function () { return recLive(needA); }).then(function (r) { baking = false; finish(r.blob, r.ext); window.__reelsOk = 1; }).catch(function () { baking = false; stop(); $('badge').textContent = '😢 이 폰에선 영상을 못 만들었어요'; });
+  });
+  function recLive(needA) { // 굽기를 못 하는 폰: 실제 길이만큼 화면 녹화
+    return new Promise(function (ok, no) {
+      if (!window.MediaRecorder || !cv.captureStream) return no(new Error('norec'));
+      var stream = cv.captureStream(30), ac = audio();
+      if (needA && ac) { var dest = ac.createMediaStreamDestination(); mus = SM.play(ac, ST.music, M.total, [ac.destination, dest], 0.9); dest.stream.getAudioTracks().forEach(function (t) { stream.addTrack(t); }); }
+      var T = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].filter(function (x) { return MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(x); })[0] || '';
+      var rec = new MediaRecorder(stream, T ? { mimeType: T, videoBitsPerSecond: 8e6 } : undefined), ch = [];
+      rec.ondataavailable = function (e) { if (e.data && e.data.size) ch.push(e.data); };
+      rec.onstop = function () { var mp4 = /mp4/.test(rec.mimeType || T); ok({ blob: new Blob(ch, { type: mp4 ? 'video/mp4' : 'video/webm' }), ext: mp4 ? 'mp4' : 'webm' }); };
+      rec.start(500); $('badge').textContent = '🔴 만드는 중… 화면을 그대로 두세요'; var t0 = performance.now(); running = true;
+      (function loop() { var t = (performance.now() - t0) / 1000; if (t >= M.total) { running = false; setTimeout(function () { rec.stop(); }, 200); return; } M.live(t); M.frame(cx, t); raf = requestAnimationFrame(loop); })();
+    });
+  }
+  function finish(blob, ext) {
+    stop(); var name = ($('bTitle').value || '싸바').replace(/[\\/:*?"<>|\s]+/g, '_') + '_릴스.' + ext;
+    outFile = new File([blob], name, { type: blob.type }); var u = URL.createObjectURL(blob); $('out').src = u; $('dl').href = u; $('dl').download = name;
+    $('done').hidden = false; $('done').scrollIntoView({ behavior: 'smooth', block: 'start' }); build();
+    if (ST.mode === 'daily') { var D = dailySrc(); if (D) { D.last = new Date().toDateString(); keep('sava-daily', D); } }
+  }
+  $('share').addEventListener('click', function () { if (!outFile) return; var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [outFile] })); } catch (e) {} if (can) navigator.share({ files: [outFile] }).catch(function () {}); else { $('shareHint').textContent = '이 화면에선 바로 못 넘겨요. 영상을 받아 둘게요 → 인스타 앱 ＋ → 릴스에서 골라 주세요.'; $('dl').click(); } });
+
+  // ---------- 화면 바꾸기 ----------
+  function paintMode() {
+    [].forEach.call($('modes').children, function (b) { b.classList.toggle('on', b.dataset.m === ST.mode); });
+    ['say', 'clip', 'daily'].forEach(function (m) { $('m-' + m).hidden = m !== ST.mode; }); $('mDaily').hidden = ST.mode !== 'daily';
+    if (ST.mode === 'daily') { paintDaily(); loadDailyImgs().then(build); } else build();
+  }
+  [].forEach.call($('modes').children, function (b) { b.onclick = function () { ST.mode = b.dataset.m; save(); stop(); paintMode(); }; });
+  $('bTitle').addEventListener('input', function () { save(); build(); }); $('bSub').addEventListener('input', function () { save(); build(); });
+  // ---------- 시작 ----------
+  $('bTitle').value = ST.title || ''; $('bSub').value = ST.sub || ''; $('say').value = ST.say || ''; $('sayLines').value = ST.sayLines || splitSay(ST.say || '').join('\n'); $('clipHook').value = ST.clipHook || ''; $('clipCaps').value = ST.clipCaps || '';
+  chips($('brands'), MV.BRANDS.map(function (b) { return [b.id, b.n]; }), 'brand'); chips($('fonts'), MV.FONTS.map(function (f) { return [f.id, f.n]; }), 'font');
+  chips($('musics'), MUS, 'music', function () { if (RAW.length) cut(); }); chips($('clipLen'), [[15, '15초'], [30, '30초']], 'clipLen', function () { if (RAW.length) cut(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(build);
+  paintMode();
+  if (/[?&]dbg=1/.test(location.search)) window.__reels = { M: function () { return M; }, build: build, ST: ST, cut: cut, RAW: RAW, media: function () { return clipMedia; } };
+})();
+</script>
+<script src="/js/home.js?v=19" defer></script>
+<script src="/js/autosave.js?v=1" defer></script>
+</body>
+</html>

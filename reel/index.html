@@ -88,6 +88,12 @@
     .tpl i { font-style: normal; font-size: 26px; }
     .tpl small { display: block; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
     .tpl.on { border-color: var(--ssaka); background: var(--ssaka-soft); box-shadow: 0 0 0 2px var(--ssaka) inset; }
+    .newr { margin-top: 10px; padding: 12px; border-radius: 16px; background: #97090E; color: #fff; }
+    .newr b.h { display: block; font: 900 17px var(--font); margin-bottom: 8px; }
+    .newr .g { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .newr a { display: block; padding: 10px 4px; border-radius: 12px; background: #FFE58A; color: #4A3104; text-align: center; text-decoration: none; font: 900 15px/1.25 var(--font); }
+    .newr a i { display: block; font-style: normal; font-size: 22px; }
+    .newr a small { display: block; font-size: 12px; font-weight: 700; color: #6b4a00; }
     .fromb { display: flex; width: 100%; margin-top: 10px; min-height: 56px; border: 0; border-radius: 16px; background: #FFF6D6; box-shadow: inset 0 0 0 2px #E8C44A; color: #5a3d00; font: 900 17px var(--font); align-items: center; justify-content: center; gap: 6px; cursor: pointer; }
     .sheet { position: fixed; inset: 0; z-index: 2147483000; background: rgba(0,0,0,.45); display: flex; align-items: flex-end; justify-content: center; }
     .sheet .in { width: 100%; max-width: 560px; max-height: 80vh; overflow: auto; background: #fff; border-radius: 24px 24px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom)); }
@@ -108,6 +114,11 @@
   <h1>🎬 숏츠 만들기</h1>
   <p class="sub">싸바카드·홈페이지에 쓴 내용으로 <b>15·30·60초 세로 영상</b>이 자동으로 나와요. 사진·메뉴를 다 넣어 길게 만들 수 있어요. 인스타 릴스·유튜브 쇼츠·틱톡에 그대로 올려요.</p>
   <button type="button" class="fromb" id="fromBtn">📂 내가 만든 카드·홈페이지에서 가져오기</button>
+  <div class="newr"><b class="h">⚡ 새로 나왔어요 · 자동 릴스</b><div class="g">
+    <a href="../reels/?m=say"><i>💬</i>말 한마디<small>글로 모션 릴스</small></a>
+    <a href="../reels/?m=clip"><i>🎥</i>대충 찍은 영상<small>자동 편집</small></a>
+    <a href="../reels/?m=daily"><i>🌅</i>매일 아침<small>내 브랜드로</small></a>
+  </div></div>
   <details class="nvp" id="nvp"><summary>🟢 네이버 플레이스 주소로 만들기 <small>사진·자료가 적은 가게</small></summary>
     <input type="url" id="nvU" inputmode="url" placeholder="https://naver.me/… 또는 플레이스 주소">
     <label class="nvok"><input type="checkbox" id="nvOk"> 이 가게 <b>사장님이 동의</b>했어요 (내 가게이거나 만들어 주기로 약속한 가게)</label>

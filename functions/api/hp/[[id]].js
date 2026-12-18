@@ -94,6 +94,20 @@ export function cleanD(b) {
 const IND_W = { food: '맛집', beauty: '미용실', academy: '학원', shop: '가게' };
 // 첫 가게 5곳 업종 말 (사장님이 '검색 업종' 칸을 채우면 그것이 먼저)
 const SEO_SEED = { 'apgujeong-suncheonman': '생선구이', yeongamjip: '쌈밥', jogwang: '훠궈', 'bonbe-seongsu': '미용실', jopjipge: '토플학원' };
+// 668 대표님 '압구정 맛집 순천만 이런 거 등록되나?': 손님이 검색창에 치는 말 (사장님 칸 q, 비면 첫 가게는 이 말)
+const Q_SEED = {
+  'apgujeong-suncheonman': '압구정역 맛집, 압구정역 3번출구 맛집, 압구정 생선구이, 압구정역 점심, 신사동 한식',
+  suncheonman: '압구정역 맛집, 압구정역 3번출구 맛집, 압구정 생선구이, 압구정역 점심',
+  yeongamjip: '논현 맛집, 논현동 쌈밥, 논현역 점심, 강남 쌈밥, 논현 회식',
+  jogwang: '논현 맛집, 논현 훠궈, 논현역 중식, 강남 훠궈, 논현 회식',
+  'bonbe-seongsu': '성수 미용실, 성수동 헤어샵, 뚝섬역 미용실, 성수 레이어드컷, 성수 펌',
+  jopjipge: '선릉 토플학원, 역삼 영어학원, 강남 토플학원, 선릉 SAT 학원, 강남 IELTS 학원'
+};
+export function seoQ(d, slug) {
+  const raw = String((d && d.q) || '').trim() || Q_SEED[slug] || '';
+  const seen = {};
+  return raw.split(/[,·\n#]+/).map(x => x.replace(/\s+/g, ' ').trim().slice(0, 24)).filter(x => x && !seen[x] && (seen[x] = 1)).slice(0, 6);
+}
 export function seoArea(d) {
   const kick = String(d.kick || ''), addr = String(d.addr || ''), way = String(d.way || '');
   const st = t => { const m = String(t).match(/([가-힣]{2,5})역(?![가-힣])/); return m ? m[1] : ''; };
@@ -110,8 +124,9 @@ export function seoOf(d, slug) {
   const addr = [d.addr, d.addr2].filter(Boolean).join(' ');
   const sub = String(d.sub || d.lead || d.band || '').replace(/\s*\n\s*/g, ' · ').replace(/\s+/g, ' ').trim();
   const where = [addr, d.phone].filter(Boolean).join(' · ');
-  const desc = [core + '.', kick ? kick + '.' : '', where ? where + '.' : '', sub ? sub + '.' : '', String(d.hours || '').replace(/\s+/g, ' ')].filter(Boolean).join(' ').slice(0, 160);
-  return { core, title, desc, area, cat: cat || String(d.cat || '') || SEO_SEED[slug] || IND_W[d.ind] || '' };
+  const q = seoQ(d, slug), qs = q.filter(x => core.indexOf(x) < 0);
+  const desc = [core + '.', qs.length ? qs.slice(0, 4).join(' · ') + '.' : '', kick ? kick + '.' : '', where ? where + '.' : '', sub ? sub + '.' : '', String(d.hours || '').replace(/\s+/g, ' ')].filter(Boolean).join(' ').slice(0, 160);
+  return { core, title, desc, area, q, cat: cat || String(d.cat || '') || SEO_SEED[slug] || IND_W[d.ind] || '' };
 }
 // 검색에 내보낼 만한 홈페이지인지 ('홈페이지 준비 중' 빈 화면은 빼기)
 export function seoReady(d) {

@@ -151,6 +151,7 @@
     </div>
     <p class="hint" id="sendHint" hidden></p>
     <p style="text-align:center;margin:8px 0 0"><a class="dl-sm" id="dl" download="sava-reels.mp4">파일로 받기</a></p>
+    <div id="snsHost"></div><!-- 📣 E4 관리인에게만: 싸바 공식 인스타 릴스·페북에 바로 올리기 -->
     <p class="note">인스타그램 → ＋ → 릴스, 유튜브 → ＋ → Shorts에서 방금 저장한 영상을 고르면 돼요.</p>
   </div>
 
@@ -251,6 +252,7 @@
 <script src="/js/reelmusic.js?v=1"></script>
 <script src="/js/mp4-muxer.min.js?v=1"></script>
 <script src="/js/reelbake.js?v=1"></script>
+<script src="/js/snspost.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -1334,6 +1336,7 @@
     run(function () { setTimeout(function () { try { recorder.stop(); } catch (e) {} }, 250); });
   }
   var outFile = null;
+  if (window.SavaSNSPost) SavaSNSPost.mount($('snsHost'), function () { return outFile ? { files: [outFile], cap: ($('title').value || '') + '\n\n#싸바 #sava #소상공인', src: 'reel' } : null; }, '싸바 공식 인스타 릴스·페북에 올리기');
   function finish(mime) {
     var mp4 = /mp4/.test(mime), blob = new Blob(chunks, { type: mp4 ? 'video/mp4' : 'video/webm' });
     var name = ($('title').value || 'sava').replace(/[\\/:*?"<>|\s]+/g, '_') + '_릴스.' + (mp4 ? 'mp4' : 'webm');

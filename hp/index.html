@@ -149,6 +149,34 @@ button{font:inherit;cursor:pointer}
 .me-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.me-chips button{border:2px solid #eadfd2;border-radius:999px;background:#fff;padding:7px 13px;font-size:15px;font-weight:800}.me-chips button.on{background:#97090E;border-color:#97090E;color:#fff}
 .me-go{display:block;width:100%;min-height:52px;margin-top:14px;border:2px solid #97090E;border-radius:14px;background:#FFF5F5;color:#97090E;font-size:16px;font-weight:900}
 .me-bot{display:flex;flex-direction:column;gap:8px;margin-top:18px}.me-save{min-height:58px;border:0;border-radius:16px;background:#97090E;color:#fff;font-size:19px;font-weight:900}.me-del{min-height:48px;border:2px solid #f2c6c6;border-radius:14px;background:#fff;color:#C8283A;font-size:16px;font-weight:800}.me-back{min-height:48px;border:2px solid #eadfd2;border-radius:14px;background:#fff;font-size:16px;font-weight:800}
+/* 651 ⚡ 네이버 플레이스 주소로 시작 (선명한 네이버 초록 · 큰 글씨 강조 상자) */
+.pl{background:linear-gradient(150deg,#00D26A,#03A94D);border-radius:24px;padding:18px 16px 16px;margin:0 0 18px;color:#fff;box-shadow:0 14px 26px -14px rgba(0,120,50,.7)}
+.pl .pt{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;line-height:1.3}
+.pl .pt i{font-style:normal;flex:none;width:40px;height:40px;border-radius:12px;background:#fff;color:#03C75A;display:grid;place-items:center;font-size:24px;font-weight:900}
+.pl .new{flex:none;margin-left:auto;background:#FFE14D;color:#3A2A00;font-size:12.5px;font-weight:900;padding:4px 9px;border-radius:99px}
+.pl p{margin:8px 0 12px;font-size:15.5px;font-weight:700;line-height:1.5;color:#F2FFF6}
+.pl .pin{display:flex;gap:8px}
+.pl input{flex:1;min-width:0;height:54px;border:0;border-radius:14px;padding:0 14px;font:inherit;font-size:16.5px;color:#111}
+.pl .go{flex:none;height:54px;padding:0 16px;border:0;border-radius:14px;background:#111;color:#FFE14D;font-weight:900;font-size:17px}
+.pl .how{display:block;margin-top:10px;background:rgba(0,0,0,.16);border-radius:12px;padding:10px 12px;font-size:14.5px;font-weight:700;line-height:1.55}
+.pl .st{margin-top:12px;background:#fff;color:#1A1A1A;border-radius:16px;padding:14px;font-size:15.5px;font-weight:800;line-height:1.5}
+.pl .st[hidden]{display:none}
+.pl .st b{color:#03A94D}.pl .st .bad{color:#C8283A}
+.pl .bar2{height:10px;border-radius:99px;background:#E6F7EC;overflow:hidden;margin-top:8px}.pl .bar2 span{display:block;height:100%;width:0;background:#03C75A;transition:width .25s}
+.pl .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.pl .chips button{height:48px;border-radius:12px;border:2px solid #E3E8E5;background:#fff;font-weight:900;font-size:15px;color:#1A1A1A}
+.pl .chips button.on{border-color:#03C75A;background:#E9FBEF}
+.pl .st .one{display:block;width:100%;height:54px;margin-top:10px;border:0;border-radius:14px;background:linear-gradient(180deg,#C8213A,#97090E);color:#fff;font-weight:900;font-size:17px}
+.plban{background:#E9FBEF;border:2px solid #03C75A;border-radius:16px;padding:12px 14px;margin:0 0 14px;font-size:15.5px;font-weight:800;color:#065F2C;line-height:1.5}
+.plban[hidden]{display:none}
+/* 651 📸 SNS 그림 15장 */
+.done .sns{background:linear-gradient(155deg,#FF5C8A,#E8458B);color:#fff;border:0;gap:8px}.done .sns small{font-size:13px;font-weight:700;opacity:.95}
+.sng h4{margin:14px 0 8px;font-size:16px}
+.sng .gr{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.sng .gr button{flex:none;border:0;background:#F3F0EC;border-radius:12px;padding:6px;text-align:center;font-size:12.5px;font-weight:800;color:#333}
+.sng .gr img{display:block;height:120px;width:auto;border-radius:8px;margin-bottom:4px;background:#ddd}
+.sng .gr .wait{display:grid;place-items:center;height:120px;width:90px;color:#999}
+.snv img{display:block;max-width:100%;max-height:62vh;margin:0 auto 10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 /* 644 고치기 화면 탭 띠 · 칸 채우기 */
 .edtop{position:sticky;top:54px;z-index:45}
 .edtop .hint{position:static}
@@ -198,6 +226,13 @@ button{font:inherit;cursor:pointer}
 <!-- 1. 업종 고르기 -->
 <section class="step" id="s-ind">
   <button class="resume" id="resume" hidden>✏️ <span>만들다 만 홈페이지 이어 하기 — <u id="resumeName"></u></span></button>
+  <div class="pl" id="pl">
+    <div class="pt"><i>N</i><span>네이버 플레이스 주소만 넣으면<br>홈페이지가 뚝딱</span><span class="new">NEW 1분</span></div>
+    <p>우리 가게 플레이스에 올린 사진·메뉴·가격·영업시간으로 초안을 바로 만들어요. 확인하고 고치기만 하세요.</p>
+    <div class="pin"><input id="plU" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" placeholder="naver.me/… 붙여 넣기"><button class="go" id="plGo">불러오기</button></div>
+    <span class="how">📱 네이버 지도 앱 → 우리 가게 → <b>공유</b> → <b>링크 복사</b> → 여기에 붙여 넣기</span>
+    <div class="st" id="plSt" hidden></div>
+  </div>
   <h1>어떤 홈페이지를 만들까요?</h1>
   <p class="lead">업종을 고르면 그 업종에 맞는 디자인이 나와요.</p>
   <div class="inds">
@@ -212,6 +247,7 @@ button{font:inherit;cursor:pointer}
 <section class="step" id="s-skin" hidden>
   <h1>디자인을 골라 주세요</h1>
   <p class="lead">나중에 바꿔도 쓴 내용은 그대로 남아요.</p>
+  <div class="plban" id="plBan" hidden></div>
   <div class="skins" id="skins"></div>
 </section>
 
@@ -233,6 +269,7 @@ button{font:inherit;cursor:pointer}
   <button class="k" id="dKakao">💬 카톡으로 보내기</button>
   <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>30·60초 영상 자동 완성</small></button>
   <button class="b reel" id="dNews">📰 인스타 카드뉴스 <small>넘겨 보는 6장 + 글·해시태그</small></button>
+  <button class="b sns" id="dSns">📸 SNS 그림 15장 받기 <small>크기 5 × 모양 3, 자동 완성</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
   <a class="b" id="dLooks" target="_blank">🎨 내 가게로 다른 디자인 24가지 보기</a>
@@ -253,6 +290,8 @@ button{font:inherit;cursor:pointer}
 <script src="/js/photofx.js?v=1" defer></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=3"></script>
+<script src="/js/placeauto.js?v=1"></script>
+<script src="/js/snsauto.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -298,7 +337,37 @@ button{font:inherit;cursor:pointer}
   var dr = draft();
   if (dr) { $('resume').hidden = false; $('resumeName').textContent = dr.name || '홈페이지'; }
   $('resume').onclick = function () { D = draft(); if (D) { openEd(); step('ed'); } };
-  document.querySelectorAll('.ind[data-ind]').forEach(function (b) { b.onclick = function () { pickSkin(b.dataset.ind); }; });
+  document.querySelectorAll('.ind[data-ind]').forEach(function (b) { b.onclick = function () { PL = null; pickSkin(b.dataset.ind); }; });
+
+  // ---- 651 ⚡ 네이버 플레이스 주소로 시작: 그 가게 한 곳만 읽어 초안 → 디자인 고르기 → 고치기 ----
+  var PL = null, PLIND = '';
+  var INDN = { food: '☕ 카페·식당', beauty: '💇 미용·네일', shop: '🛍️ 화장품·의류', academy: '🏫 학원' };
+  function plSay(h) { $('plSt').hidden = false; $('plSt').innerHTML = h; }
+  function plGo() {
+    var u = $('plU').value.trim(), m = /https?:\/\/\S+/.exec(u); if (m) u = m[0]; // 공유 글째 붙여도 주소만
+    if (!u) { $('plU').focus(); plSay('<span class="bad">플레이스 주소를 붙여 넣어 주세요.</span>'); return; }
+    $('plGo').disabled = true; plSay('🔎 네이버 플레이스에서 우리 가게 자료를 읽는 중…<div class="bar2"><span style="width:35%"></span></div>');
+    SavaPlace.load(u).then(function (j) {
+      $('plGo').disabled = false;
+      if (!j || !j.ok) { plSay('<span class="bad">' + (j && j.error === 'not-place' ? '플레이스 주소가 아니에요. 네이버 지도에서 [공유 → 링크 복사]로 받은 주소를 넣어 주세요.' : (j && j.error === 'limit' ? '오늘은 너무 많이 불러왔어요. 내일 다시 해 주세요.' : '자료를 읽지 못했어요. 주소를 확인하거나 잠시 뒤 다시 눌러 주세요. 안 되면 아래 업종을 골라 직접 만들어도 돼요.')) + '</span>'); return; }
+      PL = j; PLIND = j.ind || 'food';
+      var n = SavaPlace.sumOf(j);
+      plSay('✅ <b>' + esc(j.name) + '</b> · ' + esc(j.cat || '') + '<br>메뉴 ' + n.menus + '개 · 사진 ' + n.photos + '장' + (n.boards ? ' · 메뉴판 ' + n.boards + '장' : '') + (n.hours ? ' · 영업시간' : '') + ' 가져왔어요' +
+        '<div class="chips" id="plInd">' + Object.keys(INDN).map(function (k) { return '<button data-pi="' + k + '" class="' + (k === PLIND ? 'on' : '') + '">' + INDN[k] + '</button>'; }).join('') + '</div>' +
+        '<button class="one" id="plNext">🎨 디자인 고르러 가기 →</button>');
+      $('plInd').onclick = function (e) { var b = e.target.closest('[data-pi]'); if (!b) return; PLIND = b.dataset.pi; $('plInd').querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); }); };
+      $('plNext').onclick = function () { pickSkin(PLIND); };
+    }).catch(function () { $('plGo').disabled = false; plSay('<span class="bad">인터넷 연결을 확인해 주세요.</span>'); });
+  }
+  $('plGo').onclick = plGo;
+  $('plU').addEventListener('keydown', function (e) { if (e.key === 'Enter') plGo(); });
+  function fromPlace(ind, k) {
+    sheet('<h3>⚡ ' + esc(PL.name) + ' 홈페이지 만드는 중</h3><p class="sub">가게 사진을 폰에 맞게 줄이고 있어요. 잠깐만요.</p><div class="pl" style="margin:0;padding:12px"><div class="bar2" style="background:#fff"><span id="plBar" style="width:5%"></span></div></div><p class="sub" id="plN" style="margin-top:10px"></p>');
+    SavaPlace.build(H, PL, ind, k, function (n, t) { var b = $('plBar'); if (b) b.style.width = Math.round(5 + 95 * n / t) + '%'; if ($('plN')) $('plN').textContent = '📷 사진 ' + n + ' / ' + t; }).then(function (d) {
+      D = d; HIST = []; closeSheet();
+      setTimeout(function () { openEd(); saveDraft(); step('ed'); H.toast('✅ 초안 완성! 빨간 테 칸(자동으로 쓴 글)을 확인해 주세요'); }, 30);
+    });
+  }
 
   // ---- 2. 디자인 ----
   function skinCards(box, cur, onPick, ind) {
@@ -321,7 +390,11 @@ button{font:inherit;cursor:pointer}
   }
   function pickSkin(ind, back) {
     show('s-skin'); if (!back) step('skin', { ind: ind });
-    skinCards($('skins'), '', function (k) {
+    $('plBan').hidden = !PL;
+    if (PL) $('plBan').innerHTML = '⚡ <b>' + esc(PL.name) + '</b> 자료로 채워요 — 디자인만 고르세요' + '<br><small style="font-weight:700">추천: 맨 위 반짝이는 디자인</small>';
+    var rec = PL ? SavaPlace.skinFor(PL, ind) : '';
+    skinCards($('skins'), rec, function (k) {
+      if (PL) { fromPlace(ind, k); return; }
       D = H.fresh(ind, k); // 새로 고르면 늘 빈 템플릿부터
       HIST = []; openEd(); saveDraft(); step('ed');
     }, ind);
@@ -1040,6 +1113,44 @@ button{font:inherit;cursor:pointer}
     if (history.state && history.state.sh) history.replaceState({ hp: 'done' }, '', '/hp/?id=' + ID); // 주소 창 칸을 완성 칸으로
     else history.pushState({ hp: 'done' }, '', '/hp/?id=' + ID);
   }
+  // 651 📸 홈페이지 내용으로 SNS 크기별 그림 15장 (크기 5 × 모양 3) — 폰 안에서 그림
+  $('dSns').onclick = function () {
+    var s = SavaSNS.data(D, ID), all = [];
+    sheet('<h3>📸 SNS 그림 15장</h3><p class="sub">누르면 크게 보고 저장해요. 글·사진은 홈페이지 내용 그대로예요.</p><button class="one ok" id="snAll">📥 15장 한 번에 받기</button><div class="sng" id="sng">' +
+      SavaSNS.STYLES.map(function (st) { return '<h4>' + st.n + '</h4><div class="gr">' + SavaSNS.SIZES.map(function (z) { return '<button data-sn="' + st.k + '|' + z.k + '"><span class="wait">…</span>' + esc(z.n) + '</button>'; }).join('') + '</div>'; }).join('') + '</div>');
+    var jobs = [];
+    SavaSNS.STYLES.forEach(function (st) { SavaSNS.SIZES.forEach(function (z) { jobs.push([st, z]); }); });
+    var box = $('sng');
+    jobs.reduce(function (p, j) {
+      return p.then(function () {
+        return SavaSNS.draw(s, j[1], j[0].k).then(function (c) {
+          return new Promise(function (ok) { c.toBlob(function (b) { ok(b); }, 'image/jpeg', 0.92); });
+        }).then(function (b) {
+          if (!b || !box.isConnected) return;
+          var u = URL.createObjectURL(b), name = (ID || 'sava') + '-' + j[0].k + '-' + j[1].k + '.jpg';
+          all.push({ u: u, b: b, n: name, t: j[0].n + ' · ' + j[1].n });
+          var btn = box.querySelector('[data-sn="' + j[0].k + '|' + j[1].k + '"]'); if (btn) btn.querySelector('.wait').outerHTML = '<img src="' + u + '" alt="">';
+        });
+      });
+    }, Promise.resolve());
+    function file(o) { return new File([o.b], o.n, { type: 'image/jpeg' }); }
+    function dl(o) { var a = document.createElement('a'); a.href = o.u; a.download = o.n; document.body.appendChild(a); a.click(); a.remove(); }
+    box.onclick = function (e) {
+      var b = e.target.closest('[data-sn]'); if (!b) return;
+      var o = all.filter(function (x) { return x.n.indexOf('-' + b.dataset.sn.replace('|', '-') + '.jpg') > -1; })[0]; if (!o) { H.toast('그리는 중이에요. 잠깐만요'); return; }
+      var w = document.createElement('div'); w.className = 'snv'; w.innerHTML = '<img src="' + o.u + '" alt=""><button class="one ok" id="snSave">📥 이 그림 저장 · 보내기</button><button class="one" id="snBack">‹ 15장 목록</button>';
+      var keep = $('shIn').innerHTML; // 목록 그대로 두고 크게 보기
+      box.style.display = 'none'; $('snAll').style.display = 'none'; $('shIn').appendChild(w);
+      $('snSave').onclick = function () { var f = file(o); if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], title: D.name }).catch(function () {}); else dl(o); };
+      $('snBack').onclick = function () { w.remove(); box.style.display = ''; $('snAll').style.display = ''; };
+    };
+    $('snAll').onclick = function () {
+      if (all.length < 15) { H.toast('그리는 중이에요 (' + all.length + ' / 15)'); return; }
+      var fs = all.map(file);
+      if (navigator.canShare && navigator.canShare({ files: fs })) { navigator.share({ files: fs, title: D.name + ' SNS 그림 15장' }).catch(function () {}); return; }
+      all.forEach(function (o, i) { setTimeout(function () { dl(o); }, i * 350); });
+    };
+  };
   $('dCopy').onclick = function () { H.copy(link(), '링크를 복사했어요'); };
   $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
   $('dEdit').onclick = function () { HIST = []; openEd(); step('ed'); };

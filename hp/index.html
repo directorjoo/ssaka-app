@@ -269,6 +269,7 @@ button{font:inherit;cursor:pointer}
   <button class="k" id="dKakao">💬 카톡으로 보내기</button>
   <button class="b reel" id="dReel">🎬 이 홈페이지로 숏츠 <small>30·60초 영상 자동 완성</small></button>
   <button class="b reel" id="dNews">📰 인스타 카드뉴스 <small>넘겨 보는 6장 + 글·해시태그</small></button>
+  <button class="b reel" id="dOne">🖼️ 사진 한 장 → 홍보물 8가지 <small>블로그·인스타·릴스·쇼츠·틱톡·페이스북·카톡·카드뉴스</small></button>
   <button class="b sns" id="dSns">📸 SNS 그림 15장 받기 <small>크기 5 × 모양 3, 자동 완성</small></button>
   <button id="dCopy">📋 링크 복사</button>
   <a class="b r" id="dOpen" target="_blank">🏠 내 홈페이지 열기</a>
@@ -1155,6 +1156,7 @@ button{font:inherit;cursor:pointer}
   $('dKey').onclick = function () { H.copy(link() + '?edit=' + keyOf(ID), '고치기 링크를 복사했어요. 주인만 가지세요'); };
   $('dEdit').onclick = function () { HIST = []; openEd(); step('ed'); };
   $('dReel').onclick = function () { SavaReelFrom.go(SavaReelFrom.hp(D, ID)); };
+  $('dOne').onclick = function () { location.href = '/one/?hp=' + encodeURIComponent(ID); }; // E3 사진 한 장 → 8가지
   $('dNews').onclick = function () { SavaReelFrom.news(SavaReelFrom.hp(D, ID)); }; // 12-17: 인스타 카드뉴스 // 640: 홈페이지 내용으로 숏츠
   $('dKakao').onclick = function () {
     var p = (D.photos || []).filter(function (x) { return x.u; })[0];

@@ -38,6 +38,11 @@
     .sns .it { flex-direction: column; align-items: flex-start; gap: 8px; min-height: 0; margin: 0; padding: 14px; }
     .sns .it .n { display: none; }
     .sns .it:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; align-items: center; } /* 12-18: 7번째(카드뉴스)는 한 줄 가득 */
+    .autoGo { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; padding: 14px; border-radius: 18px; background: linear-gradient(160deg, #FFE58A, #F7CF4E 55%, #EDB52E); color: #4A3104; text-decoration: none; box-shadow: 0 4px 14px -6px rgba(120,80,0,.5); }
+    .autoGo .e { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: #fff; font-size: 28px; }
+    .autoGo .t { flex: 1; min-width: 0; } .autoGo b { display: block; font-size: 19px; font-weight: 900; color: #1A1A1A; }
+    .autoGo b i { font-style: normal; display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 7px; background: var(--ssaka); color: #fff; font-size: 13px; vertical-align: 2px; }
+    .autoGo small { display: block; margin-top: 2px; font-size: 15px; font-weight: 700; line-height: 1.4; } .autoGo .n { font-size: 26px; font-weight: 900; }
     .tip { margin: 14px 0 0; padding: 14px 16px; border: 2px solid #E8C44A; border-radius: 16px; background: #FFF6D6; font-size: 16px; font-weight: 700; line-height: 1.6; }
     .tip b { color: var(--ssaka); }
     .bar { margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: #fff; box-shadow: 0 3px 12px -6px rgba(90,40,20,.35); }
@@ -123,6 +128,8 @@
   <div class="top"><a href="../app/" aria-label="홈으로">‹</a>사장님 매출 도우미</div>
   <div class="w">
     <div class="hd"><span class="pill">14가지 · 모두 무료로 시작</span><h1>오늘 하나만 해도<br>손님이 달라져요</h1><p>손님 부르기부터 단골 만들기까지 한곳에</p></div>
+    <!-- 12-16 📅 매주 자동 올리기 (황금체리 = 사장님) -->
+    <a class="autoGo" href="../auto/"><span class="e">📅</span><span class="t"><b>매주 자동 올리기 <i>NEW</i></b><small>처음 한 번 등록하면 매주 싸바가 올리고 사장님 카톡으로 알려 드려요</small></span><span class="n">›</span></a>
     <div id="hubList"></div>
     <div class="tip">💡 <b>바쁘시면</b> 싸바가 카드·SNS·블로그를 대신 올려 드려요.</div>
     <div class="bar"><div class="in"><b>바쁘시면 맡기세요</b><a href="../promo/">📣 홍보 대행 문의</a></div></div>

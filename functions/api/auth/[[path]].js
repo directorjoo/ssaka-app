@@ -2,6 +2,7 @@
 // 환경변수(클라우드플레어 비밀): KAKAO_REST_KEY, KAKAO_CLIENT_SECRET(선택), KAKAO_ADMIN_KEY(선택, 탈퇴 시 연결 끊기)
 // 저장: 카카오 회원번호, 닉네임, (비즈 앱 전환 뒤) 전화번호, 동의 기록. 비밀번호는 받지 않음.
 // 세션: 무작위 토큰을 HttpOnly 쿠키로 주고, 서버에는 그 해시만 저장.
+import { keepKakao, forget } from '../auto/[[path]].js'; // 📅 매주 자동 올리기: 카톡 메시지 동의 열쇠
 const DAY = 86400e3;
 const SESSION_DAYS = 60;
 // 개인정보처리방침에 알린 시행일(2026-11-17 00:00 KST) 전에는 가입을 열지 않음. 운영자 시험용: 환경변수 AUTH_EARLY=1
@@ -97,6 +98,7 @@ export async function onRequest({ request, env, params }) {
     await db.prepare('INSERT INTO users (kakao_id, nick, phone, created, last) VALUES (?, ?, ?, ?, ?) ON CONFLICT(kakao_id) DO UPDATE SET nick = COALESCE(NULLIF(excluded.nick, \'\'), users.nick), phone = COALESCE(excluded.phone, users.phone), last = excluded.last')
       .bind(kid, nick, phone, now, now).run();
     const u = await db.prepare('SELECT id, agreed_at FROM users WHERE kakao_id = ?').bind(kid).first();
+    await keepKakao(db, env, u.id, tok); // 'talk_message'에 동의했을 때만 (매주 카톡 보고)
     const t = rand(32);
     await db.prepare('INSERT INTO sessions (th, uid, expires) VALUES (?, ?, ?)').bind(await sha(t), u.id, now + SESSION_DAYS * DAY).run();
     if (hand && /^[a-f0-9]{32,64}$/.test(hand)) {
@@ -197,6 +199,7 @@ export async function onRequest({ request, env, params }) {
         await fetch('https://kapi.kakao.com/v1/user/unlink', { method: 'POST', headers: { authorization: 'KakaoAK ' + env.KAKAO_ADMIN_KEY, 'content-type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ target_id_type: 'user_id', target_id: row.kakao_id }) });
       } catch (e) {}
     }
+    await forget(db, u.id); // 자동 올리기 등록·카톡 열쇠도 같이 지움
     await db.prepare('DELETE FROM sessions WHERE uid = ?').bind(u.id).run();
     await db.prepare('DELETE FROM users WHERE id = ?').bind(u.id).run();
     // 탈퇴: 계정에 묶인 블로그 글·대표님 장부·싸바스타 프로필·지원은 지우고, 카드·참석 명단의 계정 연결은 끊음 (기기 열쇠로만 고칠 수 있게 남음)

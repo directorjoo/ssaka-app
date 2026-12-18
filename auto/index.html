@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#F7CF4E">
+  <title>매주 자동 올리기 · 싸바</title>
+  <meta property="og:title" content="📅 매주 자동 올리기 · 싸바">
+  <meta property="og:description" content="처음 한 번만 등록하면, 매주 싸바가 홍보를 만들어 올리고 사장님 카톡으로 알려 드려요">
+  <meta property="og:image" content="https://sava.kr/img/today-share.jpg?v=1">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../css/brand.css">
+  <style>
+    /* 12-16 대표님: 처음 등록만 하면 매주 올리고 사장님 카톡으로 보고. 사장님 몫 / 싸바 몫을 분명히.
+       벤치마킹 docs/designs/auto/benchmark.html · 색은 사장님 쪽 황금체리(#F7CF4E 바탕 · #4A3104 글씨), 강조는 체리 */
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FFFBEF; color: var(--ink); font-family: var(--font); word-break: keep-all; }
+    a { color: inherit; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: env(safe-area-inset-top) 56px 0; background: #F7CF4E; color: #4A3104; font-size: 19px; font-weight: 900; }
+    .top a { position: absolute; left: 6px; bottom: 0; display: grid; place-items: center; width: 48px; height: 56px; text-decoration: none; font-size: 30px; font-weight: 700; }
+    .w { max-width: 520px; margin: 0 auto; padding: 14px 16px calc(80px + env(safe-area-inset-bottom)); }
+    .hd { padding: 18px 18px 20px; border-radius: 22px; background: linear-gradient(160deg, #FFE58A, #F7CF4E 55%, #EDB52E); color: #4A3104; }
+    .hd .pill { display: inline-block; padding: 4px 12px; border-radius: 99px; background: var(--ssaka); color: #fff; font-size: 14px; font-weight: 900; }
+    .hd h1 { margin: 10px 0 6px; font-size: 28px; line-height: 1.25; font-weight: 900; letter-spacing: -.03em; color: #1A1A1A; }
+    .hd p { margin: 0; font-size: 17px; font-weight: 700; line-height: 1.5; }
+    .flow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 14px; }
+    .flow div { padding: 10px 4px; border-radius: 14px; background: rgba(255,255,255,.85); text-align: center; font-size: 14px; font-weight: 900; line-height: 1.35; }
+    .flow div b { display: block; font-size: 24px; }
+    .box { margin-top: 16px; padding: 16px; border-radius: 20px; background: #fff; box-shadow: 0 4px 16px -8px rgba(90,60,0,.35); }
+    .must { border: 3px solid var(--ssaka); }
+    .bh { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 21px; font-weight: 900; letter-spacing: -.02em; }
+    .bh .tag { margin-left: auto; padding: 3px 10px; border-radius: 99px; font-size: 14px; font-weight: 900; white-space: nowrap; }
+    .must .bh .tag { background: var(--ssaka); color: #fff; }
+    .sava .bh .tag { background: #00B26B; color: #fff; }
+    .bs { margin: 0 0 10px; font-size: 16px; color: var(--ink-2); font-weight: 700; line-height: 1.5; }
+    .st { display: flex; gap: 12px; padding: 14px 0; border-top: 1.5px dashed #EADBB0; }
+    .st:first-of-type { border-top: 0; }
+    .st .no { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--ssaka); color: #fff; font-size: 19px; font-weight: 900; }
+    .st.ok .no { background: #00B26B; }
+    .st .t { flex: 1; min-width: 0; }
+    .st b { display: block; font-size: 18px; font-weight: 900; line-height: 1.35; }
+    .st small { display: block; margin: 3px 0 0; font-size: 15px; color: var(--ink-2); font-weight: 600; line-height: 1.5; }
+    .st .done { display: inline-block; margin-top: 6px; padding: 4px 12px; border-radius: 10px; background: #E6F8EF; color: #007A4A; font-size: 15px; font-weight: 900; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--ssaka); color: #fff; font: inherit; font-size: 18px; font-weight: 900; text-decoration: none; cursor: pointer; }
+    .btn.kakao { background: #FEE500; color: #191919; }
+    .btn.line { background: #fff; color: var(--ssaka-deep); border: 2px solid var(--ssaka); }
+    .btn.small { min-height: 44px; font-size: 16px; }
+    .btn.green { background: #00B26B; }
+    .btn:disabled { opacity: .5; }
+    .hps { display: grid; gap: 8px; margin-top: 10px; }
+    .hps button { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 8px 12px; border: 2px solid #EADBB0; border-radius: 14px; background: #FFFBEF; font: inherit; font-size: 17px; font-weight: 900; text-align: left; cursor: pointer; }
+    .hps button.on { border-color: #00B26B; background: #E6F8EF; }
+    .hps button small { margin-left: auto; color: var(--ink-2); font-size: 14px; }
+    input.in { width: 100%; min-height: 50px; margin-top: 8px; padding: 0 12px; border: 2px solid #E0D3A8; border-radius: 12px; font: inherit; font-size: 16px; }
+    .pv { margin-top: 12px; }
+    .pv .im { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; align-items: start; }
+    .pv img { display: block; width: 100%; border-radius: 12px; border: 1px solid #eee; }
+    .pv .side { display: grid; gap: 8px; }
+    .pv .lb { margin: 10px 0 4px; font-size: 15px; font-weight: 900; color: #4A3104; }
+    .cap { white-space: pre-wrap; padding: 12px; border-radius: 12px; background: #F7F7F7; font-size: 15px; line-height: 1.55; max-height: 260px; overflow: auto; }
+    .li { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #F0E7CC; font-size: 16px; font-weight: 700; line-height: 1.5; }
+    .li:first-of-type { border-top: 0; }
+    .li i { flex: none; font-style: normal; font-size: 24px; line-height: 1.2; }
+    .li small { display: block; color: var(--ink-2); font-size: 15px; font-weight: 600; }
+    .li .badge { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 8px; font-size: 13px; font-weight: 900; vertical-align: 1px; }
+    .b-on { background: #E6F8EF; color: #007A4A; } .b-wait { background: #FFF1C2; color: #7A5200; } .b-no { background: #F1F1F1; color: #666; }
+    .on-bar { display: flex; align-items: center; gap: 10px; margin-top: 16px; padding: 14px 16px; border-radius: 18px; background: #00B26B; color: #fff; font-size: 18px; font-weight: 900; line-height: 1.4; }
+    .on-bar.pause { background: #8A8A8A; }
+    .on-bar small { display: block; font-size: 15px; font-weight: 700; opacity: .95; }
+    .posts a { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #F0E7CC; text-decoration: none; font-size: 16px; font-weight: 800; }
+    .posts a img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; }
+    .posts a span { flex: 1; } .posts a em { font-style: normal; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .note { margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #FFF1C2; border: 2px solid #E8C44A; font-size: 16px; font-weight: 800; line-height: 1.5; }
+    .note.red { background: #FBE9EC; border-color: #F2C2CA; color: var(--ssaka-deep); }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9; max-width: 90%; padding: 12px 18px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="/sajang/" aria-label="이전">‹</a>매주 자동 올리기</div>
+  <div class="w">
+    <div class="hd">
+      <span class="pill">사장님 전용 · 무료</span>
+      <h1>처음 한 번만 등록하면,<br>홍보는 싸바가 매주 올려요</h1>
+      <p>매주 월요일 오전 10시, 우리 가게 홍보 그림·글을 새로 만들어 올리고 <b>사장님 카톡</b>으로 "이번 주 올린 것"을 보내 드려요.</p>
+      <div class="flow"><div><b>🎨</b>싸바가<br>만들고</div><div><b>📤</b>싸바 인스타에<br>올리고</div><div><b>💬</b>사장님 카톡으로<br>알려요</div></div>
+    </div>
+
+    <div class="on-bar" id="onBar" hidden><span style="font-size:30px">✅</span><div><span id="onT">매주 자동 올리기 켜짐</span><small id="onS"></small></div></div>
+
+    <!-- 사장님이 꼭 할 일 -->
+    <div class="box must" id="must">
+      <div class="bh">✋ 사장님이 꼭 할 일<span class="tag">처음 한 번 · 3가지</span></div>
+      <p class="bs">이 세 가지만 하시면 그다음부터는 손댈 것이 없어요. Gmail·인스타 가입은 안 하셔도 돼요.</p>
+
+      <div class="st" id="st1"><div class="no">1</div><div class="t">
+        <b>카카오로 로그인하고 "카톡 메시지 받기"에 동의</b>
+        <small>매주 올린 내용을 사장님 카톡(나에게 보내기)으로 보내는 데만 써요. 다른 분께 보내지 않아요.</small>
+        <a class="btn kakao" id="kGo" href="/api/auth/kakao?scope=talk_message&next=%2Fauto%2F"><svg viewBox="0 0 24 24" width="22" height="22"><path fill="#191919" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.8 5.3 4.6 6.7l-1 3.6c-.1.3.3.6.6.4l4.2-2.8c.5.1 1.1.1 1.6.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span id="kGoT">카카오로 시작하고 동의하기</span></a>
+        <span class="done" id="kOk" hidden>✓ 카톡 받기 동의됨</span>
+        <button class="btn line small" id="kTest" hidden>💬 시험 카톡 한 번 보내 보기</button>
+      </div></div>
+
+      <div class="st" id="st2"><div class="no">2</div><div class="t">
+        <b>우리 가게 싸바 홈페이지 고르기</b>
+        <small>홈페이지에 넣은 사진·메뉴·영업시간으로 매주 그림과 글을 만들어요. 홈페이지가 없으면 네이버 플레이스 주소만 넣어 1분이면 만들어져요.</small>
+        <div class="hps" id="hps"></div>
+        <div id="noHp" hidden>
+          <a class="btn" href="/hp/">🏠 싸바 홈페이지 먼저 만들기</a>
+          <small style="margin-top:10px">다른 폰에서 만드셨으면 그 폰의 <b>[🔑 고치기 링크]</b>를 여기에 붙여 넣으세요.</small>
+          <input class="in" id="keyIn" placeholder="sava.kr/가게주소/?edit=…" inputmode="url">
+          <button class="btn line small" id="keyGo">이 홈페이지로 하기</button>
+        </div>
+        <span class="done" id="hpOk" hidden></span>
+      </div></div>
+
+      <div class="st" id="st3"><div class="no">3</div><div class="t">
+        <b>첫 결과 보고 [좋아요] 한 번</b>
+        <small>사장님이 [좋아요]를 누르기 전에는 어디에도 올리지 않아요.</small>
+        <div class="pv" id="pv" hidden>
+          <div class="lb" id="pvT">이번 주 올릴 것</div>
+          <div class="im"><img id="pvFeed" alt="인스타 피드 그림"><div class="side"><img id="pvStory" alt="스토리 그림"><img id="pvKakao" alt="카톡 그림"></div></div>
+          <div class="lb">함께 올릴 글</div>
+          <div class="cap" id="pvCap"></div>
+          <button class="btn green" id="okGo">👍 좋아요, 이대로 매주 올려 주세요</button>
+          <small style="text-align:center">고칠 곳이 있으면 <a id="pvEdit" href="/hp/"><b>홈페이지에서 고치기</b></a> → 여기서 다시 보기</small>
+        </div>
+        <span class="done" id="okOk" hidden>✓ 좋아요 — 자동 올리기 시작</span>
+      </div></div>
+    </div>
+
+    <!-- 싸바가 할 일 -->
+    <div class="box sava">
+      <div class="bh">🤖 싸바가 알아서 하는 일<span class="tag">매주 자동</span></div>
+      <p class="bs">매주 월요일 오전 10시 (밀리면 그다음 날). 사장님은 카톡만 확인하시면 돼요.</p>
+      <div class="li"><i>🎨</i><div>그림 3장과 글을 새로 만들어요<small>인스타 피드 4:5 · 스토리 9:16 · 카톡 2:1. 주마다 이야기가 바뀌어요: 가게 소개 → 대표 메뉴 → 이번 달 이야기 → 오시는 길</small></div></div>
+      <div class="li"><i>📤</i><div>싸바 공식 인스타에 올려요 <span class="badge" id="igB"></span><small>가게 이름·네이버지도 검색어·sava.kr 주소를 넣어 올려요. 피드와 스토리 둘 다.</small></div></div>
+      <div class="li"><i>💬</i><div>사장님 카톡으로 보고해요 <span class="badge b-on">켜짐</span><small>"이번 주 ○○ 홍보, 싸바가 올렸어요" + 그림 + [이번 주 올린 것 보기]</small></div></div>
+      <div class="li"><i>▶️</i><div>싸바 공식 유튜브 쇼츠 <span class="badge b-wait">준비 중</span><small>구글 심사를 마치면 숏츠 영상도 매주 같이 올려요.</small></div></div>
+    </div>
+
+    <!-- 붙여넣기만 -->
+    <div class="box">
+      <div class="bh">📋 자동이 안 되는 곳은 [복사]만</div>
+      <p class="bs">네이버 블로그·플레이스 소식·당근·카톡 채널은 대신 올리는 공식 통로가 없어요. 카톡 보고의 [이번 주 올린 것 보기]에서 <b>[글 복사] → [열기] → 붙여 넣기</b>만 하시면 돼요.</p>
+      <div class="li"><i>🟢</i><div>네이버 블로그 · 스마트플레이스 소식</div></div>
+      <div class="li"><i>🥕</i><div>당근 비즈프로필 소식</div></div>
+      <div class="li"><i>💛</i><div>카카오톡 채널 소식</div></div>
+    </div>
+
+    <!-- 선택 -->
+    <div class="box">
+      <div class="bh">🙋 우리 가게 계정에도 올리고 싶다면 <span class="tag b-no">선택</span></div>
+      <p class="bs">안 하셔도 싸바 공식 계정으로 올라가요. 내 계정 연결은 메타·구글 심사가 끝나면 열려요.</p>
+      <div class="li"><i>📸</i><div>내 인스타 <span class="badge b-wait">준비 중</span><small>인스타 설정에서 '프로페셔널 계정'(무료)으로 바꿔 두시면, 열릴 때 [인스타 연결] 한 번이면 돼요.</small></div></div>
+      <div class="li"><i>▶️</i><div>내 유튜브 <span class="badge b-wait">준비 중</span><small>구글 계정(Gmail)이 있어야 해요. 열리면 [유튜브 연결] 한 번.</small></div></div>
+    </div>
+
+    <!-- 켜진 뒤 -->
+    <div class="box posts" id="postsBox" hidden>
+      <div class="bh">🗂️ 지금까지 올린 것</div>
+      <div id="posts"></div>
+    </div>
+    <div class="row2" id="ctl" hidden style="margin-top:14px">
+      <button class="btn line small" id="pauseGo">⏸ 잠시 멈추기</button>
+      <button class="btn line small" id="offGo">그만하기</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+
+<script src="../js/snsauto.js?v=1"></script>
+<script src="../js/autopost.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var ME = null, PICK = '', KEY = '', OUT = null, BUSY = false;
+  function toast(t) { var e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 2600); }
+  function api(p, b) { return fetch('/api/auto/' + p, b ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(b) } : {}).then(function (r) { return r.json(); }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // 이 폰에서 만든(열쇠가 있는) 홈페이지
+  function mine() { var o = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i), m = /^sava-hp-key-([a-z0-9-]{3,30})$/.exec(k || ''); if (m && localStorage.getItem(k)) o.push(m[1]); } } catch (e) {} return o.sort(); }
+  function keyOf(s) { try { return localStorage.getItem('sava-hp-key-' + s) || ''; } catch (e) { return ''; } }
+  // 이 화면에 ?edit= 링크를 붙여 넣으면
+  function fromLink(v) { var m = /sava\.kr\/([a-z0-9-]{3,30})\/?\?edit=([0-9A-Za-z]{10,40})/.exec(String(v || '')); return m ? { slug: m[1], key: m[2] } : null; }
+
+  function stepOk(n, ok) { $('st' + n).classList.toggle('ok', !!ok); }
+  function paint() {
+    var m = ME || {}, reg = m.reg, on = reg && reg.state === 'on';
+    // 1
+    stepOk(1, m.kakao);
+    $('kOk').hidden = !m.kakao; $('kTest').hidden = !m.kakao; $('kGo').hidden = !!m.kakao;
+    $('kGoT').textContent = m.login ? '카톡 메시지 받기 동의하기' : '카카오로 시작하고 동의하기';
+    if (m.login && !m.kakao && reg && /kakao:/.test(reg.note || '')) $('kGoT').textContent = '카톡 받기 다시 연결하기';
+    // 2
+    var hs = mine(); if (reg && hs.indexOf(reg.slug) < 0) hs.unshift(reg.slug);
+    $('hps').innerHTML = hs.map(function (s) { return '<button data-s="' + esc(s) + '"' + (reg && reg.slug === s ? ' class="on"' : '') + '>🏠 sava.kr/' + esc(s) + (reg && reg.slug === s ? '<small>✓ 고름</small>' : '<small>이걸로 ›</small>') + '</button>'; }).join('');
+    $('noHp').hidden = hs.length > 0;
+    $('hps').querySelectorAll('button').forEach(function (b) { b.onclick = function () { pick(b.dataset.s, keyOf(b.dataset.s)); }; });
+    stepOk(2, !!reg);
+    // 3
+    stepOk(3, reg && reg.n > 0);
+    $('okOk').hidden = !(reg && reg.n > 0);
+    $('pv').hidden = !(reg && !(reg.n > 0) && m.login);
+    if (!$('pv').hidden && !OUT) preview();
+    // 켜짐
+    $('onBar').hidden = !(reg && reg.n > 0);
+    if (reg) {
+      $('onBar').classList.toggle('pause', reg.state !== 'on');
+      $('onT').textContent = reg.state === 'on' ? '✅ 매주 자동 올리기 켜짐' : '⏸ 잠시 멈춤';
+      $('onS').textContent = 'sava.kr/' + reg.slug + ' · 지금까지 ' + reg.n + '번 올림 · ' + (reg.state === 'on' ? '다음: 월요일 오전 10시' : '[다시 켜기]를 누르면 이어서 올려요');
+    }
+    $('ctl').hidden = !(reg && reg.n > 0);
+    $('pauseGo').textContent = reg && reg.state !== 'on' ? '▶️ 다시 켜기' : '⏸ 잠시 멈추기';
+    $('must').hidden = false;
+    $('igB').className = 'badge ' + (m.ig ? 'b-on' : 'b-wait'); $('igB').textContent = m.ig ? '켜짐' : '공식 계정 준비 중';
+    var ps = m.posts || [];
+    $('postsBox').hidden = !ps.length;
+    $('posts').innerHTML = ps.map(function (p) {
+      return '<a href="/auto/w/?id=' + p.id + '"><img src="' + esc(p.imgs.feed || '') + '" alt=""><span>' + esc(p.wk.slice(5).replace('-', '월 ')) + '일 주 · ' + esc((SavaAuto.THEMES[p.n % 4] || {}).n || '') + '<br><em>' + (p.ig.ok ? '📤 인스타 올림' : '📋 그림·글 준비됨') + '</em></span>›</a>';
+    }).join('');
+    if (reg && /kakao:(expired|no-consent)/.test(reg.note || '')) { $('kOk').hidden = true; $('kGo').hidden = false; stepOk(1, false); }
+  }
+  function load() { return api('me').then(function (j) { ME = j; paint(); }).catch(function () { toast('잠시 뒤 다시 열어 주세요'); }); }
+
+  function pick(slug, key) {
+    if (!ME || !ME.login) { toast('먼저 1번 카카오 로그인을 해 주세요'); location.hash = 'st1'; return; }
+    if (!key) { toast('이 폰에는 그 홈페이지 열쇠가 없어요'); return; }
+    api('save', { slug: slug, key: key }).then(function (j) {
+      if (!j.ok) { toast(j.error === 'key' ? '열쇠가 맞지 않아요. 고치기 링크를 다시 확인해 주세요' : j.error === 'no-hp' ? '그 주소의 홈페이지가 없어요' : '저장하지 못했어요'); return; }
+      try { localStorage.setItem('sava-hp-key-' + slug, key); } catch (e) {}
+      OUT = null; toast('sava.kr/' + slug + ' 로 할게요'); load();
+    });
+  }
+  $('keyGo').onclick = function () { var x = fromLink($('keyIn').value); if (!x) { toast('고치기 링크(…?edit=…)를 붙여 넣어 주세요'); return; } pick(x.slug, x.key); };
+
+  function preview() {
+    var reg = ME.reg; $('pvT').textContent = '만드는 중…';
+    $('pvEdit').href = '/hp/?id=' + encodeURIComponent(reg.slug);
+    fetch('/api/hp/' + reg.slug).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) { $('pvT').textContent = '홈페이지를 찾을 수 없어요'; return; }
+      return SavaAuto.make(j.d, reg.slug, reg.n || 0).then(function (o) {
+        OUT = { name: j.d.name || reg.slug, cap: o.cap, imgs: { feed: SavaAuto.jpg(o.canv.feed), story: SavaAuto.jpg(o.canv.story), kakao: SavaAuto.jpg(o.canv.kakao) } };
+        $('pvFeed').src = OUT.imgs.feed; $('pvStory').src = OUT.imgs.story; $('pvKakao').src = OUT.imgs.kakao; $('pvCap').textContent = o.cap;
+        $('pvT').textContent = '이번 주 올릴 것 · ' + o.theme.n;
+      });
+    }).catch(function () { $('pvT').textContent = '그림을 만들지 못했어요. 다시 열어 주세요'; });
+  }
+  $('okGo').onclick = function () {
+    if (!OUT || BUSY) return;
+    if (!ME.kakao) { toast('1번 카톡 받기 동의를 먼저 해 주세요'); return; }
+    BUSY = true; $('okGo').disabled = true; $('okGo').textContent = '올리는 중…';
+    api('first', OUT).then(function (j) {
+      BUSY = false; $('okGo').disabled = false; $('okGo').textContent = '👍 좋아요, 이대로 매주 올려 주세요';
+      if (!j.ok) { toast('올리지 못했어요. 잠시 뒤 다시 눌러 주세요'); return; }
+      toast(j.kakao && j.kakao.ok ? '올렸어요! 카톡을 확인해 보세요' : j.kakao && /consent|expired/.test(j.kakao.err || '') ? '시작했어요! 카톡 받기는 1번을 다시 눌러 연결해 주세요' : '시작했어요! 카톡 보고는 잠시 뒤 다시 보내 볼게요');
+      load();
+    }).catch(function () { BUSY = false; $('okGo').disabled = false; toast('잠시 뒤 다시 눌러 주세요'); });
+  };
+  $('kTest').onclick = function () { api('test', {}).then(function (j) { toast(j.ok ? '보냈어요. 카톡 "나와의 채팅"을 확인해 보세요' : j.err === 'no-consent' || j.err === 'expired' ? '카톡 받기 동의가 필요해요. 1번을 다시 눌러 주세요' : '보내지 못했어요 (' + (j.err || '') + ')'); if (!j.ok && /consent|expired/.test(j.err || '')) { ME.kakao = false; paint(); } }); };
+  $('pauseGo').onclick = function () { var on = ME.reg.state === 'on'; api('state', { state: on ? 'pause' : 'on' }).then(function () { toast(on ? '잠시 멈췄어요' : '다시 켰어요'); load(); }); };
+  $('offGo').onclick = function () {
+    if ($('offGo').dataset.sure !== '1') { $('offGo').dataset.sure = '1'; $('offGo').textContent = '한 번 더 누르면 그만해요'; return; }
+    api('state', { state: 'off' }).then(function () { toast('그만했어요. 카톡 열쇠도 지웠어요'); OUT = null; load(); });
+  };
+  load();
+})();
+</script>
+</body>
+</html>

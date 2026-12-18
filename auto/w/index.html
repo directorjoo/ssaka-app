@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#F7CF4E">
+  <meta name="robots" content="noindex">
+  <title>이번 주 올린 것 · 싸바</title>
+  <link rel="icon" href="../../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../../css/brand.css">
+  <style>
+    /* 사장님 카톡 보고의 [이번 주 올린 것 보기] — 자동이 안 되는 곳(블로그·플레이스 소식·당근·카톡 채널)은 [글 복사] → [열기] → 붙여 넣기 */
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FFFBEF; color: var(--ink); font-family: var(--font); word-break: keep-all; }
+    a { color: inherit; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: env(safe-area-inset-top) 56px 0; background: #F7CF4E; color: #4A3104; font-size: 19px; font-weight: 900; }
+    .top a { position: absolute; left: 6px; bottom: 0; display: grid; place-items: center; width: 48px; height: 56px; text-decoration: none; font-size: 30px; font-weight: 700; }
+    .w { max-width: 520px; margin: 0 auto; padding: 14px 16px calc(60px + env(safe-area-inset-bottom)); }
+    h1 { margin: 6px 0 4px; font-size: 25px; font-weight: 900; letter-spacing: -.03em; line-height: 1.3; }
+    .sub { margin: 0 0 12px; font-size: 16px; color: var(--ink-2); font-weight: 700; }
+    .ok { margin: 0 0 12px; padding: 12px 14px; border-radius: 14px; background: #E6F8EF; color: #007A4A; font-size: 17px; font-weight: 900; line-height: 1.5; }
+    .ok a { color: #007A4A; }
+    .ok.wait { background: #FFF1C2; color: #7A5200; }
+    .box { margin-top: 14px; padding: 16px; border-radius: 20px; background: #fff; box-shadow: 0 4px 16px -8px rgba(90,60,0,.35); }
+    .bh { margin: 0 0 8px; font-size: 20px; font-weight: 900; }
+    .bs { margin: 0 0 10px; font-size: 16px; color: var(--ink-2); font-weight: 700; line-height: 1.5; }
+    .ims { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
+    .ims img { display: block; width: 100%; border-radius: 12px; border: 1px solid #eee; }
+    .ims .side { display: grid; gap: 8px; align-content: start; }
+    .dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .dl a { display: grid; place-items: center; min-height: 44px; border-radius: 12px; border: 2px solid #E0D3A8; background: #FFFBEF; font-size: 15px; font-weight: 900; text-decoration: none; text-align: center; }
+    .cap { white-space: pre-wrap; padding: 12px; border-radius: 12px; background: #F7F7F7; font-size: 16px; line-height: 1.6; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 54px; margin-top: 10px; border: 0; border-radius: 16px; background: var(--ssaka); color: #fff; font: inherit; font-size: 18px; font-weight: 900; text-decoration: none; cursor: pointer; }
+    .go { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-top: 1.5px dashed #EADBB0; }
+    .go:first-of-type { border-top: 0; }
+    .go i { flex: none; font-style: normal; font-size: 26px; }
+    .go b { flex: 1; font-size: 17px; font-weight: 900; line-height: 1.35; }
+    .go b small { display: block; color: var(--ink-2); font-size: 14px; font-weight: 700; }
+    .go button, .go a.o { flex: none; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 0; font: inherit; font-size: 15px; font-weight: 900; text-decoration: none; display: grid; place-items: center; cursor: pointer; }
+    .go button { background: var(--ssaka); color: #fff; } .go a.o { background: #FFE58A; color: #4A3104; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9; max-width: 90%; padding: 12px 18px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="/auto/" aria-label="이전">‹</a>이번 주 올린 것</div>
+  <div class="w">
+    <h1 id="t">불러오는 중…</h1>
+    <p class="sub" id="s"></p>
+    <div class="ok" id="igOk" hidden></div>
+
+    <div class="box" id="imBox" hidden>
+      <div class="bh">🖼️ 이번 주 그림 3장</div>
+      <div class="ims"><img id="iFeed" alt="피드"><div class="side"><img id="iStory" alt="스토리"><img id="iKakao" alt="카톡"></div></div>
+      <div class="dl"><a id="dFeed" download>피드 4:5 저장</a><a id="dStory" download>스토리 저장</a><a id="dKakao" download>카톡 2:1 저장</a></div>
+    </div>
+
+    <div class="box" id="capBox" hidden>
+      <div class="bh">📝 이번 주 글</div>
+      <div class="cap" id="cap"></div>
+      <button class="btn" id="cpAll">📋 글 전체 복사</button>
+    </div>
+
+    <div class="box" id="goBox" hidden>
+      <div class="bh">📋 여기에도 붙여 넣기 (1분)</div>
+      <p class="bs">[복사] 누르고 [열기] → 새 글 쓰기에 붙여 넣고, 위 그림을 같이 올리면 끝이에요.</p>
+      <div class="go"><i>🟢</i><b>네이버 블로그<small>제목 + 글 · 피드 그림</small></b><button data-cp="blog">복사</button><a class="o" href="https://m.blog.naver.com/" target="_blank" rel="noopener">열기</a></div>
+      <div class="go"><i>📍</i><b>스마트플레이스 소식<small>네이버 지도에 뜨는 소식</small></b><button data-cp="short">복사</button><a class="o" href="https://new.smartplace.naver.com/" target="_blank" rel="noopener">열기</a></div>
+      <div class="go"><i>🥕</i><b>당근 비즈프로필 소식<small>동네 손님에게</small></b><button data-cp="short">복사</button><a class="o" href="https://business.daangn.com/" target="_blank" rel="noopener">열기</a></div>
+      <div class="go"><i>💛</i><b>카카오톡 채널 소식<small>채널 친구에게 · 채널 3:4는 피드 그림</small></b><button data-cp="short">복사</button><a class="o" href="https://center-pf.kakao.com/" target="_blank" rel="noopener">열기</a></div>
+    </div>
+  </div>
+  <div class="toast" id="toast" hidden></div>
+<script src="../../js/autopost.js?v=1"></script>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); };
+  function toast(t) { var e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 2400); }
+  function copy(t, msg) {
+    var done = function () { toast(msg || '복사했어요. 붙여 넣으세요'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, fb); else fb();
+    function fb() { var a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); done(); }
+  }
+  var id = (new URLSearchParams(location.search).get('id') || '').replace(/[^0-9A-Za-z]/g, '');
+  fetch('/api/auto/post/' + id).then(function (r) { return r.json(); }).then(function (j) {
+    if (!j.ok) { $('t').textContent = '찾을 수 없어요'; $('s').textContent = '주소를 다시 확인해 주세요.'; return; }
+    var p = j.post, th = (SavaAuto.THEMES[p.n % 4] || {}).n || '';
+    $('t').textContent = 'sava.kr/' + p.slug + ' · ' + th;
+    $('s').textContent = p.wk.slice(5).replace('-', '월 ') + '일 주 · 싸바가 만들었어요';
+    $('igOk').hidden = false;
+    if (p.ig.ok) $('igOk').innerHTML = '📤 싸바 공식 인스타에 올렸어요' + (p.ig.story ? ' (피드 + 스토리)' : '') + (p.ig.link ? ' · <a href="' + p.ig.link.replace(/"/g, '') + '" target="_blank" rel="noopener">인스타에서 보기 ›</a>' : '');
+    else { $('igOk').className = 'ok wait'; $('igOk').textContent = '📋 그림·글이 준비됐어요. 싸바 공식 인스타는 준비되면 저절로 올라가요.'; }
+    var I = p.imgs || {};
+    [['Feed', 'feed'], ['Story', 'story'], ['Kakao', 'kakao']].forEach(function (k) { var u = I[k[1]] || I.feed; $('i' + k[0]).src = u; $('d' + k[0]).href = u; $('d' + k[0]).setAttribute('download', p.slug + '-' + p.wk + '-' + k[1] + '.jpg'); });
+    $('imBox').hidden = false;
+    $('cap').textContent = p.cap; $('capBox').hidden = false; $('goBox').hidden = false;
+    var lines = p.cap.split('\n'), first = lines[0].replace(/^📍\s*/, '');
+    var B = { blog: first + ' — ' + th + '\n\n' + p.cap, short: lines.filter(function (l) { return !/^#/.test(l); }).join('\n').trim() };
+    $('cpAll').onclick = function () { copy(p.cap); };
+    document.querySelectorAll('[data-cp]').forEach(function (b) { b.onclick = function () { copy(B[b.dataset.cp], b.dataset.cp === 'blog' ? '제목과 글을 복사했어요' : '글을 복사했어요'); }; });
+  }).catch(function () { $('t').textContent = '잠시 뒤 다시 열어 주세요'; });
+})();
+</script>
+</body>
+</html>

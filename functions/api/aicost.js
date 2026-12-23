@@ -30,9 +30,9 @@ export function usdOf(model, u) {
 export const PLACES = {
   blog: '📝 블로그 글', 'blog-rewrite': '📝 블로그 다시 쓰기', 'blog-tidy': '📝 블로그 다듬기', 'blog-spell': '📝 맞춤법',
   today: '📰 브리핑 요약', 'today-tr': '📰 외국 뉴스 번역', letter: '📰 뉴스 요약', menuread: '📖 메뉴판 읽기', voice: '🎙️ 말로 만들기',
-  'blog-check': '📝 AI 키 점검', 'ai-studio': '🤖 AI 스튜디오', insure: '🛡️ 보험 정리', 'news-cap': '📸 카드뉴스 글', 'reel-script': '🎬 숏츠 대본', one: '🖼️ 사진 한 장 8가지', jaseo: '📖 자서전 원고'
+  'blog-check': '📝 AI 키 점검', 'ai-studio': '🤖 AI 스튜디오', insure: '🛡️ 보험 정리', 'news-cap': '📸 카드뉴스 글', 'reel-script': '🎬 숏츠 대본', one: '🖼️ 사진 한 장 8가지', jaseo: '📖 자서전 원고', 'jaseo-rec': '📞 자서전 통화 정리'
 };
-export const KINDS = { place: '⚡ 플레이스 주소 읽기', auto: '📅 매주 자동 올리기', 'auto-kakao': '💬 카톡 보고', 'auto-ig': '📸 싸바 인스타', 'auto-fb': '📘 싸바 페이스북', 'sns-ig': '📣 인스타 올리기', 'sns-fb': '📣 페이스북 올리기', 'sns-th': '📣 스레드 올리기', 'sns-yt': '📣 유튜브 쇼츠 올리기' };
+export const KINDS = { place: '⚡ 플레이스 주소 읽기', auto: '📅 매주 자동 올리기', 'auto-kakao': '💬 카톡 보고', 'auto-ig': '📸 싸바 인스타', 'auto-fb': '📘 싸바 페이스북', 'sns-ig': '📣 인스타 올리기', 'sns-fb': '📣 페이스북 올리기', 'sns-th': '📣 스레드 올리기', 'sns-yt': '📣 유튜브 쇼츠 올리기', 'jaseo-stt': '📞 자서전 통화 받아쓰기' };
 
 export function kday(t) { return new Date((t || Date.now()) + 9 * 3600e3).toISOString().slice(0, 10); }
 const cut = (s, n) => String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f]/g, ' ').slice(0, n);

@@ -128,7 +128,7 @@
 
     <h2 class="s" id="plansH">자서전 3가지</h2>
     <div class="plans" id="plans"></div>
-    <div class="note">📞 <b>AI가 전화로 여쭤보는 인터뷰</b>는 준비 중이에요. 열리면 베이직·스탠다드에 5번 통화가 함께 들어가요. 지금은 휴대폰 화면에서 말로 답하시면 돼요.</div>
+    <div class="note">📞 <b>전화로 해도 돼요.</b> 자녀분이 부모님께 전화해 질문을 읽어 드리고 그 통화를 녹음해 올리시면, AI가 받아 적어 질문별 답으로 나눠 넣어 드려요. (AI가 직접 거는 전화는 준비 중이에요)</div>
 
     <h2 class="s" id="applyH">신청하기</h2>
     <div class="card" id="applyBox">
@@ -201,6 +201,7 @@
     <div class="row" style="margin-top:14px">
       <button type="button" class="btn red" id="toAsk">🎙️ 인터뷰 이어 하기</button>
     </div>
+    <button type="button" class="btn" id="toRec" style="margin-top:10px;background:#1E7BFF;color:#fff">📞 통화 녹음으로 답 채우기</button>
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn gold" id="toBook">📖 책으로 보기</button>
       <button type="button" class="btn line" id="mkLink">🔗 이어서 하기 링크</button>
@@ -208,6 +209,32 @@
     <p class="mhint" id="linkMsg"></p>
     <button type="button" class="btn line" id="toApply" style="margin-top:10px">✍️ 나머지 장도 써 받기 (신청)</button>
     <button type="button" class="btn line" id="resetAll" style="margin-top:22px;color:#666;border-color:#ddd;font-size:15px;min-height:46px">처음부터 다시 하기</button>
+  </section>
+
+  <!-- ⑥ 통화 녹음 올리기 -->
+  <section id="s-rec" hidden>
+    <h2 class="s">📞 통화 녹음으로 답 채우기</h2>
+    <div class="note">자녀분이 부모님께 <b>직접 전화해서</b> 아래 질문을 읽어 드리고, 그 통화를 녹음해 올리시면 AI가 받아 적어 <b>질문별 답으로 나눠</b> 넣어 드려요.</div>
+    <div class="note" style="background:#FFE8EB;border-color:#F2C2CA">🙏 <b>녹음 전에 꼭 여쭤 주세요.</b> "책 만들려고 녹음해도 될까요?" — 부모님이 좋다고 하신 통화만 올려 주세요.<br>📱 아이폰: 통화 중 화면 왼쪽 위 녹음 단추(상대에게 안내 소리가 나가요) → 메모 앱에 저장돼요.<br>📱 갤럭시: 통화 중 [더보기] → [통화 녹음] → 내 파일 › 녹음 › 통화</div>
+    <label class="l">몇 번째 통화인가요?</label>
+    <div class="chips" id="recCall"></div>
+    <div class="card" style="margin-top:12px">
+      <b style="font-size:17px">이번 통화에 읽어 드릴 질문</b>
+      <p class="mhint" id="recHint"></p>
+      <ol id="recQs" style="margin:10px 0 0;padding-left:22px;font-size:17px;line-height:1.6"></ol>
+      <button type="button" class="btn line" id="recCopy" style="margin-top:12px;min-height:50px;font-size:16px">📋 질문 복사해서 카톡에 두기</button>
+    </div>
+    <label class="btn red" for="recFile" style="margin-top:14px" id="recPick">🎧 통화 녹음 파일 올리기</label>
+    <input type="file" id="recFile" accept="audio/*,.m4a,.mp3,.wav,.aac,.3gp" hidden>
+    <div class="prog" id="recProg" hidden style="margin-top:12px"><i id="recBar"></i></div>
+    <p class="mhint" id="recMsg"></p>
+    <div id="recOut" hidden>
+      <label class="l" for="recText">받아 적은 글 <small>(틀린 글자는 고치셔도 돼요)</small></label>
+      <textarea class="t" id="recText" rows="10" style="font-size:16px;line-height:1.6"></textarea>
+      <button type="button" class="btn red" id="recSort" style="margin-top:12px">🧩 질문별 답으로 나누기</button>
+      <div class="note" id="recDone" hidden></div>
+    </div>
+    <p class="mhint">녹음 파일과 받아 적은 글은 싸바 서버에 남기지 않아요. 답으로 나눈 글만 이 휴대폰(과 이어서 하기 링크)에 저장돼요.</p>
   </section>
 
   <!-- ⑤ 책 -->
@@ -292,12 +319,12 @@
   function prep() { CH = build(ST.who || {}); L = flat(CH); }
 
   // ---------- 화면 이동 (이전은 늘 한 단계씩) ----------
-  var SCR = ['home', 'setup', 'ask', 'toc', 'book'], cur = 'home';
+  var SCR = ['home', 'setup', 'ask', 'toc', 'book', 'rec'], cur = 'home';
   function show(s, noPush) {
     cur = s; SCR.forEach(function (x) { $('s-' + x).hidden = x !== s; });
     if (!noPush) history.pushState({ s: s }, '', location.hash ? location.pathname + location.search + location.hash : location.pathname + location.search);
     window.scrollTo(0, 0);
-    if (s === 'home') renderHome(); if (s === 'setup') renderSetup(); if (s === 'ask') renderAsk(); if (s === 'toc') renderToc(); if (s === 'book') renderBook();
+    if (s === 'home') renderHome(); if (s === 'setup') renderSetup(); if (s === 'ask') renderAsk(); if (s === 'toc') renderToc(); if (s === 'book') renderBook(); if (s === 'rec') renderRec();
   }
   history.replaceState({ s: 'home' }, '');
   addEventListener('popstate', function (e) { stopMic(); show((e.state && e.state.s) || 'home', true); });
@@ -467,6 +494,92 @@
       .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
       .then(function (j) { ST.srv = { id: j.id, key: j.key }; save(); history.replaceState(history.state, '', location.pathname + '#b=' + j.id + '.' + j.key); b.disabled = false; renderToc(); shareLink(); })
       .catch(function () { b.disabled = false; toast('링크를 만들지 못했어요. 잠시 뒤 다시 해 주세요'); });
+  });
+
+
+  // ---------- ⑥ 통화 녹음 → 받아쓰기 → 질문별 답 ----------
+  var recN = 0;
+  function callQs(n) { return L.filter(function (o) { return o.call === n; }); }
+  function renderRec() {
+    if (!L.length) { show('setup', true); return; }
+    if (!recN) { recN = 1; for (var n = 1; n <= 5; n++) { if (callQs(n).some(function (o) { return !ST.ans[o.x.id] && !ST.skip[o.x.id]; })) { recN = n; break; } } }
+    var C = $('recCall'); C.innerHTML = '';
+    for (var i = 1; i <= 5; i++) (function (n) { var b = el('button', '', n + '번째'); b.type = 'button'; b.setAttribute('aria-pressed', String(recN === n)); b.addEventListener('click', function () { recN = n; renderRec(); }); C.appendChild(b); })(i);
+    var all = callQs(recN), open = all.filter(function (o) { return !ST.ans[o.x.id] && !ST.skip[o.x.id]; });
+    var chs = []; all.forEach(function (o) { var nm = CH[o.ci].name; if (chs.indexOf(nm) < 0) chs.push(nm); });
+    $('recHint').textContent = chs.join(' · ') + ' — 아직 답이 없는 질문 ' + open.length + '개 (★ 먼저). 한 번에 40분 안쪽이 좋아요.';
+    var ol = $('recQs'); ol.innerHTML = '';
+    open.slice(0, 50).forEach(function (o) { var li = el('li', '', o.x.t); if (o.x.s) li.style.fontWeight = '800'; ol.appendChild(li); });
+    if (!open.length) ol.appendChild(el('li', '', '이 통화의 질문은 다 답하셨어요. 다른 번째를 골라 주세요.'));
+  }
+  $('toRec').addEventListener('click', function () { show('rec'); });
+  $('recCopy').addEventListener('click', function () {
+    var t = (ST.who.call || '') + ' 인생책 ' + recN + '번째 통화 질문\n' + [].map.call($('recQs').children, function (li, i) { return (i + 1) + '. ' + li.textContent; }).join('\n');
+    if (navigator.share) navigator.share({ text: t }).catch(function () {}); else if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { toast('질문을 복사했어요'); }).catch(function () {});
+  });
+  function wav(f32, rate) {
+    var n = f32.length, buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+    function s(o, t) { for (var i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); }
+    s(0, 'RIFF'); v.setUint32(4, 36 + n * 2, true); s(8, 'WAVE'); s(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, 'data'); v.setUint32(40, n * 2, true);
+    for (var i = 0; i < n; i++) { var x = Math.max(-1, Math.min(1, f32[i])); v.setInt16(44 + i * 2, x < 0 ? x * 0x8000 : x * 0x7FFF, true); }
+    return buf;
+  }
+  function setP(p, m) { $('recProg').hidden = false; $('recBar').style.width = Math.round(p * 100) + '%'; if (m) $('recMsg').textContent = m; }
+  $('recFile').addEventListener('change', function () {
+    var f = this.files && this.files[0]; this.value = '';
+    if (!f) return;
+    if (f.size > 200e6) { toast('파일이 너무 커요. 40분 안쪽으로 나눠 올려 주세요'); return; }
+    $('recPick').style.pointerEvents = 'none'; $('recOut').hidden = true; $('recDone').hidden = true;
+    setP(0.02, '🎧 녹음을 여는 중이에요…');
+    var RATE = 16000, AC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    f.arrayBuffer().then(function (ab) {
+      var ctx = new AC(1, RATE, RATE);
+      return new Promise(function (ok, no) { var p = ctx.decodeAudioData(ab, ok, no); if (p && p.then) p.then(ok, no); });
+    }).then(function (b) {
+      var ch = b.getChannelData(0), sec = 60, step = RATE * sec, parts = [];
+      if (b.numberOfChannels > 1) { var c2 = b.getChannelData(1), mix = new Float32Array(ch.length); for (var i = 0; i < ch.length; i++) mix[i] = (ch[i] + c2[i]) / 2; ch = mix; }
+      for (var s = 0; s < ch.length; s += step) parts.push(ch.subarray(s, Math.min(ch.length, s + step)));
+      var mins = Math.ceil(ch.length / RATE / 60), texts = new Array(parts.length), done = 0, next = 0, fails = 0;
+      if (mins > 90) throw { msg: '90분이 넘는 녹음은 나눠서 올려 주세요' };
+      setP(0.05, '✍️ 받아 적는 중이에요… 0 / ' + mins + '분');
+      return new Promise(function (ok) {
+        function one() {
+          if (next >= parts.length) return;
+          var k = next++;
+          fetch('/api/jaseo-rec?op=stt', { method: 'POST', headers: { 'content-type': 'audio/wav', 'x-dev': dev() }, body: wav(parts[k], RATE) })
+            .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+            .then(function (j) { texts[k] = j.text || ''; }, function (e) { texts[k] = ''; fails++; if (e && e.error === 'limit') next = parts.length; })
+            .then(function () { done++; setP(0.05 + 0.95 * done / parts.length, '✍️ 받아 적는 중이에요… ' + done + ' / ' + parts.length + '분'); if (done === parts.length) ok({ t: texts.join(' ').replace(/\s+/g, ' ').trim(), fails: fails, n: parts.length }); else one(); });
+        }
+        one(); one(); one();
+      });
+    }).then(function (r) {
+      $('recPick').style.pointerEvents = '';
+      if (!r.t) { $('recMsg').textContent = '말소리를 찾지 못했어요. 부모님 목소리가 잘 들리는 녹음인지 확인해 주세요.'; return; }
+      $('recText').value = r.t; $('recOut').hidden = false;
+      $('recMsg').textContent = '✅ ' + r.n + '분 받아 적었어요' + (r.fails ? ' (' + r.fails + '분은 못 적었어요)' : '') + '. 아래 [질문별 답으로 나누기]를 눌러 주세요.';
+    }).catch(function (e) {
+      $('recPick').style.pointerEvents = ''; $('recProg').hidden = true;
+      $('recMsg').textContent = (e && e.msg) || '이 녹음 파일은 열지 못했어요. m4a·mp3·wav 파일로 올려 주세요 (오래된 amr 녹음은 안 돼요).';
+    });
+  });
+  $('recSort').addEventListener('click', function () {
+    var t = $('recText').value.trim(); if (t.length < 20) { toast('받아 적은 글이 너무 짧아요'); return; }
+    var qs = callQs(recN).map(function (o) { return { id: o.x.id, t: o.x.t }; });
+    var b = $('recSort'); b.disabled = true; b.textContent = '🧩 나누는 중… (1분쯤)';
+    fetch('/api/jaseo-rec?op=sort', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ who: ST.who, call: recN, transcript: t, qs: qs, dev: dev() }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (j) {
+        var n = 0, add = 0, A = j.answers || {};
+        Object.keys(A).forEach(function (id) { if (id === '_') return; if (ST.ans[id]) { if (ST.ans[id].indexOf(A[id]) < 0) { ST.ans[id] = (ST.ans[id] + '\n' + A[id]).slice(0, 3000); add++; } } else { ST.ans[id] = A[id]; n++; } delete ST.skip[id]; });
+        save(); b.disabled = false; b.textContent = '🧩 질문별 답으로 나누기';
+        var d = $('recDone'); d.hidden = false; d.textContent = '';
+        d.appendChild(el('b', '', '✅ 새 답 ' + n + '개' + (add ? ', 덧붙임 ' + add + '개' : '') + '를 넣었어요.'));
+        d.appendChild(document.createTextNode(' 목차에서 장마다 [✍️ AI 원고 쓰기]를 눌러 보세요.' + (A._ ? ' 질문 밖 이야기: ' + A._ : '')));
+        renderRec();
+      })
+      .catch(function (e) { b.disabled = false; b.textContent = '🧩 질문별 답으로 나누기'; toast(e && e.error === 'limit' ? '오늘은 여기까지 할 수 있어요' : '나누지 못했어요. 잠시 뒤 다시 눌러 주세요'); });
   });
 
   // ---------- ⑤ 책 ----------

@@ -505,6 +505,14 @@
     #v-alim .al-t3.n4 .t-blog .al-dt { background: #00B26B; }
     #v-alim .al-t3.n4 .t-reel .al-dt { background: #1E7BFF; }
     #v-alim .al-t3.n4 .t-hp .al-dt { background: #FF9500; }
+    #v-alim .al-t3.n4 .t-jaseo .al-dt { background: #8B3DFF; }
+    /* 12-19 5개 나란히 (자서전 더함): 칸이 좁아 그림·글씨만 조금 작게 */
+    #v-alim .al-t3.n5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    #v-alim .al-t3.n5 .al-dt { height: 54px; }
+    #v-alim .al-t3.n5 .al-dt i { font-size: 29px; }
+    #v-alim .al-t3.n5 .al-db { padding: 7px 1px 9px; }
+    #v-alim .al-t3.n5 .al-db b { font-size: 14.5px; letter-spacing: -0.06em; }
+    #v-alim .al-t3.n5 .al-db small { font-size: 11px; letter-spacing: -0.06em; white-space: normal; text-align: center; line-height: 1.25; }
     #v-alim .al-t3.n4 .al-db { display: flex; flex-direction: column; align-items: center; padding: 8px 2px 10px; background: #fff; }
     #v-alim .al-t3.n4 .al-db b { color: #111; text-shadow: none; font-size: 16px; font-weight: 900; letter-spacing: -0.03em; white-space: nowrap; }
     #v-alim .al-t3.n4 .al-db small { margin-top: 2px; font-size: 12px; font-weight: 700; color: #555; letter-spacing: -0.04em; white-space: nowrap; }
@@ -1075,15 +1083,16 @@
     hero.appendChild(el('small', '', '모임 공지 · 영업장 홍보 · 블로그 · 숏츠 · 홈페이지'));
     hero.appendChild(el('h2', '', '무엇이든 1분이면 완성!'));
     // 12-14 대표님: 홈페이지 만들기까지 4개 나란히 (이름은 두 줄)
-    var t3 = el('div', 'al-t3 n4');
+    var t3 = el('div', 'al-t3 n4 n5');
     // 643 12-15 대표님 D2: 2단 카드 — 위 한 색 + 큰 그림, 아래 흰 칸 굵은 이름 + 한 줄 설명
-    [['card', '카드', '💌', '', '모임·가게'], ['blog', '블로그', '✍️', '../survey/', '글 자동 완성'], ['reel', '숏츠', '🎬', '../reel/?pick=1', '30초 영상'], ['hp', '홈페이지', '🏠', '../hp/', '내 주소로']].forEach(function (t) {
+    // 12-19 대표님: 블로그 옆에 자서전 글쓰기 (5개 나란히)
+    [['card', '카드', '💌', '', '모임·가게'], ['blog', '블로그', '✍️', '../survey/', '글 자동 완성'], ['jaseo', '자서전', '📖', '../jaseo/', '말로 인생책'], ['reel', '숏츠', '🎬', '../reel/?pick=1', '30초 영상'], ['hp', '홈페이지', '🏠', '../hp/', '내 주소로']].forEach(function (t) {
       var b = el(t[3] ? 'a' : 'button', 't-' + t[0]);
       if (t[3]) b.href = t[3]; else { b.type = 'button'; b.addEventListener('click', function () { if (alimTab !== 'card') { alimTab = 'card'; renderAlim(); return; } var w = v.querySelector('.al-what'); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); }
       if (alimTab === t[0] || (!t[3] && alimTab === 'card')) b.setAttribute('aria-current', 'true');
       var top = el('span', 'al-dt'), ic = el('i', '', t[2]); ic.setAttribute('aria-hidden', 'true'); top.appendChild(ic); b.appendChild(top);
       var bot = el('span', 'al-db'); bot.appendChild(el('b', '', t[1])); bot.appendChild(el('small', '', t[4])); b.appendChild(bot);
-      b.setAttribute('aria-label', t[1] + (t[0] === 'blog' ? ' 쓰기' : ' 만들기') + ' — ' + t[4]);
+      b.setAttribute('aria-label', t[1] + (t[0] === 'blog' || t[0] === 'jaseo' ? ' 쓰기' : ' 만들기') + ' — ' + t[4]);
       t3.appendChild(b);
     });
     hero.appendChild(t3);
@@ -1608,7 +1617,7 @@
     var SVC = [
       ['카드 만들기', '🍒', '#FBE9EC', '../make/'], ['어디야?', '📍', '#FFE1CF', '../eodiya/'], ['모임 카드', '🥂', '#FFE0E6', '../make/?ind=party'], ['연말·새해 인사', '❄️', '#E2EEFB', '../make/?ind=greeting'],
       ['돌잔치·초대', '🎈', '#FFEFD1', '../make/?ind=event'], ['가게 카드', '🍲', '#FFE8D6', '../make/?ind=restaurant'], ['학원 카드', '📚', '#FFF3B8', '../make/?ind=academy'], ['배우 프로필', '🎬', '#FFE8B8', '../make/?ind=actor'],
-      ['가족 소식지', '📰', '#E4F5DC'], ['AI 자서전', '📖', '#EDE4FF'],
+      ['가족 소식지', '📰', '#E4F5DC'], ['AI 자서전', '📖', '#EDE4FF', '../jaseo/'],
       ['대표님 설문·블로그', '✍️', '#DDF1FF', '../survey/'], ['디자인 마켓', '🎨', '#FDE2F7'], ['목소리 팩', '🎙️', '#D9F5E6'], ['파트너스', '🤝', '#E3E8F0']
     ];
     var g = el('div', 'svc');

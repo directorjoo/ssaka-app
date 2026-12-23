@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#97090E">
+  <title>AI 자서전 쓰기 · 싸바</title>
+  <meta name="description" content="부모님이 말로 들려주시면 AI가 책으로 써 드려요. 질문 200개로 만드는 인생 한 권.">
+  <meta property="og:title" content="📖 AI 자서전 — 말로 들려주시면 책이 돼요">
+  <meta property="og:description" content="질문에 말로 답만 하시면 AI가 한 장씩 자서전 원고를 써 드려요. 싸바 AI 자서전.">
+  <meta property="og:image" content="https://sava.kr/img/library-blog.jpg">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../css/brand.css">
+  <style>
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FBF7F1; color: var(--ink); font-family: var(--font); word-break: keep-all; }
+    .w { max-width: 560px; margin: 0 auto; padding: 0 16px calc(40px + env(safe-area-inset-bottom)); }
+    .topnav { position: sticky; top: 0; z-index: 30; display: flex; gap: 6px; margin: 0 -16px 10px; padding: calc(6px + env(safe-area-inset-top)) 16px 8px; background: rgba(251,247,241,.94); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-bottom: 1px solid #ece4d8; }
+    .topnav button { min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1.5px solid #E9E2D8; background: #fff; font: inherit; font-size: 15px; font-weight: 800; color: var(--ink); cursor: pointer; }
+    .topnav button.h { background: #FFE8EB; border-color: #F6C9D0; color: #97090E; }
+    .topnav #navTop { margin-left: auto; color: var(--ink-2); }
+    .hero { padding: 26px 20px 22px; border-radius: 26px; background: linear-gradient(150deg, #C8283A, #97090E 55%, #70060E); color: #fff; box-shadow: 0 14px 30px -14px #70060E; }
+    .hero .k { font-size: 13px; font-weight: 800; letter-spacing: .08em; opacity: .85; }
+    .hero h1 { margin: 8px 0 10px; font-size: 30px; line-height: 1.25; letter-spacing: -.04em; }
+    .hero p { margin: 0; font-size: 17px; line-height: 1.55; opacity: .95; }
+    .hero .stats { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+    .hero .stats span { padding: 7px 12px; border-radius: 999px; background: rgba(255,255,255,.16); font-size: 14px; font-weight: 800; }
+    h2.s { margin: 28px 2px 12px; font-size: 21px; letter-spacing: -.03em; }
+    .note { margin: 14px 0; padding: 14px 16px; border-radius: 16px; background: #FFF4C9; border: 2px solid #F5CF4E; font-size: 16px; line-height: 1.55; font-weight: 600; color: #3a2e00; }
+    .note b { color: #97090E; }
+    .btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 58px; padding: 0 18px; border: 0; border-radius: 18px; font: inherit; font-size: 18px; font-weight: 900; cursor: pointer; text-decoration: none; }
+    .btn.red { background: #97090E; color: #fff; box-shadow: 0 10px 20px -10px #70060E; }
+    .btn.gold { background: #F7CF4E; color: #3a2400; }
+    .btn.line { background: #fff; color: #97090E; border: 2px solid #F2C2CA; }
+    .btn:disabled { opacity: .55; }
+    .row { display: flex; gap: 8px; } .row > * { flex: 1; }
+    /* 상품 3종 */
+    .plans { display: grid; gap: 12px; }
+    .plan { position: relative; padding: 18px 18px 16px; border-radius: 22px; background: #fff; border: 2px solid #EFE4D8; box-shadow: 0 8px 20px -14px rgba(60,30,15,.4); }
+    .plan .top { display: flex; align-items: center; gap: 12px; }
+    .plan .ic { flex: none; width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; font-size: 30px; }
+    .plan b.n { display: block; font-size: 19px; letter-spacing: -.03em; }
+    .plan .p { font-size: 22px; font-weight: 900; color: #97090E; letter-spacing: -.02em; }
+    .plan ul { margin: 12px 0 0; padding-left: 20px; font-size: 16px; line-height: 1.6; color: #333; }
+    .plan.best { border-color: #97090E; }
+    .plan .tag { position: absolute; top: -11px; right: 16px; padding: 4px 10px; border-radius: 999px; background: #97090E; color: #fff; font-size: 13px; font-weight: 900; }
+    .steps { display: grid; gap: 10px; }
+    .step { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: #fff; border: 1.5px solid #EFE4D8; font-size: 16px; line-height: 1.5; }
+    .step i { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #FBE9EC; color: #97090E; font-style: normal; font-weight: 900; }
+    /* 입력 */
+    .card { padding: 18px; border-radius: 22px; background: #fff; border: 1.5px solid #EFE4D8; }
+    label.l { display: block; margin: 14px 0 6px; font-size: 16px; font-weight: 800; }
+    label.l small { font-weight: 600; color: var(--ink-2); }
+    input.t, textarea.t, select.t { width: 100%; min-height: 54px; padding: 12px 14px; border-radius: 14px; border: 2px solid #E6DDD2; background: #fff; font: inherit; font-size: 18px; color: var(--ink); }
+    input.t:focus, textarea.t:focus { outline: 0; border-color: #97090E; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chips button { min-height: 48px; padding: 0 16px; border-radius: 999px; border: 2px solid #E6DDD2; background: #fff; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; }
+    .chips button[aria-pressed="true"] { border-color: #97090E; background: #97090E; color: #fff; }
+    /* 인터뷰 */
+    .prog { height: 12px; border-radius: 999px; background: #EDE3D7; overflow: hidden; }
+    .prog i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #C8283A, #97090E); transition: width .3s; }
+    .pinfo { display: flex; justify-content: space-between; margin: 8px 2px 14px; font-size: 14px; font-weight: 800; color: var(--ink-2); }
+    .qbox { padding: 20px 18px; border-radius: 24px; background: #fff; border: 2px solid #F2C2CA; box-shadow: 0 12px 26px -18px #70060E; }
+    .qbox .where { font-size: 14px; font-weight: 800; color: #97090E; }
+    .qbox .q { margin: 10px 0 14px; font-size: 24px; line-height: 1.4; font-weight: 900; letter-spacing: -.03em; }
+    .qbox .badge { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 900; vertical-align: 3px; }
+    .badge.star { background: #F7CF4E; color: #3a2400; } .badge.skip { background: #E3E8F0; color: #374151; }
+    .qbox textarea { min-height: 150px; font-size: 19px; line-height: 1.55; }
+    .mic { margin-top: 10px; background: #FF3D6E; color: #fff; }
+    .mic.on { background: #1E7BFF; animation: pulse 1.2s infinite; }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(30,123,255,.18); } }
+    .mhint { margin: 8px 2px 0; font-size: 15px; color: var(--ink-2); line-height: 1.5; }
+    .nav3 { display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; margin-top: 14px; }
+    .nav3 .btn { min-height: 56px; font-size: 17px; }
+    /* 목차 */
+    .chl { display: grid; gap: 10px; }
+    .ch { padding: 14px 16px; border-radius: 18px; background: #fff; border: 1.5px solid #EFE4D8; }
+    .ch .t { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ch .t b { font-size: 17px; } .ch .t span { font-size: 14px; font-weight: 800; color: var(--ink-2); white-space: nowrap; }
+    .ch .a { display: flex; gap: 6px; margin-top: 10px; }
+    .ch .a button { flex: 1; min-height: 46px; border-radius: 12px; border: 1.5px solid #E6DDD2; background: #fff; font: inherit; font-size: 15px; font-weight: 800; cursor: pointer; }
+    .ch .a button.w { background: #97090E; color: #fff; border-color: #97090E; }
+    .ch .a button.lock { background: #FFF4C9; border-color: #F5CF4E; color: #6a4b00; }
+    .ch.done { border-color: #00B26B; } .ch.done .t span { color: #00875a; }
+    /* 책 */
+    .book { background: #fff; border-radius: 6px; box-shadow: 0 16px 40px -22px rgba(0,0,0,.5); padding: 34px 26px; font-family: "Nanum Myeongjo", "AppleMyungjo", "Batang", serif; color: #222; }
+    .cover { text-align: center; padding: 40px 10px 46px; border-bottom: 1px solid #eee; margin-bottom: 26px; }
+    .cover small { font-family: var(--font); font-size: 13px; letter-spacing: .2em; color: #97090E; font-weight: 800; }
+    .cover h1 { margin: 16px 0 12px; font-size: 30px; line-height: 1.35; }
+    .cover p { margin: 0; color: #666; font-size: 16px; }
+    .book h2 { margin: 34px 0 6px; font-size: 22px; color: #70060E; }
+    .book h3 { margin: 22px 0 8px; font-size: 18px; }
+    .book p { margin: 0 0 12px; font-size: 17px; line-height: 1.9; text-align: justify; }
+    .book .empty { font-family: var(--font); color: #999; font-size: 15px; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 99; max-width: 90%; padding: 13px 18px; border-radius: 14px; background: rgba(20,20,20,.9); color: #fff; font-size: 16px; font-weight: 700; text-align: center; }
+    .ok { font-size: 16px; font-weight: 700; color: #00875a; }
+    @media print {
+      body { background: #fff; } .topnav, .noprint, .toast { display: none !important; }
+      .w { max-width: none; padding: 0; } .book { box-shadow: none; padding: 0; }
+      .book h2 { page-break-before: always; } .cover { page-break-after: always; border: 0; padding-top: 30vh; }
+    }
+  </style>
+</head>
+<body>
+<div class="w">
+  <nav class="topnav" aria-label="이동"><button type="button" id="navBack">‹ 이전</button><button type="button" id="navHome" class="h">🍒 싸바 홈</button></nav>
+
+  <!-- ① 첫 화면: 소개 + 상품 3종 -->
+  <section id="s-home">
+    <div class="hero">
+      <div class="k">SAVA · AI 자서전</div>
+      <h1>말로 들려주시면<br>AI가 책으로 써 드려요</h1>
+      <p>부모님은 질문에 답만 하시면 돼요. 받아 적기, 글 다듬기, 책 순서는 AI가 다 해요.</p>
+      <div class="stats"><span>📋 질문 200개</span><span>📖 12장 책 구성</span><span>🎙️ 말로 답하기</span></div>
+    </div>
+    <div class="note">💡 <b>앞의 두 장(프롤로그·1장 뿌리)은 무료</b>로 원고까지 써 드려요. 먼저 해 보시고 마음에 드시면 신청하세요.</div>
+    <button type="button" class="btn red" id="goStart">📖 무료로 시작하기</button>
+    <button type="button" class="btn line" id="goResume" hidden style="margin-top:10px">▶ 하던 인터뷰 이어 하기</button>
+
+    <h2 class="s">이렇게 만들어져요</h2>
+    <div class="steps">
+      <div class="step"><i>1</i><div><b>태어난 해·고향·하신 일</b>만 넣으면 그분께 맞는 질문 200개가 만들어져요. 같은 IMF라도 사업하신 분과 선생님께 묻는 말이 달라요.</div></div>
+      <div class="step"><i>2</i><div>질문이 <b>하나씩 큰 글씨</b>로 나와요. 🎙️ 단추를 누르고 말씀하시면 글로 받아 적어요. 어려운 질문은 넘기셔도 돼요.</div></div>
+      <div class="step"><i>3</i><div>한 장이 모이면 <b>AI가 그분 말투 그대로</b> 원고를 써요. 없는 이야기는 지어내지 않아요.</div></div>
+      <div class="step"><i>4</i><div>다 모이면 <b>책으로 엮어</b> 카톡으로 보내거나, 종이책으로 받으세요.</div></div>
+    </div>
+
+    <h2 class="s" id="plansH">자서전 3가지</h2>
+    <div class="plans" id="plans"></div>
+    <div class="note">📞 <b>AI가 전화로 여쭤보는 인터뷰</b>는 준비 중이에요. 열리면 베이직·스탠다드에 5번 통화가 함께 들어가요. 지금은 휴대폰 화면에서 말로 답하시면 돼요.</div>
+
+    <h2 class="s" id="applyH">신청하기</h2>
+    <div class="card" id="applyBox">
+      <label class="l">어떤 자서전으로 할까요?</label>
+      <div class="chips" id="apPlan"></div>
+      <label class="l" for="apWho">책의 주인공 <small>(예: 어머니, 아버지, 할머니)</small></label>
+      <input class="t" id="apWho" maxlength="20" placeholder="예: 어머니">
+      <label class="l" for="apName">신청하시는 분 성함 <small>(선택)</small></label>
+      <input class="t" id="apName" maxlength="20" placeholder="예: 김싸바">
+      <label class="l" for="apTel">연락처</label>
+      <input class="t" id="apTel" maxlength="20" inputmode="tel" placeholder="010-0000-0000">
+      <label class="l" for="apMsg">한마디 <small>(선택 · 칠순 선물, 원하는 날짜 등)</small></label>
+      <textarea class="t" id="apMsg" maxlength="400" rows="3" placeholder="예: 내년 3월 팔순 잔치 전에 받고 싶어요"></textarea>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:14px 0;font-size:15px;line-height:1.5"><input type="checkbox" id="apAgree" style="width:24px;height:24px;flex:none;accent-color:#97090E"> 상담 연락을 위해 연락처를 받는 데 동의해요. 상담이 끝나면 3개월 안에 지워요.</label>
+      <button type="button" class="btn red" id="apSend">📨 신청 보내기</button>
+      <p class="ok" id="apOk" hidden>✅ 신청이 들어갔어요. 결제와 일정은 연락드려 안내해 드릴게요.</p>
+    </div>
+  </section>
+
+  <!-- ② 주인공 정보 -->
+  <section id="s-setup" hidden>
+    <h2 class="s">책의 주인공을 알려 주세요</h2>
+    <div class="card">
+      <label class="l" for="wCall">어떻게 부를까요?</label>
+      <div class="chips" id="callChips"></div>
+      <input class="t" id="wCall" maxlength="20" placeholder="직접 적기 (예: 큰이모)" style="margin-top:8px">
+      <label class="l" for="wName">성함 <small>(선택 · 책 표지에 들어가요)</small></label>
+      <input class="t" id="wName" maxlength="20" placeholder="예: 김순자">
+      <label class="l" for="wBorn">태어난 해</label>
+      <input class="t" id="wBorn" inputmode="numeric" maxlength="4" placeholder="예: 1950">
+      <label class="l" for="wHome">고향 <small>(예: 여수, 제주, 서울)</small></label>
+      <input class="t" id="wHome" maxlength="30" placeholder="예: 여수">
+      <label class="l" for="wJob">평생 가장 오래 하신 일</label>
+      <input class="t" id="wJob" maxlength="30" placeholder="예: 식당, 교사, 농사, 회사원, 살림">
+      <label class="l">책을 어떻게 시작할까요?</label>
+      <div class="chips" id="styleChips"></div>
+      <p class="mhint" id="styleHint"></p>
+    </div>
+    <div class="note" id="qCount" hidden></div>
+    <button type="button" class="btn red" id="makeQ" style="margin-top:14px">📋 맞춤 질문 만들고 시작하기</button>
+  </section>
+
+  <!-- ③ 인터뷰 -->
+  <section id="s-ask" hidden>
+    <div class="prog"><i id="progBar"></i></div>
+    <div class="pinfo"><span id="progTxt"></span><span id="starTxt"></span></div>
+    <div class="qbox">
+      <div class="where" id="qWhere"></div>
+      <div class="q" id="qText"></div>
+      <textarea class="t" id="qAns" placeholder="여기에 답을 적거나, 아래 🎙️ 단추를 누르고 말씀하세요"></textarea>
+      <button type="button" class="btn mic" id="micBtn">🎙️ 눌러서 말로 답하기</button>
+      <p class="mhint" id="micHint"></p>
+      <div class="nav3">
+        <button type="button" class="btn line" id="qPrev">‹ 앞</button>
+        <button type="button" class="btn line" id="qSkip">넘기기</button>
+        <button type="button" class="btn red" id="qNext">다음 ›</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button type="button" class="btn gold" id="toToc">📚 목차·원고 보기</button>
+    </div>
+    <div class="note" style="margin-top:14px">👵 <b>부모님 폰에서 직접 하셔도 돼요.</b> 목차 화면의 [🔗 이어서 하기 링크]를 카톡으로 보내 드리면 같은 질문을 이어서 하실 수 있어요.</div>
+  </section>
+
+  <!-- ④ 목차 -->
+  <section id="s-toc" hidden>
+    <h2 class="s" id="tocH">목차</h2>
+    <div class="note" id="tocNote"></div>
+    <div class="chl" id="chList"></div>
+    <div class="row" style="margin-top:14px">
+      <button type="button" class="btn red" id="toAsk">🎙️ 인터뷰 이어 하기</button>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn gold" id="toBook">📖 책으로 보기</button>
+      <button type="button" class="btn line" id="mkLink">🔗 이어서 하기 링크</button>
+    </div>
+    <p class="mhint" id="linkMsg"></p>
+    <button type="button" class="btn line" id="toApply" style="margin-top:10px">✍️ 나머지 장도 써 받기 (신청)</button>
+    <button type="button" class="btn line" id="resetAll" style="margin-top:22px;color:#666;border-color:#ddd;font-size:15px;min-height:46px">처음부터 다시 하기</button>
+  </section>
+
+  <!-- ⑤ 책 -->
+  <section id="s-book" hidden>
+    <div class="row noprint" style="margin-bottom:12px">
+      <button type="button" class="btn red" id="bkShare">💬 카톡으로 보내기</button>
+      <button type="button" class="btn line" id="bkPrint">🖨️ 인쇄·PDF</button>
+    </div>
+    <article class="book" id="book"></article>
+  </section>
+</div>
+
+<script src="../js/jaseo-q.js?v=1"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; }
+  function toast(m) { var t = el('div', 'toast', m); document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
+  function dev() { try { var d = localStorage.getItem('sava-dev'); if (!d) { d = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem('sava-dev', d); } return d; } catch (e) { return 'x'; } }
+  var Q = window.JASEO_Q, LS = 'sava-jaseo';
+  var PLANS = [
+    { id: 'js1', ic: '📱', bg: '#DDF1FF', n: '디지털 인생책', p: '49,000원', li: ['질문 200개 AI 인터뷰 (말로 답하기)', '12장 전체 원고를 AI가 그분 말투로', '카톡으로 보는 책 + PDF 파일'] },
+    { id: 'js2', ic: '📕', bg: '#FFE8D6', n: '자서전 베이직', p: '590,000원', best: 1, li: ['디지털 인생책 전부', 'A4 올컬러 100쪽 종이책 10권', '사람이 한 번 더 읽고 맞춤법 검수'] },
+    { id: 'js3', ic: '📚', bg: '#FFE0E6', n: '자서전 스탠다드', p: '990,000원', li: ['베이직 전부', '옛 사진 보정·수록', '가족 검수 2번 · 양장본 30권'] }
+  ];
+  var CALLS = ['어머니', '아버지', '할머니', '할아버지', '나 자신'];
+  var STYLES = [['chron', '📅 태어난 곳부터 차례로'], ['flash', '🎬 잊을 수 없는 하루부터']];
+  var ST = load();
+  function load() { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } }
+  var saveT = 0;
+  function save() { try { localStorage.setItem(LS, JSON.stringify(ST)); } catch (e) {} if (ST.srv) { clearTimeout(saveT); saveT = setTimeout(push, 1500); } }
+  function push() {
+    if (!ST.srv) return;
+    var d = Object.assign({}, ST); delete d.srv; delete d.pos;
+    fetch('/api/jaseo/' + ST.srv.id, { method: 'PUT', headers: { 'content-type': 'application/json', 'x-key': ST.srv.key }, body: JSON.stringify(d) }).catch(function () {});
+  }
+
+  // ---------- 맞춤 질문지 (10-31 문서 '사람마다 맞추는 방식' 그대로) ----------
+  function findJob(job) {
+    job = String(job || '');
+    for (var i = 0; i < Q.jobs.length; i++) { var j = Q.jobs[i]; if (j.kw.some(function (k) { return k && job.indexOf(k) >= 0; }) || (job && job.indexOf(j.name) >= 0)) return j; }
+    if (/살림|가정|전업/.test(job)) return Q.jobs.filter(function (j) { return j.name === '주부'; })[0];
+    if (/농사|어업|어부|해녀|과수/.test(job)) return Q.jobs.filter(function (j) { return j.name === '농어민'; })[0];
+    return Q.jobs.filter(function (j) { return j.name === '기타'; })[0];
+  }
+  function build(w) {
+    var born = +w.born || 0;
+    var chs = Q.chapters.map(function (c, ci) {
+      return { name: c.name, call: c.call, paras: c.paras.map(function (p, pi) { return { h: p.h, q: p.q.map(function (x, qi) { return { id: 'c' + ci + '.' + pi + '.' + qi, t: x.t, s: x.s, k: x.k }; }) }; }) };
+    });
+    var job = findJob(w.job);
+    if (job) {
+      var c5 = chs[5], add = job.paras.map(function (p, pi) { return { h: p.h, q: p.q.map(function (x, qi) { return { id: 'j' + job.name + '.' + pi + '.' + qi, t: x.t, s: x.s, k: x.k }; }) }; });
+      c5.paras.splice.apply(c5.paras, [1, 0].concat(add));
+    }
+    if (born > 1900) {
+      var home = String(w.home || ''), heard = [], kid = [], young = [], adult = [];
+      Q.era.forEach(function (e) {
+        if (e.reg && !e.reg.some(function (r) { return home.indexOf(r) >= 0 || (r === '전남' && /전남|전라남도/.test(home)); })) return;
+        var age = e.y - born, o = { id: 'e' + e.y + e.n, t: e.a, k: e.k };
+        if (age < 6) { if (e.b) heard.push({ id: o.id + 'b', t: e.b, k: e.k }); }
+        else if (age <= 12) kid.push(o); else if (age <= 25) young.push(o); else adult.push(o);
+      });
+      if (heard.length) chs[1].paras.push({ h: '부모님께 들은 그 시절', q: heard });
+      if (kid.length) chs[2].paras.push({ h: '그 시절 나라 안팎', q: kid });
+      if (young.length) chs[3].paras.push({ h: '청춘이 지나온 시대', q: young });
+      if (adult.length) chs[7].paras.splice(1, 0, { h: '내가 겪은 큰 사건들', q: adult });
+    }
+    return chs;
+  }
+  function flat(chs) { // 통화(회차) 순서대로, 회차 안에서는 ★ 먼저
+    var out = [];
+    for (var call = 1; call <= 5; call++) {
+      var a = [], b = [];
+      chs.forEach(function (c, ci) { if (c.call !== call) return; c.paras.forEach(function (p, pi) { p.q.forEach(function (x) { (x.s ? a : b).push({ x: x, ci: ci, pi: pi, call: call }); }); }); });
+      out = out.concat(a, b);
+    }
+    return out;
+  }
+  var CH = null, L = [];
+  function prep() { CH = build(ST.who || {}); L = flat(CH); }
+
+  // ---------- 화면 이동 (이전은 늘 한 단계씩) ----------
+  var SCR = ['home', 'setup', 'ask', 'toc', 'book'], cur = 'home';
+  function show(s, noPush) {
+    cur = s; SCR.forEach(function (x) { $('s-' + x).hidden = x !== s; });
+    if (!noPush) history.pushState({ s: s }, '', location.hash ? location.pathname + location.search + location.hash : location.pathname + location.search);
+    window.scrollTo(0, 0);
+    if (s === 'home') renderHome(); if (s === 'setup') renderSetup(); if (s === 'ask') renderAsk(); if (s === 'toc') renderToc(); if (s === 'book') renderBook();
+  }
+  history.replaceState({ s: 'home' }, '');
+  addEventListener('popstate', function (e) { stopMic(); show((e.state && e.state.s) || 'home', true); });
+  $('navBack').addEventListener('click', function () { if (cur === 'home') location.href = '../app/'; else history.back(); });
+  $('navHome').addEventListener('click', function () { location.href = '../app/'; });
+
+  // ---------- ① 첫 화면 ----------
+  var apPlan = 'js2';
+  function renderHome() {
+    $('goResume').hidden = !(ST.who && ST.ans && Object.keys(ST.ans).length);
+    var P = $('plans'); P.innerHTML = '';
+    PLANS.forEach(function (p) {
+      var d = el('div', 'plan' + (p.best ? ' best' : ''));
+      if (p.best) d.appendChild(el('span', 'tag', '추천'));
+      var t = el('div', 'top'), i = el('span', 'ic', p.ic); i.style.background = p.bg; t.appendChild(i);
+      var x = el('div'); x.appendChild(el('b', 'n', p.n)); x.appendChild(el('span', 'p', p.p)); t.appendChild(x); d.appendChild(t);
+      var ul = el('ul'); p.li.forEach(function (s) { ul.appendChild(el('li', '', s)); }); d.appendChild(ul);
+      var b = el('button', 'btn line', p.n + ' 신청하기'); b.type = 'button'; b.style.marginTop = '12px'; b.style.minHeight = '50px'; b.style.fontSize = '16px';
+      b.addEventListener('click', function () { apPlan = p.id; drawApPlan(); $('applyH').scrollIntoView({ behavior: 'smooth' }); });
+      d.appendChild(b); P.appendChild(d);
+    });
+    drawApPlan();
+    if (ST.who && ST.who.call && !$('apWho').value) $('apWho').value = ST.who.call;
+  }
+  function drawApPlan() {
+    var C = $('apPlan'); C.innerHTML = '';
+    PLANS.forEach(function (p) { var b = el('button', '', p.ic + ' ' + p.n); b.type = 'button'; b.setAttribute('aria-pressed', String(apPlan === p.id)); b.addEventListener('click', function () { apPlan = p.id; drawApPlan(); }); C.appendChild(b); });
+  }
+  $('goStart').addEventListener('click', function () { show(ST.who && ST.who.call ? (L.length ? 'ask' : 'setup') : 'setup'); });
+  $('goResume').addEventListener('click', function () { show('ask'); });
+  $('apSend').addEventListener('click', function () {
+    var who = $('apWho').value.trim(), tel = $('apTel').value.trim();
+    if (!who) { toast('책의 주인공을 적어 주세요 (예: 어머니)'); $('apWho').focus(); return; }
+    if (tel.replace(/\D/g, '').length < 9) { toast('연락처를 적어 주세요'); $('apTel').focus(); return; }
+    if (!$('apAgree').checked) { toast('연락처 동의에 체크해 주세요'); return; }
+    var b = $('apSend'); b.disabled = true; b.textContent = '보내는 중…';
+    var w = ST.who || {};
+    fetch('/api/promo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({
+      plan: apPlan, shop: '자서전 · ' + who + (w.born ? ' (' + w.born + '년생)' : ''), ind: '자서전', area: w.home || '', name: $('apName').value.trim(), tel: tel,
+      msg: $('apMsg').value.trim() + (L.length ? '\n답한 질문 ' + answered() + '개 / ' + L.length + '개' : ''), link: ST.srv ? '/jaseo/#b=' + ST.srv.id + '.' + ST.srv.key : '', agree: true }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; }); })
+      .then(function () { $('apOk').hidden = false; b.textContent = '✅ 보냈어요'; toast('신청이 들어갔어요'); })
+      .catch(function (e) { b.disabled = false; b.textContent = '📨 신청 보내기'; toast(e && e.error === 'slow' ? '잠시 뒤에 다시 보내 주세요' : '보내지 못했어요. 잠시 뒤 다시 해 주세요'); });
+  });
+
+  // ---------- ② 주인공 ----------
+  function renderSetup() {
+    var w = ST.who || {};
+    var C = $('callChips'); C.innerHTML = '';
+    CALLS.forEach(function (c) { var b = el('button', '', c); b.type = 'button'; b.setAttribute('aria-pressed', String($('wCall').value === c)); b.addEventListener('click', function () { $('wCall').value = c; renderChips(); }); C.appendChild(b); });
+    if (!$('wCall').value && w.call) $('wCall').value = w.call;
+    ['Name', 'Born', 'Home', 'Job'].forEach(function (k) { var v = w[k.toLowerCase()]; if (v && !$('w' + k).value) $('w' + k).value = v; });
+    if (!setupStyle) setupStyle = w.style || 'chron';
+    renderChips();
+  }
+  var setupStyle = '';
+  function renderChips() {
+    [].forEach.call($('callChips').children, function (b) { b.setAttribute('aria-pressed', String(b.textContent === $('wCall').value)); });
+    var S = $('styleChips'); S.innerHTML = '';
+    STYLES.forEach(function (s) { var b = el('button', '', s[1]); b.type = 'button'; b.setAttribute('aria-pressed', String(setupStyle === s[0])); b.addEventListener('click', function () { setupStyle = s[0]; renderChips(); }); S.appendChild(b); });
+    $('styleHint').textContent = setupStyle === 'flash' ? '영화처럼 인생에서 가장 잊을 수 없는 하루의 장면으로 책을 열고, 그다음 고향으로 돌아가 차례로 흘러가요.' : '태어난 곳부터 차례대로 써요. 잊을 수 없는 하루 이야기는 머리말로 들어가요.';
+    var b = +$('wBorn').value;
+    if (b > 1900 && b < 2010) { var t = build(readWho()), n = flat(t), s = n.filter(function (x) { return x.x.s; }).length; $('qCount').hidden = false; $('qCount').innerHTML = ''; $('qCount').appendChild(document.createTextNode('📋 ')); var bb = el('b', '', '맞춤 질문 ' + n.length + '개'); $('qCount').appendChild(bb); $('qCount').appendChild(document.createTextNode(' (꼭 여쭐 ★ 질문 ' + s + '개) — 하루 한 번, 다섯 번에 나눠 하시면 좋아요.')); }
+  }
+  ['wCall', 'wBorn', 'wHome', 'wJob'].forEach(function (k) { $(k).addEventListener('input', renderChips); });
+  function readWho() { return { call: $('wCall').value.trim(), name: $('wName').value.trim(), born: $('wBorn').value.replace(/\D/g, '').slice(0, 4), home: $('wHome').value.trim(), job: $('wJob').value.trim(), style: setupStyle || 'chron' }; }
+  $('makeQ').addEventListener('click', function () {
+    var w = readWho();
+    if (!w.call) { toast('어떻게 부를지 골라 주세요'); return; }
+    if (!(+w.born > 1900 && +w.born < 2010)) { toast('태어난 해를 네 자리로 적어 주세요 (예: 1950)'); $('wBorn').focus(); return; }
+    ST.who = w; ST.ans = ST.ans || {}; ST.skip = ST.skip || {}; ST.book = ST.book || {}; ST.pos = 0; save(); prep(); show('ask');
+  });
+
+  // ---------- ③ 인터뷰 ----------
+  function answered() { var n = 0; L.forEach(function (o) { if ((ST.ans || {})[o.x.id]) n++; }); return n; }
+  function firstOpen() { for (var i = 0; i < L.length; i++) { var id = L[i].x.id; if (!ST.ans[id] && !ST.skip[id]) return i; } return L.length - 1; }
+  function renderAsk() {
+    if (!L.length) { show('setup', true); return; }
+    if (ST.pos == null || ST.pos >= L.length) ST.pos = firstOpen();
+    var o = L[ST.pos], c = CH[o.ci], p = c.paras[o.pi];
+    $('qWhere').textContent = o.call + '번째 이야기 · ' + c.name + ' · ' + p.h;
+    var q = $('qText'); q.textContent = o.x.t.replace(/어머니|아버지/g, function (m) { return m; });
+    if (o.x.s) q.appendChild(el('span', 'badge star', '★ 꼭'));
+    if (o.x.k) q.appendChild(el('span', 'badge skip', '넘겨도 돼요'));
+    $('qAns').value = ST.ans[o.x.id] || '';
+    var a = answered(), sAll = L.filter(function (z) { return z.x.s; }), sDone = sAll.filter(function (z) { return ST.ans[z.x.id]; }).length;
+    $('progBar').style.width = Math.round(a / L.length * 100) + '%';
+    $('progTxt').textContent = (ST.pos + 1) + ' / ' + L.length + '번째 질문 · 답 ' + a + '개';
+    $('starTxt').textContent = '★ ' + sDone + ' / ' + sAll.length;
+    $('qPrev').disabled = ST.pos === 0;
+  }
+  function keep() { if (!L.length) return; var id = L[ST.pos].x.id, v = $('qAns').value.trim(); if (v) { ST.ans[id] = v.slice(0, 3000); delete ST.skip[id]; } else delete ST.ans[id]; save(); }
+  $('qAns').addEventListener('input', function () { clearTimeout(keep.t); keep.t = setTimeout(keep, 600); });
+  $('qNext').addEventListener('click', function () { stopMic(); keep(); if (ST.pos < L.length - 1) { ST.pos++; save(); renderAsk(); window.scrollTo(0, 0); } else { toast('마지막 질문이에요. 목차에서 원고를 써 보세요'); show('toc'); } });
+  $('qPrev').addEventListener('click', function () { stopMic(); keep(); if (ST.pos > 0) { ST.pos--; save(); renderAsk(); } });
+  $('qSkip').addEventListener('click', function () { stopMic(); var id = L[ST.pos].x.id; if (!$('qAns').value.trim()) { ST.skip[id] = 1; delete ST.ans[id]; } else keep(); if (ST.pos < L.length - 1) ST.pos++; save(); renderAsk(); });
+  $('toToc').addEventListener('click', function () { stopMic(); keep(); show('toc'); });
+
+  // 🎙️ 말로 답하기 (휴대폰 받아쓰기 — 소리는 저장하지 않고 글만 남김)
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition, rec = null, recOn = false, base = '';
+  if (!SR) { $('micBtn').hidden = true; $('micHint').textContent = '🎤 휴대폰 자판의 마이크 단추를 누르고 말씀하셔도 글로 적혀요.'; }
+  else $('micHint').textContent = '말씀이 끝나면 한 번 더 누르세요. 소리는 저장하지 않고 글만 남아요.';
+  function stopMic() { if (rec && recOn) { try { rec.stop(); } catch (e) {} } recOn = false; $('micBtn').classList.remove('on'); $('micBtn').textContent = '🎙️ 눌러서 말로 답하기'; }
+  $('micBtn').addEventListener('click', function () {
+    if (recOn) { stopMic(); keep(); return; }
+    rec = new SR(); rec.lang = 'ko-KR'; rec.continuous = true; rec.interimResults = true;
+    base = $('qAns').value ? $('qAns').value.replace(/\s+$/, '') + ' ' : '';
+    rec.onresult = function (e) { var fin = '', mid = ''; for (var i = 0; i < e.results.length; i++) { var t = e.results[i][0].transcript; if (e.results[i].isFinal) fin += t; else mid += t; } $('qAns').value = base + fin + mid; };
+    rec.onend = function () { if (recOn) { base = $('qAns').value.replace(/\s+$/, '') + ' '; try { rec.start(); } catch (e) { stopMic(); } } keep(); };
+    rec.onerror = function (e) { if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { toast('마이크를 허용해 주세요. 자판의 🎤 단추를 써도 돼요'); stopMic(); } };
+    try { rec.start(); recOn = true; $('micBtn').classList.add('on'); $('micBtn').textContent = '⏹ 다 말했어요 (누르면 멈춤)'; } catch (e) { toast('받아쓰기를 열지 못했어요. 자판의 🎤 단추를 써 주세요'); }
+  });
+
+  // ---------- ④ 목차 + 원고 ----------
+  var FREE = 2, isAd = false;
+  fetch('/api/admin?me=1', { credentials: 'same-origin' }).then(function (r) { isAd = r.ok; }).catch(function () {});
+  function chQA(ci) { var c = CH[ci]; return { name: c.name, paras: c.paras.map(function (p) { return { h: p.h, qa: p.q.filter(function (x) { return ST.ans[x.id]; }).map(function (x) { return { q: x.t, a: ST.ans[x.id] }; }) }; }).filter(function (p) { return p.qa.length; }) }; }
+  function renderToc() {
+    if (!L.length) { show('setup', true); return; }
+    var w = ST.who; $('tocH').textContent = '📚 ' + (w.name || w.call) + '의 인생책 목차';
+    var done = CH.filter(function (c, ci) { return ST.book[ci]; }).length;
+    $('tocNote').textContent = '';
+    $('tocNote').appendChild(document.createTextNode('답한 질문 ' + answered() + ' / ' + L.length + '개 · 원고 ' + done + ' / ' + CH.length + '장. '));
+    var bb = el('b', '', '앞의 두 장은 무료'); $('tocNote').appendChild(bb); $('tocNote').appendChild(document.createTextNode('로 원고까지 써 드려요.'));
+    var box = $('chList'); box.innerHTML = '';
+    CH.forEach(function (c, ci) {
+      var n = 0, t = 0; c.paras.forEach(function (p) { p.q.forEach(function (x) { t++; if (ST.ans[x.id]) n++; }); });
+      var d = el('div', 'ch' + (ST.book[ci] ? ' done' : '')), tt = el('div', 't');
+      tt.appendChild(el('b', '', c.name)); tt.appendChild(el('span', '', ST.book[ci] ? '✅ 원고 있음' : '답 ' + n + ' / ' + t)); d.appendChild(tt);
+      var a = el('div', 'a');
+      var q = el('button', '', '질문 보기'); q.type = 'button'; q.addEventListener('click', function () { keep(); for (var i = 0; i < L.length; i++) if (L[i].ci === ci && !ST.ans[L[i].x.id] && !ST.skip[L[i].x.id]) { ST.pos = i; break; } if (L[ST.pos].ci !== ci) for (var j = 0; j < L.length; j++) if (L[j].ci === ci) { ST.pos = j; break; } save(); show('ask'); }); a.appendChild(q);
+      var free = ci < FREE || isAd;
+      var wb = el('button', free ? 'w' : 'lock', free ? (ST.book[ci] ? '✍️ 다시 쓰기' : '✍️ AI 원고 쓰기') : '🔒 신청하면 써 드려요'); wb.type = 'button';
+      wb.addEventListener('click', function () { if (!free) { show('home'); setTimeout(function () { $('applyH').scrollIntoView({ behavior: 'smooth' }); }, 50); return; } write(ci, wb); });
+      a.appendChild(wb); d.appendChild(a); box.appendChild(d);
+    });
+    $('linkMsg').textContent = ST.srv ? '🔗 링크가 있어요. 고치면 자동으로 저장돼요.' : '';
+  }
+  function write(ci, btn) {
+    var ch = chQA(ci);
+    if (!ch.paras.length) { toast('이 장에 답한 질문이 아직 없어요. [질문 보기]로 먼저 답해 주세요'); return; }
+    btn.disabled = true; btn.textContent = '✍️ AI가 쓰는 중… (30초쯤)';
+    fetch('/api/jaseo-write', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ who: ST.who, idx: ci, ch: ch, dev: dev() }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (j) { ST.book[ci] = j.paras; save(); toast('✅ ' + CH[ci].name + ' 원고가 나왔어요'); renderToc(); })
+      .catch(function (e) {
+        btn.disabled = false; btn.textContent = '✍️ AI 원고 쓰기';
+        var m = { locked: '이 장은 신청하시면 써 드려요', limit: '오늘은 여기까지 쓸 수 있어요. 내일 이어서 해 주세요', busy: '지금 쓰는 분이 많아요. 잠시 뒤에 해 주세요', 'no-key': 'AI 연결을 준비 중이에요' };
+        toast(m[e && e.error] || '원고를 쓰지 못했어요. 잠시 뒤 다시 눌러 주세요');
+      });
+  }
+  $('toAsk').addEventListener('click', function () { show('ask'); });
+  $('toBook').addEventListener('click', function () { show('book'); });
+  $('toApply').addEventListener('click', function () { show('home'); setTimeout(function () { $('applyH').scrollIntoView({ behavior: 'smooth' }); }, 50); });
+  $('resetAll').addEventListener('click', function () { if (!confirm('이 휴대폰의 답과 원고를 모두 지우고 처음부터 할까요?')) return; ST = {}; save(); L = []; CH = null; history.replaceState({ s: 'home' }, '', location.pathname); show('home', true); });
+  function link() { return location.origin + '/jaseo/#b=' + ST.srv.id + '.' + ST.srv.key; }
+  function shareLink() {
+    var t = (ST.who.call || '') + ' 인생책 질문이에요. 생각나는 대로 말씀만 해 주세요 🙏';
+    if (navigator.share) navigator.share({ title: '싸바 AI 자서전', text: t, url: link() }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(t + '\n' + link()).then(function () { toast('링크를 복사했어요. 카톡에 붙여 넣으세요'); }).catch(function () { prompt('이 링크를 복사해 카톡에 붙여 넣으세요', link()); });
+  }
+  $('mkLink').addEventListener('click', function () {
+    if (ST.srv) { shareLink(); return; }
+    var b = $('mkLink'); b.disabled = true;
+    var d = Object.assign({}, ST); delete d.srv; delete d.pos;
+    fetch('/api/jaseo', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (j) { ST.srv = { id: j.id, key: j.key }; save(); history.replaceState(history.state, '', location.pathname + '#b=' + j.id + '.' + j.key); b.disabled = false; renderToc(); shareLink(); })
+      .catch(function () { b.disabled = false; toast('링크를 만들지 못했어요. 잠시 뒤 다시 해 주세요'); });
+  });
+
+  // ---------- ⑤ 책 ----------
+  function paras(box, text) { String(text || '').split(/\n\s*\n|\n/).forEach(function (s) { s = s.trim(); if (s) box.appendChild(el('p', '', s)); }); }
+  function renderBook() {
+    if (!L.length) { show('setup', true); return; }
+    var w = ST.who, B = $('book'); B.innerHTML = '';
+    var titleQ = ''; CH[10].paras.forEach(function (p) { p.q.forEach(function (x) { if (/책 제목/.test(x.t)) titleQ = x.id; }); }); // 10장 '이 책 제목을 직접 지으신다면'
+    var title = (ST.ans[titleQ] || '').split(/[\n.]/)[0].replace(/^["'“]|["'”]$/g, '').trim().slice(0, 30) || (w.name || w.call) + '의 인생 이야기';
+    var cv = el('div', 'cover'); cv.appendChild(el('small', '', 'AUTOBIOGRAPHY')); cv.appendChild(el('h1', '', title));
+    cv.appendChild(el('p', '', (w.name || w.call) + (w.born ? ' · ' + w.born + '년생' : '') + (w.home ? ' · ' + w.home : ''))); B.appendChild(cv);
+    var order = CH.map(function (c, i) { return i; });
+    if (w.style !== 'flash') { order.shift(); order.unshift(0); } // 연대기형: 프롤로그를 '머리말'로 맨 앞
+    var any = false;
+    order.forEach(function (ci) {
+      var c = CH[ci], got = ST.book[ci];
+      var name = ci === 0 && w.style !== 'flash' ? '머리말 · 잊을 수 없는 하루' : c.name;
+      B.appendChild(el('h2', '', name));
+      if (!got) { B.appendChild(el('p', 'empty', ci < FREE ? '아직 원고가 없어요. 목차에서 [✍️ AI 원고 쓰기]를 눌러 주세요.' : '🔒 신청하시면 이 장도 AI가 써 드려요.')); return; }
+      any = true;
+      got.forEach(function (p) { B.appendChild(el('h3', '', p.h)); paras(B, p.text); });
+    });
+    if (!any) toast('목차에서 원고를 먼저 써 주세요');
+  }
+  $('bkPrint').addEventListener('click', function () { window.print(); });
+  $('bkShare').addEventListener('click', function () { if (!ST.srv) { toast('목차의 [🔗 이어서 하기 링크]를 먼저 만들어 주세요'); show('toc'); return; } shareLink(); });
+
+  // ---------- 링크로 열기 (#b=번호.열쇠) ----------
+  var m = /#b=([0-9A-Za-z]{6,16})\.([0-9A-Za-z]{16,40})/.exec(location.hash);
+  if (m && !(ST.srv && ST.srv.id === m[1])) {
+    fetch('/api/jaseo/' + m[1], { headers: { 'x-key': m[2] } }).then(function (r) { return r.json().then(function (j) { if (!r.ok) throw j; return j; }); })
+      .then(function (j) { var d = JSON.parse(j.d); ST = Object.assign({ ans: {}, skip: {}, book: {} }, d, { srv: { id: m[1], key: m[2] }, pos: null }); save(); prep(); toast('저장된 인생책을 불러왔어요'); show('ask', true); history.replaceState({ s: 'ask' }, ''); })
+      .catch(function () { toast('링크가 맞지 않거나 지워진 책이에요'); });
+  }
+  ST.ans = ST.ans || {}; ST.skip = ST.skip || {}; ST.book = ST.book || {};
+  if (ST.who && ST.who.born) prep();
+  show('home', true);
+})();
+</script>
+<script src="/js/home.js?v=19" defer></script>
+</body>
+</html>

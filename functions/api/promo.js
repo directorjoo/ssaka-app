@@ -19,7 +19,7 @@ async function tooMany(db, key, limit, perSec) {
 }
 async function ipKey(request, tag) { const ip = request.headers.get('cf-connecting-ip') || 'x'; const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(ip + '|' + tag))); return tag + ':' + [...h].slice(0, 10).map(b => b.toString(16).padStart(2, '0')).join(''); }
 
-const PLAN_NAME = { auto: '⚡ 자동 발행 (월 49,000원)', care: '🤝 함께 대행 (월 99,000원)', ask: '💬 먼저 상담' };
+const PLAN_NAME = { auto: '⚡ 자동 발행 (월 49,000원)', care: '🤝 함께 대행 (월 99,000원)', ask: '💬 먼저 상담', js1: '📖 자서전 · 디지털 인생책 (49,000원)', js2: '📖 자서전 · 베이직 종이책 (590,000원)', js3: '📖 자서전 · 스탠다드 양장 (990,000원)' };
 function esc(s) { return String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 async function mailPromo(env, o) {
   if (!env.RESEND_API_KEY) return;
@@ -32,7 +32,7 @@ async function mailPromo(env, o) {
   const text = rows.filter(r => r[1]).map(r => r[0] + ': ' + r[1]).join('\n') + '\n\n관리자 화면: https://sava.kr/admin/#s-promo';
   try {
     const r = await fetch('https://api.resend.com/emails', { method: 'POST', headers: { authorization: 'Bearer ' + env.RESEND_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: env.PROMO_MAIL_FROM || '싸바 <onboarding@resend.dev>', to: [env.PROMO_MAIL_TO || 'directorjoo@gmail.com'], subject: '📣 홍보 상담 신청 — ' + o.shop + (o.area ? ' (' + o.area + ')' : ''), html, text }) });
+      body: JSON.stringify({ from: env.PROMO_MAIL_FROM || '싸바 <onboarding@resend.dev>', to: [env.PROMO_MAIL_TO || 'directorjoo@gmail.com'], subject: (/^js/.test(o.plan) ? '📖 자서전 신청 — ' : '📣 홍보 상담 신청 — ') + o.shop + (o.area ? ' (' + o.area + ')' : ''), html, text }) });
     if (!r.ok) console.log('promo mail fail', r.status);
   } catch (e) { console.log('promo mail err'); }
 }
@@ -43,7 +43,7 @@ export async function onRequest({ request, env, waitUntil }) {
   const origin = request.headers.get('origin');
   if (origin && origin !== new URL(request.url).origin) return json({ error: 'origin' }, 403);
   let b = {}; try { const t = await request.text(); if (t.length > 8000) return json({ error: 'big' }, 413); b = JSON.parse(t); } catch (e) { return json({ error: 'bad' }, 400); }
-  const o = { plan: /^(auto|care|ask)$/.test(b.plan) ? b.plan : '', shop: clean(b.shop, 40), ind: clean(b.ind, 20), area: clean(b.area, 40), name: clean(b.name, 20), tel: clean(b.tel, 40), msg: clean(b.msg, 600) };
+  const o = { plan: /^(auto|care|ask|js[123])$/.test(b.plan) ? b.plan : '', shop: clean(b.shop, 40), ind: clean(b.ind, 20), area: clean(b.area, 40), name: clean(b.name, 20), tel: clean(b.tel, 40), msg: clean(b.msg, 600) + (/^js/.test(b.plan) && b.link ? '\n📖 책 링크: ' + clean(b.link, 200) : '') };
   if (!o.plan) return json({ error: 'plan' }, 400);
   if (!o.shop) return json({ error: 'shop' }, 400);
   if (o.tel.length < 4) return json({ error: 'tel' }, 400);

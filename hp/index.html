@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
-<link rel="stylesheet" href="/css/hpx.css?v=5">
+<link rel="stylesheet" href="/css/hpx.css?v=6">
 <link rel="stylesheet" href="/css/hpm.css?v=3">
 <link rel="stylesheet" href="/css/hpz.css?v=2">
 <link rel="stylesheet" href="/css/hpy.css?v=1">
@@ -92,63 +92,47 @@ button{font:inherit;cursor:pointer}
 .done .k{background:#FEE500;border:0;color:#3A1D1D}
 .done .r{background:linear-gradient(180deg,#C8213A,#97090E);border:0;color:#fff}
 .done p{color:#6B5A4A;font-size:14px}
-/* 659 탭마다 '이 탭 고치기' (맨 위·맨 아래) */
-.tabed{margin:10px 12px;padding:12px;border:3px solid #97090E;border-radius:18px;background:#FFF5F5}
-.tabed[hidden]{display:none}
-.te-h{font-size:17px;font-weight:900;color:#97090E;margin-bottom:8px}.te-h b{color:#1a1a1a}
-.te-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.te-b button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:64px;padding:8px 12px;border:0;border-radius:14px;background:#97090E;color:#fff;text-align:left}
-.te-b button b{font-size:17px;font-weight:900}.te-b button small{font-size:13px;font-weight:700;color:#FFE58A}
-.te-b button:last-child:nth-child(odd),.te-b button.big{grid-column:1/-1}
-.te-b button.big{background:#C8283A;min-height:72px}.te-b button.big b{font-size:19px}
-/* 661 메뉴 관리 (메뉴 한 목록) */
-.mx-card.hit{border-color:#E8001C;box-shadow:0 0 0 3px rgba(232,0,28,.25)}
-.mm-cats{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:0 -2px}.mm-cats button{flex:none;border:2px solid #eadfd2;border-radius:999px;background:#fff;padding:8px 14px;font-size:15px;font-weight:900}.mm-cats button.on{background:#97090E;border-color:#97090E;color:#fff}.mm-cats button.ed{background:#FFC400;border-color:#FFC400;color:#3a2a00}
-.mm-gh{display:flex;align-items:center;gap:8px;margin:14px 0 2px;padding:8px 12px;border-radius:12px;background:#97090E;color:#fff}.mm-gh b{font-size:18px;font-weight:900}.mm-gh small{font-size:14px;color:#FFE58A;font-weight:800}.mm-gh button{margin-left:auto;border:0;border-radius:999px;background:#fff;color:#97090E;padding:6px 12px;font-size:14px;font-weight:900}
-.mm-g{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:900;color:#6b5a4b}.mm-g select{flex:1;min-height:40px;border:2px solid #e6ddd2;border-radius:10px;font-size:16px;font-weight:800;padding:0 8px;background:#fff}
-.mm-t{display:flex;flex-wrap:wrap;gap:5px}.mm-t button{border:2px solid #e6ddd2;border-radius:999px;background:#fff;padding:6px 10px;font-size:14px;font-weight:900;color:#8a7766}.mm-t button.on{background:#1a1a1a;border-color:#1a1a1a;color:#fff}.mm-t button[data-tg=star].on{background:#FFC400;border-color:#FFC400;color:#3a2a00}
-.mm-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.mm-pg button{aspect-ratio:1;border:3px solid transparent;border-radius:12px;background:#f3ede6 center/cover no-repeat}.mm-pg button.on{border-color:#E8001C}
-.mm-gr{display:flex;align-items:center;gap:6px;margin-bottom:8px}#shIn .mm-gr input{flex:1;margin:0;font-size:17px;font-weight:800}.mm-gr small{font-size:14px;color:#8a7766;font-weight:800;min-width:34px}.mm-gr button{width:40px;height:40px;border:2px solid #eadfd2;border-radius:10px;background:#fff}.mm-gr button:disabled{opacity:.3}
-/* 659 쫙 펼쳐 한 번에 고치기 */
-#shIn.mx-in{max-height:92vh}
-.mx-n{font-size:15px;color:#8a7766;font-weight:800}
-.mx-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.mx-card{display:flex;gap:10px;padding:10px;border:2px solid #eadfd2;border-radius:18px;background:#fff}
-.mx-side{flex:none;width:118px;display:flex;flex-direction:column;gap:6px}
-.mx-ph{display:flex;align-items:flex-end;width:118px;height:118px;padding:0;border:0;border-radius:14px;background:#f3ede6 center/cover no-repeat;overflow:hidden}
-.mx-ph span{display:block;width:100%;padding:5px 0;background:rgba(0,0,0,.55);color:#fff;font-size:14px;font-weight:900;text-align:center}
-.mx-ph.no{align-items:center;justify-content:center;border:3px dashed #d9c8b6}.mx-ph.no span{background:none;color:#97090E;font-size:15px;line-height:1.4}
-.mx-ph.ro{height:90px}
-.mx-mv{display:flex;align-items:center;gap:4px}.mx-mv b{flex:none;min-width:22px;font-size:15px;color:#8a7766;text-align:center}
-.mx-mv button{flex:1;height:34px;padding:0;border:2px solid #eadfd2;border-radius:9px;background:#fff;font-size:13px;color:#6b5a4b}.mx-mv button:disabled{opacity:.3}.mx-mv button.x{color:#C8283A;border-color:#f2c6c6}
-.mx-f{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-.mx-f small{font-size:13px;font-weight:800;color:#8a7766;margin-top:2px}
-#shIn .mx-f input,#shIn .mx-f textarea{width:100%;box-sizing:border-box;margin:0;padding:9px 10px;font-size:16px;border:2px solid #e6ddd2;border-radius:10px}
-#shIn .mx-f input.nm{font-size:18px;font-weight:900}
-#shIn .mx-f input.pr{font-size:17px;font-weight:900;color:#97090E}
-.mx-bot{position:sticky;bottom:-1px;display:flex;gap:8px;margin:14px -4px 0;padding:10px 4px;background:#fff;border-top:1px solid #eee}
-.mx-as{flex:1;align-self:center;font-size:13px;font-weight:800;color:#00A35C;line-height:1.3}
-#edSaved{color:#00A35C;font-weight:900}
-.mx-bot button{flex:1;min-height:54px;border:2px solid #eadfd2;border-radius:14px;background:#fff;font-size:17px;font-weight:900}.mx-bot .ok{flex:2;border:0;background:#97090E;color:#fff;font-size:19px}
-/* 659 메뉴 하나씩 고치기 (스마트플레이스·배민 사장님 메뉴 관리 벤치마킹) */
-.me-ex{background:#FFF3B0;border:2px solid #FFC400;border-radius:14px;padding:12px 14px;font-size:16px;font-weight:800;line-height:1.5;margin:6px 0 12px;word-break:keep-all}.me-ex b{color:#97090E}
-.me-add{display:block;width:100%;min-height:60px;border:0;border-radius:16px;background:#97090E;color:#fff;font-size:19px;font-weight:900;margin:6px 0 12px}
-.me-list{display:flex;flex-direction:column;gap:8px}
-.me-row{display:flex;align-items:stretch;gap:6px}
-.me-it{flex:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:8px 12px;border:2px solid #eadfd2;border-radius:16px;background:#fff;text-align:left;font:inherit;color:#1a1a1a}
-.me-th{flex:none;width:58px;height:58px;border-radius:12px;background:#f3ede6 center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:24px}.me-th.no{border:2px dashed #d9c8b6}
-.me-tx{flex:1;min-width:0;display:flex;flex-direction:column}.me-tx b{font-size:18px;font-weight:900;word-break:keep-all}.me-tx small{font-size:14px;color:#8a7766;font-weight:700}
-.me-it em{font-style:normal;font-size:17px;font-weight:900;color:#97090E;white-space:nowrap}.me-it i{font-style:normal;font-size:24px;color:#b9a796}
-.me-mv{display:flex;flex-direction:column;gap:4px}.me-mv button{flex:1;width:40px;border:2px solid #eadfd2;border-radius:10px;background:#fff;font-size:14px;color:#6b5a4b}.me-mv button:disabled{opacity:.3}
-.me-ph{display:flex;align-items:flex-end;justify-content:center;width:100%;aspect-ratio:4/3;border:0;border-radius:18px;background:#f3ede6 center/cover no-repeat;margin:4px 0 6px;padding:0;overflow:hidden}
-.me-ph span{display:block;width:100%;padding:10px;background:rgba(0,0,0,.55);color:#fff;font-size:17px;font-weight:900}.me-ph.no{align-items:center;border:3px dashed #d9c8b6}.me-ph.no span{background:none;color:#97090E;font-size:20px}.me-ph.no small{font-size:14px;color:#8a7766}
-.me-phx{border:0;background:none;color:#8a7766;font-size:15px;font-weight:800;text-decoration:underline;margin-bottom:4px}
-.me-l{display:block;font-size:16px;font-weight:900;margin:12px 0 5px}.me-l.big{font-size:18px}.me-l small{font-weight:700;color:#8a7766;font-size:13px}
-#shIn input.big{font-size:20px;font-weight:800;min-height:54px}
-#shIn .need{border-color:#E8001C!important;background:#FFF0F0}
-.me-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.me-chips button{border:2px solid #eadfd2;border-radius:999px;background:#fff;padding:7px 13px;font-size:15px;font-weight:800}.me-chips button.on{background:#97090E;border-color:#97090E;color:#fff}
-.me-go{display:block;width:100%;min-height:52px;margin-top:14px;border:2px solid #97090E;border-radius:14px;background:#FFF5F5;color:#97090E;font-size:16px;font-weight:900}
-.me-bot{display:flex;flex-direction:column;gap:8px;margin-top:18px}.me-save{min-height:58px;border:0;border-radius:16px;background:#97090E;color:#fff;font-size:19px;font-weight:900}.me-del{min-height:48px;border:2px solid #f2c6c6;border-radius:14px;background:#fff;color:#C8283A;font-size:16px;font-weight:800}.me-back{min-height:48px;border:2px solid #eadfd2;border-radius:14px;background:#fff;font-size:16px;font-weight:800}
+/* 680 챕터마다 [고치기][빼기] — 고치는 칸은 그 챕터에만 */
+#ed .cbar,#ed .cpan,#ed .ctray{font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;letter-spacing:-.3px;text-align:left}
+#ed .cbar{display:flex;align-items:center;gap:8px;min-height:58px;padding:7px 10px 7px 14px;background:#F7CF4E;color:#1A1A1A;border-top:3px solid #1A1A1A}
+#ed .cbar b{flex:1;min-width:0;font-size:17px;font-weight:900;line-height:1.25}#ed .cbar b em{display:inline-block;font-style:normal;font-size:13px;font-weight:900;background:#fff;color:#C8283A;border-radius:99px;padding:3px 8px;vertical-align:1px}
+#ed .cbar button{flex:none;min-height:44px;padding:0 13px;border-radius:12px;font-size:16px;font-weight:900;border:2px solid #1A1A1A;background:#fff;color:#1A1A1A}
+#ed .cbar button.e{background:#97090E;border-color:#97090E;color:#fff}
+#ed .cbar.off{background:#E9E5DF;border-top-color:#B9B2A8;color:#5A534A}#ed .cbar.off b small{display:block;font-size:14px;font-weight:700}
+#ed .cpan{background:#FFF9E3;border-bottom:3px solid #1A1A1A;padding:14px 14px 0;color:#1A1A1A;font-size:16px;line-height:1.45}
+#ed .cpan .cs{margin:2px 0 10px;font-size:15.5px;font-weight:700;color:#5A4A00}
+#ed .cpan .fr>label{font-size:15.5px;font-weight:900}#ed .cpan .fr>label i{color:#6B5A4A}
+#ed .cpan input,#ed .cpan textarea,#ed .cpan select{width:100%;box-sizing:border-box;border:2px solid #DCCB95;border-radius:12px;padding:11px 12px;font:inherit;font-size:17px!important;color:#1A1A1A;background:#fff;margin:0}
+#ed .cpan textarea{resize:vertical;min-height:0!important}
+#ed .cpan input:focus,#ed .cpan textarea:focus{outline:3px solid #97090E;outline-offset:-1px;border-color:transparent}
+#ed .cbig{display:block;width:100%;margin:0 0 14px;padding:13px 14px;border:0;border-radius:14px;background:#97090E;color:#fff;text-align:left}#ed .cbig b{display:block;font-size:18px;font-weight:900}#ed .cbig small{display:block;margin-top:3px;font-size:14.5px;font-weight:700;color:#FFE58A}
+#ed .cwipe{width:100%;min-height:50px;margin:4px 0 12px;border:2px solid #C8283A;border-radius:14px;background:#fff;color:#C8283A;font-size:16.5px;font-weight:900}
+#ed .cpan .fph button{background-color:#fff;background-size:cover;background-position:center;font-size:15px;color:#97090E}#ed .cpan .fph .add{border:2.5px dashed #97090E;font-weight:900}
+#ed .cl{margin:14px 0 6px}#ed .cl h5{margin:0 0 8px;font-size:17px;font-weight:900}#ed .cl h5 small{font-size:14.5px;color:#6B5A4A}#ed .cl h5 em{font-style:normal;font-size:13px;color:#C8283A;margin-left:6px}
+#ed .cdone{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;margin:12px -14px 0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:#FFF9E3;border-top:1px solid #DCCB95}
+#ed .cdone button{flex:1;min-height:54px;border-radius:14px;border:2px solid #1A1A1A;background:#fff;color:#1A1A1A;font-size:16.5px;font-weight:900}#ed .cdone .ok{flex:1.7;background:#97090E;border-color:#97090E;color:#fff;font-size:19px}
+#ed .mm-gh{margin:14px 0 8px}#ed .mm-gh input{font-size:18px!important;font-weight:900;background:#1A1A1A;border-color:#1A1A1A;color:#FFE58A}
+#ed .mx-card{display:flex;gap:10px;padding:10px;margin-bottom:8px;border:2px solid #DCCB95;border-radius:16px;background:#fff}#ed .mx-card.hit{border-color:#97090E;box-shadow:0 0 0 3px rgba(151,9,14,.2)}
+#ed .mx-ph{flex:none;display:flex;align-items:flex-end;width:104px;height:104px;padding:0;border:0;border-radius:12px;background:#f3ede6 center/cover no-repeat;overflow:hidden}
+#ed .mx-ph span{display:block;width:100%;padding:5px 0;background:rgba(0,0,0,.6);color:#fff;font-size:14px;font-weight:900;text-align:center}
+#ed .mx-ph.no{align-items:center;justify-content:center;border:2.5px dashed #97090E;background:#fff}#ed .mx-ph.no span{background:none;color:#97090E;font-size:15px;line-height:1.4}#ed .mx-ph.ro{width:64px;height:64px}
+#ed .mx-f{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}#ed .mx-v{font-size:16px}
+#ed .mx-f input.nm{font-weight:900}#ed .mx-f input.pr{font-weight:900;color:#97090E}
+#ed .mx-mv{display:flex;gap:6px}#ed .mx-mv select{flex:1;min-width:0;padding:0 8px!important;font-size:15px!important;height:42px}
+#ed .mx-mv button{flex:none;min-width:42px;height:42px;padding:0 10px;border:2px solid #DCCB95;border-radius:10px;background:#fff;color:#1A1A1A;font-size:15px;font-weight:900}#ed .mx-mv button.x{color:#C8283A;border-color:#C8283A;margin-left:auto}
+#ed .me-add{display:block;width:100%;min-height:50px;border:2.5px dashed #97090E;border-radius:14px;background:#fff;color:#97090E;font-size:16.5px;font-weight:900;margin:2px 0 10px}
+.mm-pg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.mm-pg button{aspect-ratio:1;border:3px solid transparent;border-radius:12px;background:#f3ede6 center/cover no-repeat}.mm-pg button.on{border-color:#E8001C}
+#ed .ctray{padding:20px 14px 14px;background:#F6F1EC;border-top:3px solid #1A1A1A;color:#1A1A1A}#ed .ctray h4{margin:0;font-size:20px;font-weight:900}#ed .ctray p{margin:4px 0 12px;font-size:15.5px;font-weight:700;color:#5A534A}#ed .ctray div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#ed .ctray button{min-height:52px;padding:6px 10px;border:2px solid #1A1A1A;border-radius:14px;background:#fff;color:#1A1A1A;font-size:15.5px;font-weight:900;text-align:left}
+#ed .cend .fclr{width:calc(100% - 28px);margin:12px 14px}
+#edSaved{color:#00752F;font-weight:900}
+body.ch-open .ebar{display:none}body.ch-open #s-ed{padding-bottom:0}
+body.ch-view{overflow:hidden}.cview{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;background:#fff}.cvb{display:flex;align-items:center;min-height:56px;padding:0 8px 0 16px;background:#1A1A1A;color:#FFE58A;font-size:17px}.cvb b{flex:1}.cvb button{min-height:44px;padding:0 16px;border:0;border-radius:12px;background:#fff;font-size:16px;font-weight:900;color:#1A1A1A}.cvp{flex:1;overflow:auto;transform:translateZ(0)}
+#ed .cl[data-cl=items] .mx-mv{flex-wrap:wrap}#ed .cl[data-cl=items] .mx-mv select{flex:1 1 100%}
+#ed .cl[data-cl=menu] .mx-f{flex-direction:row;flex-wrap:wrap}#ed .cl[data-cl=menu] input.nm{flex:1.7;width:0}#ed .cl[data-cl=menu] input.pr{flex:1;width:0}#ed .cl[data-cl=menu] .mx-mv{width:100%}
+.hp-toast{width:max-content;max-width:calc(100vw - 32px)}
+/* 고치기 화면에선 칸마다 테두리를 두르지 않음 (노란 띠 하나로) */
+.hp.edit [data-f],.hp.edit [data-l],.hp.edit [data-p]{outline:none}.hp.edit .hp-ex{outline:none!important;animation:none!important}
 /* 651 ⚡ 네이버 플레이스 주소로 시작 (선명한 네이버 초록 · 큰 글씨 강조 상자) */
 .pl{background:linear-gradient(150deg,#00D26A,#03A94D);border-radius:24px;padding:18px 16px 16px;margin:0 0 18px;color:#fff;box-shadow:0 14px 26px -14px rgba(0,120,50,.7)}
 .pl .pt{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;line-height:1.3}
@@ -253,12 +237,10 @@ button{font:inherit;cursor:pointer}
 
 <!-- 3. 화면 눌러 바로 쓰기 -->
 <section class="step" id="s-ed" hidden>
-  <div class="edtop"><div class="hint" id="edHint">👆 빨간 칸 누르면 고쳐요 · 📝 칸 채우기로 한 번에</div>
+  <div class="edtop"><div class="hint" id="edHint">✏️ 고치고 싶은 챕터의 [고치기]를 누르세요</div>
   <nav class="etab" id="edTabs"></nav></div>
-  <div class="tabed" id="tabEd"></div>
   <div id="ed"></div>
-  <div class="tabed" id="tabEd2"></div>
-  <div class="ebar"><button class="fill" id="bFill">📝 칸 채우기</button><button id="bSkin">🎨 디자인</button><button id="bUndo">↩ 되돌리기</button><button class="go" id="bDone">✅ 완성</button></div>
+  <div class="ebar"><button class="fill" id="bView">👀 손님 화면</button><button id="bSkin">🎨 디자인</button><button id="bUndo">↩ 되돌리기</button><button class="go" id="bDone">✅ 완성</button></div>
 </section>
 
 <!-- 4. 완성 -->
@@ -287,7 +269,8 @@ button{font:inherit;cursor:pointer}
 <input type="file" id="pickV" accept="video/mp4,video/quicktime,video/webm,video/*" multiple hidden>
 
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=19"></script>
+<script src="/js/hp.js?v=20"></script>
+<script src="/js/hpx.js?v=4"></script>
 <script src="/js/photofx.js?v=1" defer></script>
 <script src="/js/share.js?v=24"></script>
 <script src="/js/reelfrom.js?v=3"></script>
@@ -301,8 +284,9 @@ button{font:inherit;cursor:pointer}
   var D = null, ID = '', KEY = '', HIST = [];
   var esc = H.esc;
 
+  try { history.scrollRestoration = 'manual'; } catch (e) {} // 680 챕터를 닫을 때 화면이 엉뚱한 곳으로 안 튀게
   var CUR = 's-ind';
-  function show(id) { CUR = id; ['s-ind', 's-skin', 's-ed', 's-done', 's-err'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  function show(id) { CUR = id; ['s-ind', 's-skin', 's-ed', 's-done', 's-err'].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo({ top: 0, behavior: 'instant' }); }
   // 643 12-15 대표님 '이전 누르면 한 단계만': 화면·창마다 뒤로가기 한 칸씩 (업종 → 디자인 → 고치기 → 완성)
   function step(hp, x) { var st = { hp: hp }; for (var k in (x || {})) st[k] = x[k]; history.pushState(st, '', location.pathname + location.search + '#' + hp); }
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -366,7 +350,7 @@ button{font:inherit;cursor:pointer}
     sheet('<h3>⚡ ' + esc(PL.name) + ' 홈페이지 만드는 중</h3><p class="sub">가게 사진을 폰에 맞게 줄이고 있어요. 잠깐만요.</p><div class="pl" style="margin:0;padding:12px"><div class="bar2" style="background:#fff"><span id="plBar" style="width:5%"></span></div></div><p class="sub" id="plN" style="margin-top:10px"></p>');
     SavaPlace.build(H, PL, ind, k, function (n, t) { var b = $('plBar'); if (b) b.style.width = Math.round(5 + 95 * n / t) + '%'; if ($('plN')) $('plN').textContent = '📷 사진 ' + n + ' / ' + t; }).then(function (d) {
       D = d; HIST = []; closeSheet();
-      setTimeout(function () { openEd(); saveDraft(); step('ed'); H.toast('✅ 초안 완성! 빨간 테 칸(자동으로 쓴 글)을 확인해 주세요'); }, 30);
+      setTimeout(function () { openEd(); saveDraft(); step('ed'); H.toast('✅ 초안 완성! ‘예시’가 붙은 챕터만 확인해 주세요'); }, 30);
     });
   }
 
@@ -402,200 +386,277 @@ button{font:inherit;cursor:pointer}
   }
 
   // ---- 3. 고치기 ----
-  function draw() { H.render($('ed'), D, true); $('edHint').hidden = false; applyTab(); paintTabs(); }
-  function openEd() { TAB = 'home'; show('s-ed'); draw(); }
+  function openEd(at) { OPEN = ''; LS = {}; show('s-ed'); draw(); window.scrollTo({ top: 0, behavior: 'instant' }); if (at) setTimeout(function () { goCh(at); }, 60); }
   function push() { HIST.push(JSON.stringify(D)); if (HIST.length > 30) HIST.shift(); }
   function unEx(k) { if (D.ex) D.ex = D.ex.filter(function (x) { return x !== k; }); }
-  function changed() { draw(); saveDraft(); if (BACKFILL && $('sh').hidden) { var f = BACKFILL; BACKFILL = ''; openFill(f); } }
+  function changed() { LS = {}; draw(); saveDraft(); }
   $('bUndo').onclick = function () { if (!HIST.length) { H.toast('되돌릴 게 없어요'); return; } D = JSON.parse(HIST.pop()); changed(); };
   $('bSkin').onclick = function () {
     sheet('<h3>🎨 디자인 바꾸기</h3><p class="sub" style="font-size:15.5px;font-weight:700;background:#FFF3C4;border:2px solid #F7CF4E;border-radius:12px;padding:10px 12px">✨ 내 가게 내용으로 모든 디자인을 저절로 바꿔 보여 드려요. 마음에 드는 걸 누르면 쓴 내용은 그대로, 모양만 바뀌어요.</p><div class="sk4 skins" id="sk4"></div><button class="one" data-x>닫기</button>');
-    skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo(0, 0); }, D.ind);
+    skinCards($('sk4'), D.skin, function (k) { push(); D.skin = k; closeSheet(); changed(); window.scrollTo({ top: 0, behavior: 'instant' }); }, D.ind);
     liveCards($('sk4'), D);
   };
 
-  // 644 (12-15 대표님 '메뉴 눌러도 반응 없고, 둘러보기도'): 고치기 화면도 진짜 홈페이지처럼 — ☰·탭·바로가기·'메뉴 보기' 누르면 그 탭으로
-  var TAB = 'home', BACKFILL = '';
-  function cfg() { return H.cfgOf(D); }
-  function filledPages() { var t = document.createElement('div'); t.innerHTML = H.html(D, false); var c = cfg(); return c.pages.filter(function (p) { return p[0] === 'home' || p[0] === 'board' || t.querySelector('[data-pg~="' + p[0] + '"]'); }).map(function (p) { return p[0]; }); }
-  function paintTabs() {
-    var c = cfg(), full = filledPages();
-    $('edTabs').innerHTML = c.pages.map(function (p) { return '<button data-tab="' + p[0] + '" class="' + (p[0] === TAB ? 'on' : '') + (full.indexOf(p[0]) < 0 ? ' emp' : '') + '">' + p[2] + ' ' + H.esc(p[1]) + (full.indexOf(p[0]) < 0 ? ' ➕' : '') + '</button>'; }).join('');
-    var on = $('edTabs').querySelector('.on'); if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+  // ===== 680 (12-23 대표님 '현재 페이지에 수정 버튼을 두고 그 자체를 고치거나 빼게 · 챕터별로 고치면 그 챕터에서 바로 바뀌게 · 고치는 곳이 많으면 헷갈려') =====
+  //  고치기 화면 = 손님이 보는 그 페이지 그대로. 챕터마다 노란 띠 [✏️ 고치기][빼기] 하나씩만. 고치는 칸은 그 챕터 바로 위에 열리고 그 챕터만 바뀜.
+  //  (탭별 고치기 660 · 칸 채우기 644 · 메뉴 세 곳 한 번에 맞추기 661 은 이것으로 바뀜)
+  var OPEN = '', SNAP = '', SNAPN = 0, DIRTY = false, RT = null, LS = {}, SHOWN = {}, SEC = 'seo';
+  var FIX = H.CH_FIX.concat([SEC]);
+  function ed() { return $('ed'); }
+  function nm(k) { return k === SEC ? '🔎 네이버 검색에 나올 말' : H.chName(k, D); }
+  function hid(k) { return (D.hide || []).indexOf(k) > -1; }
+  function secEl(k, root) { var c = (root || ed()).children; for (var i = 0; i < c.length; i++) if (!c[i].dataset.cb && H.chKey(c[i]) === k) return c[i]; return null; }
+  function barEl(k) { return ed().querySelector('.cbar[data-ch="' + k + '"]'); }
+  function chIds() { return [].map.call(ed().querySelectorAll('.cbar'), function (b) { return b.dataset.ch; }); }
+  function pubKeys() { // 손님 화면에 실제로 보이는 챕터 (뺀 것도 자리에 띠로 남기려고 hide 는 잠깐 무시)
+    var t = document.createElement('div'), c = Object.assign({}, D, { hide: [] }), o = {}; if (H.isY(c.skin)) c.skin = 'x' + c.skin.charAt(1);
+    t.innerHTML = H.html(c, false); SavaHPX.arrange(t);
+    [].forEach.call(t.children, function (e) { var k = H.chKey(e); if (k && !e.classList.contains('hpx-gone')) o[k] = 1; }); return o;
   }
-  function applyTab() { $('ed').querySelectorAll('[data-pg]').forEach(function (el) { el.hidden = (' ' + el.getAttribute('data-pg') + ' ').indexOf(' ' + TAB + ' ') < 0; }); paintTabEd(); }
-  // 659 대표님 "탭마다 맨 위·아래에 수정탭 — 그 탭 내용만 보면서 한 번에 고치게": 지금 보이는 탭 안의 칸·목록·사진을 찾아 단추로
-  function tabParts() {
-    var vis = function (x) { var p = x.closest('[data-pg]'); return p ? !p.hidden : TAB === 'home'; };
-    var L = [], F = [], X = [], P = { album: 0, mpic: 0, photo: 0 };
-    $('ed').querySelectorAll('[data-box]').forEach(function (x) { var k = x.dataset.box; if (vis(x) && X.indexOf(k) < 0) X.push(k); });
-    $('ed').querySelectorAll('[data-l]').forEach(function (x) { var k = x.dataset.l; if (vis(x) && L.indexOf(k) < 0) L.push(k); });
-    $('ed').querySelectorAll('[data-f]').forEach(function (x) { var k = x.dataset.f; if (vis(x) && F.indexOf(k) < 0) F.push(k); });
-    $('ed').querySelectorAll('[data-ap],[data-album-add]').forEach(function (x) { if (vis(x)) P.album = 1; });
-    $('ed').querySelectorAll('[data-mp],[data-mpic-add]').forEach(function (x) { if (vis(x)) P.mpic = 1; });
-    $('ed').querySelectorAll('[data-p]').forEach(function (x) { if (vis(x)) P.photo = 1; });
-    return { L: L, F: F, X: X, P: P };
+  // 이 챕터에 들어 있는 칸만 모음: F 글 · L 목록 · P 사진 · X 주소 칸
+  function parts(k) {
+    var el = secEl(k), o = { F: [], L: [], P: [], X: [] }; if (!el) el = document.createElement('div');
+    function all(at, f) { if (el.hasAttribute(at)) f(el.getAttribute(at)); el.querySelectorAll('[' + at + ']').forEach(function (x) { f(x.getAttribute(at)); }); }
+    function add(a, v) { if (a.indexOf(v) < 0) a.push(v); }
+    all('data-f', function (v) { if (!/^photos\./.test(v)) add(o.F, v); }); all('data-l', function (v) { add(o.L, v); }); all('data-p', function (v) { add(o.P, +v); }); all('data-box', function (v) { add(o.X, v); });
+    var XF = { top: ['name', 'en', 'phone'], where: ['addr', 'addr2', 'way', 'hours', 'off'], bento: ['bentoTitle'], final: ['finalT'], seo: ['area', 'cat', 'q'], story: ['storyTitle', 'story'], info: ['park'] }[k] || [];
+    var XL = { proof: ['proof', 'kw'], bento: ['bento'], steps: ['steps'], pinfo: ['pinfo'], items: ['items'], video: ['video'], news: ['news'], faq: ['faq'] }[k] || [];
+    XF.forEach(function (v) { if (v === 'off' && D.ind === 'academy') return; add(o.F, v); }); XL.forEach(function (v) { add(o.L, v); });
+    if (k === 'top') o.F = XF; if (k === 'items') o.P = []; if (k === 'np') o.X = ['np'];
+    return o;
   }
-  function paintTabEd() {
-    var T = tabParts(), c = cfg(), pg = c.pages.filter(function (p) { return p[0] === TAB; })[0] || ['', '', ''];
-    var b = [];
-    var MK = ['items', 'menu', L3().k], hasM = T.L.some(function (k) { return MK.indexOf(k) > -1; });
-    if (hasM) b.push('<button data-te-l="items" class="big"><b>📖 ' + MW() + ' 관리</b><small>' + MW() + '판 · 사진 ' + MW() + (D.ind === 'food' ? ' · 대표 메뉴' : '') + ' 한 번에 · 사진·이름·가격·분류</small></button>');
-    T.L.filter(function (k) { return MK.indexOf(k) < 0; }).forEach(function (k) { var d = H.listDef(k, D.ind); if (!d) return; var n = (D[k] || []).length; b.push('<button data-te-l="' + k + '"><b>' + esc(d.n.replace(/\s*\(.*$/, '')) + '</b><small>' + (n ? n + '개 · 쫙 펼쳐 고치기' : '비어 있음 · 넣기') + '</small></button>'); });
-    T.X.forEach(function (k) { var t = { np: '🟢 네이버 플레이스 주소', links: '🔗 SNS·바깥 주소', pay: '💳 결제·예약 링크' }[k]; if (t) b.push('<button data-te-x="' + k + '"><b>' + t + '</b><small>' + (k === 'np' ? ((D.np || {}).url ? '연결됨 · 바꾸기' : '붙여 넣기') : '고치기') + '</small></button>'); });
-    if (T.F.length) b.push('<button data-te-f="1"><b>📝 글 고치기</b><small>' + T.F.length + '칸 한 번에</small></button>');
-    if (T.P.album) b.push('<button data-te-p="photo"><b>📷 사진첩</b><small>' + (D.album || []).filter(function (x) { return x && x.u; }).length + '장 · 넣기·빼기</small></button>');
-    if (T.P.mpic) b.push('<button data-te-p="photo"><b>📋 메뉴판 사진</b><small>' + (D.mpic || []).filter(function (x) { return x && x.u; }).length + '장</small></button>');
-    if (T.P.photo && TAB === 'home') b.push('<button data-te-p="photo"><b>🖼️ 디자인 사진</b><small>6장</small></button>');
-    var h = b.length ? '<div class="te-h">✏️ <b>' + esc(pg[2] + ' ' + pg[1]) + '</b> 탭 고치기</div><div class="te-b">' + b.join('') + '</div>' : '';
-    ['tabEd', 'tabEd2'].forEach(function (id) { var e = $(id); if (e) { e.innerHTML = h; e.hidden = !h; } });
-  }
-  function editFields(keys) {
-    var LBL = (H.LABELS || {})[D.ind] || H.LABEL;
-    sheet('<h3>📝 글 고치기</h3><p class="sub">이 탭에 보이는 글이에요. 비워 두면 홈페이지에서 빠져요.</p>' + keys.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
-      '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="tfok">✓ 다 고쳤어요</button></div>');
-    $('shIn').addEventListener('input', function (e) { var x = e.target; if (x.dataset.fk) { D[x.dataset.fk] = x.value; unEx(x.dataset.fk); live(); } });
-    $('tfok').onclick = function () { push(); $('shIn').querySelectorAll('[data-fk]').forEach(function (x) { D[x.dataset.fk] = x.value.trim(); unEx(x.dataset.fk); }); closeSheet(); changed(); H.toast('저장했어요'); };
-  }
-  ['tabEd', 'tabEd2'].forEach(function (id) {
-    $(id).addEventListener('click', function (e) {
-      var x = e.target.closest('button'); if (!x) return;
-      if (x.dataset.teL) return editList(x.dataset.teL);
-      if (x.dataset.teF) return editFields(tabParts().F);
-      if (x.dataset.teX) return editBox(x.dataset.teX);
-      if (x.dataset.teP) return openFill('fg-' + x.dataset.teP);
+  function hasEx(k) { var p = parts(k), E = D.ex || []; return p.F.concat(p.L, p.P.map(function (i) { return 'p' + i; })).some(function (x) { return E.indexOf(x) > -1; }); }
+
+  function draw() {
+    var a = OPEN && barEl(OPEN), y0 = a ? a.getBoundingClientRect().top : null, sy = window.scrollY;
+    H.render(ed(), D, true); ed().classList.add('hpx-one'); SavaHPX.arrange(ed());
+    ed().querySelectorAll('.hpx-gone').forEach(function (e) { e.classList.remove('hpx-gone'); });
+    ed().querySelectorAll('[data-pg]').forEach(function (e) { e.hidden = false; });
+    var pub = pubKeys(), tray = []; SHOWN = pub;
+    [].slice.call(ed().children).forEach(function (e) {
+      var k = H.chKey(e); if (!k) return;
+      if (!hid(k) && !pub[k] && k !== OPEN) { e.remove(); if (!(k === 'info' && pub.pinfo) && !(k === 'gal' && pub.album)) tray.push(k); return; }
+      var b = document.createElement('div'); b.dataset.cb = 1; b.dataset.ch = k; b.className = 'cbar' + (hid(k) ? ' off' : '') + (k === OPEN ? ' open' : '');
+      b.innerHTML = hid(k) ? '<b>' + esc(nm(k)) + ' <small>빼 놓은 챕터 · 손님에게 안 보여요</small></b><button type="button" data-cback>↺ 다시 넣기</button>'
+        : '<b>' + esc(nm(k)) + (hasEx(k) ? ' <em>예시</em>' : '') + '</b>' + (k === OPEN ? '' : '<button type="button" class="e" data-ced>✏️ 고치기</button>') + (FIX.indexOf(k) < 0 ? '<button type="button" class="d" data-cdel>빼기</button>' : '');
+      ed().insertBefore(b, e); if (hid(k)) e.remove();
+      if (k === OPEN) { var p = document.createElement('div'); p.dataset.cb = 1; p.className = 'cpan'; p.id = 'cpan'; ed().insertBefore(p, e); }
     });
-  });
-  function goTab(k, anchor) {
-    TAB = k; applyTab(); paintTabs();
-    var a = anchor && document.getElementById(anchor);
-    if (a && !a.hidden) a.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
-    if (k !== 'home' && !$('ed').querySelector('[data-pg~="' + k + '"]:not([hidden])')) H.toast('이 탭은 디자인에 칸이 없어요');
+    var end = document.createElement('div'); end.dataset.cb = 1; end.className = 'cend'; var n = (D.ex || []).length;
+    end.innerHTML = '<div class="cbar' + (OPEN === SEC ? ' open' : '') + '" data-ch="seo" data-cb="1"><b>' + nm(SEC) + '</b>' + (OPEN === SEC ? '' : '<button type="button" class="e" data-ced>✏️ 고치기</button>') + '</div>' + (OPEN === SEC ? '<div class="cpan" id="cpan" data-cb="1"></div>' : '') +
+      (tray.length ? '<div class="ctray"><h4>➕ 챕터 더하기</h4><p>누르면 내용을 바로 쓸 수 있어요. 비워 두면 손님에게 안 보여요.</p><div>' + tray.map(function (k) { return '<button type="button" data-cadd="' + k + '">' + esc(nm(k)) + '</button>'; }).join('') + '</div></div>' : '') +
+      (n ? '<button type="button" class="fclr" data-cclr>🧹 남은 예시 글 ' + n + '칸 모두 지우기</button>' : '');
+    ed().appendChild(end);
+    $('edHint').hidden = false; document.body.classList.toggle('ch-open', !!OPEN);
+    if (OPEN && $('cpan')) paintPan(); else OPEN = '';
+    paintTabs();
+    var b2 = y0 != null && OPEN && barEl(OPEN); if (b2) window.scrollBy({ top: b2.getBoundingClientRect().top - y0, behavior: 'instant' }); else window.scrollTo({ top: sy, behavior: 'instant' });
   }
-  $('edTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) goTab(b.dataset.tab); });
-  function tabSheet() {
-    var c = cfg(), full = filledPages();
-    sheet('<h3>☰ 메뉴 (탭)</h3><p class="sub">손님 화면엔 내용을 넣은 탭만 보여요. ➕ 탭은 비어 있어 손님에게 안 보여요.</p>' +
-      c.pages.map(function (p) { var e = full.indexOf(p[0]) < 0; return '<button class="fb' + (e ? ' none' : '') + '" data-tab2="' + p[0] + '"><span>' + p[2] + ' ' + H.esc(p[1]) + '</span><small>' + (e ? '비어 있음 ➕' : '보여요') + '</small></button>'; }).join('') +
-      '<button class="one" data-x>닫기</button>');
-    $('shIn').querySelectorAll('[data-tab2]').forEach(function (b) { b.onclick = function () { closeSheet(); goTab(b.dataset.tab2); }; });
+  function refresh() { // 고치는 챕터 하나만 다시 그림 (다른 챕터·쓰고 있는 칸은 그대로)
+    if (!OPEN || OPEN === SEC) return; var old = secEl(OPEN); if (!old) return;
+    var t = document.createElement('div'); H.render(t, D, true); var nw = secEl(OPEN, t);
+    if (nw) { nw.hidden = false; old.replaceWith(nw); }
+  }
+  function touch() { if (!DIRTY) { DIRTY = true; HIST.push(SNAP); if (HIST.length > 30) HIST.shift(); } live(); clearTimeout(RT); RT = setTimeout(refresh, 220); }
+
+  // ---- 챕터 바로가기 띠 (누르면 그 챕터로 내려감) ----
+  function paintTabs() { $('edTabs').innerHTML = chIds().filter(function (k) { return !hid(k); }).map(function (k) { return '<button data-go="' + k + '" class="' + (k === OPEN ? 'on' : '') + '">' + esc(nm(k)) + '</button>'; }).join(''); spy(); }
+  var SPY = 0, SPYK = '';
+  function spy() {
+    if (CUR !== 's-ed') return; var k = OPEN, top = $('edTabs').getBoundingClientRect().bottom + 90;
+    if (!k) ed().querySelectorAll('.cbar').forEach(function (b) { if (!b.classList.contains('off') && b.getBoundingClientRect().top < top) k = b.dataset.ch; });
+    var on = null; $('edTabs').querySelectorAll('[data-go]').forEach(function (b) { var y = b.dataset.go === k; b.classList.toggle('on', y); if (y) on = b; });
+    if (on && SPYK !== k) { SPYK = k; $('edTabs').scrollLeft = on.offsetLeft - ($('edTabs').clientWidth - on.offsetWidth) / 2; }
+  }
+  window.addEventListener('scroll', function () { if (!SPY) SPY = requestAnimationFrame(function () { SPY = 0; spy(); }); }, { passive: true });
+  function goCh(k) { var b = barEl(k); if (b) window.scrollTo({ top: b.getBoundingClientRect().top + window.scrollY - $('edTabs').getBoundingClientRect().bottom, behavior: 'instant' }); return !!b; }
+  $('edTabs').addEventListener('click', function (e) { var b = e.target.closest('[data-go]'); if (!b) return; if (OPEN && OPEN !== b.dataset.go) closeCh(); goCh(b.dataset.go); });
+  function chSheet() {
+    sheet('<h3>☰ 챕터</h3><p class="sub">누르면 그 챕터로 가요.</p>' + chIds().map(function (k) { return '<button class="fb' + (hid(k) ? ' none' : '') + '" data-go2="' + k + '"><span>' + esc(nm(k)) + '</span><small>' + (hid(k) ? '빼 놓음' : '') + '</small></button>'; }).join('') + '<button class="one" data-x>닫기</button>');
+    $('shIn').addEventListener('click', function (e) { var b = e.target.closest('[data-go2]'); if (b) { closeSheet(); goCh(b.dataset.go2); } });
   }
 
-  $('ed').addEventListener('click', function (e) {
-    var mt = e.target.closest('[data-mt]');
-    if (mt) { e.preventDefault(); push(); D.mt = mt.dataset.mt; changed(); return; }
-    if (e.target.closest('[data-album-add]')) { e.preventDefault(); addMany('album'); return; }
-    if (e.target.closest('[data-mpic-add]')) { e.preventDefault(); addMany('mpic'); return; }
-    var aa = e.target.closest('[data-aauto]'); if (aa) { e.preventDefault(); var au = aa.dataset.aauto; // 667 메뉴·대표 사진이 사진첩에 저절로
-      sheet('<h3>🔄 저절로 들어온 사진</h3><p class="sub">메뉴 사진이나 대표 사진이라 사진첩에도 저절로 넣었어요. 메뉴 사진을 바꾸면 여기도 같이 바뀌어요.</p><img src="' + H.esc(au) + '" style="width:100%;border-radius:14px;margin:6px 0 12px"><button class="one" id="aaNo" style="background:#97090E;color:#fff;border:0">사진첩에서만 빼기</button><button class="one" data-x>그대로 두기</button>');
-      $('aaNo').onclick = function () { push(); D.albNo = (D.albNo || []).concat([au]); closeSheet(); changed(); H.toast('사진첩에서 뺐어요 (메뉴 사진은 그대로)'); }; return; }
-    var ap = e.target.closest('[data-ap]'); if (ap) { e.preventDefault(); photoSheet('album', +ap.dataset.ap); return; }
-    var ip = e.target.closest('[data-ip]'); if (ip) { e.preventDefault(); itemPhoto(+ip.dataset.ip); return; }
-    var mp = e.target.closest('[data-mp]'); if (mp) { e.preventDefault(); photoSheet('mpic', +mp.dataset.mp); return; }
-    if (e.target.closest('[data-amen]')) { e.preventDefault(); openFill('info'); return; }
-    var t = e.target.closest('[data-f],[data-l],[data-p],[data-box]');
-    if (t) {
-      e.preventDefault();
-      if (t.dataset.p != null) return pickPhoto(+t.dataset.p);
-      if (t.dataset.f) return editText(t.dataset.f);
-      if (t.dataset.l && ['items', 'menu', L3().k].indexOf(t.dataset.l) > -1) { // 662 누른 메뉴 카드를 바로 열기
-        var names = menuMerge().E.map(function (x) { return x.n; }).filter(Boolean), hit = '';
-        for (var el = e.target; el && !hit; el = el === t ? null : el.parentElement) { var tx = nk(el.textContent); names.forEach(function (n) { if (tx.indexOf(nk(n)) > -1 && nk(n).length > nk(hit).length) hit = n; }); }
-        return editMenus(hit);
-      }
-      if (t.dataset.l) return editList(t.dataset.l);
-      if (t.dataset.box) return editBox(t.dataset.box);
+  // ---- 챕터 열고 닫기 ----
+  function openCh(k, focus) {
+    if (hid(k)) return;
+    if (OPEN !== k) {
+      if (OPEN) shut();
+      OPEN = k; SNAP = JSON.stringify(D); SNAPN = HIST.length; DIRTY = false; LS = {};
+      draw();
+      var st = {}; for (var q in (history.state || {})) st[q] = history.state[q]; var rep = st.ch || st.sh; delete st.sh; st.ch = 1;
+      history[rep ? 'replaceState' : 'pushState'](st, '', location.href);
+      goCh(k);
     }
-    // 고칠 칸이 아니면 진짜 홈페이지처럼 움직임
-    if (e.target.closest('[data-hpx-menu]')) { e.preventDefault(); tabSheet(); return; }
-    var g = e.target.closest('[data-hpx-go]'); if (g) { e.preventDefault(); goTab(g.getAttribute('data-hpx-go')); return; }
-    var l = e.target.closest('a[href^="#"]');
-    if (l) { e.preventDefault(); var h = l.getAttribute('href').slice(1), c = cfg(); if (c.pages.some(function (p) { return p[0] === h; })) goTab(h); else if (c.anchors[h]) goTab(c.anchors[h], h); else { var el = document.getElementById(h); if (el) el.scrollIntoView({ block: 'start' }); } return; }
-    if (e.target.closest('[data-copy]')) { e.preventDefault(); H.toast('주소·계좌 복사는 완성하면 손님 화면에서 눌러져요'); return; }
-    if (e.target.closest('[data-hpx-ask]')) { e.preventDefault(); H.toast('완성하면 손님이 여기서 ' + (cfg().askW || '상담 신청') + '을 남겨요 (지금은 미리 보기)'); return; }
-    var a = e.target.closest('a'); if (a) { e.preventDefault(); H.toast('전화·지도·바깥 주소는 완성하면 눌러져요'); return; }
-  });
-
-  // ---- 📝 칸 채우기: 모든 칸을 한 화면에서 바로 입력 (비워 두면 홈페이지에 안 보임) ----
-  var BASIC = ['name', 'en', 'phone', 'addr', 'addr2', 'way', 'hours', 'off'], MORE_T = ['park', 'storyTitle', 'story'];
-  var MULTI = /^(title|sub|band|bandSub|tileBig|bossSub|sigSub|promo|askSub|story|park|lead)$/;
-  function used() { var t = document.createElement('div'); t.innerHTML = H.html(D, true); var f = {}, l = {}; t.querySelectorAll('[data-f]').forEach(function (x) { f[x.dataset.f] = 1; }); t.querySelectorAll('[data-l]').forEach(function (x) { l[x.dataset.l] = 1; }); return { f: f, l: l }; }
-  function inp(k, lab) {
-    var v = D[k] || '', ex = D.ex && D.ex.indexOf(k) > -1, m = MULTI.test(k);
-    return '<div class="fr"><label>' + H.esc(lab) + (ex ? '<em>예시 글</em>' : !v && (k === 'area' || k === 'cat' || k === 'q') ? '<i>비우면 싸바가 알아서</i>' : !v ? '<i>비우면 안 보여요</i>' : '') + '</label>' +
-      (m ? '<textarea data-fk="' + k + '" rows="' + (k === 'story' ? 6 : 3) + '">' + H.esc(v) + '</textarea>' : '<input data-fk="' + k + '"' + (k === 'phone' ? ' type="tel" inputmode="tel"' : '') + ' value="' + H.esc(v) + '">') + '</div>';
+    if (focus) { var x = $('cpan') && $('cpan').querySelector(focus); if (x) { x.scrollIntoView({ block: 'center', behavior: 'instant' }); if (/INPUT|TEXTAREA/.test(x.tagName)) x.focus({ preventScroll: true }); } }
   }
-  function lb(k) { var L = H.listDef(k, D.ind), n = (D[k] || []).length, ex = D.ex && D.ex.indexOf(k) > -1; return '<button class="fb' + (n ? '' : ' none') + '" data-fl="' + k + '"><span>✏️ ' + H.esc(L.n) + '</span><small>' + (n ? n + '개' + (ex ? ' · 예시' : '') : '비어 있음 — 안 보여요') + '</small></button>'; }
+  function shut() { // 닫을 때 빈 줄 정리
+    if (document.activeElement && document.activeElement.blur && ed().contains(document.activeElement)) document.activeElement.blur();
+    clearTimeout(RT);
+    Object.keys(LS).forEach(function (k) { var a = (D[k] || []).filter(function (r) { return r.some(function (x, j) { return String(x || '').trim() && !(k === 'items' && j === 6) && !(j === LS[k].GR); }); }); if (a.length !== (D[k] || []).length) D[k] = a; });
+    OPEN = ''; LS = {};
+  }
+  function closeCh(pop) {
+    var k = OPEN; if (!k) return; shut(); draw(); saveDraft();
+    if (!pop && history.state && history.state.ch) { POPSKIP++; history.back(); }
+    if (barEl(k)) { var t = barEl(k).getBoundingClientRect().top; if (t < 0 || t > innerHeight - 160) goCh(k); }
+  }
+  function revertCh() { if (JSON.stringify(D) === SNAP) { H.toast('바뀐 게 없어요'); return; } HIST.length = Math.min(HIST.length, SNAPN); D = JSON.parse(SNAP); LS = {}; DIRTY = false; draw(); saveDraft(); H.toast('이 챕터를 열기 전으로 되돌렸어요'); }
+  function hideCh(k) { if (OPEN) closeCh(); push(); D.hide = (D.hide || []).filter(function (x) { return x !== k; }).concat([k]); changed(); H.toast(nm(k) + ' 챕터를 뺐어요 · 그 자리에서 다시 넣을 수 있어요'); }
+
+  // ---- 챕터 고치는 칸 ----
+  var MULTI = /^(title|sub|band|bandSub|tileBig|bossSub|sigSub|promo|askSub|story|park|lead)$/;
+  var SEOL = { area: '검색 동네 (예: 논현 · 성수 · 선릉)', cat: '검색 업종 (예: 쌈밥 · 미용실 · 토플학원)', q: '손님이 찾는 말 (쉼표로 · 예: 압구정 맛집, 압구정역 점심)' };
+  function inp(k) {
+    var v = D[k] || '', ex = D.ex && D.ex.indexOf(k) > -1, m = MULTI.test(k), lab = SEOL[k] || ((H.LABELS || {})[D.ind] || H.LABEL)[k] || k;
+    return '<div class="fr"><label>' + esc(lab) + (ex ? '<em>예시 글</em>' : '') + '</label>' +
+      (m ? '<textarea data-fk="' + k + '" rows="' + (k === 'story' ? 6 : 2) + '">' + esc(v) + '</textarea>' : '<input data-fk="' + k + '"' + (k === 'phone' ? ' type="tel" inputmode="tel"' : '') + ' value="' + esc(v) + '">') + '</div>';
+  }
+  function bg(u) { return ' style="background-image:url(' + esc(u) + ')"'; }
   function thumbs(kind, max) {
     var a = (D[kind] || []).filter(function (p) { return p && p.u; });
-    return '<div class="fph">' + a.map(function (p, i) { return '<button class="has" data-fpk="' + kind + '" data-i="' + i + '" style="background-image:url(' + H.esc(p.u) + ')"><b>' + (i + 1) + '</b></button>'; }).join('') +
-      (a.length < max ? '<button data-fadd="' + kind + '">➕ 여러 장<br>넣기<br>' + a.length + '/' + max + '</button>' : '') + '</div>';
+    return '<div class="fph">' + (a.length < max ? '<button type="button" class="add" data-fadd="' + kind + '">➕ 사진 넣기<br>' + a.length + ' / ' + max + '</button>' : '') + a.map(function (p, i) { return '<button type="button" class="has" data-fpk="' + kind + '" data-i="' + i + '"' + bg(p.u) + '><b>' + (i + 1) + '</b></button>'; }).join('') + '</div>';
   }
-  var TRUST = ['proof', 'kw', 'bento', 'steps', 'pinfo']; // 656 손님이 믿는 이유 칸
-  function openFill(focus) {
-    var U = used(), LBL = (H.LABELS || {})[D.ind] || H.LABEL, nEx = (D.ex || []).length, w = D.ind === 'academy' ? '학원' : '가게';
-    var iw = { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴';
-    var mw = D.ind === 'academy' ? '시간표·안내문' : D.ind === 'beauty' ? '가격표' : D.ind === 'shop' ? '상품 안내' : '메뉴판';
-    var basic = BASIC.filter(function (k) { return U.f[k] || k === 'name' || k === 'phone' || k === 'addr'; });
-    var first = Object.keys(LBL).filter(function (k) { return U.f[k] && basic.indexOf(k) < 0 && MORE_T.indexOf(k) < 0; });
-    var lists = Object.keys(H.LISTS).filter(function (k) { return U.l[k] && ['news', 'video', 'rv', 'items'].concat(TRUST).indexOf(k) < 0; });
-    var am = D.amen || [];
-    var h = '<h3>📝 칸 채우기</h3><div class="big-hint">여기에 쓰면 바로 홈페이지에 들어가요.<br>안 쓰는 칸은 비워 두세요 — 홈페이지에서 저절로 빠져요.</div>' +
-      (nEx ? '<button class="fclr" id="fClr">🧹 예시 글 ' + nEx + '칸 한꺼번에 지우고 새로 쓰기</button>' : '') +
-      '<div class="fg" id="fg-basic">① 기본 정보<small>' + w + ' 이름 · 전화 · 주소 · 시간</small></div>' + basic.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
-      // 657 네이버 검색에 '논현 쌈밥 영암집'처럼 나오게 (비워 두면 싸바가 주소·머리말에서 알아서)
-      '<div class="fg" id="fg-seo">🔎 네이버 검색에 나올 말<small>동네 + 업종 + ' + w + ' 이름 — 예: 논현 쌈밥 영암집</small></div>' +
-      inp('area', '검색 동네 (예: 논현 · 성수 · 선릉)') + inp('cat', '검색 업종 (예: 쌈밥 · 미용실 · 토플학원)') + inp('q', '🔎 손님이 찾는 말 (쉼표로 · 예: 압구정 맛집, 압구정 생선구이, 압구정역 점심)') +
-      (first.length ? '<div class="fg" id="fg-first">② 첫 화면 글<small>큰 제목 · 소개 · 알림 띠</small></div>' + first.map(function (k) { return inp(k, LBL[k] || k); }).join('') : '') +
-      '<div class="fg" id="fg-list">③ 메뉴 · 목록<small>' + (D.ind === 'academy' ? '과목 · 원장 · 선생님 · 질문' : D.ind === 'shop' ? '상품 · 기획전 · 질문' : D.ind === 'beauty' ? '시술 · 가격 · 디자이너 · 질문' : '대표 메뉴 · 메뉴판 · 질문') + '</small></div>' + lists.map(lb).join('') +
-      '<div class="fg" id="fg-items">📸 사진으로 ' + iw + ' 보기<small>' + iw + ' 하나하나가 카드 · ' + ({ beauty: '커트·펌·염색', academy: '방학 특강·정규반', shop: '스킨케어·반지·상의' }[D.ind] || '점심 특선·계절 메뉴') + '처럼 묶어요</small></div>' + lb('items') +
-      '<label>카드마다 사진 넣기 (눌러서)</label><div class="fph">' + (D.items || []).map(function (r, i) { return '<button class="' + (r[5] ? 'has' : '') + '" data-fip="' + i + '"' + (r[5] ? ' style="background-image:url(' + H.esc(r[5]) + ')"' : '') + '><b>' + H.esc((r[1] || '').slice(0, 7)) + '</b>' + (r[5] ? '' : '📷') + '</button>'; }).join('') + '</div>' +
-      '<div class="fg" id="fg-photo">④ 사진 (많이 넣을수록 좋아요)<small>디자인 사진 6장 + 사진첩 100장 + ' + mw + ' 사진 6장</small></div>' +
-      '<label>🖼️ 디자인 사진 (화면 곳곳에 들어가요)</label><div class="fph">' + D.photos.map(function (p, i) { return '<button class="' + (p.u ? 'has' : '') + '" data-fp="' + i + '"' + (p.u ? ' style="background-image:url(' + H.esc(p.u) + ')"' : '') + '><b>' + (i + 1) + (i === 0 ? ' 대표' : '') + '</b>' + (p.u ? '' : '📷') + '</button>'; }).join('') + '</div>' +
-      '<label>📷 사진첩 — 한꺼번에 여러 장 골라도 돼요</label>' + thumbs('album', 100) +
-      '<label>📋 ' + mw + ' 사진 — 종이 ' + mw + '을 찍어 올리면 손님이 크게 늘려 봐요</label>' + thumbs('mpic', 6) +
-      '<div class="fg" id="fg-news">⑤ 소식 · 후기 · 영상</div>' + lb('news') + lb('rv') +
-      '<label>🎬 영상 (20개까지) — 내 폰 영상은 한 개 60MB(1분쯤)까지, 더 긴 영상은 유튜브 주소로</label>' + vids() +
-      '<button class="fb" data-fvid><span>🎬 내 폰 영상 올리기 (여러 개)</span><small>' + (D.video || []).length + ' / 20</small></button>' + lb('video') +
-      '<div class="fg" id="fg-trust">⭐ 손님이 믿고 찾는 이유<small>믿음 숫자 · 좋은 점 · 찾는 이유 카드 · 이용 순서 · 이용 정보 · 맨 아래 예약 띠</small></div>' +
-      '<div class="big-hint">네이버 플레이스 별점·리뷰 수, 손님이 꼽은 좋은 점을 그대로 옮겨 쓰면 좋아요. 비워 두면 홈페이지에 안 보여요.</div>' +
-      TRUST.map(function (k) { return (k === 'bento' ? inp('bentoTitle', LBL.bentoTitle || '찾는 이유 칸 제목') : '') + lb(k).replace('data-fl=', 'data-bf="fg-trust" data-fl='); }).join('') +
-      inp('finalT', LBL.finalT || '맨 아래 예약 띠 한 줄') +
-      '<div class="fg" id="fg-info">⑥ 이용 안내 · 우리 이야기</div><label>눌러서 고르기</label><div class="fam">' + H.AMEN.map(function (x) { return '<button data-am="' + x[0] + '" class="' + (am.indexOf(x[0]) > -1 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>' +
-      MORE_T.map(function (k) { return inp(k, LBL[k] || k); }).join('') +
-      '<div class="fg" id="fg-link">⑦ 링크 · 결제<small>인스타 · 블로그 · 유튜브 · 예약 · 스토어 · 계좌</small></div><button class="fb" data-fbox="links"><span>🔗 SNS · 바깥 주소 6칸</span><small>' + Object.keys(D.links || {}).filter(function (k) { return D.links[k]; }).length + '개</small></button>' +
-      '<button class="fb" data-fbox="pay"><span>💳 결제 · 예약 · 스토어</span><small>' + Object.keys(D.pay || {}).filter(function (k) { return D.pay[k]; }).length + '개</small></button>' +
-      '<div class="fbot"><button data-x>✓ 다 썼어요 — 홈페이지 보기</button></div>';
-    sheet(h); $('shIn').classList.add('fp-in'); BACKFILL = '';
-    var box = $('shIn');
-    box.addEventListener('change', function (e) {
-      var k = e.target.dataset && e.target.dataset.fk; if (!k) return;
-      push(); D[k] = e.target.value.replace(/\s+$/, ''); unEx(k);
-      if (k === 'name' && D.ex && D.ex.indexOf('en') > -1) { D.en = ''; unEx('en'); }
-      changed(); var lab = e.target.parentNode.querySelector('label em'); if (lab) lab.remove();
-    });
-    box.addEventListener('click', function (e) {
-      var x;
-      if ((x = e.target.closest('[data-am]'))) { push(); var a = (D.amen || []).slice(), i = a.indexOf(x.dataset.am); if (i > -1) a.splice(i, 1); else a.push(x.dataset.am); D.amen = a; x.classList.toggle('on', i < 0); changed(); return; }
-      if ((x = e.target.closest('[data-fl]'))) { BACKFILL = x.dataset.bf || 'fg-list'; editList(x.dataset.fl); return; }
-      if ((x = e.target.closest('[data-fbox]'))) { BACKFILL = 'fg-link'; editBox(x.dataset.fbox); return; }
-      if ((x = e.target.closest('[data-fvid]'))) { BACKFILL = 'fg-news'; $('pickV').value = ''; $('pickV').click(); return; }
-      if ((x = e.target.closest('[data-fvdel]'))) { push(); D.video.splice(+x.dataset.fvdel, 1); changed(); openFill('fg-news'); return; }
-      if ((x = e.target.closest('[data-fip]'))) { BACKFILL = 'fg-items'; itemPhoto(+x.dataset.fip); return; }
-      if ((x = e.target.closest('[data-fp]'))) { BACKFILL = 'fg-photo'; pickPhoto(+x.dataset.fp); return; }
-      if ((x = e.target.closest('[data-fadd]'))) { BACKFILL = 'fg-photo'; addMany(x.dataset.fadd); return; }
-      if ((x = e.target.closest('[data-fpk]'))) { BACKFILL = 'fg-photo'; photoSheet(x.dataset.fpk, +x.dataset.i); return; }
-    });
-    if ($('fClr')) $('fClr').onclick = function () {
-      if (!confirm('예시로 들어 있는 글·목록·사진을 모두 지울까요? (↩ 되돌리기로 되살릴 수 있어요)')) return;
-      push(); (D.ex || []).forEach(function (k) { var m = /^p(\d)$/.exec(k); if (m) D.photos[+m[1]].u = ''; else if (Array.isArray(D[k])) D[k] = []; else if (k !== 'name' && k !== 'phone') D[k] = ''; else D[k] = ''; });
-      D.ex = []; changed(); openFill('fg-basic');
-    };
-    if (focus) setTimeout(function () { var f = $(focus) || $('fg-' + focus); if (f) f.scrollIntoView({ block: 'start' }); }, 30);
+  var lab = function (c) { return String(c).replace(/\s*\(.*$/, ''); }, hint = function (c) { var m = String(c).match(/\((.*)\)/); return m ? m[1] : ''; };
+  function lsOf(k) {
+    if (LS[k]) return LS[k];
+    var L = H.listDef(k, D.ind), W0 = k === 'items' ? 7 : L.cols.length;
+    D[k] = (D[k] || []).map(function (r) { r = r.slice(); while (r.length < W0) r.push(''); return r; });
+    var f = function (re) { return L.cols.findIndex(function (c) { return re.test(lab(c)); }); };
+    var o = { L: L, W: W0, GR: f(/^(묶음|갈래)$/), PR: f(/^(가격|수강료)$/), NM: f(/이름|질문|제목|숫자|단계|좋은 점|후기 글|직함|시각|항목|작은 글|유튜브/), G: [] };
+    if (o.NM < 0) o.NM = 0; o.unit = /이름$/.test(lab(L.cols[o.NM])) ? lab(L.cols[o.NM]).replace(/\s*이름$/, '') || '하나' : '하나';
+    o.order = [o.NM].concat(o.PR > -1 ? [o.PR] : [], L.cols.map(function (c, j) { return j; }).filter(function (j) { return j !== o.NM && j !== o.PR && j !== o.GR; }));
+    if (o.GR > -1) { D[k].forEach(function (r) { if (o.G.indexOf(r[o.GR]) < 0) o.G.push(r[o.GR]); }); sortG(k, o); }
+    return LS[k] = o;
   }
-  $('bFill').onclick = function () { openFill(); };
+  function sortG(k, o) { D[k] = D[k].map(function (r, i) { return [r, i]; }).sort(function (a, b) { return o.G.indexOf(a[0][o.GR]) - o.G.indexOf(b[0][o.GR]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
+  function listHtml(k) {
+    var o = lsOf(k), L = o.L, rows = D[k], picBy = {}, ex = D.ex && D.ex.indexOf(k) > -1;
+    if (k === 'sig' || k === 'menu' || k === 'svc') (D.items || []).forEach(function (r) { if (r[1] && r[5]) picBy[String(r[1]).replace(/\s/g, '')] = r[5]; });
+    function card(r, i) {
+      var IT = k === 'items', u = IT ? r[5] : picBy[String(r[o.NM] || '').replace(/\s/g, '')] || '', vid = k === 'video' && /^(blob:|\/api\/)/.test(r[0]);
+      return '<div class="mx-card' + (IT || u ? '' : ' np') + '" data-row="' + k + ':' + i + '">' +
+        (IT ? '<button type="button" class="mx-ph' + (u ? '' : ' no') + '" data-ph="' + i + '"' + (u ? bg(u) : '') + '><span>' + (u ? '📷 바꾸기' : '📷<br>사진 넣기') + '</span></button>' : u ? '<div class="mx-ph ro"' + bg(u) + '></div>' : '') +
+        '<div class="mx-f">' + (vid ? '<b class="mx-v">🎬 ' + (/^blob:/.test(r[0]) ? '내 폰 영상 (완성하면 올라가요)' : '올린 영상') + '</b>' : '') + o.order.map(function (j) {
+          if (vid && !j) return '';
+          var c = L.cols[j], v = r[j] || '', at = ' data-lk="' + k + '" data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(lab(c) + (hint(c) ? ' · ' + hint(c) : '')) + '"';
+          return /설명|답|내용|후기|잘하는|소개/.test(lab(c)) ? '<textarea rows="' + (String(v).length > 34 ? 3 : 2) + '"' + at + '>' + esc(v) + '</textarea>' : '<input class="' + (j === o.NM ? 'nm' : j === o.PR ? 'pr' : '') + '"' + at + ' value="' + esc(v) + '">';
+        }).join('') +
+        '<div class="mx-mv">' + (o.GR > -1 ? '<select data-gs="' + k + '" data-r="' + i + '">' + o.G.map(function (g, x) { return '<option value="' + x + '"' + (g === r[o.GR] ? ' selected' : '') + '>' + esc(g || '묶음 없음') + '</option>'; }).join('') + '<option value="new">➕ 새 묶음…</option></select>' : '') +
+        '<button type="button" data-up="' + k + '" data-r="' + i + '" aria-label="위로">▲</button><button type="button" data-dn="' + k + '" data-r="' + i + '" aria-label="아래로">▼</button><button type="button" class="x" data-del="' + k + '" data-r="' + i + '">빼기</button></div></div></div>';
+    }
+    var full = rows.length >= L.max, add = function (g) { return full ? '' : '<button type="button" class="me-add" data-add="' + k + '"' + (g != null ? ' data-g="' + g + '"' : '') + '>➕ ' + (g != null && o.G[g] ? esc(o.G[g]) + '에 ' : '') + esc(k === 'video' ? '유튜브 주소' : o.unit) + ' 더하기</button>'; };
+    return '<div class="cl" data-cl="' + k + '"><h5>' + esc(lab(L.n)) + ' <small>' + rows.length + ' / ' + L.max + '</small>' + (ex ? '<em>예시</em>' : '') + '</h5>' +
+      (o.GR > -1 && rows.length ? o.G.map(function (g, x) { return '<div class="mm-gh"><input data-gn="' + k + '" data-g="' + x + '" value="' + esc(g) + '" placeholder="묶음 이름"></div>' + rows.map(function (r, i) { return r[o.GR] === g ? card(r, i) : ''; }).join('') + add(x); }).join('') : rows.map(card).join('') + add(null)) + '</div>';
+  }
+  // 바깥 주소 · 결제 · 네이버 플레이스
+  var BOX = {
+    np: { s: '네이버 지도 → 우리 가게 → 공유 → 링크 복사 → 여기에 붙여 넣기', f: [['url', '플레이스 주소', 'https://naver.me/…']] },
+    links: { s: '넣은 것만 동그라미 단추로 보여요.', f: [['home', '🏠 홈페이지', 'https://'], ['youtube', '▶️ 유튜브', 'https://youtube.com/@…'], ['blog', '📝 블로그', 'https://blog.naver.com/…'], ['insta', '📷 인스타그램', 'https://instagram.com/…'], ['cafe', '☕ 카페', 'https://cafe.naver.com/…'], ['kakao', '💬 카톡채널', 'https://pf.kakao.com/…']] },
+    pay: { s: '', f: [['link', '💳 결제 링크', '토스·페이앱 등 결제 링크 https://…'], ['store', '🛍️ 스마트스토어', 'https://smartstore.naver.com/…'], ['book', '📅 예약 링크', '네이버 예약 등 https://…'], ['bank', '🏦 계좌번호', '은행 계좌번호 예금주']] }
+  };
+  function boxHtml(k) { var B = BOX[k], cur = D[k] || {}; return '<p class="cs">' + esc(k === 'pay' ? H.W(D.ind).payS : B.s) + '</p>' + B.f.map(function (x) { return '<div class="fr"><label>' + x[1] + '</label><input data-bk="' + k + '.' + x[0] + '" placeholder="' + esc(x[2]) + '"' + (x[0] === 'bank' ? '' : ' inputmode="url" autocapitalize="off"') + ' value="' + esc(cur[x[0]] || '') + '"></div>'; }).join(''); }
+  function boxSet(x) {
+    var a = x.dataset.bk.split('.'), v = x.value.trim(); if (v && a[1] !== 'bank' && !/^https?:\/\//i.test(v)) { v = 'https://' + v; x.value = v; }
+    D[a[0]] = Object.assign({}, D[a[0]]); if ((D[a[0]][a[1]] || '') === v) return; D[a[0]][a[1]] = v; touch();
+    if (a[0] === 'np' && v && window.SavaNPlace && !SavaNPlace.parse(v) && /^https:\/\/(naver\.me|me2\.do)\//.test(v)) // naver.me 짧은 주소는 플레이스 번호 주소로
+      fetch('/api/nplace?u=' + encodeURIComponent(v)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && D.np && D.np.url === v) { D.np.url = j.url; saveDraft(); draw(); } }).catch(function () {});
+  }
+  function paintPan() {
+    var k = OPEN, p = parts(k), h = '', mw = nm('mpic').replace(/^\S+ /, ''), np = (D.mpic || []).filter(function (x) { return x && x.u; }).length;
+    if (k === SEC) h += '<p class="cs">비워 두면 싸바가 주소와 업종을 보고 알아서 채워요.</p>';
+    if (k === 'menu') h += '<button type="button" class="cbig" data-whole><b>📷 ' + esc(mw) + ' 통째로 올리기</b><small>종이 그대로 찍어 올리면, 아래 글 대신 그 사진만 보여요</small></button>';
+    if (k === 'mpic') h += '<p class="cs">사진을 통째로 올리면 손님이 눌러서 크게 봐요.</p>' + thumbs('mpic', 6) + (np ? '<button type="button" class="cwipe" data-wipe="mpic">🗑 올린 사진 모두 빼기</button>' : '');
+    if (k === 'album') h += thumbs('album', 100) + '<p class="cs">메뉴 사진과 대표 사진은 저절로 들어와요. 아래 사진첩에서 눌러 뺄 수 있어요.</p>';
+    if (k === 'best') h += '<p class="cs">전체 상품의 맨 앞 상품들이 여기에 나와요.</p>';
+    if (k === 'tags') h += '<p class="cs">상품 묶음 이름이 저절로 나와요. 이름은 <b>전체 상품</b> 챕터에서 고쳐요.</p>';
+    if (k === 'board') h += '<p class="cs">손님이 글을 남기는 곳이라 고칠 글은 없어요. 필요 없으면 위 <b>빼기</b>를 누르세요.</p>';
+    if (p.P.length) h += '<div class="fr"><label>📷 사진 <i>눌러서 바꾸기·빼기</i></label><div class="fph">' + p.P.sort(function (a, b) { return a - b; }).map(function (i) { var u = (D.photos[i] || {}).u; return '<button type="button" class="' + (u ? 'has' : '') + '" data-fp="' + i + '"' + (u ? bg(u) : '') + '>' + (u ? '' : '📷 넣기') + '</button>'; }).join('') + '</div></div>';
+    h += p.F.map(inp).join('');
+    if (k === 'info') h += '<div class="fr"><label>눌러서 고르기</label><div class="fam">' + H.AMEN.map(function (x) { return '<button type="button" data-am="' + x[0] + '" class="' + ((D.amen || []).indexOf(x[0]) > -1 ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div></div>';
+    if (k === 'video') h += '<button type="button" class="cbig" data-fvid><b>🎬 내 폰 영상 올리기</b><small>한 개 60MB(1분쯤)까지 · 더 긴 영상은 유튜브 주소로</small></button>';
+    h += p.L.map(listHtml).join('') + p.X.map(boxHtml).join('');
+    $('cpan').innerHTML = h + '<div class="cdone"><button type="button" data-crev>↩ 원래대로</button><button type="button" class="ok" data-cok>✓ 다 됐어요</button></div>';
+  }
+  function relist(k, row) { // 목록 하나만 다시 그림
+    var o = $('cpan').querySelector('[data-cl="' + k + '"]'), t = document.createElement('div'); t.innerHTML = listHtml(k); o.replaceWith(t.firstChild);
+    if (row != null) { var c = $('cpan').querySelector('[data-row="' + k + ':' + row + '"]'); if (c) { c.classList.add('hit'); c.scrollIntoView({ block: 'center', behavior: 'instant' }); } return c; }
+  }
+  ed().addEventListener('input', function (e) {
+    var x = e.target; if (!x.closest('.cpan')) return;
+    if (x.dataset.fk) { D[x.dataset.fk] = x.value; unEx(x.dataset.fk); if (x.dataset.fk === 'name' && D.ex && D.ex.indexOf('en') > -1) { D.en = ''; unEx('en'); var en = $('cpan').querySelector('[data-fk="en"]'); if (en) en.value = ''; } var em = x.parentNode.querySelector('label em'); if (em) em.remove(); touch(); }
+    else if (x.dataset.lk) { D[x.dataset.lk][+x.dataset.r][+x.dataset.c] = x.value; unEx(x.dataset.lk); touch(); }
+  });
+  ed().addEventListener('change', function (e) {
+    var x = e.target, k, o; if (!x.closest('.cpan')) return;
+    if (x.dataset.bk) return boxSet(x);
+    if ((k = x.dataset.gn)) { o = lsOf(k); var g0 = o.G[+x.dataset.g], g1 = x.value.trim(); if (g1 === g0) return; D[k].forEach(function (r) { if (r[o.GR] === g0) r[o.GR] = g1; }); if (o.G.indexOf(g1) > -1) o.G.splice(+x.dataset.g, 1); else o.G[+x.dataset.g] = g1; sortG(k, o); unEx(k); touch(); relist(k); return; }
+    if ((k = x.dataset.gs)) { o = lsOf(k); var r = D[k][+x.dataset.r], g = x.value === 'new' ? (prompt('새 묶음 이름 (예: 탕 · 구이 · 조림)') || '').trim() : o.G[+x.value]; if (x.value === 'new' && !g) { relist(k); return; } if (o.G.indexOf(g) < 0) o.G.push(g); r[o.GR] = g; sortG(k, o); unEx(k); touch(); relist(k, D[k].indexOf(r)); }
+  });
+  function panClick(e) {
+    var x = e.target.closest('button'), k, o, i; if (!x) return; var d = x.dataset;
+    if (d.cok != null) return closeCh();
+    if (d.crev != null) return revertCh();
+    if (d.fp != null) return pickPhoto(+d.fp);
+    if (d.fadd) return addMany(d.fadd);
+    if (d.fpk) return photoSheet(d.fpk, +d.i);
+    if (d.whole != null) return addMany('mpic', true);
+    if (d.wipe) { if (!confirm('올린 사진을 모두 뺄까요?')) return; push(); D[d.wipe] = []; changed(); return; }
+    if (d.am) { var a = (D.amen || []).slice(); i = a.indexOf(d.am); if (i > -1) a.splice(i, 1); else a.push(d.am); D.amen = a; x.classList.toggle('on', i < 0); touch(); return; }
+    if (d.fvid != null) { $('pickV').value = ''; $('pickV').click(); return; }
+    if (d.ph != null) return itemPhoto(+d.ph);
+    if ((k = d.add)) { o = lsOf(k); var r = []; while (r.length < o.W) r.push(''); if (o.GR > -1) { if (!o.G.length) o.G.push(''); r[o.GR] = o.G[d.g != null ? +d.g : o.G.length - 1]; } D[k].push(r); if (o.GR > -1) sortG(k, o); unEx(k); touch(); var c = relist(k, D[k].indexOf(r)), n = c && c.querySelector('input'); if (n) n.focus({ preventScroll: true }); return; }
+    if ((k = d.del)) { o = lsOf(k); i = +d.r; if (D[k][i].some(function (v, j) { return v && j !== o.GR; }) && !confirm((D[k][i][o.NM] && k !== 'video' ? String(D[k][i][o.NM]).slice(0, 30) : '이것') + ' 뺄까요?')) return; D[k].splice(i, 1); unEx(k); touch(); relist(k); return; }
+    if ((k = d.up || d.dn)) { o = lsOf(k); i = +d.r; var j = i + (d.up ? -1 : 1), A = D[k]; if (!A[j] || (o.GR > -1 && A[j][o.GR] !== A[i][o.GR])) { H.toast('이 묶음의 ' + (d.up ? '맨 위' : '맨 아래') + '예요'); return; } var t = A[i]; A[i] = A[j]; A[j] = t; unEx(k); touch(); relist(k, j); }
+  }
+  // 누른 글자에 맞는 줄 찾기 (메뉴 하나를 누르면 그 메뉴 칸으로)
+  function nk(x) { return String(x || '').replace(/[\s·()\-]/g, '').toLowerCase(); }
+  function rowAt(k, from, stop) {
+    var o = H.listDef(k, D.ind), best = -1, len = 0, el = from; if (!o) return -1;
+    for (; el && best < 0; el = el === stop ? null : el.parentElement) { var tx = nk(el.textContent); (D[k] || []).forEach(function (r, i) { r.forEach(function (v, j) { var n = nk(v); if (n.length > len && j < 3 && tx.indexOf(n) > -1 && (tx.length < n.length * 4 + 60)) { best = i; len = n.length; } }); }); }
+    return best;
+  }
 
-  // 644 대표님 '간판 글씨 잘리면 안 돼 · 축소 확대 가능하게': 사진 맞추기 (전체 보이기 / 가득 채우기 + 확대·축소 + 손가락으로 옮기기)
+  ed().addEventListener('click', function (e) {
+    if (e.target.closest('.cpan')) return panClick(e);
+    var T = function (s) { return e.target.closest(s); }, x, k;
+    if ((x = T('.cbar'))) { k = x.dataset.ch; if (T('[data-cdel]')) return hideCh(k); if (T('[data-cback]')) { push(); D.hide = D.hide.filter(function (v) { return v !== k; }); changed(); H.toast(nm(k) + ' 챕터를 다시 넣었어요'); return; } if (hid(k)) return; return OPEN === k ? closeCh() : openCh(k); }
+    if ((x = T('[data-cadd]'))) return openCh(x.dataset.cadd);
+    if (T('[data-cclr]')) {
+      if (!confirm('예시로 들어 있는 글·목록·사진을 모두 지울까요? (↩ 되돌리기로 되살릴 수 있어요)')) return;
+      push(); (D.ex || []).forEach(function (f) { var m = /^p(\d)$/.exec(f); if (m) D.photos[+m[1]].u = ''; else D[f] = Array.isArray(D[f]) ? [] : ''; }); D.ex = []; changed(); goCh('top'); return;
+    }
+    if (T('.ichips,.bchips,.schips,.etabs,.msz,[data-mzoom],.ctray,.cend')) return; // 갈래 고르기·글씨 크기는 손님 화면처럼
+    if ((x = T('[data-mt]'))) { e.preventDefault(); push(); D.mt = x.dataset.mt; changed(); return; }
+    if (T('[data-hpx-menu]')) { e.preventDefault(); return chSheet(); }
+    var s = e.target; while (s && s.parentElement !== ed()) s = s.parentElement; if (!s) return; k = H.chKey(s); if (!k) return;
+    if (!T('[data-f],[data-l],[data-p]') && (x = T('a[href^="#"]'))) { var h = x.getAttribute('href').replace(/^#(hp-)?/, ''); if (h && barEl(h)) { e.preventDefault(); if (OPEN) closeCh(); goCh(h); return; } }
+    e.preventDefault();
+    if (T('[data-album-add]')) return addMany('album');
+    if (T('[data-mpic-add]')) return addMany('mpic');
+    if ((x = T('[data-aauto]'))) { var au = x.dataset.aauto; // 667 메뉴·대표 사진이 사진첩에 저절로
+      sheet('<h3>🔄 저절로 들어온 사진</h3><p class="sub">메뉴 사진이나 대표 사진이라 사진첩에도 저절로 넣었어요. 메뉴 사진을 바꾸면 여기도 같이 바뀌어요.</p><img src="' + esc(au) + '" style="width:100%;border-radius:14px;margin:6px 0 12px"><button class="one ok" id="aaNo">사진첩에서만 빼기</button><button class="one" data-x>그대로 두기</button>');
+      $('aaNo').onclick = function () { push(); D.albNo = (D.albNo || []).concat([au]); closeSheet(); changed(); H.toast('사진첩에서 뺐어요 (메뉴 사진은 그대로)'); }; return; }
+    if ((x = T('[data-ap]'))) return photoSheet('album', +x.dataset.ap);
+    if ((x = T('[data-mp]'))) return photoSheet('mpic', +x.dataset.mp);
+    if ((x = T('[data-ip]'))) return itemPhoto(+x.dataset.ip);
+    if ((x = T('[data-f],[data-l],[data-p]'))) {
+      if (x.dataset.p != null) return pickPhoto(+x.dataset.p);
+      if (x.dataset.f) { var cm = /^photos\.(\d)\.c$/.exec(x.dataset.f); if (cm) return pickPhoto(+cm[1]); return openCh(k, '[data-fk="' + x.dataset.f + '"]'); }
+      var i = rowAt(x.dataset.l, e.target, x); return openCh(k, i > -1 ? '[data-row="' + x.dataset.l + ':' + i + '"]' : '');
+    }
+    if (k === 'items' && T('.ic')) { var c = T('.ic').querySelector('[data-ip]'); if (c) return openCh(k, '[data-row="items:' + c.dataset.ip + '"]'); }
+    openCh(k);
+  });
+
+  // ---- 👀 손님 화면 미리 보기 ----
+  $('bView').onclick = function () {
+    var w = document.createElement('div'); w.className = 'cview'; w.innerHTML = '<div class="cvb"><b>👀 손님이 보는 화면</b><button type="button">✕ 닫기</button></div><div class="cvp"><div></div></div>'; document.body.appendChild(w); document.body.classList.add('ch-view');
+    var el = w.querySelector('.cvp>div'), c = JSON.parse(JSON.stringify(D)); H.render(el, c, false); el.classList.add('hpx-one'); SavaHPX.arrange(el); el.querySelectorAll('[data-pg="board"]').forEach(function (x) { x.hidden = true; }); el.querySelectorAll('[data-hpx-board-mini]').forEach(function (x) { x.innerHTML = '<div class="none">아직 글이 없어요. 첫 글을 남겨 주세요!</div>'; });
+    el.addEventListener('click', function (e) { var a = e.target.closest('a,button[data-hpx-ask],[data-hpx-menu]'); if (a) { e.preventDefault(); H.toast('완성하면 손님 화면에서 눌러져요'); } });
+    var st = Object.assign({}, history.state, { vw: 1 }); history.pushState(st, '', location.href);
+    w.querySelector('button').onclick = function () { history.back(); };
+  };
+
   function fitHTML() {
     return '<div class="fit"><b>✂️ 사진 맞추기</b><div class="fpv" id="fpv"></div>' +
       '<div class="fmo"><button data-fm="w">📐 사진 전체 보이기<small>간판·글씨 안 잘리게</small></button><button data-fm="">🖼️ 가득 채우기<small>손가락으로 밀어 옮겨요</small></button></div>' +
@@ -632,22 +693,27 @@ button{font:inherit;cursor:pointer}
 
   // 644: 사진 메뉴 한 칸 사진 (메뉴 하나 = 상품 하나)
   var IP = -1;
+  function pics() { // 이 가게 사진 전부 (사진첩 + 디자인 사진 + 메뉴 사진), 같은 것은 한 번
+    var a = [], seen = {}; function add(u) { if (u && !/^blob:/.test(u) && !seen[u]) { seen[u] = 1; a.push(u); } }
+    (D.album || []).forEach(function (p) { add(p && p.u); }); (D.photos || []).forEach(function (p) { add(p && p.u); }); (D.items || []).forEach(function (r) { add(r[5]); });
+    return a;
+  }
+  var PG = [];
+  function picGrid(cur) { PG = pics(); return PG.length ? '<label>우리 사진에서 고르기 (' + PG.length + '장)</label><div class="mm-pg">' + PG.map(function (u, j) { return '<button type="button" data-pu="' + j + '" class="' + (u === cur ? 'on' : '') + '" style="background-image:url(' + esc(u) + ')"></button>'; }).join('') + '</div>' : ''; }
+  function picWire(f) { $('shIn').addEventListener('click', function (e) { var t = e.target.closest('[data-pu]'); if (t) f(PG[+t.dataset.pu]); }); }
   function itemPhoto(i) {
     var r = (D.items || [])[i]; if (!r) return;
     sheet('<h3>📸 ' + H.esc(r[1] || '사진 메뉴') + '</h3><p class="sub">이 ' + ({ beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴') + ' 카드에 들어갈 사진이에요. 네모로 잘려 보여요.</p>' +
       (r[5] ? fitHTML() : '') +
-      '<button class="one ok" id="ipk">📷 ' + (r[5] ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" id="ied">✏️ 이름·가격·묶음 고치기</button><button class="one" data-x>✓ 됐어요</button>');
+      '<button class="one ok" id="ipk">📷 ' + (r[5] ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (r[5] ? '<button class="one" id="irm">🗑 사진 빼기</button>' : '') + '<button class="one" data-x>✓ 됐어요</button>' + picGrid(r[5]));
+    picWire(function (u) { push(); D.items[i][5] = u; D.items[i][6] = ''; unEx('items'); closeSheet(); changed(); });
     if (r[5]) { var m6 = String(r[6] || '').split('|'), io = { u: r[5], f: m6[0] || '', p: m6[1] || '', z: m6[2] || '' };
       fitWire(io, '1/1', function (o) { var rr = D.items[i].slice(); while (rr.length < 7) rr.push(''); rr[6] = (o.f || '') + (o.p || o.z ? '|' + (o.p || '50 50') + (o.z ? '|' + o.z : '') : ''); if (o.u) rr[5] = o.u; D.items[i] = rr; unEx('items'); }); }
     $('ipk').onclick = function () { IP = i; $('pick').value = ''; $('pick').click(); };
     if ($('irm')) $('irm').onclick = function () { push(); D.items[i][5] = ''; unEx('items'); closeSheet(); changed(); };
-    $('ied').onclick = function () { editList('items'); };
   }
   // 644 대표님 '동영상도 10개 20개': 내 폰 영상 (한 개 60MB까지) — 완성할 때 한 개씩 올림
   var VFILE = {}, VMAX = 60 * 1024 * 1024;
-  function vids() {
-    return (D.video || []).map(function (r, i) { var yt = H.ytId(r[0]); return '<div class="fb"><span>' + (yt ? '▶️ 유튜브' : /^blob:/.test(r[0]) ? '🎬 내 폰 영상 (완성하면 올라가요)' : '🎬 올린 영상') + (r[1] ? ' · ' + H.esc(r[1]) : '') + '</span><button data-fvdel="' + i + '" style="border:0;background:#EEE;border-radius:10px;padding:6px 10px;font-weight:800">빼기</button></div>'; }).join('');
-  }
   $('pickV').onchange = function () {
     var fs = Array.prototype.slice.call(this.files || []); if (!fs.length) return;
     D.video = D.video || []; var room = 20 - D.video.length, big = 0, n = 0;
@@ -659,12 +725,13 @@ button{font:inherit;cursor:pointer}
     });
     closeSheet(); changed();
     H.toast((n ? '영상 ' + n + '개 넣었어요' : '') + (big ? (n ? ' · ' : '') + big + '개는 60MB가 넘어 못 넣었어요 (유튜브 주소로 넣어 주세요)' : '') + (fs.length - n - big > 0 ? ' · 20개까지만 돼요' : ''));
-    if (!BACKFILL) goTab('video', 'hp-video');
+    if (!OPEN) goCh('video');
   };
 
   // 사진 여러 장 한꺼번에 (사진첩 1280px · 메뉴판 사진은 글씨가 읽히게 1800px)
   var MK = 'album';
-  function addMany(kind) { MK = kind; $('pickN').value = ''; $('pickN').click(); }
+  var WHOLE = false; // 680 대표님 '가격 사진 통째로 올리고 빼버리게': 메뉴판을 사진으로 통째 바꾸기 → 글 메뉴판은 빼 놓음(다시 넣기 됨)
+  function addMany(kind, whole) { MK = kind; WHOLE = !!whole; $('pickN').value = ''; $('pickN').click(); }
   function shrink(f, m, q) {
     return new Promise(function (ok) {
       var img = new Image(), url = URL.createObjectURL(f);
@@ -680,7 +747,9 @@ button{font:inherit;cursor:pointer}
     fs = fs.slice(0, room); push(); H.toast('사진 ' + fs.length + '장 넣는 중…');
     var done = 0;
     fs.reduce(function (p, f) { return p.then(function () { return shrink(f, kind === 'mpic' ? 1800 : 1280, kind === 'mpic' ? 0.85 : 0.8).then(function (u) { if (u) D[kind].push({ u: u, c: '' }); done++; if (fs.length > 3 && done < fs.length) H.toast('사진 줄이는 중… ' + done + ' / ' + fs.length); }); }); }, Promise.resolve()).then(function () {
-      closeSheet(); changed(); H.toast('사진 ' + fs.length + '장 넣었어요'); if (!BACKFILL) goTab(kind === 'album' ? 'photo' : H.cfgOf(D).anchors['hp-mpic'], kind === 'album' ? 'hp-album' : 'hp-mpic');
+      D.hide = (D.hide || []).filter(function (x) { return x !== kind; });
+      if (WHOLE && D[kind].length) { WHOLE = false; closeSheet(); if (OPEN) closeCh(); D.hide = D.hide.filter(function (x) { return x !== 'menu'; }).concat(['menu']); changed(); goCh(kind); H.toast('사진으로 통째로 바꿨어요 · 글로 쓴 것은 빼 놓았어요'); return; }
+      closeSheet(); changed(); H.toast('사진 ' + fs.length + '장 넣었어요'); if (!OPEN) goCh(kind);
     });
   };
   function photoSheet(kind, i) {
@@ -697,11 +766,13 @@ button{font:inherit;cursor:pointer}
   // 시트
   var POPSKIP = 0;
   function sheet(h) { var was = !$('sh').hidden; var o = $('shIn'), n = o.cloneNode(false); n.className = 'in'; o.parentNode.replaceChild(n, o); n.innerHTML = h; $('sh').hidden = false; if (!(history.state && history.state.sh)) { var st = {}; for (var k in (history.state || {})) st[k] = history.state[k]; st.sh = 1; history.pushState(st, '', location.href); } }
-  function closeSheet() { if (LIVE) { LIVE = false; clearTimeout(AST); saveDraft(); setTimeout(function () { if ($('sh').hidden) draw(); }, 0); } var was = !$('sh').hidden; $('sh').hidden = true; $('shIn').innerHTML = ''; if (was) setTimeout(function () { if ($('sh').hidden && history.state && history.state.sh) { POPSKIP++; history.back(); } }, 0); } // 바로 다음 창이 열리면 그 창이 같은 칸을 씀
+  function closeSheet() { var was = !$('sh').hidden; $('sh').hidden = true; $('shIn').innerHTML = ''; if (was) setTimeout(function () { if ($('sh').hidden && history.state && history.state.sh) { POPSKIP++; history.back(); } }, 0); } // 바로 다음 창이 열리면 그 창이 같은 칸을 씀
   window.addEventListener('popstate', function (e) {
     var st = e.state || {};
     if (POPSKIP) { POPSKIP--; return; }
-    if (!$('sh').hidden) { $('sh').hidden = true; $('shIn').innerHTML = ''; if (('s-' + (st.hp || 'ind')) === CUR) return; } // 열린 창만 닫기
+    var vw = document.querySelector('.cview'); if (vw) { vw.remove(); document.body.classList.remove('ch-view'); return; } // 손님 화면 미리 보기만 닫기
+    if (!$('sh').hidden) { $('sh').hidden = true; $('shIn').innerHTML = ''; return; } // 열린 창만 닫기
+    if (OPEN && !st.ch) { closeCh(true); return; } // 열린 챕터만 닫기
     if (st.hp === 'skin') pickSkin(st.ind || (D && D.ind) || 'academy', true);
     else if (st.hp === 'ed' && D) openEd();
     else if (st.hp === 'done' && ID) show('s-done');
@@ -709,288 +780,16 @@ button{font:inherit;cursor:pointer}
     else if (!st.hp && !qm) { show('s-ind'); var d2 = draft(); $('resume').hidden = !d2; if (d2) $('resumeName').textContent = d2.name || '홈페이지'; }
   });
   $('bBack').onclick = function (e) { if (history.state && (history.state.hp || history.state.sh)) { e.preventDefault(); history.back(); } }; // 처음 화면에서만 싸바 홈으로
-  $('sh').addEventListener('click', function (e) { if (e.target === $('sh') || e.target.closest('[data-x]')) { closeSheet(); if (BACKFILL) { var f = BACKFILL; BACKFILL = ''; openFill(f); } } });
-
-  // 글칸 하나
-  function editText(f) {
-    var m = /^photos\.(\d)\.c$/.exec(f), cur = m ? D.photos[+m[1]].c : D[f];
-    var label = m ? '사진 설명' : (((H.LABELS || {})[D.ind] || H.LABEL)[f] || f);
-    var multi = /^(title|sub|band|bandSub|tileBig|bossSub|sigSub)$/.test(f);
-    var ex = D.ex && D.ex.indexOf(m ? 'p' + m[1] : f) > -1;
-    sheet('<h3>✏️ ' + esc(label) + '</h3>' + (multi ? '<p class="sub">줄을 바꾸면 홈페이지에서도 줄이 바뀌어요</p>' : '') +
-      (multi ? '<textarea id="tv"></textarea>' : '<input id="tv"' + (f === 'phone' ? ' type="tel" inputmode="tel"' : '') + '>') +
-      '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
-    var tv = $('tv'); tv.value = cur || ''; if (ex) { tv.placeholder = cur || ''; tv.value = ''; }
-    if (!m) tv.addEventListener('input', function () { if (tv.value || !ex) { D[f] = tv.value; unEx(f); live(); } }); // 662 자동 저장
-    setTimeout(function () { tv.focus(); }, 50);
-    if (!multi) tv.addEventListener('keydown', function (e) { if (e.key === 'Enter') $('tok').click(); });
-    $('tok').onclick = function () {
-      var v = tv.value.replace(/\s+$/, '');
-      if (ex && !v) { closeSheet(); return; } // 안 쓰고 닫으면 예시 그대로
-      push();
-      if (m) { D.photos[+m[1]].c = v; } else { D[f] = v; unEx(f); }
-      if (f === 'name' && D.ex && D.ex.indexOf('en') > -1) { D.en = ''; unEx('en'); } // 예시 영어 이름(JOKJIPGE…)이 남지 않게
-      closeSheet(); changed();
-    };
-  }
-
-  // 목록 (원장 경력·과목·질문)
-  // 661 대표님 "메뉴와 사진이 안 맞고 탕·구이·조림 분류가 섞여 있다 — 고치기가 쉬우면 홈페이지는 성공"
-  //  → 배민 '메뉴관리 하나로 합침' 벤치마킹: 대표 메뉴(sig)·메뉴판(menu)·사진 메뉴(items)를 메뉴 한 목록으로 고치고, 저장할 때 세 곳에 맞춰 넣음
-  //    분류는 단추로 고름(글자 섞임 없음) · 사진은 가게 사진첩(플레이스 사진 전부)에서 고르기
-  var MW = function () { return { beauty: '시술', academy: '강좌', shop: '상품' }[D.ind] || '메뉴'; };
-  // 업종마다 세 번째 목록: 먹는 곳 = 대표 메뉴(sig) · 미용 = 시술 안내(svc) · 학원 = 과정(subj) · 파는 곳 = 상품(goods)
-  function L3() { return { food: { k: 'sig', b: '⭐ 대표', max: 6 }, beauty: { k: 'svc', b: '✂️ 시술 안내', max: 10 }, academy: { k: 'subj', b: '📚 과정 안내', max: 10 }, shop: { k: 'goods', b: '🛍️ 상품 진열', max: 20 } }[D.ind] || { k: 'sig', b: '⭐ 대표', max: 6 }; }
-  function nk(x) { return String(x || '').replace(/[\s·()\-]/g, '').toLowerCase(); }
-  function menuMerge() {
-    var E = [], by = {};
-    function get(name, own) { var k = nk(name); if (!k) return null; if (own && by[k] && by[k].card) { var n2 = 2; while (by[k + '#' + n2]) n2++; k = k + '#' + n2; } if (!by[k]) { by[k] = { g: '', n: String(name).trim(), d: '', p: '', t: '', u: '', f: '', card: false, board: false, star: false }; E.push(by[k]); } return by[k]; }
-    (D.items || []).forEach(function (r) { var e = get(r[1], 1); if (!e) return; e.gi = e.gi || r[0] || ''; e.d = e.d || r[2] || ''; e.p = e.p || r[3] || ''; e.t = r[4] || ''; if (r[5]) { e.u = r[5]; e.f = r[6] || ''; } e.card = true; });
-    (D.menu || []).forEach(function (r) { var e = get(r[1] || r[0]); if (!e) return; e.gm = e.gm || (r[1] ? r[0] : '') || ''; e.p = e.p || r[2] || ''; e.board = true; });
-    var K3 = L3().k;
-    (D[K3] || []).forEach(function (r) {
-      var e;
-      if (K3 === 'sig') { e = get(r[0]); if (!e) return; e.d = e.d || r[1] || ''; e.p = e.p || r[2] || ''; }
-      else if (K3 === 'subj') { e = get(r[0]); if (!e) return; e.d = e.d || r[1] || ''; e.t = e.t || r[2] || ''; }
-      else { e = get(r[1]); if (!e) return; e.gm = e.gm || r[0] || ''; e.d = e.d || r[2] || ''; e.p = e.p || r[3] || ''; if (K3 === 'goods') { e.o = r[4] || ''; e.lk = r[5] || ''; } }
-      e.star = true; if (!e.card && !e.board) e.board = K3 === 'sig';
-    });
-    // 분류 하나로: 메뉴판(플레이스 메뉴 분류)을 먼저 따르고, 사진 메뉴 분류는 같은 메뉴가 가장 많이 들어간 메뉴판 분류로 합침 (예: 사진 메뉴 '구이' → 메뉴판 '구이·생선찜')
-    var vote = {}; E.forEach(function (e) { if (e.gi && e.gm) { vote[e.gi] = vote[e.gi] || {}; vote[e.gi][e.gm] = (vote[e.gi][e.gm] || 0) + 1; } });
-    var to = {}; Object.keys(vote).forEach(function (gi) { var v = vote[gi]; to[gi] = Object.keys(v).sort(function (a, b) { return v[b] - v[a]; })[0]; });
-    var MG = []; (D.menu || []).forEach(function (r) { if (r[1] && r[0] && MG.indexOf(r[0]) < 0) MG.push(r[0]); });
-    var near = function (g) { if (!g || MG.indexOf(g) > -1) return ''; var k = nk(g); return MG.filter(function (m) { return nk(m).indexOf(k) > -1 || k.indexOf(nk(m).replace(/\d인$/, '')) > -1; })[0] || ''; }; // '구이' → '구이·생선찜', '전' → '전·곁들이'
-    E.forEach(function (e) { e.g = e.gm || to[e.gi] || near(e.gi) || e.gi || ''; delete e.gi; delete e.gm; });
-    var G = []; (D.menu || []).forEach(function (r) { var g = r[1] ? r[0] : ''; if (g && G.indexOf(g) < 0 && E.some(function (e) { return e.g === g; })) G.push(g); });
-    E.forEach(function (e) { if (e.g && G.indexOf(e.g) < 0) G.push(e.g); });
-    return { E: E, G: G };
-  }
-  function menuSave(M, quiet) {
-    if (!quiet) push();
-    var E = M.E.filter(function (e) { return String(e.n || '').trim(); });
-    // 분류 순서대로 줄 세움 (분류 없는 것은 맨 뒤)
-    var ord = function (e) { var i = M.G.indexOf(e.g); return i < 0 ? 999 : i; };
-    E = E.map(function (e, i) { return [e, i]; }).sort(function (a, b) { return ord(a[0]) - ord(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
-    var T = function (v) { return String(v || '').trim(); };
-    D.items = E.filter(function (e) { return e.card; }).map(function (e) { return [T(e.g), T(e.n), T(e.d), T(e.p), T(e.t), e.u || '', e.f || '']; });
-    D.menu = E.filter(function (e) { return e.board; }).map(function (e) { return [T(e.g), T(e.n), T(e.p)]; });
-    var C3 = L3(), S3 = E.filter(function (e) { return e.star; }).slice(0, C3.max);
-    D[C3.k] = C3.k === 'sig' ? S3.map(function (e) { return [T(e.n), T(e.d), T(e.p)]; }) : C3.k === 'subj' ? S3.map(function (e) { return [T(e.n), T(e.d), T(e.t)]; }) :
-      C3.k === 'goods' ? S3.map(function (e) { return [T(e.g), T(e.n), T(e.d), T(e.p), T(e.o), T(e.lk)]; }) : S3.map(function (e) { return [T(e.g), T(e.n), T(e.d), T(e.p)]; });
-    ['items', 'menu', C3.k].forEach(unEx);
-  }
-  function pics() { // 이 가게 사진 전부 (사진첩 + 디자인 사진 + 메뉴 사진), 같은 것은 한 번
-    var a = [], seen = {}; function add(u) { if (u && !/^blob:/.test(u) && !seen[u]) { seen[u] = 1; a.push(u); } }
-    (D.album || []).forEach(function (p) { add(p && p.u); }); (D.photos || []).forEach(function (p) { add(p && p.u); }); (D.items || []).forEach(function (r) { add(r[5]); }); (D.mpic || []).forEach(function (p) { add(p && p.u); });
-    return a;
-  }
-  function editMenus(focusName) {
-    var M = menuMerge(), w = MW(), box, FG = '';
-    function card(e, i) {
-      var opt = M.G.map(function (g) { return '<option' + (g === e.g ? ' selected' : '') + '>' + esc(g) + '</option>'; }).join('');
-      return '<div class="mx-card mm" id="mm' + i + '" data-i="' + i + '">' +
-        '<div class="mx-side"><button type="button" class="mx-ph' + (e.u ? '' : ' no') + '" data-ph="' + i + '"' + (e.u ? ' style="background-image:url(' + esc(e.u) + ')"' : '') + '><span>' + (e.u ? '📷 바꾸기' : '📷<br>사진 고르기') + '</span></button>' +
-        '<div class="mx-mv"><button type="button" data-up="' + i + '" aria-label="위로">▲</button><button type="button" data-dn="' + i + '" aria-label="아래로">▼</button><button type="button" class="x" data-del="' + i + '" aria-label="빼기">✕</button></div></div>' +
-        '<div class="mx-f"><input class="nm" data-k="n" data-i="' + i + '" placeholder="' + w + ' 이름" value="' + esc(e.n) + '">' +
-        '<input class="pr" data-k="p" data-i="' + i + '" placeholder="가격 (예: 13,000원)" value="' + esc(e.p) + '">' +
-        '<textarea rows="2" data-k="d" data-i="' + i + '" placeholder="한 줄 설명 (없어도 돼요)">' + esc(e.d) + '</textarea>' +
-        '<label class="mm-g">분류 <select data-k="g" data-i="' + i + '"><option value="">분류 없음</option>' + opt + '<option value="__new">➕ 새 분류…</option></select></label>' +
-        '<div class="mm-t"><button type="button" data-tg="star" data-i="' + i + '" class="' + (e.star ? 'on' : '') + '">' + L3().b + '</button>' +
-        '<button type="button" data-tg="card" data-i="' + i + '" class="' + (e.card ? 'on' : '') + '">📸 사진 ' + w + '</button><button type="button" data-tg="board" data-i="' + i + '" class="' + (e.board ? 'on' : '') + '">📖 ' + (D.ind === 'food' ? '메뉴판' : '가격표') + '</button></div></div></div>';
-    }
-    function paint(focus) {
-      if (box) keep();
-      var groups = M.G.concat(['']), html = '';
-      groups.forEach(function (g) {
-        var idx = M.E.map(function (e, i) { return i; }).filter(function (i) { return (M.E[i].g || '') === g && (M.G.indexOf(M.E[i].g) > -1 || g === ''); });
-        if (g === '') idx = M.E.map(function (e, i) { return i; }).filter(function (i) { return M.G.indexOf(M.E[i].g) < 0; });
-        if (FG && g !== FG) return;
-        if (!idx.length && g === '') return;
-        html += '<div class="mm-gh" id="mg-' + esc(g) + '"><b>' + (g ? esc(g) : '분류 없음') + '</b><small>' + idx.length + '개</small>' + (g ? '<button type="button" data-addin="' + esc(g) + '">➕ 여기에 ' + w + '</button>' : '') + '</div>' +
-          idx.map(function (i) { return card(M.E[i], i); }).join('');
-      });
-      sheet('<h3>📖 ' + w + ' 관리 <small class="mx-n">' + M.E.length + '개 · 분류 ' + M.G.length + '</small></h3>' +
-        '<p class="sub">' + (D.ind === 'food' ? '메뉴판' : '가격표') + ' · 사진 ' + w + ' · ' + L3().b.replace(/^\S+ /, '') + '가 <b>이 한 곳</b>에서 함께 바뀌어요.</p>' +
-        '<div class="mm-cats"><button type="button" data-fg="" class="' + (FG ? '' : 'on') + '">전체</button>' + M.G.map(function (g) { return '<button type="button" data-fg="' + esc(g) + '" class="' + (FG === g ? 'on' : '') + '">' + esc(g) + '</button>'; }).join('') + '<button type="button" class="ed" id="mgEdit">✏️ 분류 고치기</button></div>' +
-        '<div class="mx-list">' + html + '</div>' +
-        '<button type="button" class="me-add" id="madd">➕ ' + w + ' 하나 더하기</button>' +
-        '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="msave">✓ 다 고쳤어요</button></div>');
-      box = $('shIn'); box.classList.add('mx-in');
-      box.addEventListener('input', function (e) { var x = e.target; if (x.dataset.k && x.dataset.i != null && x.tagName !== 'SELECT') { M.E[+x.dataset.i][x.dataset.k] = x.value; keep(); } });
-      box.addEventListener('click', function () { setTimeout(keep, 0); }, true);
-      box.addEventListener('change', function (e) {
-        var x = e.target; if (x.tagName !== 'SELECT') return; var i = +x.dataset.i;
-        if (x.value === '__new') { var n = (prompt('새 분류 이름 (예: 탕 · 구이 · 조림)') || '').trim(); if (!n) { x.value = M.E[i].g; return; } if (M.G.indexOf(n) < 0) M.G.push(n); M.E[i].g = n; }
-        else M.E[i].g = x.value;
-        paint(i);
-      });
-      box.addEventListener('click', function (e) {
-        var t = e.target.closest('[data-tg],[data-ph],[data-up],[data-dn],[data-del],[data-fg],[data-addin]'); if (!t) return;
-        if (t.dataset.fg != null) { FG = t.dataset.fg; return paint(); }
-        if (t.dataset.addin != null) return add(t.dataset.addin);
-        if (t.dataset.tg) { var e2 = M.E[+t.dataset.i], k = t.dataset.tg; if (k === 'star' && !e2.star && M.E.filter(function (x) { return x.star; }).length >= L3().max) { H.toast(L3().b.replace(/^\S+ /, '') + '는 ' + L3().max + '개까지예요'); return; } e2[k] = !e2[k]; t.classList.toggle('on', e2[k]); return; }
-        if (t.dataset.ph != null) return pickFor(+t.dataset.ph);
-        if (t.dataset.del != null) { var i = +t.dataset.del; if (!confirm((M.E[i].n || '이 ' + w) + '을(를) 뺄까요?')) return; M.E.splice(i, 1); return paint(); }
-        var a = +(t.dataset.up != null ? t.dataset.up : t.dataset.dn), g = M.E[a].g, same = M.E.map(function (x, j) { return j; }).filter(function (j) { return M.E[j].g === g; }), p = same.indexOf(a), q = same[t.dataset.up != null ? p - 1 : p + 1];
-        if (q == null) return; var x = M.E[a]; M.E[a] = M.E[q]; M.E[q] = x; paint(q);
-      });
-      $('mgEdit').onclick = groupEdit;
-      $('madd').onclick = function () { add(FG || M.G[M.G.length - 1] || ''); };
-      $('msave').onclick = function () { menuSave(M); closeSheet(); changed(); H.toast('저장했어요 — 세 곳 모두 맞췄어요'); };
-      if (focus != null) { var c = box.querySelector('#mm' + focus); if (c) { c.scrollIntoView({ block: 'center' }); c.classList.add('hit'); } }
-    }
-    function keep() { menuSave(M, 1); live(); } // 662 고칠 때마다 바로 반영·자동 저장 (저장 단추 안 눌러도 안 날아감)
-    function add(g) { M.E.push({ g: g, n: '', d: '', p: '', t: '', u: '', f: '', card: true, board: true, star: false }); var i = M.E.length - 1; paint(i); var n = box.querySelector('#mm' + i + ' .nm'); if (n) n.focus(); }
-    function groupEdit() {
-      var G = M.G.slice(), cnt = function (g) { return M.E.filter(function (e) { return e.g === g; }).length; };
-      function gp() {
-        sheet('<h3>✏️ 분류 고치기</h3><p class="sub">이름을 바꾸면 그 분류 ' + MW() + '가 모두 따라 바뀌어요. 같은 이름으로 바꾸면 <b>합쳐져요</b>.</p>' +
-          G.map(function (g, i) { return '<div class="mm-gr"><input data-gi="' + i + '" value="' + esc(g) + '"><small>' + cnt(M.G[i]) + '개</small><button type="button" data-gu="' + i + '"' + (i ? '' : ' disabled') + '>▲</button><button type="button" data-gd="' + i + '"' + (i < G.length - 1 ? '' : ' disabled') + '>▼</button></div>'; }).join('') +
-          '<button type="button" class="me-add" id="gadd">➕ 분류 더하기</button><div class="mx-bot"><button type="button" id="gback">‹ 돌아가기</button><button type="button" class="ok" id="gok">✓ 분류 저장</button></div>');
-        var b = $('shIn');
-        function rd() { b.querySelectorAll('[data-gi]').forEach(function (x) { G[+x.dataset.gi] = x.value.trim(); }); }
-        b.addEventListener('click', function (e) {
-          var t = e.target.closest('[data-gu],[data-gd]'); if (!t) return; rd();
-          var i = +(t.dataset.gu != null ? t.dataset.gu : t.dataset.gd), j = t.dataset.gu != null ? i - 1 : i + 1;
-          var x = G[i]; G[i] = G[j]; G[j] = x; x = M.G[i]; M.G[i] = M.G[j]; M.G[j] = x; gp();
-        });
-        $('gadd').onclick = function () { rd(); G.push(''); M.G.push('\u0000new' + G.length); gp(); var l = b.querySelectorAll('[data-gi]'); };
-        $('gback').onclick = function () { M.G = M.G.filter(function (g) { return g.indexOf('\u0000') !== 0; }); paint(); };
-        $('gok').onclick = function () {
-          rd(); var map = {}; M.G.forEach(function (old, i) { map[old] = G[i]; });
-          M.E.forEach(function (e) { if (e.g in map) e.g = map[e.g] || ''; });
-          var NG = []; G.forEach(function (g) { if (g && NG.indexOf(g) < 0) NG.push(g); }); M.G = NG; FG = ''; paint();
-        };
-      }
-      gp();
-    }
-    function pickFor(i) {
-      var A = pics(), e = M.E[i];
-      sheet('<h3>📷 ' + esc(e.n || w) + ' 사진 고르기</h3><p class="sub">이 가게 사진 ' + A.length + '장이에요. 맞는 사진을 누르세요.</p>' +
-        '<button type="button" class="me-add" id="pphone">📱 폰에서 새 사진 고르기</button>' +
-        '<div class="mm-pg">' + A.map(function (u, j) { return '<button type="button" data-pu="' + j + '" class="' + (u === e.u ? 'on' : '') + '" style="background-image:url(' + esc(u) + ')"></button>'; }).join('') + '</div>' +
-        '<div class="mx-bot">' + (e.u ? '<button type="button" id="pnone">사진 빼기</button>' : '') + '<button type="button" id="pback">‹ 돌아가기</button></div>');
-      var b = $('shIn');
-      b.addEventListener('click', function (ev) { var t = ev.target.closest('[data-pu]'); if (!t) return; e.u = A[+t.dataset.pu]; e.f = ''; e.card = true; paint(i); });
-      $('pback').onclick = function () { paint(i); };
-      if ($('pnone')) $('pnone').onclick = function () { e.u = ''; e.f = ''; paint(i); };
-      $('pphone').onclick = function () {
-        var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
-        f.onchange = function () {
-          var file = f.files && f.files[0]; if (!file) return; var img = new Image(), url = URL.createObjectURL(file);
-          img.onload = function () { var m = 1280, W = img.naturalWidth, Hh = img.naturalHeight, z = Math.min(1, m / Math.max(W, Hh)), c = document.createElement('canvas'); c.width = Math.round(W * z); c.height = Math.round(Hh * z); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url); e.u = c.toDataURL('image/jpeg', 0.82); e.f = ''; e.card = true; paint(i); };
-          img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); }; img.src = url;
-        };
-        f.click();
-      };
-    }
-    var fi = null; if (focusName) M.E.forEach(function (e, i) { if (fi == null && nk(e.n) === nk(focusName)) fi = i; });
-    paint(fi);
-  }
-  // 659 대표님 "사진을 보면서 메뉴 이름과 맞추며 고쳐야 쉬워 — 모든 메뉴·사진·가격·설명을 쫙 펼쳐 한 번에 고치게"
-  //  → 한 화면에 메뉴마다 카드 한 장(왼쪽 큰 사진 · 오른쪽 이름·가격·설명 바로 입력), ▲▼ 순서 · ✕ 빼기 · ➕ 더하기, 맨 아래 ✓ 저장 한 번
-  function editList(k) {
-    if (k === 'items' || k === 'menu' || k === L3().k) return editMenus(); // 661 메뉴 한 목록 (662: 시술·과정·상품도)
-    var L = H.listDef(k, D.ind), ex = D.ex && D.ex.indexOf(k) > -1, PH = k === 'items';
-    var rows = (D[k] || []).map(function (r) { r = r.slice(); while (PH && r.length < 7) r.push(''); return r; });
-    var lab = function (c) { return String(c).replace(/\s*\(.*$/, ''); }, hint = function (c) { var m = String(c).match(/\((.*)\)/); return m ? m[1] : ''; };
-    var NM = L.cols.findIndex(function (c) { return /이름|질문|제목|숫자|단계|좋은 점|후기 글|직함|시각|항목|작은 글/.test(lab(c)); }); if (NM < 0) NM = 0;
-    var PR = L.cols.findIndex(function (c) { return /^(가격|수강료)$/.test(lab(c)); });
-    var GR = L.cols.findIndex(function (c) { return /^(묶음|갈래)$/.test(lab(c)); });
-    var LONG = function (c) { return /설명|답|내용|후기|잘하는|큰 글|소개/.test(lab(c)); };
-    var unit = /이름$/.test(lab(L.cols[NM])) ? lab(L.cols[NM]).replace(/\s*이름$/, '') : '항목';
-    var order = [NM].concat(PR > -1 ? [PR] : [], L.cols.map(function (c, j) { return j; }).filter(function (j) { return j !== NM && j !== PR; }));
-    // 메뉴판·대표 메뉴는 사진 칸이 없으니, 사진 메뉴에 같은 이름이 있으면 그 사진을 옆에 보여 줌 (보면서 맞추기)
-    var picBy = {}; if (!PH) (D.items || []).forEach(function (r) { if (r[1] && r[5]) picBy[String(r[1]).replace(/\s/g, '')] = r[5]; });
-    var box;
-    function read() { if (!box) return; box.querySelectorAll('[data-r]').forEach(function (x) { rows[+x.dataset.r][+x.dataset.c] = x.value; }); }
-    function keepL() { read(); save(1); live(); }
-    function card(r, i) {
-      var u = PH ? r[5] : picBy[String(r[NM] || '').replace(/\s/g, '')] || '';
-      return '<div class="mx-card" id="mx' + i + '">' +
-        '<div class="mx-side">' + (PH ? '<button type="button" class="mx-ph' + (u ? '' : ' no') + '" data-ph="' + i + '"' + (u ? ' style="background-image:url(' + esc(u) + ')"' : '') + '><span>' + (u ? '📷 바꾸기' : '📷<br>사진 넣기') + '</span></button>'
-          : (u ? '<div class="mx-ph ro" style="background-image:url(' + esc(u) + ')"></div>' : '')) +
-        '<div class="mx-mv"><b>' + (i + 1) + '</b><button type="button" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="위로">▲</button><button type="button" data-dn="' + i + '"' + (i < rows.length - 1 ? '' : ' disabled') + ' aria-label="아래로">▼</button><button type="button" class="x" data-del="' + i + '" aria-label="빼기">✕</button></div></div>' +
-        '<div class="mx-f">' + order.map(function (j) {
-          var c = L.cols[j], v = r[j] || '', cls = j === NM ? 'nm' : j === PR ? 'pr' : '';
-          var ph = (j === NM ? lab(c) : j === PR ? lab(c) + ' (예: 13,000원)' : lab(c) + (hint(c) ? ' · ' + hint(c) : ''));
-          return (j === NM || j === PR ? '' : '<small>' + esc(lab(c)) + '</small>') + (LONG(c) ? '<textarea rows="2" data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(ph) + '">' + esc(v) + '</textarea>' : '<input class="' + cls + '" data-r="' + i + '" data-c="' + j + '" placeholder="' + esc(ph) + '" value="' + esc(v) + '"' + (j === PR ? ' inputmode="text"' : '') + '>');
-        }).join('') + '</div></div>';
-    }
-    function paint(focus) {
-      sheet('<h3>✏️ ' + esc(L.n.replace(/\s*\(.*$/, '')) + ' <small class="mx-n">' + rows.length + '개</small></h3>' +
-        (ex ? '<div class="me-ex">지금은 <b>예시</b>예요. 사진을 보면서 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 것으로 바로 고쳐 주세요.</div>' : '<p class="sub">사진을 보면서 이름·가격·설명을 바로 고치세요. 다 고치면 맨 아래 <b>✓ 저장</b>.</p>') +
-        '<div class="mx-list">' + rows.map(card).join('') + '</div>' +
-        (rows.length < L.max ? '<button type="button" class="me-add" id="madd">➕ ' + esc(unit) + ' 하나 더하기</button>' : '') +
-        ((k === 'menu' || k === 'sig') ? '<button type="button" class="me-go" id="mgo">📸 메뉴마다 사진을 넣으려면 → 사진 메뉴</button>' : '') +
-        '<div class="mx-bot"><small class="mx-as">✓ 고칠 때마다 저절로 저장돼요</small><button type="button" class="ok" id="msave">✓ 다 고쳤어요</button></div>');
-      box = $('shIn'); box.classList.add('mx-in');
-      box.addEventListener('input', keepL); keepL.n = 0;
-      box.addEventListener('click', function (e) {
-        var t = e.target.closest('[data-up],[data-dn],[data-del],[data-ph]'); if (!t) return;
-        read();
-        if (t.dataset.ph != null) return pick(+t.dataset.ph);
-        if (t.dataset.del != null) { var i = +t.dataset.del; if (!confirm((rows[i][NM] || '이 ' + unit) + '을(를) 뺄까요?')) return; rows.splice(i, 1); return paint(Math.max(0, i - 1)); }
-        var a = +(t.dataset.up != null ? t.dataset.up : t.dataset.dn), b2 = t.dataset.up != null ? a - 1 : a + 1;
-        var x = rows[a]; rows[a] = rows[b2]; rows[b2] = x; paint(b2);
-      });
-      if ($('madd')) $('madd').onclick = function () { read(); var r = L.cols.map(function () { return ''; }); while (PH && r.length < 7) r.push(''); rows.push(r); paint(rows.length - 1); var n = box.querySelector('#mx' + (rows.length - 1) + ' [data-c="' + NM + '"]'); if (n) n.focus(); };
-      if ($('mgo')) $('mgo').onclick = function () { read(); save(); editList('items'); };
-      $('msave').onclick = function () { read(); save(); closeSheet(); changed(); H.toast('저장했어요'); };
-      if (focus != null) { var c = box.querySelector('#mx' + focus); if (c) c.scrollIntoView({ block: 'center' }); }
-    }
-    function save(q) { if (!q) push(); D[k] = rows.map(function (r) { return r.map(function (x) { return String(x || '').trim(); }); }).filter(function (r) { return r.some(function (x, j) { return x && j !== 6; }); }); unEx(k); }
-    function pick(i) {
-      var f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
-      f.onchange = function () {
-        var file = f.files && f.files[0]; if (!file) return;
-        var img = new Image(), url = URL.createObjectURL(file);
-        img.onload = function () {
-          var m = 1280, w = img.naturalWidth, hh = img.naturalHeight, z = Math.min(1, m / Math.max(w, hh)), c = document.createElement('canvas');
-          c.width = Math.round(w * z); c.height = Math.round(hh * z); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
-          rows[i][5] = c.toDataURL('image/jpeg', 0.82); rows[i][6] = ''; save(1); live();
-          var b = box.querySelector('[data-ph="' + i + '"]'); if (b) { b.classList.remove('no'); b.style.backgroundImage = 'url(' + rows[i][5] + ')'; b.innerHTML = '<span>📷 바꾸기</span>'; }
-        };
-        img.onerror = function () { alert('이 사진은 열 수 없어요. 다른 사진을 골라 주세요.'); };
-        img.src = url;
-      };
-      f.click();
-    }
-    paint();
-  }
-
-  // 바깥 주소 6칸 · 결제·예약
-  var BOX = {
-    // 649 🟢 네이버 플레이스 연결 탭
-    np: { t: '🟢 네이버 플레이스', s: '네이버 지도에서 우리 가게를 눌러 → 공유 → 링크 복사 → 여기에 붙여 넣으세요. 홈페이지에 리뷰·메뉴·사진·지도 탭이 생겨요.', f: [['url', '플레이스 주소', 'https://naver.me/… 또는 m.place.naver.com/…']] },
-    links: { t: '🔗 우리 학원 주소', s: '넣은 것만 홈페이지 아래에 동그라미 단추로 보여요. 비워 두면 안 보여요.', f: [['home', '🏠 홈페이지', 'https://'], ['youtube', '▶️ 유튜브', 'https://youtube.com/@…'], ['blog', '📝 블로그', 'https://blog.naver.com/…'], ['insta', '📷 인스타그램', 'https://instagram.com/…'], ['cafe', '☕ 카페', 'https://cafe.naver.com/…'], ['kakao', '💬 카톡채널', 'https://pf.kakao.com/…']] },
-    pay: { t: '💳 수강료 결제·예약', s: '결제는 우리 학원 사업자로 바로 들어가요(싸바를 거치지 않아요). 있는 것만 넣으세요.', f: [['link', '💳 결제 링크', '토스·페이앱 등 결제 링크 https://…'], ['store', '🛍️ 스마트스토어', 'https://smartstore.naver.com/…'], ['book', '📅 예약 링크', '네이버 예약 등 https://…'], ['bank', '🏦 계좌번호', '은행 계좌번호 예금주']] }
-  };
-  function editBox(k) {
-    var B = BOX[k], cur = D[k] || {}, Wd = H.W(D.ind); if (k !== 'np') B = { t: k === 'pay' ? Wd.pay : Wd.links, s: k === 'pay' ? Wd.payS : B.s, f: B.f }; // 648: 업종 말로
-    sheet('<h3>' + B.t + '</h3><p class="sub">' + B.s + '</p>' + B.f.map(function (x) { return '<label>' + x[1] + '</label><input data-k="' + x[0] + '" placeholder="' + esc(x[2]) + '"' + (x[0] === 'bank' ? '' : ' inputmode="url" autocapitalize="off"') + ' value="' + esc(cur[x[0]] || '') + '">'; }).join('') +
-      '<div class="ok2"><button data-x>취소</button><button class="ok" id="tok">✓ 됐어요</button></div>');
-    $('tok').onclick = function () {
-      push(); var o = {};
-      $('shIn').querySelectorAll('input[data-k]').forEach(function (i) {
-        var v = i.value.trim();
-        if (v && i.dataset.k !== 'bank' && !/^https?:\/\//i.test(v)) v = 'https://' + v;
-        o[i.dataset.k] = v;
-      });
-      D[k] = o; closeSheet(); changed();
-      // 649: naver.me 짧은 주소는 플레이스 번호 주소로 바로잡기 (탭마다 바로 가기)
-      if (k === 'np' && o.url && window.SavaNPlace && !SavaNPlace.parse(o.url) && /^https:\/\/(naver\.me|me2\.do)\//.test(o.url)) {
-        fetch('/api/nplace?u=' + encodeURIComponent(o.url)).then(function (r) { return r.json(); }).then(function (j) { if (j && j.ok && D.np && D.np.url === o.url) { D.np.url = j.url; changed(); } }).catch(function () {});
-      }
-    };
-  }
+  $('sh').addEventListener('click', function (e) { if (e.target === $('sh') || e.target.closest('[data-x]')) { closeSheet(); } });
 
   // 사진 — 폰에서 1280px로 줄여 둠(완성할 때 올림)
   var PI = 0;
   function pickPhoto(i) {
     PI = i; IP = -1;
-    sheet('<h3>📷 사진 ' + (i + 1) + '</h3><p class="sub">' + (i === 0 ? '맨 처음 사진은 카톡 말풍선에도 나와요.' : '홈페이지 둘러보기에 나와요.') + '</p>' +
-      (D.photos[i].u ? fitHTML() : '') + '<button class="one ok" id="pk">📷 ' + (D.photos[i].u ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>✓ 됐어요</button>');
+    sheet('<h3>📷 사진 ' + (i + 1) + '</h3><p class="sub">' + (i === 0 ? '맨 처음 사진은 카톡 말풍선에도 나와요.' : '이 챕터에 들어가는 사진이에요.') + '</p>' +
+      (D.photos[i].u ? fitHTML() : '') + '<button class="one ok" id="pk">📷 ' + (D.photos[i].u ? '다른 사진으로 바꾸기' : '사진 고르기') + '</button>' + (D.photos[i].u ? '<button class="one" id="prm">🗑 이 사진 빼기</button>' : '') + '<button class="one" data-x>✓ 됐어요</button>' + (D.photos[i].u ? '<label>사진 설명 (안 써도 돼요)</label><input id="pcap" maxlength="30" value="' + esc(D.photos[i].c || '') + '">' : '') + picGrid(D.photos[i].u));
+    picWire(function (u) { push(); D.photos[i] = { u: u, c: D.photos[i].c || '' }; unEx('p' + i); closeSheet(); changed(); });
+    if ($('pcap')) $('pcap').onchange = function () { push(); D.photos[i].c = this.value.trim(); changed(); };
     if (D.photos[i].u) fitWire(D.photos[i], ratioOf('[data-p="' + i + '"]:not([hidden])'), function (o) { D.photos[i] = o; unEx('p' + i); });
     $('pk').onclick = function () { $('pick').value = ''; $('pick').click(); };
     if ($('prm')) $('prm').onclick = function () { push(); D.photos[i].u = ''; unEx('p' + i); closeSheet(); changed(); };
@@ -1014,12 +813,13 @@ button{font:inherit;cursor:pointer}
 
   // ---- 완성 ----
   $('bDone').onclick = function () {
-    if (!D.name) { editText('name'); return; }
-    if (!D.phone) { editText('phone'); return; }
+    if (OPEN) closeCh();
+    if (!D.name || !D.phone) { H.toast(D.name ? '전화번호를 써 주세요' : '이름을 써 주세요'); openCh('top', '[data-fk="' + (D.name ? 'phone' : 'name') + '"]'); return; }
     var n = (D.ex || []).length;
     if (n) {
-      sheet('<h3>예시 글이 ' + n + '칸 남았어요</h3><p class="sub">빨간 테가 깜빡이는 칸은 아직 예시예요. 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 내용으로 바꾸면 더 좋아요.</p>' +
-        '<button class="one ok" data-x>✏️ 고치러 가기</button><button class="one" id="goOn">그대로 완성하기</button>');
+      sheet('<h3>예시 글이 ' + n + '칸 남았어요</h3><p class="sub">노란 띠에 <b>예시</b>라고 붙은 챕터예요. 우리 ' + (D.ind !== 'academy' ? '가게' : '학원') + ' 내용으로 바꾸면 더 좋아요.</p>' +
+        '<button class="one ok" id="goEx">✏️ 고치러 가기</button><button class="one" id="goOn">그대로 완성하기</button>');
+      $('goEx').onclick = function () { closeSheet(); var k = chIds().filter(function (x) { return !hid(x) && hasEx(x); })[0]; if (k) openCh(k); };
       $('goOn').onclick = function () { closeSheet(); finish(); };
       return;
     }
@@ -1085,7 +885,7 @@ button{font:inherit;cursor:pointer}
       var j = chk(x); if (!j) return;
       if (j.key) set('sava-hp-key-' + id, j.key);
       ID = id;
-      if (!pend.length) { D = j.d; set(DK, null); set(EK(), null); LIVE = false; closeSheet(); done(); return; }
+      if (!pend.length) { D = j.d; set(DK, null); set(EK(), null); clearTimeout(AST); LIVE = false; closeSheet(); done(); return; }
       var n = 0, bad = 0;
       return pend.reduce(function (pr, it) {
         return pr.then(function () {
@@ -1100,7 +900,7 @@ button{font:inherit;cursor:pointer}
         say('마지막 저장 중…');
         return put(id, { d: d2, photos: {} }).then(function (x2) {
           var j2 = chk(x2); if (!j2) return;
-          D = j2.d; set(DK, null); set(EK(), null); LIVE = false; closeSheet(); done();
+          D = j2.d; set(DK, null); set(EK(), null); clearTimeout(AST); LIVE = false; closeSheet(); done();
           if (bad) alert(bad + '개는 올리지 못했어요. [✏️ 더 고치기]에서 다시 넣어 주세요. (인터넷이 약하거나 너무 큰 파일)');
         });
       });
@@ -1166,6 +966,7 @@ button{font:inherit;cursor:pointer}
 
   // ---- 이미 만든 홈페이지 고치기 (?id=) ----
   var qm = location.search.match(/[?&]id=([a-z0-9-]{3,30})/);
+  var CH0 = (location.search.match(/[?&]ch=([a-z]{2,12})/) || [])[1] || '';
   if (qm) {
     ID = qm[1];
     if (!keyOf(ID)) { // 657 열쇠가 없으면 대표 계정인지 보고, 대표면 보관함에 있는 안(없으면 손님 화면)을 불러와 고치기
@@ -1174,7 +975,7 @@ button{font:inherit;cursor:pointer}
       fetch('/api/admin', { method: 'POST', credentials: 'same-origin', headers: admH({ 'content-type': 'application/json' }), body: JSON.stringify({ op: 'hpget', hid: ID }) })
         .then(function (r) { return r.json(); }).then(function (j) {
           if (!j || !j.ok || !j.d) return noKey();
-          BOSS = true; D = j.d; var L0 = loadEdit(); if (L0) D = L0.d; openEd(); $('bDone').textContent = '📦 보관함에 저장'; if (L0) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
+          BOSS = true; D = j.d; var L0 = loadEdit(); if (L0) D = L0.d; openEd(CH0); $('bDone').textContent = '📦 보관함에 저장'; if (L0) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
           H.toast(j.from === 'draft' ? '👑 대표 고치기 — 보관함에 있던 고친 안을 불러왔어요' : '👑 대표 고치기 — 저장하면 보관함에 먼저 들어가요');
         }).catch(noKey);
     }
@@ -1182,7 +983,7 @@ button{font:inherit;cursor:pointer}
       show('s-err'); $('errMsg').textContent = '불러오는 중…';
       fetch('/api/hp/' + ID).then(function (r) { return r.json(); }).then(function (j) {
         if (!j.ok) { $('errMsg').textContent = '홈페이지를 찾지 못했어요.'; return; }
-        D = j.d; var L1 = loadEdit(); if (L1 && L1.at > (j.at || 0)) { D = L1.d; } openEd(); if (L1 && D === L1.d) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
+        D = j.d; var L1 = loadEdit(); if (L1 && L1.at > (j.at || 0)) { D = L1.d; } openEd(CH0); if (L1 && D === L1.d) H.toast('✓ 이어서 고치기 — 고치던 내용을 그대로 불러왔어요');
       }).catch(function () { var L2 = loadEdit(); if (L2) { D = L2.d; openEd(); H.toast('인터넷이 안 돼서 이 폰에 저장된 내용으로 열었어요'); } else $('errMsg').textContent = '인터넷 연결을 확인해 주세요.'; });
     }
   }

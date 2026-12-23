@@ -212,8 +212,8 @@ body.hp-sk-fc .hp .xc small{color:#D9B877}body.hp-sk-fc .hp .xc .ar{background:#
 body.hp-sk-fc .hp .faq details p{color:rgba(255,255,255,.78)}
 
 /* ===== 655 최신 구성: 신뢰 숫자·좋은 점 막대 / 벤토 카드 / 이용 순서 / 마지막 행동 유도 / 나타나기 ===== */
-.hpx-one .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.hpx-one .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.hpx-one .rv{opacity:1;transform:none;transition:none}}
+.hpx-one .sec.rv,.hpx-one .xfinal.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}.hpx-one .sec.rv.in,.hpx-one .xfinal.rv.in{opacity:1;transform:none}/* 680 손님 후기 목록(div.rv)까지 투명해져 안 보이던 것 고침 */
+@media (prefers-reduced-motion:reduce){.hpx-one .sec.rv,.hpx-one .xfinal.rv{opacity:1;transform:none;transition:none}}
 .hp .xproof{background:var(--xac,#14161C);color:#fff;padding:34px 0 30px}
 .hp .xproof .pn{display:grid;grid-template-columns:repeat(var(--n,3),1fr);gap:8px;text-align:center}
 .hp .xproof .pn.n2{--n:2}.hp .xproof .pn.n3{--n:3}.hp .xproof .pn.n4{--n:2;row-gap:20px}

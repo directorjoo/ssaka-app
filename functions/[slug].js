@@ -20,6 +20,8 @@ export async function onRequest(ctx) {
 
 // 657 검색 로봇·글자만 읽는 화면용 본문 (화면이 열리면 hp.js가 예쁜 화면으로 바로 바꿈)
 function ssr(d, S, addr) {
+  const hid = k => (d.hide || []).indexOf(k) > -1; // 680 뺀 챕터는 검색 글에서도 뺌
+  d = Object.assign({}, d, hid('sig') ? { sig: [] } : {}, hid('menu') ? { menu: [] } : {}, hid('svc') ? { svc: [] } : {}, hid('faq') ? { faq: [] } : {}, hid('story') ? { story: '' } : {}, hid('where') ? { way: '', park: '' } : {}, hid('np') ? { np: {} } : {});
   const L = (a, f) => { const seen = {}; return (a || []).filter(r => r && r.some(x => x) && !seen[r[0]] && (seen[r[0]] = 1)).slice(0, 30).map(f).join(''); };
   const menu = L((d.sig || []).map(r => [r[0], r[1], r[2]]).concat((d.menu || []).map(r => [r[1] || r[0], r[0] && r[1] ? r[0] : '', r[2]])).concat((d.svc || []).map(r => [r[0], r[1], r[2]])), r => '<li>' + esc(r[0]) + (r[1] ? ' — ' + esc(r[1]) : '') + (r[2] ? ' · ' + esc(r[2]) : '') + '</li>');
   const faq = L(d.faq, r => '<dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd>');
@@ -73,7 +75,8 @@ export function hpPage(slug, d, opts) {
   const sameAs = Object.values(d.links || {}).concat([(d.np || {}).url]).filter(v => /^https?:\/\//.test(String(v || ''))); // 649: 네이버 플레이스도
   if (sameAs.length) ld.sameAs = sameAs;
   if ((d.np || {}).url) ld.hasMap = d.np.url;
-  const offer = (d.sig || []).concat(d.menu || []).filter(r => r && r[0]).slice(0, 30);
+  const hidM = k => (d.hide || []).indexOf(k) > -1 ? [] : d[k] || [];
+  const offer = hidM('sig').concat(hidM('menu')).filter(r => r && r[0]).slice(0, 30);
   if (d.ind === 'food' && offer.length) ld.hasMenu = { '@type': 'Menu', hasMenuSection: { '@type': 'MenuSection', name: '메뉴', hasMenuItem: offer.map(r => { const nm = d.sig && d.sig.indexOf(r) > -1 ? r[0] : (r[1] || r[0]); const pr = String(r[2] || '').replace(/[^0-9]/g, ''); const o = { '@type': 'MenuItem', name: nm }; if (pr) o.offers = { '@type': 'Offer', price: pr, priceCurrency: 'KRW' }; return o; }) } };
   const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
   const data = JSON.stringify(Object.assign({}, d, { qs: S.q || [] })).replace(/</g, '\\u003c'); // 668 손님 화면 아래 '이렇게 찾아요' 줄
@@ -96,7 +99,7 @@ export function hpPage(slug, d, opts) {
 <script type="application/ld+json">${ldJson}</script>
 <style>.hp-ssr{max-width:640px;margin:0 auto;padding:28px 20px;font:17px/1.65 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;word-break:keep-all}.hp-ssr h1{font-size:26px;margin:0 0 8px}.hp-ssr h2{font-size:19px;margin:22px 0 6px}.hp-ssr a{color:#97090E}</style>
 <link rel="stylesheet" href="/css/hp.css?v=4">
-<link rel="stylesheet" href="/css/hpx.css?v=5">
+<link rel="stylesheet" href="/css/hpx.css?v=6">
 <link rel="stylesheet" href="/css/hpf.css?v=3">
 <link rel="stylesheet" href="/css/hpb.css?v=2">
 <link rel="stylesheet" href="/css/hps.css?v=1">
@@ -107,8 +110,8 @@ export function hpPage(slug, d, opts) {
 ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div>
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
-<script src="/js/hp.js?v=19"></script>
-<script src="/js/hpx.js?v=3"></script>
+<script src="/js/hp.js?v=20"></script>
+<script src="/js/hpx.js?v=4"></script>
 <script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
 </body></html>`;
   return html;

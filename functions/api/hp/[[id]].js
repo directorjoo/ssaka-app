@@ -47,7 +47,7 @@ function url(v) {
 const TEXT = { name: 40, en: 40, phone: 30, addr: 80, addr2: 60, way: 80, hours: 60, ann: 80, kick: 60, title: 80, sub: 160, tileBig: 30, tileSmall: 50,
   stat1n: 12, stat1t: 30, stat2n: 12, stat2t: 30, bossTitle: 40, bossSub: 100, band: 100, bandSub: 160, subjTitle: 40, galTitle: 40, galSub: 60, promo: 120, askSub: 120, off: 40, sigTitle: 30, menuTitle: 30, vt: 12, sigSub: 120,
   lead: 80, stat3n: 12, stat3t: 30, svcTitle: 30, goodsTitle: 30,
-  park: 200, story: 3000, storyTitle: 30, bentoTitle: 30, finalT: 40, area: 12, cat: 20 }; // 657 네이버 검색 동네·업종 // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
+  park: 200, story: 3000, storyTitle: 30, bentoTitle: 30, finalT: 40, area: 12, cat: 20, q: 160 }; // 657 네이버 검색 동네·업종 // 644 이용 안내·우리 이야기 // 635 미용실 · 636 🛍️
 const LISTS = { boss: [2, 8, [20, 100]], subj: [3, 10, [30, 80, 12]], teach: [3, 10, [20, 30, 100]], faq: [2, 10, [80, 300]], sig: [3, 6, [30, 60, 20]], menu: [3, 30, [20, 40, 20]], times: [2, 8, [20, 40]],
   svc: [4, 10, [20, 30, 60, 20]], staff: [3, 6, [20, 20, 60]], rv: [2, 12, [200, 20]],
   news: [3, 10, [40, 30, 600]], video: [2, 20, [300, 60]], // 644 소식·영상 (유튜브 주소 또는 올린 영상)
@@ -62,7 +62,7 @@ function fit(o, p) { if (p.f === 'w') o.f = 'w'; if (/^\d{1,3} \d{1,3}$/.test(p.
 export function cleanD(b) {
   b = b || {};
   const ind = b.ind === 'food' ? 'food' : b.ind === 'beauty' ? 'beauty' : b.ind === 'shop' ? 'shop' : 'academy'; // 629: ☕ 먹는 곳 (디자인 fa·fb·fc·fd) · 635: 💇 미용실 (ba·bb·bc·bd)
-  const d = { v: 1, ind, skin: ind === 'food' ? (/^f[abcde]$/.test(b.skin) ? b.skin : 'fc') : ind === 'beauty' ? (/^b[abcd]$/.test(b.skin) ? b.skin : 'ba') : ind === 'shop' ? (/^s[abcd]$/.test(b.skin) ? b.skin : 'sa') : (/^[abcd]$/.test(b.skin) ? b.skin : 'a') };
+  const d = { v: 1, ind, skin: /^[xy][nhacvdgpbrjl]$/.test(b.skin) ? b.skin : ind === 'food' ? (/^f[abcde]$/.test(b.skin) ? b.skin : 'fc') : ind === 'beauty' ? (/^b[abcd]$/.test(b.skin) ? b.skin : 'ba') : ind === 'shop' ? (/^s[abcd]$/.test(b.skin) ? b.skin : 'sa') : (/^[abcd]$/.test(b.skin) ? b.skin : 'a') };
   for (const k in TEXT) d[k] = s(b[k], TEXT[k]);
   d.mt = /^(photo|classic|bakery|salon|member)$/.test(b.mt) ? b.mt : ''; // 12-14 메뉴판 템플릿
   for (const k in LISTS) {
@@ -81,6 +81,8 @@ export function cleanD(b) {
   d.mpic = (Array.isArray(b.mpic) ? b.mpic : []).slice(0, 6).map(pic);
   d.video = d.video.map(r => [VIDRE.test(r[0]) ? r[0] : /^https:\/\/(www\.|m\.)?(youtube\.com|youtu\.be)\//.test(url(r[0])) ? url(r[0]) : '', r[1]]).filter(r => r[0]);
   d.items = d.items.map(r => { if (!PICRE.test(r[5])) r[5] = ''; if (!/^w?(\|\d{1,3} \d{1,3}(\|\d{2,3})?)?$/.test(r[6])) r[6] = ''; return r; });
+  d.albNo = (Array.isArray(b.albNo) ? b.albNo : []).map(x => s(x, 300)).filter(x => PICRE.test(x)).slice(0, 200); // 사진첩에서만 뺀 사진 (680: 저장 때 사라지던 것)
+  d.hide = (Array.isArray(b.hide) ? b.hide : []).map(x => s(x, 12)).filter((x, i, a) => /^[a-z]+$/.test(x) && a.indexOf(x) === i).slice(0, 40); // 680 뺀 챕터
   d.amen = (Array.isArray(b.amen) ? b.amen : []).filter(x => AMEN.indexOf(x) > -1).slice(0, 20);
   const L = b.links || {}; d.links = {};
   for (const k of ['home', 'youtube', 'blog', 'insta', 'cafe', 'kakao']) d.links[k] = url(L[k]);

@@ -918,7 +918,7 @@
     else if (sk === 'sb') h += sBn() + sBest() + sBrand();
     else if (sk === 'sc') h += sBest() + sBn() + sBrand();
     else h += sTags() + sBest() + sQuote() + sRv() + sBn() + sBrand();
-    return h + sQuick() + apply() + sGoods() + fPay() + (sk === 'sd' ? '' : sRv()) + where() + faq() + board() + more() + foot() + dock();
+    return h + sQuick() + apply() + sGoods() + fPay() + (sk === 'sd' || ZX() ? '' : sRv()) + where() + faq() + board() + more() + foot() + dock();
   }
 
   // ===== 644 (12-15 대표님 '다시 설계'): 모든 업종 공통 새 칸 — 비어 있으면 홈페이지에 안 보이고, ☰ 탭도 저절로 빠짐 =====
@@ -1046,9 +1046,10 @@
     w.querySelector('[data-go]').onclick = function () { close(); if (window.SavaHPX && SavaHPX.ask) SavaHPX.ask(r[1]); };
   }
   // ===== 12-16 대표님 '최신 트렌드 구성' (원페이지 · 신뢰 숫자 · 벤토 카드 · 이용 순서 · 마지막 행동 유도) — 손님 화면에서 내용 있을 때만 =====
+  function edEmpty(id, pg, t) { return ED ? '<section class="sec" id="hp-' + id + '" data-pg="' + pg + '"><div class="wrap"><div class="empty">➕ ' + t + '</div></div></section>' : ''; } // 680 고치기 화면: 비어 있는 챕터 자리
   function xProof() { // 소셜 프루프: 큰 숫자 + 손님이 꼽은 좋은 점 막대
     var P = list('proof').filter(function (r) { return r[0]; }), K = list('kw').filter(function (r) { return r[0]; });
-    if (!P.length && !K.length) return ''; // 656: 고치기 화면에도 보이고 누르면 고침
+    if (!P.length && !K.length) return edEmpty('proof', 'home', '별점 · 리뷰 수 · 좋은 점 넣기');
     var mx = Math.max.apply(null, K.map(function (r) { return +String(r[1]).replace(/[^0-9]/g, '') || 0; }).concat([1]));
     return '<section class="sec xproof" id="hp-proof" data-pg="home"><div class="wrap">' +
       (P.length ? '<div class="pn n' + P.length + LX('proof') + '"' + LA('proof') + '>' + P.map(function (r) { return '<div><b data-cnt="' + esc(r[0]) + '">' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>'; }).join('') + '</div>' : '') +
@@ -1058,14 +1059,14 @@
   }
   function xBento() { // 벤토 그리드: 크기가 다른 강점 카드 (첫 칸 크게, 사진 깔기)
     var B = list('bento').filter(function (r) { return r[1]; });
-    if (B.length < 3) return '';
+    if (B.length < 3) return edEmpty('bento', 'home about', '찾는 이유 카드 넣기 (3개부터 보여요 · 지금 ' + B.length + '개)');
     var ph = arr('photos'), bg = (ph[4] && ph[4].u) || (ph[0] && ph[0].u) || '';
     return '<section class="sec xbento" id="hp-bento" data-pg="home about"><div class="wrap"><h2 class="t"' + (ED ? ' data-f="bentoTitle"' : '') + '><small class="s">WHY US</small>' + esc(D.bentoTitle || (D.name ? D.name + '을 찾는 이유' : '찾는 이유')) + '</h2><div class="bg' + B.length + LX('bento') + '"' + LA('bento') + '>' +
       B.map(function (r, i) { return '<div class="c c' + i + '"' + (i === 0 && bg ? ' style="background-image:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.72)),url(' + esc(bg) + ')"' : '') + '><i>' + esc(r[0]) + '</i><b>' + esc(r[1]) + '</b>' + (r[2] ? '<span>' + esc(r[2]) + '</span>' : '') + '</div>'; }).join('') + '</div></div></section>';
   }
   function xSteps() { // 이용 순서 3~4단계
     var S = list('steps').filter(function (r) { return r[0]; });
-    if (S.length < 2) return '';
+    if (S.length < 2) return edEmpty('steps', 'ask', '이용 순서 넣기 (2단계부터 보여요 · 지금 ' + S.length + '개)');
     return '<section class="sec xsteps" id="hp-steps" data-pg="ask"><div class="wrap"><h2 class="t"><small class="s">HOW IT WORKS</small>' + (D.ind === 'academy' ? '수업은 이렇게 시작해요' : D.ind === 'beauty' ? '예약은 이렇게 해요' : '이렇게 이용하세요') + '</h2><ol' + LA('steps') + (isEx('steps') ? ' class="hp-ex"' : '') + '>' +
       S.map(function (r, i) { return '<li><em>' + (i + 1) + '</em><div><b>' + esc(r[0]) + '</b>' + (r[1] ? '<span>' + esc(r[1]) + '</span>' : '') + '</div></li>'; }).join('') + '</ol></div></section>';
   }
@@ -1077,7 +1078,7 @@
   }
   function xPinfo() { // 플레이스 '정보' 탭 내용 한눈에 (좌석·편의 시설·지하철·버스·주차·콜키지·결제)
     var R = list('pinfo').filter(function (r) { return r[0] && r[1]; });
-    if (!R.length) return '';
+    if (!R.length) return edEmpty('pinfo', 'info about', '좌석 · 지하철 · 주차 · 결제 넣기');
     var IC = { '좌석': '🪑', '편의 시설': '✅', '지하철': '🚇', '버스': '🚌', '주차': '🅿️', '콜키지': '🍷', '반려동물': '🐶', '결제': '💳' };
     return '<section class="sec xpinfo" id="hp-pinfo" data-pg="info about"><div class="wrap"><h2 class="t"><small class="s">INFORMATION</small>이용 정보 한눈에</h2><dl' + LA('pinfo') + (isEx('pinfo') ? ' class="hp-ex"' : '') + '>' +
       R.map(function (r) { return '<div><dt><i>' + (IC[r[0]] || '•') + '</i>' + esc(r[0]) + '</dt><dd>' + (r[0] === '편의 시설' ? r[1].split(' · ').map(function (x) { return '<span class="ch">' + esc(x) + '</span>'; }).join('') : esc(r[1])) + '</dd></div>'; }).join('') + '</dl></div></section>';
@@ -1500,9 +1501,35 @@
     el.querySelectorAll('[data-lb="album"]').forEach(function (x) { var ph = al[+x.getAttribute('data-i')]; if (ph) fitOne(x, ph.u, ph.f, ph.p, ph.z); });
     el.querySelectorAll('.isq').forEach(function (x) { var r = (d.items || [])[+(x.getAttribute('data-ii') || x.getAttribute('data-ip'))]; if (r && r[5]) { var m = String(r[6] || '').split('|'); fitOne(x, r[5], m[0], m[1], m[2]); } });
   }
+  // ===== 680 (12-23 대표님 '현재 페이지에 수정 버튼을 두고 그 챕터만 고치거나 빼게'): 챕터 = 화면에 보이는 칸 하나 =====
+  // 뺀 챕터는 d.hide 에 이름만 적어 둠 (내용은 그대로 남아 언제든 다시 넣기). 첫 화면·가게 이름·맨 아래는 못 뺌.
+  var CH_FIX = ['top', 'hero', 'foot'];
+  function chKey(e) {
+    var id = e.id || ''; if (/^hp-/.test(id) && id !== 'hp-slides') return id.slice(3);
+    var c = e.classList; if (!c) return '';
+    if (e.tagName === 'FOOTER') return 'foot';
+    if (e.tagName === 'HEADER') return 'top';
+    if (c.contains('hero') || e.querySelector('.hero,.slides')) return 'hero';
+    var M = { ann: 'ann', yann: 'ann', 'yinfo-box': 'ann', band: 'band', bstat: 'stat', blead: 'lead', ftsec: 'times', sbest: 'best', squote: 'quote', stags: 'tags', xbm: 'board' };
+    for (var k in M) if (c.contains(k)) return M[k];
+    return '';
+  }
+  function chName(k, d) {
+    var i = d.ind, a = i === 'academy', b = i === 'beauty', s = i === 'shop', iw = { beauty: '시술', academy: '강좌', shop: '상품' }[i] || '메뉴', mw = a ? '시간표·안내문' : b ? '가격표' : s ? '상품 안내' : '메뉴판';
+    return { top: '🏷️ ' + W(i).biz + ' 이름 · 전화', hero: '🏠 첫 화면', ann: '📣 알림 띠', proof: '⭐ 믿음 숫자', story: '📖 우리 이야기', bento: '👍 찾는 이유', sig: '🍽️ 대표 메뉴', subj: '📚 과정 안내', svc: '✂️ 시술 안내', items: '📸 사진 ' + iw,
+      staff: '💇 디자이너', boss: '🎓 원장 소개', teach: '👩‍🏫 강사진', album: '📷 사진첩', gal: '🖼️ 둘러보기 사진', menu: '📋 ' + (a ? '수강료 표' : b || s ? '가격표' : '메뉴판'), mpic: '🧾 ' + mw + ' 사진', pay: '💳 예약 · 결제', rv: '💬 ' + (a ? '수강 후기' : '손님 후기'),
+      news: '📢 소식 · 이벤트', video: '🎬 영상', steps: '👣 이용 순서', faq: '❓ 자주 묻는 질문', info: '🅿️ 이용 안내', pinfo: 'ℹ️ 이용 정보', where: '📍 오시는 길 · 시간', np: '🟢 네이버 플레이스', final: '🔔 맨 아래 예약 띠', apply: '🗓️ ' + (a ? '상담 신청' : s ? '문의' : '예약 · 문의'),
+      board: '✍️ 자유게시판', foot: '🔗 맨 아래 · SNS 주소', band: '📌 모집 띠', stat: '🏅 자랑 숫자', times: '🕐 나오는 시간', lead: '💡 한 줄 소개', best: '⭐ 베스트 상품', goods: '🛍️ 전체 상품', bn: '🎁 기획전 배너', brand: '🏷️ 브랜드 소개', quote: '💡 큰 한 문장', tags: '🔖 상품 갈래' }[k] || '';
+  }
+  function dropHidden(el, d) { // 손님 화면에서 뺀 챕터 지우기
+    var h = Array.isArray(d.hide) ? d.hide : []; if (!h.length) return;
+    [].slice.call(el.querySelectorAll('[id^="hp-"],.ann,.yann,.yinfo-box,.band,.bstat,.blead,.ftsec,.sbest,.squote,.stags,.xbm')).forEach(function (e) { var k = chKey(e); if (k && CH_FIX.indexOf(k) < 0 && h.indexOf(k) > -1) e.remove(); });
+    [['items', '.xitmini'], ['album', '.xalmini'], ['news', '.xnewsbar']].forEach(function (x) { if (h.indexOf(x[0]) > -1) el.querySelectorAll(x[1]).forEach(function (e) { e.remove(); }); });
+  }
   function render(el, d, edit) {
     el.className = 'hp sk-' + (ZY[d.skin] ? (edit ? ZY[d.skin] : d.skin + ' sk-' + ZY[d.skin] + ' yfullpage') : d.skin) + (edit ? ' edit' : ''); // 666 고치기 화면은 짝 모양
     el.innerHTML = html(d, edit);
+    if (!edit) dropHidden(el, d);
     if (/^x[nrbp]$/.test(d.skin)) { var an = el.querySelector(':scope > .ann'), tp = el.querySelector(':scope > .top'); if (an && tp) el.insertBefore(an, tp); } // 풀사진: 알림 띠는 맨 위 얇게
     fitPass(el, d);
     wire(el, d);
@@ -1510,6 +1537,13 @@
       bar.querySelectorAll('[data-yti]').forEach(function (x) { x.classList.toggle('on', x === b); }); el.querySelectorAll('[data-ytp^="' + id + '"]').forEach(function (p) { p.hidden = p.getAttribute('data-ytp') !== id + i; }); }); }
   }
 
+  function toHere(a) { // 680 손님 화면에서 보고 있던 챕터가 고치기 화면에서도 바로 나오게
+    a.addEventListener('click', function () {
+      var best = '', r = document.querySelector('.hp'); if (!r) return;
+      [].forEach.call(r.children, function (e) { if (e.hidden) return; var b = e.getBoundingClientRect(), k = chKey(e); if (k && k !== 'top' && b.height && b.top < innerHeight * 0.45) best = k; });
+      if (best) a.href = a.href.replace(/&ch=.*$/, '') + '&ch=' + best;
+    });
+  }
   // 공개 화면: 주인(열쇠 가진 폰)에게만 [✏️ 고치기]
   function publicPage(el, d, id) {
     render(el, d, false);
@@ -1519,14 +1553,14 @@
     try { if (m) { localStorage.setItem(KK, m[1]); history.replaceState(null, '', location.pathname); } } catch (e) {}
     var key = ''; try { key = localStorage.getItem(KK) || ''; } catch (e) {}
     if (key) {
-      var a = document.createElement('a'); a.className = 'hp-own'; a.href = '/hp/?id=' + encodeURIComponent(id); a.textContent = '✏️ 고치기';
+      var a = document.createElement('a'); a.className = 'hp-own'; a.href = '/hp/?id=' + encodeURIComponent(id); a.textContent = '✏️ 고치기'; toHere(a);
       document.body.appendChild(a);
     }
     else { // 657 대표님 폰(관리인 탭을 열어 본 폰)이면 [✏️ 대표 고치기] — 저장은 관리인 탭 보관함으로
       var full = ''; try { full = localStorage.getItem('sava-full') || ''; } catch (e) {}
       if (full === '1' && window.fetch) fetch('/api/admin?me=1', { credentials: 'same-origin', cache: 'no-store', headers: (function () { var h = {}; try { var k = sessionStorage.getItem('sava-adm'); if (k) h['x-admin-key'] = k; } catch (e) {} return h; })() }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
         if (!j || !j.ok) return;
-        var b = document.createElement('a'); b.className = 'hp-own'; b.href = '/hp/?id=' + encodeURIComponent(id); b.textContent = '✏️ 대표 고치기';
+        var b = document.createElement('a'); b.className = 'hp-own'; b.href = '/hp/?id=' + encodeURIComponent(id); b.textContent = '✏️ 대표 고치기'; toHere(b);
         document.body.appendChild(b);
       }).catch(function () {});
     }
@@ -1534,5 +1568,5 @@
     if (window.SavaHPX) window.SavaHPX.init({ root: el, id: id, name: d.name || '', phone: d.phone || '', boss: c.boss, keyName: KK, askW: c.askW, talk: c.talk, nameP: c.nameP, msgP: c.msgP, cLabel: c.cLabel, courses: c.courses, pages: c.pages, anchors: c.anchors, one: true });
   }
 
-  window.SavaHP = { W: W, listDef: listDef, fitOne: fitOne, cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, albAll: albAll, SKINS_Y: SKINS_Y, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
+  window.SavaHP = { W: W, listDef: listDef, fitOne: fitOne, cfgOf: cfgOf, AMEN: AMEN, ytId: ytId, lightbox: lightbox, MT: MT, SKINS: SKINS, SKINS_F: SKINS_F, SKINS_B: SKINS_B, SKINS_S: SKINS_S, skinsOf: skinsOf, albAll: albAll, chKey: chKey, chName: chName, CH_FIX: CH_FIX, isY: function (k) { return !!ZY[k]; }, SKINS_Y: SKINS_Y, LABELS: LABELS, DEF: DEF, LABEL: LABEL, LISTS: LISTS, fresh: fresh, render: render, html: html, publicPage: publicPage, esc: esc, copy: copy, toast: toast };
 })();

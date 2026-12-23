@@ -250,7 +250,7 @@
   // ---- 원장님 관리 ----
   function admin() {
     var w = sheet('<div class="adm"><small>🔑 ' + BS() + ' 관리</small><h3>' + esc(C.name) + '</h3>' +
-      '<div class="seg"><button class="on" data-t="ask">📋 ' + AW() + '</button><button data-t="set">⚙️ 설정</button></div><div class="body"><p class="ld">불러오는 중…</p></div></div>', 'hpx-ask hpx-adm');
+      '<div class="seg"><button class="on" data-t="ask">📋 ' + AW() + '</button><button data-t="set">⚙️ 설정</button></div>' + (window.HP_ID === C.id ? '<a class="hpx-score" href="/score/?id=' + encodeURIComponent(C.id) + '" style="display:flex;align-items:center;justify-content:center;min-height:48px;margin:0 0 12px;border-radius:14px;background:#F7CF4E;color:#1A1A1A;font-size:17px;font-weight:900;text-decoration:none">📊 우리 가게 성적표 보기 ›</a>' : '') + '<div class="body"><p class="ld">불러오는 중…</p></div></div>', 'hpx-ask hpx-adm');
     var body = w.querySelector('.body'), LIST = [];
     function drawAsk() {
       if (!LIST.length) { body.innerHTML = '<div class="none">아직 ' + AW() + '이 없어요.<br>손님이 [' + AW() + ']을 보내면 여기 모여요.</div>'; return; }

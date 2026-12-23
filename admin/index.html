@@ -589,7 +589,7 @@
       var r = el('div', 'seor'), t = el('a', 't', x.title); t.href = '/' + x.id; t.target = '_blank'; t.rel = 'noopener';
       r.appendChild(el('div', 'u', 'sava.kr/' + x.id)); r.appendChild(t); r.appendChild(el('p', '', x.desc));
       var ed = el('a', 'sb', '✏️ 직접 고치기'); ed.href = '/hp/?id=' + encodeURIComponent(x.id); ed.style.marginTop = '8px'; ed.style.display = 'inline-flex'; r.appendChild(ed);
-      var lk = el('a', 'sb', '🎨 새 모양 12가지 보기'); lk.href = '/' + encodeURIComponent(x.id) + '?look=xa'; lk.target = '_blank'; lk.style.marginTop = '8px'; lk.style.marginLeft = '6px'; lk.style.display = 'inline-flex'; r.appendChild(lk); var ly = el('a', 'sb', '🏛️ 명품 전체 구성 12가지 보기'); ly.href = '/' + encodeURIComponent(x.id) + '?look=ya'; ly.target = '_blank'; ly.style.marginTop = '8px'; ly.style.marginLeft = '6px'; ly.style.display = 'inline-flex'; r.appendChild(ly); L.appendChild(r); // 666 // 664 영업용 미리 보기
+      var sc = el('a', 'sb', '📊 성적표'); sc.href = '/score/?id=' + encodeURIComponent(x.id); sc.style.marginTop = '8px'; sc.style.marginLeft = '6px'; sc.style.display = 'inline-flex'; r.appendChild(sc); var lk = el('a', 'sb', '🎨 새 모양 12가지 보기'); lk.href = '/' + encodeURIComponent(x.id) + '?look=xa'; lk.target = '_blank'; lk.style.marginTop = '8px'; lk.style.marginLeft = '6px'; lk.style.display = 'inline-flex'; r.appendChild(lk); var ly = el('a', 'sb', '🏛️ 명품 전체 구성 12가지 보기'); ly.href = '/' + encodeURIComponent(x.id) + '?look=ya'; ly.target = '_blank'; ly.style.marginTop = '8px'; ly.style.marginLeft = '6px'; ly.style.display = 'inline-flex'; r.appendChild(ly); L.appendChild(r); // 666 // 664 영업용 미리 보기
     });
   }
   $('seoSave').addEventListener('click', function () {
@@ -623,7 +623,7 @@
       function b(txt, cls, fn) { var e = el('button', 'sb ' + (cls || ''), txt); e.type = 'button'; e.addEventListener('click', fn); a.appendChild(e); }
       b('👀 미리 보기', 'view', function () { preview(x, 'draft'); });
       var ed = el('a', 'sb', '✏️ 직접 고치기'); ed.href = '/hp/?id=' + encodeURIComponent(x.id); a.appendChild(ed); // 657
-      if (x.live) { var v = el('a', 'sb', '지금 손님 화면 ↗'); v.href = '/' + x.id; v.target = '_blank'; v.rel = 'noopener'; a.appendChild(v); }
+      if (x.live) { var v = el('a', 'sb', '지금 손님 화면 ↗'); v.href = '/' + x.id; v.target = '_blank'; v.rel = 'noopener'; a.appendChild(v); var sc = el('a', 'sb', '📊 성적표'); sc.href = '/score/?id=' + encodeURIComponent(x.id); a.appendChild(sc); }
       if (x.st === 'wait') b('🚀 공개하기', 'pub', function () { publish(x); });
       if (x.st === 'pub' && x.undo) b('↩️ 공개 취소', '', function () {
         if (!confirm(x.name + ' 공개를 취소할까요?\n손님 화면이 공개 전 모습으로 돌아가요. 고친 안은 보관함에 그대로 남아요.\n(공개 뒤 사장님이 직접 고친 것이 있으면 그것도 되돌아가요)')) return;

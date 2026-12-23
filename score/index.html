@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>html{-webkit-text-size-adjust:100%;text-size-adjust:100%}</style>
+  <meta name="theme-color" content="#F7CF4E">
+  <meta name="robots" content="noindex">
+  <title>우리 가게 성적표 · 싸바</title>
+  <meta property="og:title" content="📊 우리 가게 성적표 · 싸바">
+  <meta property="og:description" content="이번 달 손님이 우리 가게를 몇 번 보고, 전화·길찾기·문의를 몇 번 눌렀는지 한눈에">
+  <meta property="og:image" content="https://sava.kr/img/today-share.jpg?v=1">
+  <link rel="icon" href="../img/favicon.png?v=4">
+  <link rel="stylesheet" href="../css/brand.css">
+  <style>
+    /* 12-23 E6 우리 가게 성적표 — 벤치마킹 docs/designs/score/README.md (캔바 '점심 생활 리포트'·'한눈에 보는 조사 결과' · 아임웹 유입 경로 분석)
+       사장님 쪽 황금체리 바탕 + 체리 한 색 그래프 */
+    * { box-sizing: border-box; } [hidden] { display: none !important; }
+    html, body { margin: 0; background: #FFFBEF; color: var(--ink); font-family: var(--font); word-break: keep-all; }
+    a { color: inherit; } button { font: inherit; cursor: pointer; }
+    .top { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: center; min-height: 56px; padding: env(safe-area-inset-top) 56px 0; background: #F7CF4E; color: #4A3104; font-size: 19px; font-weight: 900; }
+    .top a { position: absolute; left: 6px; bottom: 0; display: grid; place-items: center; width: 48px; height: 56px; text-decoration: none; font-size: 30px; font-weight: 700; }
+    .w { max-width: 520px; margin: 0 auto; padding: 14px 16px calc(80px + env(safe-area-inset-bottom)); }
+    .shops { display: flex; gap: 8px; overflow-x: auto; margin: 0 -16px 12px; padding: 0 16px 2px; scrollbar-width: none; }
+    .shops button { flex: none; min-height: 44px; padding: 0 16px; border: 2px solid #EDB52E; border-radius: 99px; background: #fff; color: #4A3104; font-size: 16px; font-weight: 900; }
+    .shops button.on { background: #4A3104; border-color: #4A3104; color: #FFE58A; }
+    .hd { position: relative; padding: 14px 18px 20px; border-radius: 22px; background: linear-gradient(160deg, #FFE58A, #F7CF4E 55%, #EDB52E); color: #4A3104; text-align: center; }
+    .mo { display: flex; align-items: center; justify-content: space-between; }
+    .mo button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(255,255,255,.75); color: #4A3104; font-size: 24px; font-weight: 900; }
+    .mo button:disabled { opacity: .35; }
+    .mo b { font-size: 21px; font-weight: 900; color: #1A1A1A; }
+    .hd .nm { margin: 12px 0 0; font-size: 18px; font-weight: 900; line-height: 1.4; }
+    .hd .big { margin: 2px 0 0; font-size: 58px; line-height: 1.12; font-weight: 900; letter-spacing: -.04em; color: var(--ssaka); }
+    .hd .big small { font-size: 26px; color: #1A1A1A; letter-spacing: -.02em; }
+    .hd .cmp { display: inline-block; margin-top: 8px; padding: 6px 14px; border-radius: 99px; background: #fff; font-size: 16px; font-weight: 900; color: #1A1A1A; }
+    .hd .sp { margin: 10px 0 0; font-size: 15px; font-weight: 700; }
+    .c { position: relative; margin-top: 34px; padding: 32px 14px 16px; border: 2.5px solid #4A3104; border-radius: 20px; background: #fff; }
+    .c > h2 { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); margin: 0; padding: 0 18px; min-height: 38px; line-height: 38px; border-radius: 99px; background: var(--ssaka); color: #fff; font-size: 17px; font-weight: 900; white-space: nowrap; }
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .g2 > div, .g2 > a { padding: 12px 6px 10px; border-radius: 14px; background: #FFF4CC; text-align: center; text-decoration: none; }
+    .g2 span { display: block; font-size: 16px; font-weight: 800; color: #4A3104; }
+    .g2 b { display: block; margin-top: 2px; font-size: 34px; line-height: 1.15; font-weight: 900; letter-spacing: -.03em; color: #1A1A1A; }
+    .g2 b i { font-style: normal; font-size: 18px; }
+    .g2 em { display: block; font-style: normal; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+    .r { display: grid; grid-template-columns: 108px 1fr auto; align-items: center; gap: 10px; min-height: 40px; font-size: 16px; font-weight: 800; }
+    .r .t { height: 18px; } .r .t i { display: block; height: 100%; min-width: 4px; border-radius: 0 4px 4px 0; background: var(--ssaka); }
+    .r u { text-decoration: none; min-width: 44px; text-align: right; font-weight: 900; }
+    .days { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 130px; padding-top: 24px; border-bottom: 1.5px solid #D8CBA6; }
+    .days button { position: relative; flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; }
+    .days button i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 4px 4px 0 0; background: var(--ssaka); }
+    .days button.z i { height: 2px !important; background: #E6DCC0; border-radius: 0; }
+    .days button.sel i { background: var(--ssaka-glow); outline: 2px solid #4A3104; }
+    .days button.f { pointer-events: none; }
+    .ax { display: flex; justify-content: space-between; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--ink-2); }
+    .pick { margin: 0 0 6px; font-size: 16px; font-weight: 800; text-align: center; }
+    .ln { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 0; border-top: 1.5px dashed #EADBB0; text-decoration: none; font-size: 17px; font-weight: 800; }
+    .ln:first-of-type { border-top: 0; }
+    .ln span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .ln b { flex: none; font-weight: 900; }
+    .next { margin-top: 18px; padding: 16px; border-radius: 20px; background: var(--ssaka); color: #fff; }
+    .next small { font-size: 15px; font-weight: 800; color: #FFE58A; } .next p { margin: 4px 0 12px; font-size: 19px; font-weight: 900; line-height: 1.45; }
+    .btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; margin-top: 10px; padding: 0 14px; border: 0; border-radius: 16px; background: var(--ssaka); color: #fff; font-size: 18px; font-weight: 900; text-decoration: none; }
+    .next .btn { margin: 0; background: #F7CF4E; color: #1A1A1A; }
+    .btn.kakao { background: #FEE500; color: #191919; } .btn.line { background: #fff; color: var(--ssaka-deep); border: 2px solid var(--ssaka); min-height: 46px; font-size: 16px; }
+    .p { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.55; }
+    .note { margin-top: 18px; padding: 12px 14px; border-radius: 14px; background: #FFF1C2; border: 2px solid #E8C44A; font-size: 16px; font-weight: 700; line-height: 1.55; }
+    .g1 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    input.in { width: 100%; min-height: 50px; margin-top: 10px; padding: 0 12px; border: 2px solid #E0D3A8; border-radius: 12px; font: inherit; font-size: 16px; }
+    .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9; width: max-content; max-width: 90%; padding: 12px 18px; border-radius: 14px; background: rgba(20,20,20,.92); color: #fff; font-size: 16px; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="top"><a href="/sajang/" id="bk" aria-label="이전">‹</a>우리 가게 성적표</div>
+  <div class="w">
+    <div class="shops" id="shops" hidden></div>
+    <div id="out"><p class="p" style="padding:40px 0;text-align:center">불러오는 중…</p></div>
+    <div class="c" id="kk" hidden><h2>💬 매달 1일 카톡으로 받기</h2><p class="p" id="kkP"></p><div id="kkB"></div></div>
+    <div class="note" id="how" hidden>💡 같은 손님은 <b>하루에 한 번</b>만 세고, 사장님 폰은 세지 않아요. 누가 봤는지는 저장하지 않아요.</div>
+  </div>
+  <div class="toast" id="toast" role="status" hidden></div>
+<script src="../js/store.js?v=3"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); }, Q = new URLSearchParams(location.search);
+  var F = { naver: '네이버 검색', place: '네이버 지도', google: '구글', daum: '다음', kakao: '카카오톡', insta: '인스타그램', fb: '페이스북', threads: '스레드', youtube: '유튜브', tiktok: '틱톡', daangn: '당근', band: '밴드', sava: '싸바', etc: '다른 사이트', direct: '주소로 바로' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function num(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+  function toast(t) { var e = $('toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { e.hidden = true; }, 2800); }
+  function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+  function kd() { return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10); }
+  function shift(m, d) { var a = m.split('-').map(Number), t = new Date(Date.UTC(a[0], a[1] - 1 + d, 1)); return t.toISOString().slice(0, 7); }
+  function admH() { var h = {}; try { var k = sessionStorage.getItem('sava-adm'); if (k) h['x-admin-key'] = k; } catch (e) {} return h; }
+  function api(p, b, h) { h = h || {}; if (b) h['content-type'] = 'application/json'; return fetch('/api/score/' + p, { method: b ? 'POST' : 'GET', headers: h, credentials: 'same-origin', cache: 'no-store', body: b ? JSON.stringify(b) : undefined }).then(function (r) { return r.json(); }); }
+  var MINE = [], SHOPS = [], CUR = '', NOW = kd().slice(0, 7), MON = /^20\d\d-\d\d$/.test(Q.get('m') || '') && Q.get('m') <= NOW ? Q.get('m') : NOW, SEQ = 0;
+  try { for (var i = 0; i < localStorage.length; i++) { var mm = /^sava-hp-key-([a-z0-9-]{3,30})$/.exec(localStorage.key(i) || ''); if (mm && ls(mm[0])) MINE.push(mm[1]); } } catch (e) {} MINE.sort();
+  MINE.forEach(function (s) { SHOPS.push({ id: s, name: '' }); });
+
+  // 내가 만든 영업장 카드 (모임 카드는 뺌) — 짧은 링크 번호. 긴 링크는 /api/stats 와 같은 방법으로 번호를 셈
+  var ABC = '0123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ', CARDS = null;
+  function cards() {
+    if (CARDS) return CARDS;
+    var L = []; try { L = window.SsakaStore ? SsakaStore.mine() : []; } catch (e) {}
+    L = L.filter(function (c) { return !/^(meet|club|alumni|party|event|wedding|funeral|kid|senior)/.test(c.design || ''); }).slice(0, 40);
+    return CARDS = Promise.all(L.map(function (c) {
+      var q; try { q = new URL(c.url).searchParams; } catch (e) { return null; }
+      var o = { t: c.title || '카드', url: c.url };
+      if (q.get('s')) { o.id = q.get('s'); return o; }
+      if (!q.get('d') || !(window.crypto && crypto.subtle)) return null;
+      return crypto.subtle.digest('SHA-256', new TextEncoder().encode(q.get('d'))).then(function (h) { h = new Uint8Array(h); o.id = ''; for (var i = 0; i < 9; i++) o.id += ABC[h[i] % ABC.length]; return o; });
+    })).then(function (a) { return a.filter(function (x) { return x && /^[0-9A-Za-z]{6,16}$/.test(x.id); }); });
+  }
+
+  function paint(o, C, L, rep) { // o = 홈페이지(없으면 null) · C = 카드 합계 · L = 카드 이름들 · rep = 카톡 보고로 연 화면
+    o = o || { t: {}, from: {}, days: [], ask: 0, auto: 0, name: '', askW: '문의·예약', m: MON, cur: MON === NOW ? 1 : 0, none: 1 }; C = C || { view: 0, n: 0 };
+    var t = o.t, see = (t.view || 0) + C.view, call = (t.call || 0) + (C.call || 0), map = (t.map || 0) + (C.map || 0), ask = (o.ask || 0) + (C.resv || 0), h = '';
+    var mo = +o.m.slice(5), cmp = '';
+    if (o.prev) { var d = (t.view || 0) - (o.prev.view || 0); cmp = d > 0 ? '▲ 지난달' + (o.cur ? ' 이맘때' : '') + '보다 ' + (C.n ? '홈페이지 ' : '') + num(d) + '번 더' : d < 0 ? '▽ 지난달' + (o.cur ? ' 이맘때' : '') + '보다 ' + (C.n ? '홈페이지 ' : '') + num(-d) + '번 적어요' : '지난달' + (o.cur ? ' 이맘때' : '') + '과 같아요'; }
+    h += '<div class="hd"><div class="mo">' + (rep ? '<i style="width:48px"></i>' : '<button id="mp" aria-label="앞 달">‹</button>') + '<b>' + o.m.slice(0, 4) + '년 ' + mo + '월</b>' + (rep ? '<i style="width:48px"></i>' : '<button id="mn" aria-label="다음 달"' + (o.cur ? ' disabled' : '') + '>›</button>') + '</div>' +
+      '<p class="nm">' + (o.cur && !rep ? '이번 달' : mo + '월에') + ' 손님이<br>' + (o.name ? esc(o.name) + (C.n ? ' 홈페이지·카드를' : ' 홈페이지를') : '내 카드를') + '</p><p class="big">' + num(see) + '<small>번 봤어요</small></p>' + (cmp ? '<span class="cmp">' + cmp + '</span>' : '') +
+      '<p class="sp">' + (o.none || !C.n ? '' : '🏠 홈페이지 ' + num(t.view) + '번') + (C.n ? (o.none ? '' : ' · ') + '💌 카드 ' + num(C.view) + '번' : '') + '</p></div>';
+    // 손님 행동
+    h += '<div class="c"><h2>손님이 이렇게 움직였어요</h2><div class="g2">' + [['📞 전화 누름', call], ['📍 길찾기', map], ['✍️ ' + esc(o.askW), ask], ['🟢 플레이스 보기', t.place || 0]].map(function (x) { return '<div><span>' + x[0] + '</span><b>' + num(x[1]) + '<i>번</i></b></div>'; }).join('') + '</div>' +
+      (!rep && o.wait ? '<a class="btn" href="/' + esc(o.id) + '">✍️ 아직 답 안 한 ' + esc(o.askW) + ' ' + num(o.wait) + '건 보기</a>' : '') + '</div>';
+    if (!o.none) {
+      // 어디서 왔나
+      var fr = Object.keys(o.from || {}).map(function (k) { return [F[k] || k, o.from[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
+      if (fr.length > 6) { var rest = fr.slice(5).reduce(function (s, x) { return s + x[1]; }, 0); fr = fr.slice(0, 5).concat([['그 밖에', rest]]); }
+      var fm = Math.max.apply(null, fr.map(function (x) { return x[1]; }).concat([1]));
+      h += '<div class="c"><h2>어디서 보고 왔을까요</h2>' + (fr.length ? fr.map(function (x) { return '<div class="r"><span>' + esc(x[0]) + '</span><div class="t"><i style="width:' + Math.max(2, x[1] / fm * 100) + '%"></i></div><u>' + num(x[1]) + '번</u></div>'; }).join('') : '<p class="p" style="text-align:center">아직 다녀간 손님이 없어요.</p>') + '</div>';
+      // 날마다
+      var D = o.days || [], mx = Math.max.apply(null, D.concat([1])), top = D.indexOf(mx), any = (t.view || 0) > 0;
+      if (any) h += '<div class="c"><h2>날마다 홈페이지 방문</h2><p class="pick" id="pick">가장 많이 온 날은 <b>' + mo + '월 ' + (top + 1) + '일, ' + num(mx) + '번</b></p><div class="days" id="days">' + D.map(function (n, i) { return '<button type="button" data-i="' + i + '" class="' + (n ? '' : 'z') + (i === top ? ' sel' : '') + (i + 1 > o.upto ? ' f' : '') + '" aria-label="' + mo + '월 ' + (i + 1) + '일 ' + n + '번"><i style="height:' + (n / mx * 100) + '%"></i></button>'; }).join('') + '</div><div class="ax"><span>1일</span><span>' + Math.ceil(D.length / 2) + '일</span><span>' + D.length + '일</span></div></div>';
+    }
+    // 만든 것·올린 것
+    var mk = '';
+    if (o.auto) mk += '<a class="ln" href="/auto/"><span>📅 싸바가 만든 매주 홍보</span><b>' + num(o.auto) + '번</b></a>';
+    var by = {}; (C.list || []).forEach(function (x) { by[x.id] = x.view; });
+    (L || []).slice().sort(function (a, b) { return (by[b.id] || 0) - (by[a.id] || 0); }).slice(0, 5).forEach(function (c) { mk += '<a class="ln" href="' + esc(c.url) + '"><span>💌 ' + esc(c.t) + '</span><b>' + num(by[c.id]) + '번 봄</b></a>'; });
+    if (mk) h += '<div class="c"><h2>' + (rep ? '싸바가 한 일' : '홍보물 성적') + '</h2>' + mk + '</div>';
+    if (!rep) h += '<div class="c" id="stp" hidden><h2>단골 스탬프 (지금까지)</h2><div class="g2" id="stpB"></div></div>';
+    // 다음에 할 일 하나
+    if (!rep) {
+      var N = !o.none && o.wait ? null :
+        o.none ? ['홈페이지가 있으면 네이버에서 찾아온 손님까지 셀 수 있어요', '/hp/', '🏠 홈페이지 만들기'] :
+        see < 10 ? ['아직 본 손님이 적어요. 사진 한 장으로 홍보물 8가지를 만들어 알려 보세요', '/one/', '🖼️ 사진 한 장으로 만들기'] :
+        !(o.from.insta || o.from.threads) ? ['인스타에서 온 손님이 아직 없어요. 카드뉴스로 문을 열어 보세요', '/news/', '📰 카드뉴스 만들기'] :
+        call + map + ask < see * 0.05 ? ['보는 손님은 많은데 전화·길찾기가 적어요. 대표 메뉴와 혜택을 눈에 띄게 고쳐 보세요', '/hp/?id=' + o.id, '✏️ 홈페이지 고치기'] :
+        ['잘되고 있어요! 온 손님을 단골로 만들어 볼까요', '/sajang/#stamp', '🎟️ 단골 스탬프 만들기'];
+      if (N) h += '<div class="next"><small>👉 다음에 할 일 하나</small><p>' + esc(N[0]) + '</p><a class="btn" href="' + esc(N[1]) + '">' + N[2] + '</a></div>';
+      if (o.since && o.since.slice(0, 7) >= o.m && +o.since.slice(8) > 1) h += '<div class="note">🌱 홈페이지 숫자는 <b>' + (+o.since.slice(5, 7)) + '월 ' + (+o.since.slice(8)) + '일</b>부터 세기 시작했어요.</div>';
+    }
+    if (rep) h += '<a class="btn" href="/score/">📊 이번 달 성적표 보기</a>';
+    $('out').innerHTML = h; $('how').hidden = false;
+    if ($('mp')) { $('mp').onclick = function () { MON = shift(MON, -1); load(); }; $('mn').onclick = function () { if (MON < NOW) { MON = shift(MON, 1); load(); } }; }
+    var dd = $('days'); if (dd) dd.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; dd.querySelectorAll('.sel').forEach(function (x) { x.classList.remove('sel'); }); b.classList.add('sel'); $('pick').innerHTML = '<b>' + mo + '월 ' + (+b.dataset.i + 1) + '일, ' + num(o.days[+b.dataset.i]) + '번</b>'; });
+    if (!rep) stamp();
+  }
+  function stamp() {
+    var s = null; try { s = JSON.parse(ls('sava-stamp-own') || 'null'); } catch (e) {} if (!s || !s.id || !s.key) return;
+    fetch('/api/stamp/' + s.id + '/stat', { headers: { 'x-key': s.key } }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok || !$('stp')) return; $('stpB').innerHTML = '<div><span>🎟️ 모은 손님</span><b>' + num(j.people) + '<i>명</i></b></div><div><span>🎁 드린 선물</span><b>' + num(j.gifts) + '<i>개</i></b></div>'; $('stp').hidden = false; }).catch(function () {});
+  }
+  function empty() {
+    $('out').innerHTML = '<div class="hd"><p class="nm">손님이 우리 가게를 몇 번 봤는지<br>매달 한눈에 보여 드려요</p></div>' +
+      '<div class="c"><h2>먼저 홈페이지를 골라 주세요</h2><p class="p">이 폰에서 만든 홈페이지나 영업장 카드가 아직 없어요. 네이버 플레이스 주소만 넣으면 1분이면 만들어져요.</p><a class="btn" href="/hp/">🏠 싸바 홈페이지 만들기</a>' +
+      '<p class="p" style="margin-top:16px">다른 폰에서 만드셨으면 그 폰의 <b>[🔑 고치기 링크]</b>를 붙여 넣으세요.</p><input class="in" id="keyIn" placeholder="sava.kr/가게주소/?edit=…" inputmode="url"><button class="btn line" id="keyGo">이 홈페이지로 보기</button></div>';
+    $('keyGo').onclick = function () { var m = /sava\.kr\/([a-z0-9-]{3,30})\/?\?edit=([0-9A-Za-z]{20,40})/.exec($('keyIn').value); if (!m) { toast('고치기 링크(…?edit=…)를 붙여 넣어 주세요'); return; } api('site/' + m[1], null, { 'x-key': m[2] }).then(function (j) { if (!j.ok) { toast('열쇠가 맞지 않아요. 링크를 다시 확인해 주세요'); return; } try { localStorage.setItem('sava-hp-key-' + m[1], m[2]); } catch (e) {} location.href = '/score/?id=' + m[1]; }).catch(function () { toast('인터넷 연결을 확인해 주세요'); }); };
+  }
+  function tabs() {
+    $('shops').hidden = SHOPS.length < 2;
+    $('shops').innerHTML = SHOPS.map(function (s) { return '<button data-s="' + esc(s.id) + '" class="' + (s.id === CUR ? 'on' : '') + '">' + esc(s.name || s.id) + (s.view != null ? ' ' + num(s.view) : '') + '</button>'; }).join('');
+    $('shops').querySelectorAll('button').forEach(function (b) { b.onclick = function () { CUR = b.dataset.s; tabs(); load(); }; });
+    var on = $('shops').querySelector('.on'); if (on) $('shops').scrollLeft = Math.max(0, on.offsetLeft - 60);
+  }
+  function load() {
+    var me = ++SEQ, mine = !CUR || MINE.indexOf(CUR) > -1, h = CUR && mine ? { 'x-key': ls('sava-hp-key-' + CUR) } : admH();
+    // 카드는 '이 폰에서 만든 것'이라 홈페이지가 여러 개면 첫 가게에만 더함 (남의 가게 성적에 섞이지 않게)
+    var withC = !CUR || (mine && MINE[0] === CUR);
+    return Promise.all([CUR ? api('site/' + CUR + '?m=' + MON, null, h) : null, withC ? cards() : []]).then(function (a) {
+      if (CUR && !a[0].ok) { if (me === SEQ) $('out').innerHTML = '<div class="note">' + (a[0].error === 'key' ? '이 폰에는 이 홈페이지 열쇠가 없어요. 홈페이지를 만든 폰에서 열어 주세요.' : a[0].error === 'none' ? '그 주소의 홈페이지가 없어요.' : '잠시 뒤 다시 열어 주세요.') + '</div>'; return; }
+      if (!CUR && !a[1].length) return empty();
+      return (a[1].length ? api('cards', { ids: a[1].map(function (c) { return c.id; }), m: MON }) : Promise.resolve(null)).then(function (c) {
+        if (me !== SEQ) return;
+        var o = a[0] && a[0].s; if (o) { SHOPS.forEach(function (s) { if (s.id === CUR && !s.name) { s.name = o.name; tabs(); } }); }
+        paint(o, c && c.cards, a[1]);
+      });
+    }).catch(function () { if (me === SEQ) $('out').innerHTML = '<div class="note">인터넷 연결을 확인하고 다시 열어 주세요.</div>'; });
+  }
+
+  // 💬 매달 1일 카톡 보고
+  function kk() {
+    if (!MINE.length) return;
+    api('me').then(function (j) {
+      $('kk').hidden = false; var B = $('kkB'), slug = MINE.indexOf(CUR) > -1 ? CUR : MINE[0], lost = /expired|no-consent/.test(j.note || '');
+      function btn(t, c, fn) { var b = document.createElement('button'); b.className = 'btn ' + c; b.textContent = t; b.onclick = function () { b.disabled = true; Promise.resolve(fn()).catch(function () { toast('잠시 뒤 다시 눌러 주세요'); }).then(function () { b.disabled = false; }); }; return b; }
+      B.innerHTML = '';
+      var ask = '<a class="btn kakao" href="/api/auth/kakao?scope=talk_message&next=' + encodeURIComponent('/score/?kk=1&id=' + slug) + '">';
+      if (j.on && j.kakao && !lost) {
+        $('kkP').innerHTML = '✅ <b>켜져 있어요.</b> 매달 1일 오전에 sava.kr/' + esc(j.slug) + ' 지난달 성적표가 사장님 카톡(나와의 채팅)으로 가요.';
+        var g = document.createElement('div'); g.className = 'g1'; B.appendChild(g);
+        g.appendChild(btn('💬 지금 받아 보기', 'line', function () { return api('test', {}).then(function (r) { toast(r.ok ? '보냈어요. 카톡 "나와의 채팅"을 확인해 보세요' : /consent|expired/.test(r.err || '') ? '카톡 받기 동의가 필요해요' : '보내지 못했어요'); if (!r.ok) { if (/consent|expired/.test(r.err || '')) { $('kkP').textContent = '카톡 연결이 끊겼어요. 다시 연결하면 이어서 보내 드려요.'; B.innerHTML = ask + '카톡 받기 다시 연결하기</a>'; } } }); }));
+        g.appendChild(btn('그만 받기', 'line', function () { return api('off', {}).then(function () { toast('그만 보낼게요'); kk(); }); }));
+        if (j.slug === MINE[0]) cards().then(function (L) { api('on', { slug: j.slug, key: ls('sava-hp-key-' + j.slug), cards: L.map(function (c) { return c.id; }) }).catch(function () {}); }); // 새로 만든 카드도 다음 보고에 들어가게
+      } else {
+        $('kkP').innerHTML = j.on ? '카톡 연결이 끊겼어요. 다시 연결하면 이어서 보내 드려요.' : '매달 1일, 지난달 성적표를 <b>사장님 카톡(나와의 채팅)</b>으로 보내 드려요. 무료예요.';
+        if (!j.kakao || lost) B.innerHTML = ask + (j.on ? '카톡 받기 다시 연결하기' : '카카오로 동의하고 받기') + '</a>';
+        else B.appendChild(btn('💬 매달 카톡으로 받기', 'kakao', turnOn));
+      }
+      function turnOn() { return (slug === MINE[0] ? cards() : Promise.resolve([])).then(function (L) { return api('on', { slug: slug, key: ls('sava-hp-key-' + slug), cards: L.map(function (c) { return c.id; }) }); }).then(function (r) { toast(r.ok ? '켰어요. 매달 1일에 보내 드릴게요' : r.error === 'consent' ? '카톡 메시지 받기에 동의해 주세요' : '켜지 못했어요'); if (r.ok) kk(); }); }
+      if (Q.get('kk') === '1') { Q.delete('kk'); history.replaceState(null, '', '/score/?id=' + slug); if (j.kakao && !j.on) turnOn(); else if (j.login && !j.kakao) toast('카톡 메시지 받기에 동의해야 보내 드릴 수 있어요'); }
+    }).catch(function () {});
+  }
+
+  if (Q.get('r')) {
+    api('rep/' + encodeURIComponent(Q.get('r'))).then(function (j) { if (!j.ok) { $('out').innerHTML = '<div class="note">성적표를 찾을 수 없어요. 그만 받기를 누르면 지난 성적표도 지워져요.</div>'; return; } paint(j.rep, j.rep.cards, [], 1); }).catch(function () { $('out').innerHTML = '<div class="note">인터넷 연결을 확인하고 다시 열어 주세요.</div>'; });
+    return;
+  }
+  var want = /^[a-z0-9-]{3,30}$/.test(Q.get('id') || '') ? Q.get('id') : '';
+  CUR = want || MINE[0] || '';
+  if (want && MINE.indexOf(want) < 0) SHOPS.push({ id: want, name: '' });
+  tabs(); load(); kk();
+  if (SHOPS.length > 1) SHOPS.slice(0, 12).forEach(function (s) { if (s.id !== CUR) fetch('/api/hp/' + s.id).then(function (r) { return r.json(); }).then(function (j) { if (j.d && j.d.name && !s.name) { s.name = j.d.name; tabs(); } }).catch(function () {}); }); // 다른 가게 이름
+  // 관리인(대표) 폰: 공개된 가게 전부
+  if (ls('sava-full') === '1') api('all', null, admH()).then(function (j) {
+    if (!j.ok) return; j.list.forEach(function (x) { var s = SHOPS.filter(function (y) { return y.id === x.id; })[0]; if (s) { s.name = x.name; s.view = x.view; } else SHOPS.push(x); });
+    if (!CUR && SHOPS.length) { CUR = SHOPS[0].id; load(); } tabs();
+  }).catch(function () {});
+})();
+</script>
+</body>
+</html>

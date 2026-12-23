@@ -261,7 +261,7 @@
   $('pauseGo').onclick = function () { var on = ME.reg.state === 'on'; api('state', { state: on ? 'pause' : 'on' }).then(function () { toast(on ? '잠시 멈췄어요' : '다시 켰어요'); load(); }); };
   $('offGo').onclick = function () {
     if ($('offGo').dataset.sure !== '1') { $('offGo').dataset.sure = '1'; $('offGo').textContent = '한 번 더 누르면 그만해요'; return; }
-    api('state', { state: 'off' }).then(function () { toast('그만했어요. 카톡 열쇠도 지웠어요'); OUT = null; load(); });
+    api('state', { state: 'off' }).then(function () { toast('그만했어요. 카톡 열쇠도 지워서 매달 성적표 카톡도 멈춰요'); OUT = null; load(); });
   };
   load();
 })();

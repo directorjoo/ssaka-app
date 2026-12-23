@@ -14,6 +14,13 @@ async function auth() {
 }
 
 const h = await auth();
+// 📊 E6 매달 1일 성적표 카톡 (서버가 1~7일에만 보내고, 이미 보낸 달은 건너뜀). 여기서 문제가 나도 매주 올리기는 그대로 이어감
+try {
+  for (let i = 0; i < 8; i++) {
+    const r = await fetch(BASE + '/api/score/cron/month', { method: 'POST', headers: { ...h, 'content-type': 'application/json' }, body: '{}' }), j = await r.json();
+    console.log('📊 성적표 ' + r.status + ' ' + JSON.stringify(j)); if (!j.more) break;
+  }
+} catch (e) { console.log('📊 성적표 못 보냄 ' + e.message); }
 const jr = await fetch(BASE + '/api/auto/cron/jobs', { headers: h });
 if (!jr.ok) { console.log('❌ 일 목록을 못 받음', jr.status, await jr.text()); process.exit(1); }
 const { wk, jobs } = await jr.json();

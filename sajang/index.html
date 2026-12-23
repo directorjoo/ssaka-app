@@ -43,6 +43,7 @@
     .autoGo .t { flex: 1; min-width: 0; } .autoGo b { display: block; font-size: 19px; font-weight: 900; color: #1A1A1A; }
     .autoGo b i { font-style: normal; display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 7px; background: var(--ssaka); color: #fff; font-size: 13px; vertical-align: 2px; }
     .oneGo { background: linear-gradient(160deg, #C8283A, #97090E 60%, #70060E); color: #FFE58A; box-shadow: 0 4px 14px -6px rgba(112,6,14,.6); } .oneGo b { color: #fff !important; } .oneGo b i { background: #F7CF4E !important; color: #1A1A1A !important; }
+    .scoreGo { background: #fff; border: 2.5px solid var(--ssaka); color: var(--ink-2); } .scoreGo .e { background: #FFE58A; } .scoreGo .n { color: var(--ssaka); }
     .autoGo small { display: block; margin-top: 2px; font-size: 15px; font-weight: 700; line-height: 1.4; } .autoGo .n { font-size: 26px; font-weight: 900; }
     .tip { margin: 14px 0 0; padding: 14px 16px; border: 2px solid #E8C44A; border-radius: 16px; background: #FFF6D6; font-size: 16px; font-weight: 700; line-height: 1.6; }
     .tip b { color: var(--ssaka); }
@@ -133,6 +134,8 @@
     <a class="autoGo oneGo" href="../one/"><span class="e">🖼️</span><span class="t"><b>사진 한 장 → 홍보물 8가지 <i>NEW</i></b><small>사진 한 장과 한마디면 블로그·인스타·릴스·쇼츠·틱톡·페이스북·카톡·카드뉴스가 한 번에</small></span><span class="n">›</span></a>
     <!-- 12-16 📅 매주 자동 올리기 (황금체리 = 사장님) -->
     <a class="autoGo" href="../auto/"><span class="e">📅</span><span class="t"><b>매주 자동 올리기 <i>NEW</i></b><small>처음 한 번 등록하면 매주 싸바가 올리고 사장님 카톡으로 알려 드려요</small></span><span class="n">›</span></a>
+    <!-- 12-23 E6 📊 우리 가게 성적표 -->
+    <a class="autoGo scoreGo" href="../score/"><span class="e">📊</span><span class="t"><b>우리 가게 성적표 <i>NEW</i></b><small id="scoreT">손님이 몇 번 보고, 전화·길찾기를 몇 번 눌렀는지 한눈에</small></span><span class="n">›</span></a>
     <div id="hubList"></div>
     <div class="tip">💡 <b>바쁘시면</b> 싸바가 카드·SNS·블로그를 대신 올려 드려요.</div>
     <div class="bar"><div class="in"><b>바쁘시면 맡기세요</b><a href="../promo/">📣 홍보 대행 문의</a></div></div>
@@ -241,6 +244,12 @@
       ['📣', '싸바 홍보 대행', '월 49,000원부터 대신 해 드려요', '../promo/']
     ] }
   ];
+  // 📊 이 폰에 홈페이지 열쇠가 있으면 이번 달 숫자를 바로 보여 줌
+  (function () {
+    var s = '', k = ''; try { for (var i = 0; i < localStorage.length; i++) { var m = /^sava-hp-key-([a-z0-9-]{3,30})$/.exec(localStorage.key(i) || ''); if (m && (!s || m[1] < s)) { s = m[1]; k = localStorage.getItem(m[0]); } } } catch (e) {}
+    if (!s || !k || !window.fetch) return;
+    fetch('/api/score/site/' + s, { headers: { 'x-key': k }, cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) return; $('scoreT').textContent = '이번 달 홈페이지 방문 ' + j.s.t.view.toLocaleString('ko-KR') + '번 · 전화 ' + j.s.t.call + ' · 길찾기 ' + j.s.t.map + ' · ' + j.s.askW + ' ' + j.s.ask; }).catch(function () {});
+  })();
   var hub = $('hubList');
   GROUPS.forEach(function (g, gi) {
     var h = document.createElement('div'); h.className = 'sec'; h.innerHTML = '<i>' + (gi + 1) + '</i>' + esc(g.t) + '<small>' + g.n + '가지</small>'; hub.appendChild(h);

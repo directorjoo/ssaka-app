@@ -14,7 +14,7 @@ import { isAdmin } from '../admin.js';
 export const RESERVED = ('admin ai-studio alkkagi app b baduk bv c call chosung css demo docs emo eodiya eye fly fonts functions grow idea img join joo ' +
   'jopjipgetoefl js kimchi letter lucky make match mole my omok ottae pack pang pics pool privacy promo radio react reel rps savabien shoot sound star story ' +
   'survey terms today tools updown api hp mig what www mail help home index sava saba ssaka login logout auth site sites shop store pay order cdn static assets ' +
-  'manifest robots sitemap favicon sw new edit 33 auto sajang news reels one').split(' ');
+  'manifest robots sitemap favicon sw new edit 33 auto sajang news reels one score').split(' ');
 export function slugOk(s) { return /^[a-z0-9](?:[a-z0-9-]{1,28})[a-z0-9]$/.test(s) && !/--/.test(s) && RESERVED.indexOf(s) < 0; }
 
 export const BAD = [/카지노/, /바카라/, /슬롯\s*머신/, /온라인\s*슬롯/, /토토\s*사이트/, /먹튀/, /사설\s*토토/, /도박/, /베팅|배팅/, /급전/, /작업\s*대출/, /무직자\s*대출/, /당일\s*대출/, /신불자\s*대출/, /조건\s*만남/, /출장\s*(안마|마사지)/, /오피\s*(걸|방)/, /비아그라|시알리스/, /필로폰|대마초|마약\s*판매/, /리딩\s*방/, /(수익|원금)\s*보장/, /불법\s*(자금|환전)/, /t\.me\//i, /bit\.ly|tinyurl|han\.gl|me2\.kr|url\.kr|t\.ly\//i];

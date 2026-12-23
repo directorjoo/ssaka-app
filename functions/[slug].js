@@ -108,8 +108,8 @@ ${opts.look ? lookBar(slug, opts.look) : ''}<div id="hp">${ssr(d, S, addr)}</div
 <script>window.HP_ID=${JSON.stringify(slug)};window.HP_D=${data};</script>
 <script src="/js/nplace.js?v=1"></script>
 <script src="/js/hp.js?v=19"></script>
-<script src="/js/hpx.js?v=3"></script>
-<script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>
+<script src="/js/hpx.js?v=4"></script>
+<script>SavaHP.publicPage(document.getElementById('hp'), window.HP_D, window.HP_ID);</script>${opts.look || opts.preview ? '' : '\n<script src="/js/hpstat.js?v=1" defer></script>'}
 </body></html>`;
   return html;
 }

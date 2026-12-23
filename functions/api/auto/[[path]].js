@@ -70,9 +70,10 @@ export async function keepKakao(db, env, uid, tok) {
       .bind(uid, await enc(env, tok.refresh_token), now + (+tok.refresh_token_expires_in || 5184000) * 1000, await enc(env, tok.access_token || ''), now + (+tok.expires_in || 21599) * 1000 - 60e3, now).run();
   } catch (e) {}
 }
-export async function forget(db, uid) { try { await ensure(db); for (const t of ['auto', 'ktok']) await db.prepare('DELETE FROM ' + t + ' WHERE uid = ?').bind(uid).run(); } catch (e) {} }
+export async function forget(db, uid) { try { await ensure(db); for (const t of ['auto', 'ktok']) await db.prepare('DELETE FROM ' + t + ' WHERE uid = ?').bind(uid).run(); } catch (e) {}
+  for (const t of ['scoreset', 'scorerep']) try { await db.prepare('DELETE FROM ' + t + ' WHERE uid = ?').bind(uid).run(); } catch (e) {} } // 📊 E6 매달 성적표 카톡도 같이 멈춤
 
-async function kakaoAccess(db, env, uid) {
+export async function kakaoAccess(db, env, uid) {
   const r = await db.prepare('SELECT rt, rexp, at, aexp FROM ktok WHERE uid = ?').bind(uid).first();
   if (!r) return { err: 'no-consent' };
   const now = Date.now();
@@ -90,7 +91,7 @@ async function kakaoAccess(db, env, uid) {
   return { at: t.access_token };
 }
 // 사장님 카톡 '나에게 보내기' (피드 모양: 그림 + 제목 + 설명 + [이번 주 올린 것 보기])
-async function sendKakao(db, env, uid, m) { try { return await sendKakao0(db, env, uid, m); } catch (e) { return { ok: 0, err: 'net' }; } }
+export async function sendKakao(db, env, uid, m) { try { return await sendKakao0(db, env, uid, m); } catch (e) { return { ok: 0, err: 'net' }; } }
 async function sendKakao0(db, env, uid, m) {
   const a = await kakaoAccess(db, env, uid); if (a.err) return { ok: 0, err: a.err };
   const link = { web_url: m.url, mobile_web_url: m.url };
@@ -115,7 +116,7 @@ async function metaOn(db, env) { try { const C = await metaCfg(db, env); return 
 
 // ---- GitHub Actions 신분증(OIDC) 확인: 이 저장소 main 의 매주 일만 ----
 function b64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
-async function cronOk(request, env) {
+export async function cronOk(request, env) {
   const ck = request.headers.get('x-cron-key');
   if (env.AUTO_CRON_KEY && ck && ck === env.AUTO_CRON_KEY) return true;
   const m = /^Bearer ([\w-]+)\.([\w-]+)\.([\w-]+)$/.exec(request.headers.get('authorization') || ''); if (!m) return false;

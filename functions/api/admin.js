@@ -29,7 +29,7 @@ import { snsRetry } from './sns/[[path]].js'; // 📣 E4
 const HPK = { name: '가게 이름', en: '영어 이름', phone: '전화', addr: '주소', addr2: '상세 주소', way: '오시는 길', hours: '영업시간', ann: '맨 위 알림 띠', kick: '머리 작은 글', title: '큰 제목', sub: '소개 글',
   lead: '한 줄 소개', park: '이용 안내·주차', story: '우리 이야기', faq: '자주 묻는 질문', menu: '메뉴판·가격표', sig: '대표 메뉴', items: '사진 메뉴·과정', album: '사진첩', photos: '대표 사진', mpic: '메뉴판 사진',
   staff: '디자이너·직원', teach: '강사진', boss: '원장 소개', subj: '과목', svc: '시술', rv: '손님 후기', news: '소식', video: '영상', goods: '상품', bn: '기획전 배너', amen: '편의 시설', links: 'SNS 링크', np: '네이버 플레이스',
-  pay: '예약·결제 링크', skin: '디자인', ind: '업종', mt: '메뉴판 모양', times: '나오는 시간', off: '쉬는 날', promo: '혜택 띠', askSub: '문의 안내 글' };
+  pay: '예약·결제 링크', skin: '디자인', ind: '업종', mt: '메뉴판 모양', times: '나오는 시간', off: '쉬는 날', promo: '혜택 띠', askSub: '문의 안내 글', hide: '뺀 챕터', q: '손님이 찾는 말', area: '검색 동네', cat: '검색 업종', albNo: '사진첩에서 뺀 사진' };
 function hpEmpty(v) { return v == null || v === '' || (Array.isArray(v) ? v.every(hpEmpty) : typeof v === 'object' ? Object.keys(v).every(k => hpEmpty(v[k])) : false); }
 function hpDiff(a, b) { // a = 지금 손님 화면, b = 고친 안
   if (!a) return ['새 홈페이지'];

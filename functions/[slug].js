@@ -1,5 +1,5 @@
 // 싸바 홈페이지 주소 sava.kr/영어이름 (12-14 대표님) — 만든 홈페이지가 있으면 그 화면, 없으면 원래대로(다른 싸바 화면 그대로)
-import { RESERVED, getSite, seoOf, seoReady } from './api/hp/[[id]].js';
+import { RESERVED, SAME, getSite, seoOf, seoReady } from './api/hp/[[id]].js';
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -89,13 +89,13 @@ export function hpPage(slug, d, opts) {
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="싸바">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="${origin}/${slug}">
+<meta property="og:url" content="${origin}/${SAME[slug] || slug}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${esc(img)}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="${origin}/${slug}">
-<meta name="theme-color" content="#ffffff">${opts.preview || opts.look || !seoReady(d) ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
+<link rel="canonical" href="${origin}/${SAME[slug] || slug}">
+<meta name="theme-color" content="#ffffff">${opts.preview || opts.look || SAME[slug] || !seoReady(d) ? '<meta name="robots" content="noindex, nofollow">' : '<meta name="robots" content="index, follow, max-image-preview:large">'}
 <script type="application/ld+json">${ldJson}</script>
 <style>.hp-ssr{max-width:640px;margin:0 auto;padding:28px 20px;font:17px/1.65 -apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;color:#222;word-break:keep-all}.hp-ssr h1{font-size:26px;margin:0 0 8px}.hp-ssr h2{font-size:19px;margin:22px 0 6px}.hp-ssr a{color:#97090E}</style>
 <link rel="stylesheet" href="/css/hp.css?v=4">

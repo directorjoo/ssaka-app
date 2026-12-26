@@ -105,6 +105,9 @@ const Q_SEED = {
   'bonbe-seongsu': '성수 미용실, 성수동 헤어샵, 뚝섬역 미용실, 성수 레이어드컷, 성수 펌',
   jopjipge: '선릉 토플학원, 역삼 영어학원, 강남 토플학원, 선릉 SAT 학원, 강남 IELTS 학원'
 };
+// 12-26 같은 가게 예전 주소 → 검색에는 새 주소 하나만 (예전 페이지는 지우지 않고 그대로 열림, canonical·noindex만)
+// suncheonman = 12-15 대표님이 처음 만든 순천만 페이지(주인 열쇠 없음), apgujeong-suncheonman = 12-16 플레이스 자료로 새로 만든 것
+export const SAME = { suncheonman: 'apgujeong-suncheonman' };
 export function seoQ(d, slug) {
   const raw = String((d && d.q) || '').trim() || Q_SEED[slug] || '';
   const seen = {};

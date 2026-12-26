@@ -14,6 +14,8 @@ export function parsePlace(u) {
   if (m) return { type: m[1].toLowerCase(), id: m[2] };
   m = /^https?:\/\/(?:m\.)?map\.naver\.com\/.*?(?:place\/|[?&](?:place|pinId)=)(\d{4,})/i.exec(u);
   if (m) return { type: 'place', id: m[1] };
+  m = /^https?:\/\/(?:m\.|pcmap\.)?place\.naver\.com\/share\?(?:[^#]*&)?id=(\d{4,})/i.exec(u); // 앱 공유 링크 (naver.me → share?id=)
+  if (m) return { type: 'place', id: m[1] };
   m = /^\s*(\d{5,12})\s*$/.exec(u); // 번호만 붙여 넣어도
   if (m) return { type: 'place', id: m[1] };
   return null;
